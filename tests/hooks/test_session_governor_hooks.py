@@ -144,6 +144,36 @@ def test_error_streak_is_per_session(workspace):
     assert (workspace / "governor.args").read_text() == "--check-limits --tool-calls 800 --consecutive-errors 0"
 
 
+@pytest.mark.parametrize("parser", ["default", "python"])
+@pytest.mark.parametrize("content_field", ["content", "stdout", "stderr"])
+def test_large_success_resets_error_streak(workspace, parser, content_field):
+    launcher = ("bash",)
+    if parser == "python":
+        bootstrap = '''
+command() {
+    [[ $1 == -v && $2 == jq ]] && return 1
+    builtin command "$@"
+}
+uv() { printf '%s\\n' "$PY"; }
+export PY=$1
+source "$2"
+'''
+        launcher = ("bash", "-c", bootstrap, "hook", Path(sys.executable).as_posix())
+    error = {"session_id": A, "tool_name": "Read", "tool_response": {"is_error": True, "stderr": "synthetic error"}}
+    streak = state(workspace) / f"consecutive-error-count-sid-{A}"
+    for _ in range(2):
+        invoke(workspace, POST, error, launcher)
+    assert streak.read_text().strip() == "2"
+    success = {"session_id": A, "tool_name": "Read", "tool_response": {content_field: "x" * 70000}}
+    invoke(workspace, POST, success, launcher)
+    assert streak.read_text().strip() == "0"
+    invoke(workspace, POST, error, launcher)
+    assert streak.read_text().strip() == "1"
+    count(workspace, A).write_text("799")
+    assert invoke(workspace, PRE, {"session_id": A}, launcher).stdout == ""
+    assert (workspace / "governor.args").read_text() == "--check-limits --tool-calls 800 --consecutive-errors 1"
+
+
 @pytest.mark.parametrize("hook", [PRE, POST])
 def test_twins_are_byte_identical(hook):
     assert (ROOT / ".claude/hooks" / hook).read_bytes() == (ROOT / ".codex/hooks" / hook).read_bytes()

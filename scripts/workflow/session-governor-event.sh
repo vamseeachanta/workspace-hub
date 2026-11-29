@@ -10,7 +10,7 @@ governor_python() {
 # opening/closing quotes plus six JSON escape bytes per permitted character.
 governor_input() {
   if [[ $1 == post ]]; then
-    head -c 65536
+    cat
     return
   fi
   perl -e '
