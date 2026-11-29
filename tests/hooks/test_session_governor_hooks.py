@@ -3,6 +3,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -36,14 +37,15 @@ def workspace(tmp_path, monkeypatch):
     return tmp_path
 
 
-def invoke(workspace, hook, event, launcher=("bash",)):
+def invoke(workspace, hook, event, launcher=("bash",), *, check=True):
     payload = event if isinstance(event, str) else json.dumps(event)
     result = subprocess.run(
         [*launcher, (ROOT / ".claude/hooks" / hook).as_posix()],
         input=payload, cwd=workspace, capture_output=True, text=True, timeout=30,
         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
-    assert result.returncode == 0, result.stderr
+    if check:
+        assert result.returncode == 0, result.stderr
     return result
 
 
@@ -64,17 +66,80 @@ def test_same_session_accumulates(workspace):
     assert not (workspace / "governor.args").exists()
 
 
-@pytest.mark.parametrize("hook", [PRE, POST])
 @pytest.mark.parametrize("event", [
-    "", "not JSON", {"session_id": "../x"}, {"session_id": "x" * 300},
-    {"session_id": A + "\n"}, {"session_id": 12345678}, {"pad": "x" * 65536, "session_id": A},
-], ids=["empty", "malformed", "path", "too-long", "newline", "number", "over-budget"])
-def test_missing_valid_id_is_inert(workspace, hook, event):
-    result = invoke(workspace, hook, event)
-    assert result.stdout == ""
-    assert len(result.stderr.strip().splitlines()) == 1
-    assert not list(state(workspace).glob("*"))
-    assert not (workspace / "governor.args").exists()
+    "", "not JSON", {"tool_input": {"session_id": A}}, {"session_id": "../x"},
+    {"session_id": "x" * 300}, {"session_id": A + "\n"}, {"session_id": 12345678},
+], ids=["empty", "malformed", "nested", "path", "too-long", "newline", "number"])
+def test_missing_valid_id_counts_and_blocks(workspace, event):
+    state(workspace).mkdir(parents=True)
+    count(workspace, "shared").write_text("999")
+    assert json.loads(invoke(workspace, PRE, event).stdout)["decision"] == "block"
+    assert count(workspace, "shared").read_text().strip() == "1000"
+
+
+def test_missing_id_shares_error_streak(workspace):
+    event = {"tool_response": {"is_error": True, "stderr": "oops"}}
+    for _ in range(3):
+        invoke(workspace, POST, event)
+    count(workspace, "shared").write_text("799")
+    assert json.loads(invoke(workspace, PRE, {}).stdout)["decision"] == "block"
+
+
+@pytest.mark.parametrize("parser", ["default", "python", "uv"])
+@pytest.mark.parametrize("id_first", [True, False], ids=["id-first", "id-last"])
+def test_large_write_blocks_at_session_ceiling(workspace, parser, id_first):
+    launcher = ("bash",)
+    if parser != "default":
+        # Mask jq and python3, including the Windows Store alias. Expose only
+        # the selected resolver route to the hook and its parser subshell.
+        bootstrap = '''
+command() {
+    if [[ $1 == -v ]]; then
+        case $2 in jq|python3) return 1 ;; python) [[ $MODE == python ]] || return 1 ;; esac
+    fi
+    builtin command "$@"
+}
+uv() { [[ $MODE == uv && "$*" == "python find" ]] && printf '%s\\n' "$PY"; }
+python3() { return 127; }
+python() { "$PY" "$@"; }
+export MODE=$1 PY=$2
+source "$3"
+'''
+        launcher = ("bash", "-c", bootstrap, "hook", parser, Path(sys.executable).as_posix())
+    state(workspace).mkdir(parents=True)
+    count(workspace, A).write_text("999")
+    body = {"tool_name": "Write", "tool_input": {"session_id": B, "content": "x" * 65536}}
+    event = {"session_id": A, **body} if id_first else {**body, "session_id": A}
+    assert json.loads(invoke(workspace, PRE, event, launcher).stdout)["decision"] == "block"
+    assert count(workspace, A).read_text().strip() == "1000"
+
+
+@pytest.mark.parametrize(("hook", "prefix"), [
+    (PRE, "tool-call-count"), (POST, "consecutive-error-count"),
+    (POST, "last-error-hash"), (POST, "error-date"),
+])
+@pytest.mark.parametrize("link_kind", ["symlink", "hardlink"])
+def test_state_refuses_links(workspace, hook, prefix, link_kind):
+    state(workspace).mkdir(parents=True)
+    target = workspace / "outside"
+    target.write_bytes(b"protected")
+    entry = state(workspace) / f"{prefix}-sid-{A}"
+    if link_kind == "hardlink":
+        entry.hardlink_to(target)
+    else:
+        try:
+            entry.symlink_to(target)
+        except OSError as exc:
+            if getattr(exc, "winerror", None) == 1314:
+                pytest.skip("Windows symlink privilege unavailable")
+            raise
+    result = invoke(workspace, hook, {"session_id": A}, check=False)
+    assert target.read_bytes() == b"protected"
+    if hook == PRE:
+        assert json.loads(result.stdout)["decision"] == "block"
+    else:
+        assert result.returncode != 0
+        assert entry.name in result.stderr
 
 
 def test_threshold_is_per_session(workspace):

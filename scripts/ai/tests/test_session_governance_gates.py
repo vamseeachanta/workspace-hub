@@ -70,9 +70,9 @@ def isolated_workspace(tmp_path, monkeypatch):
     # synthetic empty commit object without reading or setting a user identity.
     def fixture_git(*args, input=None):
         return subprocess.run(
-            ["git", *args], input=input, check=True, capture_output=True,
-            text=True, encoding="utf-8", timeout=10, cwd=root,
-        ).stdout.strip()
+            ["git", *args], input=input.encode("utf-8") if input is not None else None,
+            check=True, capture_output=True, timeout=10, cwd=root,
+        ).stdout.decode("utf-8").strip()
 
     tree = fixture_git("write-tree")
     commit = fixture_git(
