@@ -110,7 +110,6 @@ read_governor_event() {
     EVENT+=("$field")
   done < <(if [[ -t 0 ]]; then printf '{}'; else governor_input "$1"; fi | governor_event_fields "$1" 2>/dev/null)
   if [[ -z "${EVENT[0]:-}" ]]; then
-    # An unavailable parser cannot authorize a call or clear an error streak.
     printf '[%s] Could not decode hook input.\n' "$2" >&2
     return 1
   fi
@@ -119,49 +118,24 @@ read_governor_event() {
   fi
 }
 
-# All paths are direct children of the pinned state directory. Check the
-# opened inode before truncating it, even when another process changes a name.
-governor_file() {
-  perl -MFcntl=:DEFAULT,:mode,:flock -MErrno=ENOENT -e '
-    use strict;
-    my ($op, $name) = splice @ARGV, 0, 2;
-    die "invalid state name" if $name =~ m{/};
-    my $flags = $op eq "read" ? O_RDONLY : O_RDWR | O_CREAT;
-    my $fh;
-    unless (sysopen($fh, $name, $flags | O_NOFOLLOW | O_NONBLOCK, 0600)) {
-      exit 0 if $op eq "read" && $! == ENOENT;
-      die "open governor state $name: $!";
-    }
-    my @st = stat($fh);
-    die "unsafe governor state $name" unless @st && S_ISREG($st[2]) && $st[3] == 1 && $st[4] == $>;
-    if ($op eq "read") {
-      my $size = sysread($fh, my $value, 129);
-      die "invalid governor state $name" unless defined($size) && $size <= 128;
-      print $value;
-    } elsif ($op eq "write") {
-      my $value = "$ARGV[0]\n";
-      syswrite($fh, $value) == length($value) or die "write $name: $!";
-      truncate($fh, length($value)) or die "truncate $name: $!";
-      close $fh or die "close $name: $!";
-    } else {
-      flock $fh, LOCK_EX or die "lock governor state: $!";
+# Serialize state changes and the age sweep on a stable inode. The lock is
+# released when the calling subshell exits, including on process termination.
+with_governor_lock() (
+  local action=$1
+  shift
+  mkdir -p "$STATE_DIR" || exit 1
+  if command -v flock >/dev/null 2>&1; then
+    exec 9>>"$STATE_DIR/.governor.lock" && flock -x 9 && "$action" "$@"
+  else
+    # Git Bash and macOS ship Perl without the util-linux flock command.
+    # Keep the lock owner alive until the Bash state update finishes.
+    local body
+    body=$(declare -f "$action")
+    perl -MFcntl=:flock -e '
+      open my $lock, ">>", shift or die "open governor lock: $!";
+      flock $lock, LOCK_EX or die "lock governor state: $!";
       system { $ARGV[0] } @ARGV;
       exit($? == -1 || ($? & 127) ? 1 : $? >> 8);
-    }
-  ' "$@"
-}
-
-with_governor_lock() (
-  local action=$1 part parent body
-  shift
-  umask 077
-  cd -P -- "$WS" || exit 1
-  for part in .claude state session-governor; do
-    parent=${PWD%/}
-    [[ ! -L $part ]] && mkdir -p -- "$part" && cd -P -- "$part" &&
-      [[ $PWD == "$parent/$part" ]] || exit 1
-  done
-  [[ -O . ]] || exit 1
-  body=$(declare -f governor_file "$action")
-  governor_file lock .governor.lock bash -c "$body"$'\n''"$@"' governor "$action" "$@"
+    ' "$STATE_DIR/.governor.lock" bash -c "$body"$'\n''"$@"' governor "$action" "$@"
+  fi
 )

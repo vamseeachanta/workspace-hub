@@ -813,6 +813,6 @@ class TestErrorLoopBreaker:
         with open(hook_path) as f:
             content = f.read()
         # Hook must write 0 to error count on non-error
-        assert 'governor_file write "$ERROR_COUNT_FILE" 0' in content, (
+        assert '"0" > "$ERROR_COUNT_FILE"' in content or "'0' > " in content, (
             "Hook must reset error count to 0 on successful tool call"
         )

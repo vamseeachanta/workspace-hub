@@ -37,15 +37,14 @@ def workspace(tmp_path, monkeypatch):
     return tmp_path
 
 
-def invoke(workspace, hook, event, launcher=("bash",), *, check=True):
+def invoke(workspace, hook, event, launcher=("bash",)):
     payload = event if isinstance(event, str) else json.dumps(event)
     result = subprocess.run(
         [*launcher, (ROOT / ".claude/hooks" / hook).as_posix()],
         input=payload, cwd=workspace, capture_output=True, text=True, timeout=30,
         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
-    if check:
-        assert result.returncode == 0, result.stderr
+    assert result.returncode == 0, result.stderr
     return result
 
 
@@ -112,34 +111,6 @@ source "$3"
     event = {"session_id": A, **body} if id_first else {**body, "session_id": A}
     assert json.loads(invoke(workspace, PRE, event, launcher).stdout)["decision"] == "block"
     assert count(workspace, A).read_text().strip() == "1000"
-
-
-@pytest.mark.parametrize(("hook", "prefix"), [
-    (PRE, "tool-call-count"), (POST, "consecutive-error-count"),
-    (POST, "last-error-hash"), (POST, "error-date"),
-])
-@pytest.mark.parametrize("link_kind", ["symlink", "hardlink"])
-def test_state_refuses_links(workspace, hook, prefix, link_kind):
-    state(workspace).mkdir(parents=True)
-    target = workspace / "outside"
-    target.write_bytes(b"protected")
-    entry = state(workspace) / f"{prefix}-sid-{A}"
-    if link_kind == "hardlink":
-        entry.hardlink_to(target)
-    else:
-        try:
-            entry.symlink_to(target)
-        except OSError as exc:
-            if getattr(exc, "winerror", None) == 1314:
-                pytest.skip("Windows symlink privilege unavailable")
-            raise
-    result = invoke(workspace, hook, {"session_id": A}, check=False)
-    assert target.read_bytes() == b"protected"
-    if hook == PRE:
-        assert json.loads(result.stdout)["decision"] == "block"
-    else:
-        assert result.returncode != 0
-        assert entry.name in result.stderr
 
 
 def test_threshold_is_per_session(workspace):

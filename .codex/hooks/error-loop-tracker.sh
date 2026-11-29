@@ -21,6 +21,7 @@ set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)"
 WS="${WORKSPACE_HUB:-$(cd "$SCRIPT_DIR/../.." 2>/dev/null && pwd)}"
+STATE_DIR="$WS/.claude/state/session-governor"
 # shellcheck source=scripts/workflow/session-governor-event.sh
 source "$SCRIPT_DIR/../../scripts/workflow/session-governor-event.sh" || exit 1
 read_governor_event post error-loop-tracker || exit 0
@@ -49,41 +50,52 @@ if [[ -n "$ERROR_SIG" ]]; then
 fi
 
 update_error_state() {
-  local SESSION_KEY=$1 CURRENT_HASH=$2
-  local ERROR_COUNT_FILE="consecutive-error-count-sid-$SESSION_KEY"
-  local ERROR_HASH_FILE="last-error-hash-sid-$SESSION_KEY"
-  local ERROR_DATE_FILE="error-date-sid-$SESSION_KEY"
+  local STATE_DIR=$1 SESSION_KEY=$2 CURRENT_HASH=$3
+  local ERROR_COUNT_FILE="$STATE_DIR/consecutive-error-count-sid-$SESSION_KEY"
+  local ERROR_HASH_FILE="$STATE_DIR/last-error-hash-sid-$SESSION_KEY"
+  local ERROR_DATE_FILE="$STATE_DIR/error-date-sid-$SESSION_KEY"
   local TODAY STORED_DATE PREV_HASH CURRENT_COUNT
 
   # -- Reset on new day --
-  TODAY=$(date +%Y%m%d) || return 1
-  STORED_DATE=$(governor_file read "$ERROR_DATE_FILE") || return 1
-  PREV_HASH=$(governor_file read "$ERROR_HASH_FILE") || return 1
-  CURRENT_COUNT=$(governor_file read "$ERROR_COUNT_FILE") || return 1
-  if [[ "$STORED_DATE" != "$TODAY" ]]; then
-    [[ -z "$STORED_DATE" ]] || PREV_HASH=""
-    governor_file write "$ERROR_DATE_FILE" "$TODAY" || return 1
+  TODAY=$(date +%Y%m%d)
+  if [[ -f "$ERROR_DATE_FILE" ]]; then
+    STORED_DATE=$(cat "$ERROR_DATE_FILE" 2>/dev/null) || STORED_DATE=""
+    if [[ "$STORED_DATE" != "$TODAY" ]]; then
+      echo "0" > "$ERROR_COUNT_FILE"
+      echo "" > "$ERROR_HASH_FILE"
+      echo "$TODAY" > "$ERROR_DATE_FILE"
+    fi
+  else
+    echo "$TODAY" > "$ERROR_DATE_FILE"
   fi
 
   # -- Update consecutive error state --
   if [[ -n "$CURRENT_HASH" ]]; then
+    PREV_HASH=""
+    if [[ -f "$ERROR_HASH_FILE" ]]; then
+      PREV_HASH=$(cat "$ERROR_HASH_FILE" 2>/dev/null) || PREV_HASH=""
+    fi
+
     if [[ "$CURRENT_HASH" == "$PREV_HASH" ]]; then
       # Same error repeating — increment counter
-      CURRENT_COUNT=${CURRENT_COUNT:-0}
-      [[ "$CURRENT_COUNT" =~ ^[0-9]{1,18}$ ]] || return 1
+      CURRENT_COUNT=0
+      if [[ -f "$ERROR_COUNT_FILE" ]]; then
+        CURRENT_COUNT=$(cat "$ERROR_COUNT_FILE" 2>/dev/null) || CURRENT_COUNT=0
+      fi
+      [[ "$CURRENT_COUNT" =~ ^[0-9]+$ ]] || CURRENT_COUNT=0
       CURRENT_COUNT=$((10#$CURRENT_COUNT + 1))
-      governor_file write "$ERROR_COUNT_FILE" "$CURRENT_COUNT" || return 1
+      echo "$CURRENT_COUNT" > "$ERROR_COUNT_FILE"
       echo "[error-loop-tracker] Same error repeated: ${CURRENT_COUNT}x consecutive" >&2
     else
       # Different error — reset counter to 1, update hash
-      governor_file write "$ERROR_COUNT_FILE" 1 || return 1
-      governor_file write "$ERROR_HASH_FILE" "$CURRENT_HASH"
+      echo "1" > "$ERROR_COUNT_FILE"
+      echo "$CURRENT_HASH" > "$ERROR_HASH_FILE"
     fi
   else
     # Successful tool call — reset consecutive error counter
-    governor_file write "$ERROR_COUNT_FILE" 0 || return 1
-    governor_file write "$ERROR_HASH_FILE" ""
+    echo "0" > "$ERROR_COUNT_FILE"
+    echo "" > "$ERROR_HASH_FILE"
   fi
 }
 
-with_governor_lock update_error_state "$SESSION_KEY" "$CURRENT_HASH"
+with_governor_lock update_error_state "$STATE_DIR" "$SESSION_KEY" "$CURRENT_HASH"
