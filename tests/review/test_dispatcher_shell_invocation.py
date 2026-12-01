@@ -75,6 +75,7 @@ def dispatch(tmp_path):
     lib = review.parent / "lib"
     lib.mkdir()
     shutil.copyfile(ROOT / "scripts/lib/model-registry.sh", lib / "model-registry.sh")
+    shutil.copyfile(ROOT / "scripts/lib/worktree-index.sh", lib / "worktree-index.sh")
     prompts = review / "prompts"
     prompts.mkdir()
     for kind in ("implementation", "commit"):

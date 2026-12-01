@@ -30,7 +30,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Refuse interrupted preparation before review metadata or broad Git inspection.
 # shellcheck source=scripts/lib/worktree-index.sh
 source "$SCRIPT_DIR/../lib/worktree-index.sh"
-worktree_index_preflight "$PWD" >&2
+# Non-repository callers (file/plan reviews) keep their previous behavior.
+if worktree_git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  worktree_index_preflight "$PWD" >&2
+fi
 # shellcheck source=/dev/null
 source "$SCRIPT_DIR/lib/plan-file-parse.sh"
 # shellcheck source=/dev/null
