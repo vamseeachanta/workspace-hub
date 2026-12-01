@@ -11,7 +11,7 @@ This guide covers the bootstrap on Linux, macOS and Windows (Git Bash). See the 
 | Bash (built into Linux/macOS; `Git Bash` on Windows) | The bootstrap is a bash script |
 | Sudo / admin rights | Step 10 (auto-install) needs elevation for system-package installs |
 | curl + CA certificates | HTTPS clone and uv installer |
-| Node.js with npm | Global prefix (Step 5), Codex pin (5b) and provider packages (10) |
+| Node.js ≥ 20 with npm | Global prefix (Step 5), Codex pin (5b) and provider packages (10). The [Gemini CLI installation guide](https://geminicli.com/docs/get-started/installation/) requires Node ≥ 20. |
 | uv + Python ≥ 3.10 with PyYAML | The [cron renderer](../../scripts/cron/cron_render.py#L3) declares Python ≥ 3.10. Step 6 runs it with `uv run --no-project python`. That interpreter must import `yaml`. Python also serves the settings merge and setup checks. |
 | GNU coreutils (macOS) | Step 13 calls `sha256sum` to generate a filename when the machine has no registered alias. |
 | Linux cron + procps | `crontab` reads and installs entries for this host. `pgrep` checks for live daemons before applying them |
@@ -24,14 +24,29 @@ On Ubuntu 24.04, run as root (or prefix each command with `sudo`).
 
 ```bash
 apt-get -o APT::Update::Error-Mode=any update
-apt-get install -y --no-install-recommends bash git ca-certificates curl sudo nodejs npm python3 python3-yaml cron procps openssh-client tmux
+apt-get install -y --no-install-recommends bash git ca-certificates curl sudo python3 python3-yaml cron procps openssh-client tmux
 ```
+
+Ubuntu 24.04's default `nodejs` package is 18.x. Download a supported LTS release (22 or later) as a Linux binary archive from [Node.js downloads](https://nodejs.org/en/download), select the CPU architecture, extract it into a user-writable directory and prepend its `bin` directory to the current shell's `PATH`. Check `node --version` and `npm --version` before bootstrap. Step 10's Gemini install failure is non-fatal, so continuing setup does not establish that Gemini was installed.
 
 On Linux/macOS, run as the setup user in the shell that will launch bootstrap.
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 export PATH="$HOME/.local/bin:$HOME/.npm-global/bin:$PATH"
+```
+
+On macOS, give uv an interpreter with PyYAML by creating and activating a virtual environment in a directory of your choice:
+
+```bash
+uv venv --python 3.12 setup-python
+source setup-python/bin/activate
+uv pip install PyYAML
+```
+
+Keep that environment active through bootstrap. On Linux and macOS, verify the interpreter used by Step 6 before continuing:
+
+```bash
 uv run --no-project python -c 'import yaml'
 ```
 
@@ -44,7 +59,7 @@ command -v sha256sum
 
 If the check prints no path, add the GNU utilities to the current shell with `export PATH="$(brew --prefix coreutils)/libexec/gnubin:$PATH"` and repeat the check.
 
-On macOS use Python with PyYAML available to uv. On Windows use the [uv Windows installer](https://docs.astral.sh/uv/getting-started/installation/), put uv and npm's global bin on PATH in Git Bash, and run the same Python import check.
+On Windows use the [uv Windows installer](https://docs.astral.sh/uv/getting-started/installation/), put uv and npm's global bin on PATH in Git Bash, and run the same Python import check.
 
 ## Single-command bootstrap
 
@@ -71,7 +86,7 @@ On Windows, run the same commands in Git Bash.
 | 7 | SSH key | unattended | Generates `ed25519` key if missing |
 | 8 | `.env` template | unattended | Copies `.env.example → .env` |
 | 8b | tmux | unattended | With tmux on PATH, symlinks `~/.tmux.conf`, fetches plugins and wires shell auto-attach. Detached autosave needs a working systemd user timer. |
-| **9** | **AI-provider harness** | unattended | `scripts/memory/bootstrap-machine.sh` calls `scripts/agents/install-soul-runtime.sh` only if it is executable. Git records the installer as `100644`, so a fresh POSIX checkout skips it. Setup can continue without checking the Claude loader or creating the Codex and Hermes links. |
+| **9** | **AI-provider harness** | unattended | `scripts/memory/bootstrap-machine.sh` calls `scripts/agents/install-soul-runtime.sh` only if it is executable. Git records the installer as `100644`, so a fresh POSIX checkout skips it. Setup can continue without admitting the Claude loader or creating the Codex and Hermes links. On Windows Git Bash with `noacl`, a shebang file can pass `-x` despite that mode, so the installer runs. Bootstrap has already created the Claude directory; a fresh Windows home without an admitted loader then stops at Step 9. This Windows behavior is inferred from source, not a Windows run. |
 | **10** | **Auto-install provider CLIs** | **may sudo** | Channel-branched: `gh` via system pkg; `claude`/`gemini` via npm; `codex` via `pin-codex.sh` |
 | **11** | **Auth orchestration** | **browser** | Launches `claude auth login`, `codex auth login`, `gh auth login`, `gemini -p ping` in sequence; Hermes `.env` via `read -s` (values never echoed) |
 | **12** | **Hermes config** | unattended | Renders `~/.hermes/config.yaml` from template if absent. Install the Hermes CLI separately (see [provider auth guide](PROVIDER_AUTH_GUIDE.md)). |
@@ -82,7 +97,7 @@ On Windows, run the same commands in Git Bash.
 
 Per the plan's UX Contract:
 
-- **Phase A — Fully unattended** (Steps 1-9, 12-14): zero user input.
+- **Phase A — Fully unattended** (Steps 1-9, 12-14): zero user input. A fresh Windows Git Bash home stops at Step 9 when the installer runs and Claude loader admission fails; later steps remain unreached until a reviewed loader migration admits the loader. This is inferred from source, not a Windows run.
 - **Phase B — Elevation-required** (Step 10): sudo password prompt on Linux/macOS, UAC on Windows. Install confirmations (`-y`) are auto-supplied; elevation itself is unavoidable on most OSes.
 - **Phase C — Browser-blocking** (Step 11): each `<cli> auth login` opens a browser. Complete the OAuth flow, return to terminal. Up to 4 browser flows in sequence (~30 seconds of attention each). Hermes `.env` field prompts use `read -s` so values are never echoed.
 - **Phase D — Side-effect emission** (Step 13): writes to `config/machine-baselines/<token>.{md,yaml}`. Re-runs refresh `last_updated`, dimension checks and CLI versions.
@@ -92,6 +107,8 @@ Total wall-clock: ~3-8 minutes (mostly Phase B/C user interaction).
 ## After setup: keep the raw baseline private
 
 Step 13 writes the raw hostname in the YAML `hostname` field and in the Markdown heading, even when the filenames are hashed. Keep both generated files local or store them in an access-controlled private location. Leave them out of public commits and tracker comments.
+
+Ignore the commit and post steps that Step 13 prints.
 
 ## Canonical harness-parity coverage table (4 × 22)
 
@@ -106,7 +123,7 @@ Legend: ✅ = present; ❌ = absent; (•) = machine-local-by-design (never repl
 | 2. skills (`.claude/skills/`) | ✅ (git-tracked) | ✅ | ✅ | ✅ |
 | 3. rules (`.claude/rules/`) | ✅ (git-tracked) | ✅ | ✅ | ✅ |
 | 4. bridged_memory (`.claude/memory/`) | ✅ (git-tracked) | ✅ | ✅ | ✅ |
-| 5. claude_global_pointer (Claude loader state) | Depends on the existing loader | The loader is unchecked when the installer is skipped. If the installer runs and the Claude directory exists, it admits `NATIVE_VERIFIED` (status PASS) or `LEGACY` (WARN). Rejection stops Step 9. An absent Claude directory skips admission. | Same if reached | Same if reached |
+| 5. claude_global_pointer (Claude loader state) | Depends on the existing loader | Step 9 skips admission when the installer is not executable; otherwise rejection stops Step 9. Step 13, if reached, reports FAIL until an admitted loader exists (PASS native, WARN legacy). | Same if reached | Same if reached |
 | 6. codex_agents_symlink | ❌ | A skipped install preserves the existing state. After a successful install, `~/.codex/AGENTS.md` links to its runtime. | Same if reached | Same if reached |
 | 7. hermes_soul_symlink | ❌ | A skipped install preserves the existing state. After a successful install, `~/.hermes/SOUL.md` links to its runtime. | Same if reached | Same if reached |
 | 8. claude_cli_auth (`~/.claude/.credentials.json`) | ❌ | ❌ | ✅ | ✅ |
