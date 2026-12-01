@@ -577,6 +577,13 @@ def _within(path, workspace):
     return path == workspace or workspace in path.parents or path in workspace.parents
 
 
+def _interpreter_lookup(path):
+    # argparse translates its help strings through gettext, which stats the
+    # interpreter's own .mo catalogues (seen on CI under the C.UTF-8 locale).
+    # Those lookups come from Python itself, not from the scan.
+    return path.suffix == ".mo" and "LC_MESSAGES" in path.parts
+
+
 def _run_main(check, tmp_path, monkeypatch, capsys, mounts, *args):
     main = check["main"]
     monkeypatch.delenv("WORK_LAYOUT_PRIVATE", raising=False)
@@ -604,7 +611,8 @@ def test_scan_never_leaves_workspace(layout, tmp_path, monkeypatch, capsys, touc
                             "--config", str(config))
     assert (status, out["findings"], out["barred_skipped"]) == (0, [], 0)
     assert workspace / "_wt" in touched
-    assert [p for p in touched if not _within(p, workspace)] == []
+    assert [p for p in touched
+            if not _within(p, workspace) and not _interpreter_lookup(p)] == []
     assert [p for p in touched if remote in p.parents] == []
 
 
