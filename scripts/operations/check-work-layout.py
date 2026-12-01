@@ -15,6 +15,29 @@ LOCAL_TYPES = {"apfs", "btrfs", "exfat", "ext2", "ext3", "ext4", "f2fs",
                "fat", "fat32", "hfs", "hfsplus", "jfs", "ntfs", "ntfs3",
                "overlay", "refs", "ufs", "vfat", "xfs", "zfs"}
 RESERVED = ("_wt", "_pm", "_backups", "_archive")
+# Entry names that are never stat'ed, listed or reported. The private layout file adds more
+# under "barred_name_prefixes"; real names never go in this public file.
+BARRED_PREFIXES = ("private", "personal", "family")
+
+
+def is_barred(name, prefixes):
+    return name.casefold().startswith(tuple(p.casefold() for p in prefixes))
+
+
+def entries(path, prefixes, barred):
+    """List a directory by entry name and drop barred names before any other call.
+
+    A barred entry is added to ``barred`` (for the count only) and never touched again.
+    """
+    with os.scandir(path) as listing:
+        names = sorted(entry.name for entry in listing)
+    children = []
+    for name in names:
+        if is_barred(name, prefixes):
+            barred.add(path / name)
+        else:
+            children.append(path / name)
+    return children
 
 
 def merge_private(config, private):
@@ -38,6 +61,10 @@ def merge_private(config, private):
                     raise ValueError(f"{field} must be a list of strings")
             if "w" in entry and not isinstance(entry["w"], str):
                 raise ValueError("w must be a string")
+    prefixes = private.get("barred_name_prefixes", [])
+    if not isinstance(prefixes, list) or any(not isinstance(v, str) or not v for v in prefixes):
+        raise ValueError("barred_name_prefixes must be a list of non-empty strings")
+    config["barred_name_prefixes"] = prefixes
     for section in ("origins", "repositories"):
         config.setdefault(section, {}).update(private.get(section, {}))
     for host, extra in private.get("hosts", {}).items():
@@ -126,20 +153,24 @@ def volume_inventory():
     return roots, mounts, []
 
 
-def _excluded(path, home, workspace, excluded_parents=()):
-    # Apply exclusions to independently enumerated mount roots as well as children.
+def _excluded(path, workspace, excluded_parents=()):
+    # Only the part of the path below W is tested; configured aliases outside W are not.
+    if not path.is_relative_to(workspace):
+        return False
     for part in (path, *path.parents):
+        if part == workspace:
+            return False
         name = part.name.casefold()
         if (name == ".git" or name.endswith(".git") or
                 re.search(r"(?:^|[-_.])(archives?|backups?|mirrors?)(?:$|[-_.])", name)):
             return True
-        if part.parent.name.casefold() in {"users", "home"} and not home.is_relative_to(part):
-            return True
-        if part.parent in excluded_parents and not workspace.is_relative_to(part):
-            return True
-        if part == Path("/root") and not home.is_relative_to(part):
+        if part.parent in excluded_parents:
             return True
     return False
+
+
+def _foreign(kind):
+    return kind in REMOTE_TYPES or kind.startswith("fuse.") or kind == "unknown"
 
 
 def _is_link(info):
@@ -147,12 +178,20 @@ def _is_link(info):
             bool(getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT))
 
 
-def scan_roots(roots, home, workspace, aliases, extra_roots, mounts, excluded_parents=()):
-    """Inspect each seed and three child levels. Never recurse through links."""
+def scan_roots(workspace, aliases, extra_roots, mounts, excluded_parents=(),
+               barred_prefixes=BARRED_PREFIXES, barred=None):
+    """Inspect W and its reserved children, three levels each. Never leave W.
+
+    Only W and its reserved children are scan seeds. Mount roots and the home directory are
+    not, so "extra root" findings outside W are no longer reported (dropped on purpose).
+    ``extra_roots`` only mark allowed roots. Child names come from os.scandir and are tested
+    against ``barred_prefixes`` before any stat or listing; a barred entry is added to
+    ``barred`` and never touched. Links are reported and never followed.
+    """
+    barred = set() if barred is None else barred
     allowed = {workspace, *(workspace / name for name in RESERVED), *extra_roots}
     aliases = set(aliases)
     excluded_parents = set(excluded_parents)
-    seeds = set(roots) | {home}
     seen = {}
     findings = {}
 
@@ -161,10 +200,10 @@ def scan_roots(roots, home, workspace, aliases, extra_roots, mounts, excluded_pa
                                         expected=str(expected), repository=None)
 
     def visit(path, remaining, seed=False):
-        if _excluded(path, home, workspace, excluded_parents) or seen.get(path, -1) >= remaining:
+        if _excluded(path, workspace, excluded_parents) or seen.get(path, -1) >= remaining:
             return
         seen[path] = remaining
-        if path in mounts and path not in roots:
+        if not seed and path in mounts and _foreign(mounts[path]):
             return
         try:
             info = path.lstat()
@@ -183,8 +222,8 @@ def scan_roots(roots, home, workspace, aliases, extra_roots, mounts, excluded_pa
                 report("extra root", path, workspace)
             if link and (path in allowed or seed):
                 # A Windows volume mount is itself a reparse point. Its GUID and
-                # mount path were obtained from the local volume registry above.
-                if not (os.name == "nt" and path in mounts and path in roots):
+                # mount path were obtained from the local volume registry.
+                if not (os.name == "nt" and mounts.get(path, "unknown") != "unknown"):
                     report("unexpected linked root", path, "physical local directory")
                     return
             elif link:
@@ -194,23 +233,28 @@ def scan_roots(roots, home, workspace, aliases, extra_roots, mounts, excluded_pa
                     report("scan root is not a directory", path, "accessible directory")
                 return
             if remaining:
-                for child in path.iterdir():
+                for child in entries(path, barred_prefixes, barred):
                     visit(child, remaining - 1)
         except (OSError, RuntimeError) as exc:
             report(f"missing evidence ({type(exc).__name__})", path, "accessible directory")
 
-    for seed in sorted(seeds):
-        if mounts and seed not in roots:
-            try:
-                kind = filesystem_type(seed, mounts)
-                if kind in REMOTE_TYPES or kind.startswith("fuse."):
-                    report("foreign scan root", seed, "local filesystem")
-                    continue
-            except OSError:
-                report("unknown scan filesystem", seed, "local filesystem evidence")
-                continue
-        visit(seed, 3, True)
-    for alias in aliases - seen.keys():
+    if mounts:
+        try:
+            kind = filesystem_type(workspace, mounts)
+        except OSError:
+            report("unknown scan filesystem", workspace, "local filesystem evidence")
+            kind = None
+        if kind is not None and _foreign(kind):
+            report("foreign scan root", workspace, "local filesystem")
+            kind = None
+        if kind is None:
+            return [findings[k] for k in sorted(findings)]
+    visit(workspace, 3, True)
+    # Reserved children are seeds only when W's own listing showed them: no extra stat.
+    for reserved in RESERVED:
+        if workspace / reserved in seen:
+            visit(workspace / reserved, 3)
+    for alias in sorted(aliases - seen.keys()):
         if os.path.lexists(alias):
             visit(alias, 0)
     return [findings[k] for k in sorted(findings)]
@@ -268,10 +312,12 @@ def ledger_path(workspace, value):
     return (workspace / value).resolve()
 
 
-def ledger_findings(workspace, ledger, required, worktrees):
+def ledger_findings(workspace, ledger, required, worktrees,
+                    barred_prefixes=BARRED_PREFIXES, barred=None):
+    barred = set() if barred is None else barred
     findings = []
     try:
-        files = sorted(ledger.iterdir())
+        files = entries(ledger, barred_prefixes, barred)
     except FileNotFoundError:
         return [finding("missing ledger", ledger, "work ledger directory")] if required else []
     except NotADirectoryError:
@@ -311,13 +357,16 @@ def ledger_findings(workspace, ledger, required, worktrees):
     candidates = set(worktrees)
     scratch = workspace / "_scratch"
     if scratch.is_dir():
-        candidates.update(path for path in scratch.iterdir() if path.is_dir())
+        candidates.update(path for path in entries(scratch, barred_prefixes, barred)
+                          if path.is_dir())
     findings.extend(finding("unrecorded work", path, "path named in work ledger")
                     for path in sorted(candidates) if path.resolve() not in named)
     return findings
 
 
-def workspace_children(workspace, fs_type, origins=None, registered_roots=None, ledger_trees=None):
+def workspace_children(workspace, fs_type, origins=None, registered_roots=None, ledger_trees=None,
+                       barred_prefixes=BARRED_PREFIXES, barred=None):
+    barred = set() if barred is None else barred
     findings = []
     if _is_link(workspace.lstat()):
         return [finding("linked workspace", workspace, "physical workspace")]
@@ -325,7 +374,7 @@ def workspace_children(workspace, fs_type, origins=None, registered_roots=None, 
         path = workspace / reserved
         if not path.is_dir():
             findings.append(finding("missing workspace directory", path, path))
-    for child in sorted(workspace.iterdir()):
+    for child in entries(workspace, barred_prefixes, barred):
         try:
             info = child.lstat()
             if child.name.casefold() == "_scratch":
@@ -342,7 +391,7 @@ def workspace_children(workspace, fs_type, origins=None, registered_roots=None, 
                     findings.append(finding("repository occupies reserved directory", child,
                                             workspace / "repository-name"))
                 if child.name == "_wt":
-                    for entry in sorted(child.iterdir()):
+                    for entry in entries(child, barred_prefixes, barred):
                         prefix, _, slug = entry.name.partition("--")
                         if not prefix or not slug:
                             findings.append(finding("invalid worktree name", entry,
@@ -378,6 +427,9 @@ def workspace_children(workspace, fs_type, origins=None, registered_roots=None, 
             if not paths or paths[0].resolve() != child.resolve():
                 raise OSError("canonical worktree registration missing")
             for registered in paths[1:]:
+                if is_barred(registered.name, barred_prefixes):
+                    barred.add(registered)
+                    continue
                 physical = registered.resolve()
                 expected = workspace / "_wt"
                 if expected not in physical.parents:
@@ -404,8 +456,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", default=socket.gethostname().split(".")[0].lower())
     parser.add_argument("--repo", type=Path, help="also check this repository's root")
-    parser.add_argument("--config", type=Path, default=Path(__file__).resolve().parents[2]
-                        / "config/workstations/work-layout.yaml")
+    parser.add_argument("--config", type=Path,
+                        help="public layout (default: config/workstations/work-layout.yaml)")
     parser.add_argument("--private-config", type=Path,
                         default=os.environ.get("WORK_LAYOUT_PRIVATE") or None,
                         help="private layout file with client and personal repositories "
@@ -417,18 +469,25 @@ def main(argv=None):
     parser.add_argument("--json", dest="format", action="store_const", const="json")
     args = parser.parse_args(argv)
     host = args.host.lower()
+    if args.config is None:
+        args.config = Path(__file__).resolve().parents[2] / "config/workstations/work-layout.yaml"
     findings = []
+    barred = set()
     try:
         config = json.loads(args.config.read_text(encoding="utf-8"))
     except (ValueError, OSError) as exc:
         config = {}
         findings.append(finding(f"missing configuration ({exc})", args.config, "readable policy"))
+    if isinstance(config, dict):
+        config.pop("barred_name_prefixes", None)  # extra prefixes come only from the private file
     if args.private_config:
         try:
             merge_private(config, json.loads(Path(args.private_config).read_text(encoding="utf-8")))
         except (ValueError, OSError, AttributeError, TypeError) as exc:
             findings.append(finding(f"missing private layout ({exc.__class__.__name__})",
                                     args.private_config, "readable private layout"))
+    prefixes = (*BARRED_PREFIXES,
+                *(config.get("barred_name_prefixes", []) if isinstance(config, dict) else []))
     try:
         hosts = config["hosts"]
         host_key = next((key for key, value in hosts.items()
@@ -450,18 +509,21 @@ def main(argv=None):
             else:
                 ledger_trees = set()
                 findings.extend(workspace_children(workspace, lambda p: filesystem_type(p, mounts),
-                                                   config.get("origins"), registered_roots, ledger_trees))
+                                                   config.get("origins"), registered_roots, ledger_trees,
+                                                   prefixes, barred))
                 if not _is_link(workspace.lstat()):
                     ledger = args.ledger or workspace / "_pm" / "work"
-                    findings.extend(ledger_findings(workspace, ledger, args.require_ledger, ledger_trees))
+                    findings.extend(ledger_findings(workspace, ledger, args.require_ledger,
+                                                    ledger_trees, prefixes, barred))
         except (OSError, RuntimeError) as exc:
             findings.append(finding(f"missing workspace evidence ({exc})", workspace,
                                     "accessible physical workspace"))
-        findings.extend(scan_roots(roots, Path.home(), workspace,
+        findings.extend(scan_roots(workspace,
                                    [Path(s).expanduser() for s in policy["aliases"]],
                                    [*registered_roots, *(Path(s).expanduser() for s in policy["extra_roots"])],
                                    mounts,
-                                   [Path(s).expanduser() for s in policy.get("excluded_parents", [])]))
+                                   [Path(s).expanduser() for s in policy.get("excluded_parents", [])],
+                                   prefixes, barred))
     except (KeyError, ValueError, OSError, RuntimeError) as exc:
         findings.append(finding(f"missing host evidence ({exc})", host, "configured local host"))
     if args.repo:
@@ -476,7 +538,7 @@ def main(argv=None):
     for row in findings:
         row["host"] = host
     if args.format == "json":
-        print(json.dumps(dict(host=host, findings=findings), indent=2))
+        print(json.dumps(dict(host=host, findings=findings, barred_skipped=len(barred)), indent=2))
     elif findings:
         for row in findings:
             print(f"{host} {row['repository'] or '-'} {row['reason']}: "
