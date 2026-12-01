@@ -91,11 +91,12 @@ def test_alias_and_depth(layout, tmp_path):
                        check=True, capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW)
     else:
         alias.symlink_to(workspace, target_is_directory=True)
-    extra = tmp_path / "one" / "two" / "ws-extra"
+    extra = workspace / "one" / "two" / "ws-extra"
     extra.mkdir(parents=True)
     (extra / "ws-too-deep").mkdir()
-    (tmp_path / "backups" / "ws-mirror").mkdir(parents=True)
-    findings = check["scan_roots"]([tmp_path], tmp_path, workspace, [alias], [], {})
+    (workspace / "backups" / "ws-mirror").mkdir(parents=True)
+    (tmp_path / "outside" / "ws-outside").mkdir(parents=True)
+    findings = check["scan_roots"](workspace, [alias], [], {})
     assert [f["observed"] for f in findings] == [str(extra)]
 
 
@@ -354,7 +355,8 @@ def test_private_host_fields_and_names_merge(layout, tmp_path):
     assert config["hosts"]["fixture"] == extra
 
 
-@pytest.mark.parametrize("section", ["origins", "repositories", "hosts", "root", "host-entry"])
+@pytest.mark.parametrize("section", ["origins", "repositories", "hosts", "root", "host-entry",
+                                     "barred-type", "barred-empty"])
 def test_malformed_private_layout_is_reported(layout, tmp_path, monkeypatch, capsys, section):
     check, workspace, _, _ = layout
     public = tmp_path / "public.json"
@@ -362,8 +364,9 @@ def test_malformed_private_layout_is_reported(layout, tmp_path, monkeypatch, cap
         "hosts": {"fixture": {"w": str(workspace), "aliases": [], "extra_roots": []}},
     }))
     private = tmp_path / "private.json"
-    value = [] if section == "root" else (
-        {"hosts": {"fixture": []}} if section == "host-entry" else {section: [1]})
+    value = {"root": [], "host-entry": {"hosts": {"fixture": []}},
+             "barred-type": {"barred_name_prefixes": "zz"},
+             "barred-empty": {"barred_name_prefixes": [""]}}.get(section, {section: [1]})
     private.write_text(json.dumps(value))
     main = check["main"]
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
@@ -395,21 +398,20 @@ def test_canonical_clone_on_network_filesystem(layout):
     ]
 
 
-def test_configured_excluded_parents(layout, tmp_path):
+def test_configured_excluded_parents(layout):
     check, workspace, _, _ = layout
-    excluded = tmp_path / "data-disk"
+    excluded = workspace / "_pm" / "data-disk"
     extra = excluded / "other" / "ws-extra"
     extra.mkdir(parents=True)
     scan = check["scan_roots"]
-    assert any(row["observed"] == str(extra)
-               for row in scan([tmp_path], tmp_path, workspace, [], [], {}))
-    assert not scan([tmp_path, extra], tmp_path, workspace, [], [], {}, [excluded])
-    assert not check["_excluded"](workspace, tmp_path, workspace, [workspace.parent])
+    assert any(row["observed"] == str(extra) for row in scan(workspace, [], [], {}))
+    assert not scan(workspace, [], [], {}, [excluded])
+    assert not check["_excluded"](workspace, workspace, [workspace.parent])
 
 
 def test_configured_exclusions_from_private_file(layout, tmp_path, monkeypatch, capsys):
     check, workspace, _, _ = layout
-    extra = tmp_path / "data-disk" / "other" / "ws-extra"
+    extra = workspace / "_pm" / "data-disk" / "other" / "ws-extra"
     extra.mkdir(parents=True)
     public = tmp_path / "public.json"
     public.write_text("{}")
@@ -431,14 +433,17 @@ def test_configured_exclusions_from_private_file(layout, tmp_path, monkeypatch, 
 def test_alias_mismatch_and_unexpected_link(layout, tmp_path):
     check, workspace, _, _ = layout
     alias = tmp_path / "alias"
-    linked = tmp_path / "linked"
-    for link, target in ((alias, tmp_path), (linked, workspace)):
+    linked = workspace / "_pm"
+    linked.rmdir()
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    for link, target in ((alias, tmp_path), (linked, elsewhere)):
         if os.name == "nt":
             subprocess.run(["cmd.exe", "/d", "/c", "mklink", "/J", str(link), str(target)],
                            check=True, capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW)
         else:
             link.symlink_to(target, target_is_directory=True)
-    rows = check["scan_roots"]([linked], tmp_path, workspace, [alias], [], {})
+    rows = check["scan_roots"](workspace, [alias], [], {})
     assert {(row["reason"], row["observed"]) for row in rows} == {
         ("alias target mismatch", str(alias)), ("unexpected linked root", str(linked))
     }
@@ -446,7 +451,7 @@ def test_alias_mismatch_and_unexpected_link(layout, tmp_path):
 
 def test_foreign_scan_root(layout, tmp_path):
     check, workspace, _, _ = layout
-    rows = check["scan_roots"]([], tmp_path, workspace, [], [], {tmp_path: "nfs4"})
+    rows = check["scan_roots"](workspace, [], [], {tmp_path: "nfs4"})
     assert [row["reason"] for row in rows] == ["foreign scan root"]
 
 
@@ -459,7 +464,7 @@ def test_scan_preserves_tree_and_git_metadata(layout, tmp_path):
     before = snapshot()
     assert not check["workspace_children"](workspace, lambda path: "ext4")
     assert not check["repository"](repo, {"allowed": [".gitignore"]}, False)
-    assert not check["scan_roots"]([tmp_path], tmp_path, workspace, [], [], {})
+    assert not check["scan_roots"](workspace, [], [], {})
     assert snapshot() == before
 
 
@@ -543,3 +548,97 @@ def test_windows_volume_enumeration(tmp_path, monkeypatch):
     assert unavailable == [bad]
     assert state["sizes"] == [256, 512, 256]
     assert state["closed"] == [1]
+
+
+@pytest.fixture
+def touched(monkeypatch):
+    """Record every path passed to a stat or directory listing call."""
+    calls = []
+
+    def wrap(owner, name):
+        original = getattr(owner, name)
+
+        def record(target, *args, **kwargs):
+            if not isinstance(target, int):
+                calls.append(Path(os.fspath(target)))
+            return original(target, *args, **kwargs)
+
+        monkeypatch.setattr(owner, name, record)
+
+    for name in ("lstat", "stat", "scandir"):
+        wrap(os, name)
+    for name in ("iterdir", "stat"):
+        wrap(Path, name)
+    return calls
+
+
+def _within(path, workspace):
+    # Resolving W itself may stat its ancestors; nothing else outside W may be touched.
+    return path == workspace or workspace in path.parents or path in workspace.parents
+
+
+def _interpreter_lookup(path):
+    # argparse translates its help strings through gettext, which stats the
+    # interpreter's own .mo catalogues (seen on CI under the C.UTF-8 locale).
+    # Those lookups come from Python itself, not from the scan.
+    return path.suffix == ".mo" and "LC_MESSAGES" in path.parts
+
+
+def _run_main(check, tmp_path, monkeypatch, capsys, mounts, *args):
+    main = check["main"]
+    monkeypatch.delenv("WORK_LAYOUT_PRIVATE", raising=False)
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    monkeypatch.setitem(main.__globals__, "volume_inventory",
+                        lambda: (list(mounts), dict(mounts), []))
+    status = main(["--host", "fixture", "--json", *args])
+    return status, json.loads(capsys.readouterr().out)
+
+
+def test_scan_never_leaves_workspace(layout, tmp_path, monkeypatch, capsys, touched):
+    check, workspace, _, _ = layout
+    (tmp_path / "sibling" / "ws-other").mkdir(parents=True)
+    mount = tmp_path / "mnt" / "data"
+    (mount / "ws-data").mkdir(parents=True)
+    remote = workspace / "_pm" / "share"
+    (remote / "ws-remote").mkdir(parents=True)
+    config = tmp_path / "policy.json"
+    config.write_text(json.dumps({
+        "hosts": {"fixture": {"w": str(workspace), "aliases": [], "extra_roots": []}},
+    }))
+    touched.clear()
+    status, out = _run_main(check, tmp_path, monkeypatch, capsys,
+                            {tmp_path: "ext4", mount: "ext4", remote: "nfs4"},
+                            "--config", str(config))
+    assert (status, out["findings"], out["barred_skipped"]) == (0, [], 0)
+    assert workspace / "_wt" in touched
+    assert [p for p in touched
+            if not _within(p, workspace) and not _interpreter_lookup(p)] == []
+    assert [p for p in touched if remote in p.parents] == []
+
+
+def test_barred_names_are_never_touched(layout, tmp_path, monkeypatch, capsys, touched):
+    check, workspace, _, _ = layout
+    barred = [workspace / "private-x", workspace / "_wt" / "Personal_y",
+              workspace / "_pm" / "family", workspace / "_pm" / "zz-secret-notes"]
+    for path in barred:
+        (path / "inner" / "ws-deep").mkdir(parents=True)
+        (path / "inner" / "file.txt").touch()
+    control = workspace / "_pm" / "familiar"
+    control.mkdir()
+    public = tmp_path / "public.json"
+    # Extra prefixes come only from the private layout file.
+    public.write_text(json.dumps({"barred_name_prefixes": ["familiar"]}))
+    private = tmp_path / "private.json"
+    private.write_text(json.dumps({
+        "barred_name_prefixes": ["zz-secret"], "origins": {"demo": "github.com/example/demo"},
+        "hosts": {"fixture": {"w": str(workspace), "aliases": [], "extra_roots": []}},
+    }))
+    touched.clear()
+    status, out = _run_main(check, tmp_path, monkeypatch, capsys, {tmp_path: "ext4"},
+                            "--config", str(public), "--private-config", str(private))
+    assert (status, out["findings"], out["barred_skipped"]) == (0, [], 4)
+    assert control in touched
+    assert [p for p in touched if any(p == b or b in p.parents for b in barred)] == []
+    text = json.dumps(out).casefold()
+    assert not [name for name in ("private-x", "personal_y", "family", "zz-secret")
+                if name in text]
