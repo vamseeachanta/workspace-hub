@@ -16,7 +16,7 @@ This guide covers the bootstrap on Linux, macOS and Windows (Git Bash). See the 
 | GNU coreutils (macOS) | Step 13 calls `sha256sum` to generate a filename when the machine has no registered alias. |
 | Linux cron + procps | `crontab` reads and installs entries for this host. `pgrep` checks for live daemons before applying them |
 | OpenSSH client | `ssh-keygen` generates the key in Step 7 |
-| tmux (Linux/macOS) | Step 8b deploys the config only when `tmux` is on PATH |
+| tmux (optional on Linux and macOS) | Step 8b configures tmux when it is on PATH. Otherwise, setup prints installation advice and continues to Step 9. |
 | Anthropic, OpenAI, GitHub, Google accounts | Step 11 (auth orchestration) launches their OAuth flows |
 | macOS Homebrew or Windows Chocolatey/winget | Use Homebrew on macOS and the Windows installers or package manager on Windows (OpenSSH Client is a Windows optional feature). Preinstall `gh` on macOS because the Bash entry point passes `linux` to Step 10 on Darwin. |
 
