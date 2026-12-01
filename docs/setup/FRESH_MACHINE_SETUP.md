@@ -27,7 +27,13 @@ apt-get -o APT::Update::Error-Mode=any update
 apt-get install -y --no-install-recommends bash git ca-certificates curl sudo python3 python3-yaml cron procps openssh-client tmux
 ```
 
-Ubuntu 24.04's default `nodejs` package is 18.x. Download a supported LTS release (22 or later) as a Linux binary archive from [Node.js downloads](https://nodejs.org/en/download), select the CPU architecture, extract it into a user-writable directory and prepend its `bin` directory to the current shell's `PATH`. Check `node --version` and `npm --version` before bootstrap. Step 10's Gemini install failure is non-fatal, so continuing setup does not establish that Gemini was installed.
+Ubuntu 24.04's default `nodejs` package is 18.x. As the setup user, download a supported LTS release (22 or later) for the Linux CPU architecture from [Node.js downloads](https://nodejs.org/en/download). Extract it so the executable is at `$HOME/.local/node/bin/node`. Add this line to the setup user's `~/.bashrc` so new interactive Bash shells can run npm and the provider CLIs:
+
+```bash
+export PATH="$HOME/.local/node/bin:$PATH"
+```
+
+Open a new Bash terminal as the setup user. Run `command -v node npm` and confirm both paths are under `$HOME/.local/node/bin`. Run `node --version && npm --version` and confirm Node is version 22 or later and npm prints its version. Continue bootstrap in that terminal. Step 10's Gemini install failure is non-fatal, so continuing setup does not establish that Gemini was installed.
 
 On Linux/macOS, run as the setup user in the shell that will launch bootstrap.
 
