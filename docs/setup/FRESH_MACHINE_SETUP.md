@@ -1,6 +1,6 @@
 # Fresh machine setup
 
-This guide covers the bootstrap on Linux, macOS and Windows (Git Bash). See the [setup acceptance criteria](../../../../issues/2751).
+This guide covers the bootstrap on Linux, macOS and Windows (Git Bash). See the [acceptance criteria for issue #2751](../plans/2026-05-19-issue-2751-cross-platform-harness-setup.md#acceptance-criteria).
 
 ## Prerequisites (you provide)
 
@@ -13,6 +13,7 @@ This guide covers the bootstrap on Linux, macOS and Windows (Git Bash). See the 
 | curl + CA certificates | HTTPS clone and uv installer |
 | Node.js with npm | Global prefix (Step 5), Codex pin (5b) and provider packages (10) |
 | uv + Python ≥ 3.10 with PyYAML | The [cron renderer](../../scripts/cron/cron_apply.py#L3) declares Python ≥ 3.10. Step 6 runs it with `uv run --no-project python`. That interpreter must import `yaml`. Python also serves the settings merge and setup checks. |
+| GNU coreutils (macOS) | Step 13 calls `sha256sum` to generate a filename when the machine has no registered alias. |
 | Linux cron + procps | `crontab` reads and installs entries for this host. `pgrep` checks for live daemons before applying them |
 | OpenSSH client | `ssh-keygen` generates the key in Step 7 |
 | tmux (Linux/macOS) | Step 8b deploys the config only when `tmux` is on PATH |
@@ -33,6 +34,15 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 export PATH="$HOME/.local/bin:$HOME/.npm-global/bin:$PATH"
 uv run --no-project python -c 'import yaml'
 ```
+
+On macOS, install GNU coreutils and check that the bootstrap shell can find `sha256sum` before continuing.
+
+```bash
+brew install coreutils
+command -v sha256sum
+```
+
+If the check prints no path, add the GNU utilities to the current shell with `export PATH="$(brew --prefix coreutils)/libexec/gnubin:$PATH"` and repeat the check.
 
 On macOS use Python with PyYAML available to uv. On Windows use the [uv Windows installer](https://docs.astral.sh/uv/getting-started/installation/), put uv and npm's global bin on PATH in Git Bash, and run the same Python import check.
 
@@ -79,15 +89,9 @@ Per the plan's UX Contract:
 
 Total wall-clock: ~3-8 minutes (mostly Phase B/C user interaction).
 
-## After setup: post the baseline to operational tracker
+## After setup: keep the raw baseline private
 
-```bash
-git add config/machine-baselines/
-git commit -m "chore(setup): bootstrap <hostname> via #2751 setup"
-git push
-```
-
-Post the generated Markdown baseline to the [operational tracker](../../../../issues/2753). The control-plane host compares the tracked YAML and tracker comments to assess configuration drift.
+Step 13 writes the raw hostname in the YAML `hostname` field and in the Markdown heading, even when the filenames are hashed. Keep both generated files local or store them in an access-controlled private location. Leave them out of public commits and tracker comments.
 
 ## Canonical harness-parity coverage table (4 × 22)
 
