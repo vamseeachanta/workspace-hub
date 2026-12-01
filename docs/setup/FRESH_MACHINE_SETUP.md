@@ -38,7 +38,9 @@ Open a new Bash terminal as the setup user. Run `command -v node npm` and confir
 On Linux/macOS, run as the setup user in the shell that will launch bootstrap.
 
 ```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
+curl -LsSf -o uv-install.sh https://astral.sh/uv/install.sh
+less uv-install.sh   # review before running
+sh uv-install.sh && rm uv-install.sh
 export PATH="$HOME/.local/bin:$HOME/.npm-global/bin:$PATH"
 ```
 
