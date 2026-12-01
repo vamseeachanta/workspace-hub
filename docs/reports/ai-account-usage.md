@@ -1,20 +1,20 @@
 # AI account usage (fleet)
 
-Generated 2026-12-01T11:13:46+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
+Generated 2026-12-01T12:14:15+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
 
 ## Recommendation
 
-- **claude**: `claude-owner` (54.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, gpu-claw
-- **codex**: `codex-professional` (91.0% weekly headroom) on ace-win-1
+- **claude**: `claude-owner` (49.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, gpu-claw
+- **codex**: `codex-professional` (90.0% weekly headroom) on ace-win-1
 
 ## Accounts
 
 | account | provider | holder | 5h used | week used | headroom | resets | sampled on | source | status | probed at |
 |---|---|---|---|---|---|---|---|---|---|---|
-| claude-owner | claude | owner |  | 46% | 54% | 2026-12-05T14:00:00.221384+00:00 | ace-win-2 | oauth-api | ok | 2026-12-01T11:13:34+00:00 |
-| claude-professional | claude | colleague |  |  |  |  |  | unavailable | not-reported | 2026-12-01T11:13:38+00:00 |
-| codex-owner | codex | owner |  | 100% | 0% | 2026-12-03T18:41:43+00:00 | ace-win-2 | app-server-live | ok | 2026-12-01T11:13:43+00:00 |
-| codex-professional | codex | colleague |  | 9% | 91% | 2026-12-08T00:44:16+00:00 | ace-win-1 | app-server-live | ok | 2026-12-01T11:13:38+00:00 |
+| claude-owner | claude | owner |  | 51% | 49% | 2026-12-05T14:00:00.425440+00:00 | ace-win-2 | oauth-api | ok | 2026-12-01T12:14:02+00:00 |
+| claude-professional | claude | colleague |  |  |  |  |  | unavailable | not-reported | 2026-12-01T12:14:06+00:00 |
+| codex-owner | codex | owner |  | 100% | 0% | 2026-12-03T18:41:43+00:00 | ace-win-2 | app-server-live | ok | 2026-12-01T12:14:12+00:00 |
+| codex-professional | codex | colleague |  | 10% | 90% | 2026-12-08T00:44:16+00:00 | ace-win-1 | app-server-live | ok | 2026-12-01T12:14:06+00:00 |
 
 ## Hosts
 
