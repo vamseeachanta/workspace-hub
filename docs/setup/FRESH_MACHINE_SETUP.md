@@ -24,10 +24,26 @@ On Ubuntu 24.04, run as root (or prefix each command with `sudo`).
 
 ```bash
 apt-get -o APT::Update::Error-Mode=any update
-apt-get install -y --no-install-recommends bash git ca-certificates curl sudo python3 python3-yaml cron procps openssh-client tmux
+apt-get install -y --no-install-recommends bash git ca-certificates curl xz-utils sudo python3 python3-yaml cron procps openssh-client tmux
 ```
 
-The [Ubuntu 24.04 package record](https://packages.ubuntu.com/noble/nodejs) lists `nodejs` 18.x. As the setup user, download a supported LTS release (22 or later) for the Linux CPU architecture from [Node.js downloads](https://nodejs.org/en/download). Extract it so the executable is at `$HOME/.local/node/bin/node`. Add this line to the setup user's `~/.bashrc` so new interactive Bash shells can run npm and the provider CLIs:
+The [Ubuntu 24.04 package record](https://packages.ubuntu.com/noble/nodejs) lists `nodejs` 18.x. As the setup user, download a supported LTS release (22 or later) for the Linux CPU architecture from [Node.js downloads](https://nodejs.org/en/download). Choose the Linux binary archive (`.tar.xz`), which includes npm. On a fresh installation, enter the path to that archive when prompted. The link exposes Node to scheduled commands that use the local bin directory.
+
+```bash
+read -r -p 'Node archive path: ' node_archive &&
+  mkdir -p "$HOME/.local/node" "$HOME/.local/bin" &&
+  tar -xJf "$node_archive" --strip-components=1 -C "$HOME/.local/node" &&
+  ln -s "$HOME/.local/node/bin/node" "$HOME/.local/bin/node"
+```
+
+Check the interpreter with the scheduled PATH in a shell without startup files. Both the path comparison and version check must succeed.
+
+```bash
+env -i HOME="$HOME" PATH="$HOME/.local/bin:$HOME/.npm-global/bin:/usr/bin:/bin" \
+  sh -c 'test "$(command -v node)" = "$HOME/.local/bin/node" && node --version'
+```
+
+Add this line to the setup user's `~/.bashrc` for interactive use:
 
 ```bash
 export PATH="$HOME/.local/node/bin:$PATH"
@@ -35,13 +51,28 @@ export PATH="$HOME/.local/node/bin:$PATH"
 
 Open a new Bash terminal as the setup user. Run `command -v node npm` and confirm both paths are under `$HOME/.local/node/bin`. Run `node --version && npm --version` and confirm Node is version 22 or later and npm prints its version. Continue bootstrap in that terminal. Step 10's Gemini install failure is non-fatal, so continuing setup does not establish that Gemini was installed.
 
-On Linux/macOS, run as the setup user in the shell that will launch bootstrap.
+On macOS, install Node (including npm) and the GitHub CLI before bootstrap.
 
 ```bash
-curl -LsSf -o uv-install.sh https://astral.sh/uv/install.sh
-less uv-install.sh   # review before running
-sh uv-install.sh && rm uv-install.sh
-export PATH="$HOME/.local/bin:$HOME/.npm-global/bin:$PATH"
+brew install node gh
+```
+
+On Linux and macOS, download the uv installer as the setup user. Read the complete script printed by `cat` in the terminal. The shell records its path for the execution step only if the download and display both succeed.
+
+```bash
+unset reviewed_installer
+uv_installer=$(mktemp) &&
+  curl -fLsS -o "$uv_installer" https://astral.sh/uv/install.sh &&
+  cat "$uv_installer" &&
+  reviewed_installer=$uv_installer
+```
+
+After reviewing the output, run the following separately in the same shell if its commands match the intended installation.
+
+```bash
+test -n "${reviewed_installer:-}" &&
+  sh "$reviewed_installer" &&
+  export PATH="$HOME/.local/bin:$HOME/.npm-global/bin:$PATH"
 ```
 
 On macOS, give uv an interpreter with PyYAML by creating and activating a virtual environment in a directory of your choice:
