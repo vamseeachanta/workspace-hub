@@ -71,7 +71,7 @@ On Windows, run the same commands in Git Bash.
 | 7 | SSH key | unattended | Generates `ed25519` key if missing |
 | 8 | `.env` template | unattended | Copies `.env.example → .env` |
 | 8b | tmux | unattended | With tmux on PATH, symlinks `~/.tmux.conf`, fetches plugins and wires shell auto-attach. Detached autosave needs a working systemd user timer. |
-| **9** | **AI-provider harness** | unattended | Runs `scripts/memory/bootstrap-machine.sh`. Preserves and checks the Claude loader and links `~/.hermes/SOUL.md` and `~/.codex/AGENTS.md` to their runtimes. A fresh home with no admitted Claude loader stops here and requires reviewed setup. |
+| **9** | **AI-provider harness** | unattended | `scripts/memory/bootstrap-machine.sh` calls `scripts/agents/install-soul-runtime.sh` only if it is executable. Git records the installer as `100644`, so a fresh POSIX checkout skips it. Setup can continue without checking the Claude loader or creating the Codex and Hermes links. |
 | **10** | **Auto-install provider CLIs** | **may sudo** | Channel-branched: `gh` via system pkg; `claude`/`gemini` via npm; `codex` via `pin-codex.sh` |
 | **11** | **Auth orchestration** | **browser** | Launches `claude auth login`, `codex auth login`, `gh auth login`, `gemini -p ping` in sequence; Hermes `.env` via `read -s` (values never echoed) |
 | **12** | **Hermes config** | unattended | Renders `~/.hermes/config.yaml` from template if absent. Install the Hermes CLI separately (see [provider auth guide](PROVIDER_AUTH_GUIDE.md)). |
@@ -106,9 +106,9 @@ Legend: ✅ = present; ❌ = absent; (•) = machine-local-by-design (never repl
 | 2. skills (`.claude/skills/`) | ✅ (git-tracked) | ✅ | ✅ | ✅ |
 | 3. rules (`.claude/rules/`) | ✅ (git-tracked) | ✅ | ✅ | ✅ |
 | 4. bridged_memory (`.claude/memory/`) | ✅ (git-tracked) | ✅ | ✅ | ✅ |
-| 5. claude_global_pointer (Claude loader state) | Depends on the existing loader | PASS for `NATIVE_VERIFIED`, WARN for admitted `LEGACY`. Any other state stops Step 9. | Same if admitted, otherwise unreached | Same if admitted, otherwise unreached |
-| 6. codex_agents_symlink (`~/.codex/AGENTS.md` → repo) | ❌ | ✅ | ✅ | ✅ |
-| 7. hermes_soul_symlink (`~/.hermes/SOUL.md` → repo) | ❌ | ✅ | ✅ | ✅ |
+| 5. claude_global_pointer (Claude loader state) | Depends on the existing loader | The loader is unchecked when the installer is skipped. If the installer runs and the Claude directory exists, it admits `NATIVE_VERIFIED` (status PASS) or `LEGACY` (WARN). Rejection stops Step 9. An absent Claude directory skips admission. | Same if reached | Same if reached |
+| 6. codex_agents_symlink | ❌ | A skipped install preserves the existing state. After a successful install, `~/.codex/AGENTS.md` links to its runtime. | Same if reached | Same if reached |
+| 7. hermes_soul_symlink | ❌ | A skipped install preserves the existing state. After a successful install, `~/.hermes/SOUL.md` links to its runtime. | Same if reached | Same if reached |
 | 8. claude_cli_auth (`~/.claude/.credentials.json`) | ❌ | ❌ | ✅ | ✅ |
 | 9. codex_cli_auth (`~/.codex/auth.json`) | ❌ | ❌ | ✅ | ✅ |
 | 10. gh_cli_auth (`gh auth status`) | ❌ | ❌ | ✅ | ✅ |
@@ -128,7 +128,7 @@ Legend: ✅ = present; ❌ = absent; (•) = machine-local-by-design (never repl
 
 ### How to read this table
 
-- **"+ bootstrap" column = end of Steps 1-9** — expected state for stages reached. A Step 9 admission failure stops bootstrap. Set `WH_NON_INTERACTIVE=1` to skip Step 11 auth prompts on an unattended run.
+- **"+ bootstrap" covers Steps 1–9.** Reaching Step 10 does not establish loader admission or link installation because Step 9 skips a non-executable installer. If the installer runs and rejects the loader, later stages are unreached. Set `WH_NON_INTERACTIVE=1` to skip Step 11 auth prompts on an unattended run.
 - **"+ auth" column = end of Step 11** — what you have after completing the 4 browser OAuth flows.
 - **"+ Hermes config" column = end of Step 12** — what you have for end-to-end Hermes runtime parity.
 - **Step 13** writes the actual per-machine status snapshot to `config/machine-baselines/<token>.{md,yaml}` so the table above is empirically verifiable per machine.
