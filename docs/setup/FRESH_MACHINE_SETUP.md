@@ -12,7 +12,7 @@ This guide covers the bootstrap on Linux, macOS and Windows (Git Bash). See the 
 | Sudo / admin rights | Step 10 (auto-install) needs elevation for system-package installs |
 | curl + CA certificates | HTTPS clone and uv installer |
 | Node.js with npm | Global prefix (Step 5), Codex pin (5b) and provider packages (10) |
-| uv + Python ≥ 3.10 with PyYAML | The [cron renderer](../../scripts/cron/cron_apply.py#L3) declares Python ≥ 3.10. Step 6 runs it with `uv run --no-project python`. That interpreter must import `yaml`. Python also serves the settings merge and setup checks. |
+| uv + Python ≥ 3.10 with PyYAML | The [cron renderer](../../scripts/cron/cron_render.py#L3) declares Python ≥ 3.10. Step 6 runs it with `uv run --no-project python`. That interpreter must import `yaml`. Python also serves the settings merge and setup checks. |
 | GNU coreutils (macOS) | Step 13 calls `sha256sum` to generate a filename when the machine has no registered alias. |
 | Linux cron + procps | `crontab` reads and installs entries for this host. `pgrep` checks for live daemons before applying them |
 | OpenSSH client | `ssh-keygen` generates the key in Step 7 |
@@ -119,7 +119,7 @@ Legend: ✅ = present; ❌ = absent; (•) = machine-local-by-design (never repl
 | 14. submodules_initialized | ❌ | ✅ (Step 1) | ✅ | ✅ |
 | 15. git_hooks_installed (status checks `pre-commit`) | ❌ | ❌ (Step 2 installs `pre-push`) | ❌ | ❌ |
 | 16. shell_profile_wired | Depends on the existing Bash profile | PASS if `.bashrc` contains `bashrc-snippets`. Fresh Git Bash can report WARN because Step 4 writes `.bash_profile` and the check reads only `.bashrc`. | Same | Same |
-| 17. npm_global_prefix | ❌ | ✅ (Step 5) | ✅ | ✅ |
+| 17. npm_global_prefix | PASS if `npm config get prefix` prints a nonempty value, including the npm default. Otherwise WARN. | Same check after Step 5 | Same | Same |
 | 18. scheduler_entries (Linux cron) | ❌ | ✅ with assigned entries (Step 6) | same | same |
 | 19. ssh_key_present (`~/.ssh/id_*`) | ❌ | ✅ (Step 7) | ✅ | ✅ |
 | 20. env_file_present (`.env` from template) | ❌ | ✅ (Step 8) | ✅ | ✅ |
