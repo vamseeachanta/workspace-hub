@@ -1,17 +1,40 @@
 # Fresh machine setup
 
-End-to-end walkthrough for bootstrapping a new machine into the workspace-hub fleet. Tested on Linux (ace-linux-1), validated on macOS + Windows per acceptance criteria of issue [#2751](https://github.com/vamseeachanta/workspace-hub/issues/2751).
+End-to-end walkthrough for bootstrapping a new machine into the workspace-hub fleet. Tested on Linux, validated on macOS + Windows per acceptance criteria of issue [#2751](https://github.com/vamseeachanta/workspace-hub/issues/2751).
 
 ## Prerequisites (you provide)
 
 | Item | Why |
 |---|---|
 | Working internet connection | OAuth flows + npm/brew/choco package install |
-| Git ≥ 2.30 | Clone + submodules + worktrees |
+| Git ≥ 2.31 | Clone, submodules and effective hook path (Step 2) |
 | Bash (built into Linux/macOS; `Git Bash` on Windows) | The bootstrap is a bash script |
 | Sudo / admin rights | Step 10 (auto-install) needs elevation for system-package installs |
+| curl + CA certificates | HTTPS clone and uv installer |
+| Node.js with npm | Global prefix (Step 5), Codex pin (5b) and provider packages (10) |
+| uv + Python ≥ 3.10 with PyYAML | Step 6 runs the cron renderer with `uv run --no-project python`. That interpreter must import `yaml`. Python also serves the settings merge and setup checks. |
+| Linux cron + procps | `crontab` reads and installs entries for this host. `pgrep` checks for live daemons before applying them |
+| OpenSSH client | `ssh-keygen` generates the key in Step 7 |
+| tmux (Linux/macOS) | Step 8b deploys the config only when `tmux` is on PATH |
 | Anthropic, OpenAI, GitHub, Google accounts | Step 11 (auth orchestration) launches their OAuth flows |
-| Optional: macOS Homebrew, Windows Chocolatey or winget | Package managers for Step 10 on macOS/Windows respectively |
+| macOS Homebrew or Windows Chocolatey/winget | Use Homebrew on macOS and the Windows installers or package manager on Windows (OpenSSH Client is a Windows optional feature). Preinstall `gh` on macOS because the Bash entry point passes `linux` to Step 10 on Darwin. |
+
+On Ubuntu 24.04, run as root (or prefix each command with `sudo`).
+
+```bash
+apt-get -o APT::Update::Error-Mode=any update
+apt-get install -y --no-install-recommends bash git ca-certificates curl sudo nodejs npm python3 python3-yaml cron procps openssh-client tmux
+```
+
+On Linux/macOS, run as the setup user in the shell that will launch bootstrap.
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$HOME/.npm-global/bin:$PATH"
+uv run --no-project python -c 'import yaml'
+```
+
+On macOS use Python with PyYAML available to uv. On Windows use the [uv Windows installer](https://docs.astral.sh/uv/getting-started/installation/), put uv and npm's global bin on PATH in Git Bash, and run the same Python import check.
 
 ## Single-command bootstrap
 
@@ -34,22 +57,22 @@ pwsh scripts\setup\new-machine-setup.ps1
 | # | Step | Interactivity | Notes |
 |---|---|---|---|
 | 1 | Submodule init | unattended | `git submodule update --init --recursive` |
-| 2 | Git hooks | unattended | `install-all-hooks.sh` (pre-commit / post-merge / post-rewrite / post-commit) |
+| 2 | Git hooks | unattended | `install-all-hooks.sh` installs an executable `pre-push` wrapper at Git's effective hook path and preserves a foreign hook |
 | 3 | Claude statusline | unattended | `claude config set statusBarEnabled true` or JSON fallback |
 | 3b | Claude keybindings | unattended | Copies `config/claude/keybindings.json` to `~/.claude/keybindings.json` (Ctrl+Enter = submit) |
-| 4 | Shell aliases | unattended | Sources `config/shell/bashrc-snippets.sh` from `~/.bashrc` |
-| 5 | npm PATH | unattended | `npm config set prefix ~/.npm-global` |
+| 4 | Shell aliases | unattended | Sources `config/shell/bashrc-snippets.sh` from `~/.bashrc` (`~/.bash_profile` on Windows) |
+| 5 | npm PATH | unattended | Runs `npm config set prefix ~/.npm-global` on the non-Windows Bash path. Windows uses the existing npm bin. |
 | 5b | Codex CLI pin | unattended | Runs `scripts/install/pin-codex.sh` for version-pinning |
-| 6 | Crontab / Task Scheduler | unattended | Linux: cron entries; Windows: prints Task Scheduler instructions |
+| 6 | Crontab / Task Scheduler | unattended | Reconciles Linux cron for assigned roles/tasks and skips hosts with neither. Configure tasks separately on registered Windows hosts. |
 | 7 | SSH key | unattended | Generates `ed25519` key if missing |
 | 8 | `.env` template | unattended | Copies `.env.example → .env` |
-| 8b | tmux | unattended | Linux/macOS only; copies tmux config |
-| **9** | **AI-provider harness** | unattended | Runs `scripts/memory/bootstrap-machine.sh` → creates `~/.claude/CLAUDE.md` pointer + unconditional SOUL symlink install for `~/.hermes/SOUL.md`, `~/.codex/AGENTS.md` |
+| 8b | tmux | unattended | With tmux on PATH, symlinks `~/.tmux.conf`, fetches plugins and wires shell auto-attach. Detached autosave needs a working systemd user timer. |
+| **9** | **AI-provider harness** | unattended | Runs `scripts/memory/bootstrap-machine.sh`. Preserves and checks the Claude loader and links `~/.hermes/SOUL.md` and `~/.codex/AGENTS.md` to their runtimes. A fresh home with no admitted Claude loader stops here and requires reviewed setup. |
 | **10** | **Auto-install provider CLIs** | **may sudo** | Channel-branched: `gh` via system pkg; `claude`/`gemini` via npm; `codex` via `pin-codex.sh` |
 | **11** | **Auth orchestration** | **browser** | Launches `claude auth login`, `codex auth login`, `gh auth login`, `gemini -p ping` in sequence; Hermes `.env` via `read -s` (values never echoed) |
-| **12** | **Hermes config** | unattended | Renders `~/.hermes/config.yaml` from template (idempotent) |
+| **12** | **Hermes config** | unattended | Renders `~/.hermes/config.yaml` from template if absent. Install the Hermes CLI separately (see [provider auth guide](PROVIDER_AUTH_GUIDE.md)). |
 | **13** | **Emit machine-status** | unattended | Writes `config/machine-baselines/<token>.{md,yaml}` with 22-dim status |
-| 14 | Verify | unattended | Runs `scripts/setup/verify-setup.sh` for final PASS/WARN/FAIL report |
+| 14 | Verify | unattended | Read the PASS/WARN/FAIL summary in `scripts/setup/verify-setup.sh` output. It checks `pre-commit`, `post-merge`, `post-rewrite` and `post-commit`. Bootstrap continues even on verifier failure. |
 
 ## UX phases (what to expect interactively)
 
@@ -58,7 +81,7 @@ Per the plan's UX Contract:
 - **Phase A — Fully unattended** (Steps 1-9, 12-14): zero user input.
 - **Phase B — Elevation-required** (Step 10): sudo password prompt on Linux/macOS, UAC on Windows. Install confirmations (`-y`) are auto-supplied; elevation itself is unavoidable on most OSes.
 - **Phase C — Browser-blocking** (Step 11): each `<cli> auth login` opens a browser. Complete the OAuth flow, return to terminal. Up to 4 browser flows in sequence (~30 seconds of attention each). Hermes `.env` field prompts use `read -s` so values are never echoed.
-- **Phase D — Side-effect emission** (Step 13): writes to `config/machine-baselines/<token>.{md,yaml}`. Idempotent — re-runs only change `last_updated` timestamp.
+- **Phase D — Side-effect emission** (Step 13): writes to `config/machine-baselines/<token>.{md,yaml}`. Re-runs refresh `last_updated`, dimension checks and CLI versions.
 
 Total wall-clock: ~3-8 minutes (mostly Phase B/C user interaction).
 
@@ -70,7 +93,7 @@ git commit -m "chore(setup): bootstrap <hostname> via #2751 setup"
 git push
 ```
 
-Then open [operational tracker #2753](https://github.com/vamseeachanta/workspace-hub/issues/2753) and post the contents of `config/machine-baselines/<token>.md` as a comment. The control plane (`ace-linux-1`) reads both the git-tracked YAML and the issue comments to assess fleet drift.
+Then open [operational tracker #2753](https://github.com/vamseeachanta/workspace-hub/issues/2753) and post the contents of `config/machine-baselines/<token>.md` as a comment. The control-plane host reads both the git-tracked YAML and the issue comments to assess fleet drift.
 
 ## Canonical harness-parity coverage table (4 × 22)
 
@@ -85,31 +108,29 @@ Legend: ✅ = present; ❌ = absent; (•) = machine-local-by-design (never repl
 | 2. skills (`.claude/skills/`) | ✅ (git-tracked) | ✅ | ✅ | ✅ |
 | 3. rules (`.claude/rules/`) | ✅ (git-tracked) | ✅ | ✅ | ✅ |
 | 4. bridged_memory (`.claude/memory/`) | ✅ (git-tracked) | ✅ | ✅ | ✅ |
-| 5. claude_global_pointer (`~/.claude/CLAUDE.md`) | ❌ | ✅ | ✅ | ✅ |
+| 5. claude_global_pointer (`~/.claude/CLAUDE.md`) | ❌ | ❌ (existing loader preserved) | ❌ | ❌ |
 | 6. codex_agents_symlink (`~/.codex/AGENTS.md` → repo) | ❌ | ✅ | ✅ | ✅ |
 | 7. hermes_soul_symlink (`~/.hermes/SOUL.md` → repo) | ❌ | ✅ | ✅ | ✅ |
 | 8. claude_cli_auth (`~/.claude/.credentials.json`) | ❌ | ❌ | ✅ | ✅ |
 | 9. codex_cli_auth (`~/.codex/auth.json`) | ❌ | ❌ | ✅ | ✅ |
 | 10. gh_cli_auth (`gh auth status`) | ❌ | ❌ | ✅ | ✅ |
 | 11. gemini_cli_auth (`~/.gemini/oauth_creds.json`) | ❌ | ❌ | ✅ | ✅ |
-| 12. hermes_can_boot (`~/.hermes/config.yaml` valid) | ❌ | ❌ | ❌ | ✅ |
+| 12. hermes_can_boot (`~/.hermes/config.yaml` present) | ❌ | ❌ | ❌ | ✅ |
 | 13. raw_session_state | (•) | (•) | (•) | (•) |
 | **Repo + tooling (9 added per r2 C6)** | | | | |
 | 14. submodules_initialized | ❌ | ✅ (Step 1) | ✅ | ✅ |
-| 15. git_hooks_installed | ❌ | ✅ (Step 2) | ✅ | ✅ |
+| 15. git_hooks_installed (status checks `pre-commit`) | ❌ | ❌ (Step 2 installs `pre-push`) | ❌ | ❌ |
 | 16. shell_profile_wired | ❌ | ✅ (Step 4) | ✅ | ✅ |
 | 17. npm_global_prefix | ❌ | ✅ (Step 5) | ✅ | ✅ |
-| 18. scheduler_entries (Linux cron / Windows Task Scheduler) | ❌ | ✅ (Step 6) | ✅ | ✅ |
+| 18. scheduler_entries (Linux cron) | ❌ | ✅ with assigned entries (Step 6) | same | same |
 | 19. ssh_key_present (`~/.ssh/id_*`) | ❌ | ✅ (Step 7) | ✅ | ✅ |
 | 20. env_file_present (`.env` from template) | ❌ | ✅ (Step 8) | ✅ | ✅ |
-| 21. uv_or_python_available | ❌* | ❌* | ❌* | ❌* |
+| 21. uv_or_python_available | ✅ (prerequisites) | ✅ | ✅ | ✅ |
 | 22. git_bash_available (Windows only; n/a elsewhere) | varies | varies | varies | varies |
-
-\* `uv` install is currently a manual step — `curl -LsSf https://astral.sh/uv/install.sh \| sh`. Future v1.1 may bundle this into Step 10.
 
 ### How to read this table
 
-- **"+ bootstrap" column = end of Steps 1-9** — what you have after running `bash scripts/setup/new-machine-setup.sh` if you skip the auth prompts (Step 11 fails closed but other steps complete).
+- **"+ bootstrap" column = end of Steps 1-9** — expected state for stages reached. A Step 9 admission failure stops bootstrap. Set `WH_NON_INTERACTIVE=1` to skip Step 11 auth prompts on an unattended run.
 - **"+ auth" column = end of Step 11** — what you have after completing the 4 browser OAuth flows.
 - **"+ Hermes config" column = end of Step 12** — what you have for end-to-end Hermes runtime parity.
 - **Step 13** writes the actual per-machine status snapshot to `config/machine-baselines/<token>.{md,yaml}` so the table above is empirically verifiable per machine.
