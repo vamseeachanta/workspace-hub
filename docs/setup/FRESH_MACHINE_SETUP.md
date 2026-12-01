@@ -27,7 +27,7 @@ apt-get -o APT::Update::Error-Mode=any update
 apt-get install -y --no-install-recommends bash git ca-certificates curl sudo python3 python3-yaml cron procps openssh-client tmux
 ```
 
-Ubuntu 24.04's default `nodejs` package is 18.x. As the setup user, download a supported LTS release (22 or later) for the Linux CPU architecture from [Node.js downloads](https://nodejs.org/en/download). Extract it so the executable is at `$HOME/.local/node/bin/node`. Add this line to the setup user's `~/.bashrc` so new interactive Bash shells can run npm and the provider CLIs:
+The [Ubuntu 24.04 package record](https://packages.ubuntu.com/noble/nodejs) lists `nodejs` 18.x. As the setup user, download a supported LTS release (22 or later) for the Linux CPU architecture from [Node.js downloads](https://nodejs.org/en/download). Extract it so the executable is at `$HOME/.local/node/bin/node`. Add this line to the setup user's `~/.bashrc` so new interactive Bash shells can run npm and the provider CLIs:
 
 ```bash
 export PATH="$HOME/.local/node/bin:$PATH"
