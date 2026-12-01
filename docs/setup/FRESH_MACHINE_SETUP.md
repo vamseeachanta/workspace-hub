@@ -1,18 +1,18 @@
 # Fresh machine setup
 
-End-to-end walkthrough for bootstrapping a new machine into the workspace-hub fleet. Tested on Linux, validated on macOS + Windows per acceptance criteria of issue [#2751](https://github.com/vamseeachanta/workspace-hub/issues/2751).
+This guide covers the bootstrap on Linux, macOS and Windows (Git Bash). See the [setup acceptance criteria](../../../../issues/2751).
 
 ## Prerequisites (you provide)
 
 | Item | Why |
 |---|---|
 | Working internet connection | OAuth flows + npm/brew/choco package install |
-| Git ≥ 2.31 | Clone, submodules and effective hook path (Step 2) |
+| Git ≥ 2.31 | Step 2 resolves the hook directory with `git rev-parse --path-format=absolute --git-path hooks`. The [Git 2.31 release notes](https://raw.githubusercontent.com/git/git/v2.31.0/Documentation/RelNotes/2.31.0.txt) document the new option. |
 | Bash (built into Linux/macOS; `Git Bash` on Windows) | The bootstrap is a bash script |
 | Sudo / admin rights | Step 10 (auto-install) needs elevation for system-package installs |
 | curl + CA certificates | HTTPS clone and uv installer |
 | Node.js with npm | Global prefix (Step 5), Codex pin (5b) and provider packages (10) |
-| uv + Python ≥ 3.10 with PyYAML | Step 6 runs the cron renderer with `uv run --no-project python`. That interpreter must import `yaml`. Python also serves the settings merge and setup checks. |
+| uv + Python ≥ 3.10 with PyYAML | The [cron renderer](../../scripts/cron/cron_apply.py#L3) declares Python ≥ 3.10. Step 6 runs it with `uv run --no-project python`. That interpreter must import `yaml`. Python also serves the settings merge and setup checks. |
 | Linux cron + procps | `crontab` reads and installs entries for this host. `pgrep` checks for live daemons before applying them |
 | OpenSSH client | `ssh-keygen` generates the key in Step 7 |
 | tmux (Linux/macOS) | Step 8b deploys the config only when `tmux` is on PATH |
@@ -44,20 +44,14 @@ cd workspace-hub
 bash scripts/setup/new-machine-setup.sh
 ```
 
-That's it. The script is idempotent — safe to re-run any time.
-
-On Windows native PowerShell (Phase 5 of #2751, post-merge):
-
-```powershell
-pwsh scripts\setup\new-machine-setup.ps1
-```
+On Windows, run the same commands in Git Bash.
 
 ## What runs (14 steps)
 
 | # | Step | Interactivity | Notes |
 |---|---|---|---|
 | 1 | Submodule init | unattended | `git submodule update --init --recursive` |
-| 2 | Git hooks | unattended | `install-all-hooks.sh` installs an executable `pre-push` wrapper at Git's effective hook path and preserves a foreign hook |
+| 2 | Git hooks | unattended | `install-all-hooks.sh` installs an executable `pre-push` wrapper at Git's effective hook path. If a different `pre-push` hook exists, the installer preserves it and exits 1. Bootstrap stops before Step 3. A maintainer must review how the two hooks will run together before retrying. |
 | 3 | Claude statusline | unattended | `claude config set statusBarEnabled true` or JSON fallback |
 | 3b | Claude keybindings | unattended | Copies `config/claude/keybindings.json` to `~/.claude/keybindings.json` (Ctrl+Enter = submit) |
 | 4 | Shell aliases | unattended | Sources `config/shell/bashrc-snippets.sh` from `~/.bashrc` (`~/.bash_profile` on Windows) |
@@ -93,7 +87,7 @@ git commit -m "chore(setup): bootstrap <hostname> via #2751 setup"
 git push
 ```
 
-Then open [operational tracker #2753](https://github.com/vamseeachanta/workspace-hub/issues/2753) and post the contents of `config/machine-baselines/<token>.md` as a comment. The control-plane host reads both the git-tracked YAML and the issue comments to assess fleet drift.
+Post the generated Markdown baseline to the [operational tracker](../../../../issues/2753). The control-plane host compares the tracked YAML and tracker comments to assess configuration drift.
 
 ## Canonical harness-parity coverage table (4 × 22)
 
@@ -108,7 +102,7 @@ Legend: ✅ = present; ❌ = absent; (•) = machine-local-by-design (never repl
 | 2. skills (`.claude/skills/`) | ✅ (git-tracked) | ✅ | ✅ | ✅ |
 | 3. rules (`.claude/rules/`) | ✅ (git-tracked) | ✅ | ✅ | ✅ |
 | 4. bridged_memory (`.claude/memory/`) | ✅ (git-tracked) | ✅ | ✅ | ✅ |
-| 5. claude_global_pointer (`~/.claude/CLAUDE.md`) | ❌ | ❌ (existing loader preserved) | ❌ | ❌ |
+| 5. claude_global_pointer (Claude loader state) | Depends on the existing loader | PASS for `NATIVE_VERIFIED`, WARN for admitted `LEGACY`. Any other state stops Step 9. | Same if admitted, otherwise unreached | Same if admitted, otherwise unreached |
 | 6. codex_agents_symlink (`~/.codex/AGENTS.md` → repo) | ❌ | ✅ | ✅ | ✅ |
 | 7. hermes_soul_symlink (`~/.hermes/SOUL.md` → repo) | ❌ | ✅ | ✅ | ✅ |
 | 8. claude_cli_auth (`~/.claude/.credentials.json`) | ❌ | ❌ | ✅ | ✅ |
@@ -120,7 +114,7 @@ Legend: ✅ = present; ❌ = absent; (•) = machine-local-by-design (never repl
 | **Repo + tooling (9 added per r2 C6)** | | | | |
 | 14. submodules_initialized | ❌ | ✅ (Step 1) | ✅ | ✅ |
 | 15. git_hooks_installed (status checks `pre-commit`) | ❌ | ❌ (Step 2 installs `pre-push`) | ❌ | ❌ |
-| 16. shell_profile_wired | ❌ | ✅ (Step 4) | ✅ | ✅ |
+| 16. shell_profile_wired | Depends on the existing Bash profile | PASS if `.bashrc` contains `bashrc-snippets`. Fresh Git Bash can report WARN because Step 4 writes `.bash_profile` and the check reads only `.bashrc`. | Same | Same |
 | 17. npm_global_prefix | ❌ | ✅ (Step 5) | ✅ | ✅ |
 | 18. scheduler_entries (Linux cron) | ❌ | ✅ with assigned entries (Step 6) | same | same |
 | 19. ssh_key_present (`~/.ssh/id_*`) | ❌ | ✅ (Step 7) | ✅ | ✅ |
