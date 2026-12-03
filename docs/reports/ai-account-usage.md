@@ -1,20 +1,20 @@
 # AI account usage (fleet)
 
-Generated 2026-12-03T06:14:05+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
+Generated 2026-12-03T07:13:56+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
 
 ## Recommendation
 
-- **claude**: `claude-owner` (82.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, gpu-claw
-- **codex**: `codex-owner` (80.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, fleet-collector, gpu-claw
+- **claude**: `claude-owner` (81.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, gpu-claw
+- **codex**: `codex-owner` (79.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, fleet-collector, gpu-claw
 
 ## Accounts
 
 | account | provider | holder | 5h used | week used | headroom | resets | sampled on | source | status | probed at |
 |---|---|---|---|---|---|---|---|---|---|---|
-| claude-owner | claude | owner |  | 18% | 82% | 2026-12-05T14:00:00.995500+00:00 | ace-win-2 | oauth-api | ok | 2026-12-03T06:13:53+00:00 |
-| claude-professional | claude | colleague |  |  |  |  |  | unavailable | not-reported | 2026-12-03T06:13:58+00:00 |
-| codex-owner | codex | owner |  | 20% | 80% | 2026-12-09T04:50:09+00:00 | ace-win-2 | app-server-live | ok | 2026-12-03T06:14:02+00:00 |
-| codex-professional | codex | colleague |  | 71% | 29% | 2026-12-09T10:15:35+00:00 | ace-win-1 | app-server-live | ok | 2026-12-03T06:13:58+00:00 |
+| claude-owner | claude | owner |  | 19% | 81% | 2026-12-05T14:00:00.397111+00:00 | ace-win-2 | oauth-api | ok | 2026-12-03T07:13:37+00:00 |
+| claude-professional | claude | colleague |  |  |  |  |  | unavailable | not-reported | 2026-12-03T07:13:48+00:00 |
+| codex-owner | codex | owner |  | 21% | 79% | 2026-12-09T04:50:09+00:00 | fleet-collector | app-server-live | ok | 2026-12-03T07:13:53+00:00 |
+| codex-professional | codex | colleague |  | 77% | 23% | 2026-12-09T10:15:35+00:00 | ace-win-1 | app-server-live | ok | 2026-12-03T07:13:48+00:00 |
 
 ## Hosts
 
@@ -23,7 +23,7 @@ Generated 2026-12-03T06:14:05+00:00 by fleet-collector collect_account_usage_fle
 | ace-linux-1 | yes | claude-owner | codex-owner |  |
 | ace-linux-2 | yes | claude-owner | codex-owner |  |
 | gpu-claw | yes | claude-owner | codex-owner |  |
-| ace-win-2 | yes | claude-owner | codex-owner |  |
+| ace-win-2 | yes | claude-owner | codex-owner | codex: no live app-server answer and no session log with rate_limits |
 | ace-win-1 | yes | claude-professional | codex-professional |  |
 | fleet-collector | yes |  | codex-owner | claude: credentials file has no accessToken |
 
