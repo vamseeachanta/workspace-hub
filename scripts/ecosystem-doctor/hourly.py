@@ -58,8 +58,9 @@ def main(argv=None):
     comparison_error = None
     try:
         table, _ = collect(reports.glob("*.doctor.json"), args.ledger, rows)
-    except (KeyError, TypeError, ValueError, AttributeError, OSError) as exc:
-        # Report the failed comparison, but keep triaging the validated local report.
+    except Exception as exc:
+        # Peer files are untrusted: any failure (including RecursionError from deeply nested
+        # JSON) is reported by type only, and the validated local report is still triaged.
         comparison_error = f"cannot compare collected reports ({type(exc).__name__})"
         print(f"{parser.prog}: error: {comparison_error}", file=sys.stderr)
         table = local_table
@@ -74,7 +75,9 @@ def main(argv=None):
                              "--disable-slash-commands", "--no-session-persistence",
                              "--settings", '{"disableAllHooks":true}', "-p"],
                             input=packet.encode("ascii"), cwd=ROOT, creationflags=flags).returncode
-    return review or (2 if comparison_error else 0)
+    # Precedence: a comparison failure exits 2 whatever the reviewer returned; otherwise the
+    # reviewer's exit code is the result.
+    return 2 if comparison_error else review
 
 
 if __name__ == "__main__":

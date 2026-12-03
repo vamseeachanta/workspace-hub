@@ -31,7 +31,7 @@ class HourlyTests(unittest.TestCase):
                        "checks": {key: {"status": "ok", "evidence": "fixture"} for key in EXPECTED}}
         self.saved = self.folder / "alpha.doctor.json"
 
-    def run_hourly(self, probe_rc):
+    def run_hourly(self, probe_rc, review_rc=0):
         import hourly
         self.probes = []
         self.reviews = []
@@ -39,7 +39,7 @@ class HourlyTests(unittest.TestCase):
         def dispatch(command, **kwargs):
             if command[0] == "claude":
                 self.reviews.append((command, kwargs["input"]))
-                return subprocess.CompletedProcess(command, 0)
+                return subprocess.CompletedProcess(command, review_rc)
             if Path(command[2]).name == "doctor_probe.py":
                 self.probes.append(command)
                 return subprocess.CompletedProcess(command, probe_rc, json.dumps(self.report).encode())
@@ -86,6 +86,30 @@ class HourlyTests(unittest.TestCase):
         self.assertEqual(payload["local_report"], self.report)
         self.assertEqual(payload["comparison_error"], "cannot compare collected reports (JSONDecodeError)")
         self.assertIn("| runtime.disk | **warn** |", payload["rollup"])
+
+    def test_deeply_nested_peer_reports_error_and_still_triages_local_exception(self):
+        self.report["checks"]["runtime.disk"] = {"status": "warn", "evidence": "fixture"}
+        # Nesting deep enough for the JSON decoder to raise RecursionError, not JSONDecodeError.
+        (self.folder / "beta.doctor.json").write_text("[" * 200000 + "]" * 200000)
+        errors = io.StringIO()
+        with redirect_stderr(errors):
+            code = self.run_hourly(1)
+        self.assertEqual(code, 2)
+        self.assertIn("cannot compare collected reports (RecursionError)", errors.getvalue())
+        (command, stdin), = self.reviews
+        self.assertEqual(command[command.index("--tools") + 1], "")
+        payload = json.loads(stdin)
+        self.assertEqual(payload["local_report"], self.report)
+        self.assertEqual(payload["comparison_error"], "cannot compare collected reports (RecursionError)")
+        self.assertIn("| runtime.disk | **warn** |", payload["rollup"])
+
+    def test_comparison_error_exit_survives_reviewer_failure(self):
+        self.report["checks"]["runtime.disk"] = {"status": "warn", "evidence": "fixture"}
+        (self.folder / "beta.doctor.json").write_text("{not json")
+        with redirect_stderr(io.StringIO()):
+            code = self.run_hourly(1, review_rc=1)
+        self.assertEqual(code, 2)
+        self.assertEqual(len(self.reviews), 1)
 
     def test_healthy_probe_publishes_without_model(self):
         self.assertEqual(self.run_hourly(0), 0)

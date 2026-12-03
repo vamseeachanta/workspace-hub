@@ -56,7 +56,16 @@ After merge, each manager will select a private local reports directory, verify 
   --machine "$MACHINE" --ledger "$LEDGER" --ledger-machine "$ROW"
 ```
 
-The wrapper runs the probe once. Before replacing the last report it verifies the source identity, all 19 check names, their statuses and evidence fields, and passes the report alone through the comparison, so a report the comparison would reject (for example, one without a timestamp) never replaces the last complete report. It stages the JSON in the reports directory and replaces the previous file atomically. It then compares the collected reports against the ledger. A local probe warning or failure with a complete report starts the reviewer. If another machine's report breaks the comparison, the wrapper reports the error, exits 2, and still sends the local report to the reviewer with the local-only table and the comparison error. A healthy local probe uses no model tokens.
+The wrapper runs the probe once. Before replacing the last report it verifies the source identity, all 19 check names, their statuses and evidence fields, and passes the report alone through the comparison, so a report the comparison would reject (for example, one without a timestamp) never replaces the last complete report. It stages the JSON in the reports directory and replaces the previous file atomically. It then compares the collected reports against the ledger. A local probe warning or failure with a complete report starts the reviewer. If another machine's report breaks the comparison for any reason, including a decoder error on deeply nested JSON, the wrapper reports the error by exception type only, exits 2, and still sends the local report to the reviewer with the local-only table and the comparison error. A healthy local probe uses no model tokens.
+
+Exit-code precedence, highest first:
+
+| Exit | Condition |
+|---|---|
+| probe code | The probe returned a code other than 0 or 1; nothing is published. |
+| 2 | The local report is invalid (nothing is published), or the comparison of collected reports failed. A comparison failure gives 2 after the triage attempt, whatever the reviewer returned. |
+| reviewer code | The local probe returned 1 and the comparison succeeded. |
+| 0 | The local probe returned 0 and the comparison succeeded. |
 
 The reviewer receives the local probe JSON and fleet comparison table on stdin. The agent declares an empty tool list. The CLI also supplies `--tools ""` and `--strict-mcp-config` with no MCP servers. The invocation uses `--settings '{"disableAllHooks":true}'` to disable hooks for this run, including the checkout’s session-start and session-end hooks. [Claude Code settings](https://code.claude.com/docs/en/settings) · [CLI reference](https://code.claude.com/docs/en/cli-reference)
 
