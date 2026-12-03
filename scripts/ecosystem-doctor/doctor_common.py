@@ -8,8 +8,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LABEL = re.compile(r"[a-z0-9][a-z0-9._-]{0,63}", re.I)
-# Bootstrap the local path guard before reading the repository inventory below.
-PRIVATE_PREFIXES = ()
+PRIVATE_PREFIXES = None
+BOOTSTRAP_PREFIX_DIGESTS = {"f9919894df522438003b5a65c38c3541bfb5294476d632ea58ad576c2667a3df"}
+
+
+def private_component(name):
+    if PRIVATE_PREFIXES is not None:
+        return name.startswith(PRIVATE_PREFIXES)
+    # Before the inventory can be opened, match its namespace by fingerprint.
+    # A namespace ends at a hyphen, including when it contains earlier hyphens.
+    return any(hashlib.sha256(name[:dash.end()].encode()).hexdigest() in BOOTSTRAP_PREFIX_DIGESTS
+               for dash in re.finditer("-", name))
 
 
 def safe_path(path):
@@ -19,7 +28,7 @@ def safe_path(path):
         return False
     for part in path.parts:
         name = part.casefold()
-        if (name.startswith((*PRIVATE_PREFIXES, ".env", "llm-wiki-", "id_rsa", "id_ed25519"))
+        if (private_component(name) or name.startswith((".env", "llm-wiki-", "id_rsa", "id_ed25519"))
                 or "client-wiki" in name or "credential" in name or "secret" in name
                 or name in {".ssh", ".aws", ".gnupg", ".netrc", "auth.json", ".kube"}
                 or name.endswith((".pem", ".key", ".pfx", ".p12"))):

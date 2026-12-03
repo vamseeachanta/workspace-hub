@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from doctor_common import ROOT, read_targets, safe_path
-from rollup import EXPECTED, check_identity, collect, expected_rows, render
+from rollup import EXPECTED, MAX_REPORT_BYTES, check_identity, collect, expected_rows, render
 
 
 def main(argv=None):
@@ -45,23 +45,26 @@ def main(argv=None):
     except (KeyError, TypeError, ValueError, AttributeError, OSError) as exc:
         parser.error(f"invalid local report ({exc})")
 
-    destination = reports / (args.machine.casefold() + ".doctor.json")
-    temp = NamedTemporaryFile(dir=reports, prefix=".doctor.", delete=False)
-    staged = Path(temp.name)
-    try:
-        with temp:
-            temp.write(probe.stdout)
-        staged.replace(destination)
-    finally:
-        staged.unlink(missing_ok=True)
-
     comparison_error = None
-    try:
-        table, _ = collect(reports.glob("*.doctor.json"), args.ledger, rows)
-    except Exception as exc:
-        # Peer files are untrusted: any failure (including RecursionError from deeply nested
-        # JSON) is reported by type only, and the validated local report is still triaged.
-        comparison_error = f"cannot compare collected reports ({type(exc).__name__})"
+    if len(probe.stdout) > MAX_REPORT_BYTES:
+        comparison_error = "local report exceeds 1 MiB"
+    else:
+        destination = reports / (args.machine.casefold() + ".doctor.json")
+        temp = NamedTemporaryFile(dir=reports, prefix=".doctor.", delete=False)
+        staged = Path(temp.name)
+        try:
+            with temp:
+                temp.write(probe.stdout)
+            staged.replace(destination)
+        finally:
+            staged.unlink(missing_ok=True)
+
+        try:
+            table, _ = collect(reports.glob("*.doctor.json"), args.ledger, rows)
+        except Exception as exc:
+            # Peer files are untrusted. Report the error by type and triage the local result.
+            comparison_error = f"cannot compare collected reports ({type(exc).__name__})"
+    if comparison_error:
         print(f"{parser.prog}: error: {comparison_error}", file=sys.stderr)
         table = local_table
     if probe.returncode == 0:

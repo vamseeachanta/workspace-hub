@@ -62,6 +62,27 @@ class HourlyTests(unittest.TestCase):
         self.assertEqual(self.saved.read_bytes(), b"previous complete report")
         self.assertEqual(self.reviews, [])
 
+    def test_oversized_probe_preserves_last_report_and_triages_warning(self):
+        check = self.report["checks"]["runtime.disk"]
+        check.update(status="warn", evidence="")
+        check["evidence"] = "x" * (1024 * 1024 - len(json.dumps(self.report).encode()))
+        self.assertEqual(self.run_hourly(1), 0)
+        previous = self.saved.read_bytes()
+        self.assertEqual(len(previous), 1024 * 1024)
+
+        check["evidence"] += "x"
+        errors = io.StringIO()
+        with redirect_stderr(errors), patch("hourly.NamedTemporaryFile") as stage:
+            self.assertEqual(self.run_hourly(1, review_rc=1), 2)
+        stage.assert_not_called()
+        self.assertTrue(self.saved.read_bytes() == previous, "last usable report was replaced")
+        self.assertIn("1 MiB", errors.getvalue())
+        (_, stdin), = self.reviews
+        packet = json.loads(stdin)
+        self.assertEqual(packet["local_report"], self.report)
+        self.assertIn("1 MiB", packet["comparison_error"])
+        self.assertIn("| runtime.disk | **warn** |", packet["rollup"])
+
     def test_report_missing_timestamp_cannot_replace_saved_report(self):
         self.saved.write_bytes(b"previous complete report")
         del self.report["timestamp"]

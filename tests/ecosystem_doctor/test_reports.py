@@ -1,4 +1,6 @@
 import json
+import runpy
+import shutil
 import sys
 import subprocess
 import unittest
@@ -58,6 +60,21 @@ class Reports(unittest.TestCase):
         self.assertIn("| fleet_permissions | **missing** | **missing** |", table)
         with self.assertRaises(ValueError):
             rollup.render(reports + reports[:1], [], "abc", 2, self.now)
+
+    def test_bootstrap_rejects_personal_ancestor_before_inventory_open(self):
+        inventory = (ROOT / "config/repos.conf").read_text(encoding="utf-8-sig")
+        source = ROOT / "scripts/ecosystem-doctor/doctor_common.py"
+        for prefix in personal_prefixes(inventory):
+            checkout = self.root / (prefix.upper() + "fixture") / "checkout"
+            module = checkout / "scripts/ecosystem-doctor" / source.name
+            module.parent.mkdir(parents=True)
+            shutil.copyfile(source, module)
+            config = checkout / "config/repos.conf"
+            config.parent.mkdir()
+            config.write_text("# example-data (Personal)\n")
+            with patch.object(Path, "open", side_effect=AssertionError("excluded inventory opened")):
+                with self.assertRaises(OSError):
+                    runpy.run_path(str(module))
 
     def test_privacy_and_registry(self):
         prefixes = personal_prefixes("# example-data (Personal)\n# public-data (Work)\n")
