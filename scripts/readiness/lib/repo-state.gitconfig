@@ -1,0 +1,4 @@
+# Local reconciliation observations shared by reconcile-ecosystem and the doctor.
+[alias]
+    reconcile-paths = status --porcelain
+    reconcile-upstream = rev-list --left-right --count HEAD...@{u}
