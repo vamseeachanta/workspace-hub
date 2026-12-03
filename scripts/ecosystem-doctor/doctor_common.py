@@ -17,7 +17,7 @@ def private_component(name):
         return name.startswith(PRIVATE_PREFIXES)
     # Before the inventory can be opened, match its namespace by fingerprint.
     # A namespace ends at a hyphen, including when it contains earlier hyphens.
-    return any(hashlib.sha256(name[:dash.end()].encode()).hexdigest() in BOOTSTRAP_PREFIX_DIGESTS
+    return any(hashlib.sha256(name[:dash.end()].encode(errors="surrogatepass")).hexdigest() in BOOTSTRAP_PREFIX_DIGESTS
                for dash in re.finditer("-", name))
 
 

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/ecosystem-doctor"))
 import doctor_probe
 import rollup
-from doctor_common import personal_prefixes, read_targets, registry, safe_path
+from doctor_common import personal_prefixes, private_component, read_targets, registry, safe_path
 from doctor_fixtures import fixture
 
 
@@ -75,6 +75,14 @@ class Reports(unittest.TestCase):
             with patch.object(Path, "open", side_effect=AssertionError("excluded inventory opened")):
                 with self.assertRaises(OSError):
                     runpy.run_path(str(module))
+
+    def test_bootstrap_handles_surrogate_before_hyphen(self):
+        component = b"checkout\xff-copy".decode("utf-8", "surrogateescape")
+        inventory = (ROOT / "config/repos.conf").read_text(encoding="utf-8-sig")
+        with patch("doctor_common.PRIVATE_PREFIXES", None):
+            self.assertFalse(private_component(component))
+            for prefix in personal_prefixes(inventory):
+                self.assertTrue(private_component(prefix + component))
 
     def test_privacy_and_registry(self):
         prefixes = personal_prefixes("# example-data (Personal)\n# public-data (Work)\n")
