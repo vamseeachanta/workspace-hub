@@ -80,7 +80,7 @@ def links(path, machine, hours):
         absent = data["unexpected_missing_repos"]
         defects = [data[k] for k in ("missing", "dangling", "flattened", "modified_real_dir")]
         if (data["machine"] != machine or not re.fullmatch(r"[A-Z-]{1,32}", state)
-                or type(repos) is not int or repos <= 0
+                or not isinstance(data["audited_at"], str) or type(repos) is not int or repos <= 0
                 or not isinstance(absent, list) or any(type(n) is not int or n < 0 for n in [repairs, *defects])):
             raise ValueError
         age = age_hours(data["audited_at"], datetime.now(timezone.utc))
@@ -143,7 +143,8 @@ def repositories(root, machine):
         details.append("dirty/ahead/behind: " + ", ".join(drift))
     if limited:
         details.append(f"{len(limited)} name-only entries (state unverified)")
-    return result("warn" if details else "ok", "; ".join(details) or "registered code repos clean at cached upstream")
+    return result("warn" if missing or drift else "ok",
+                  "; ".join(details) or "registered code repos clean at cached upstream")
 
 
 def checks(root, machine, targets, fleet_ops=None):

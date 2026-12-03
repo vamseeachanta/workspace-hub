@@ -37,12 +37,35 @@ class EquivalenceTests(unittest.TestCase):
                 self.assertEqual(eq.links(path, "test", 24)["status"], status)
             path.write_text(json.dumps(dict(data, worst_state="HEALTHY", audited_at="2000-01-01T00:00:00Z")))
             self.assertEqual(eq.links(path, "test", 24)["status"], "warn")
+            for timestamp in (None, 123):
+                with self.subTest(timestamp=timestamp):
+                    path.write_text(json.dumps(dict(data, worst_state="HEALTHY", audited_at=timestamp)))
+                    observation = eq.links(path, "test", 24)
+                    self.assertEqual(observation["status"], "warn")
+                    self.assertTrue(observation["evidence"].startswith("skipped:"))
+
+    def test_name_only_repository_warns_when_missing(self):
+        with fixture() as folder:
+            hub = folder / "workspace-hub"
+            (hub / ".git").mkdir(parents=True)
+            registry = {"test": {"repos": ["example"]}}
+            with patch.object(eq, "registry", return_value=registry), patch.object(
+                    eq, "repo_state", return_value="0 0 0") as inspect_repo:
+                absent = eq.repositories(hub, "test")
+                self.assertEqual(absent["status"], "warn")
+                self.assertIn("missing: example", absent["evidence"])
+                (folder / "example").mkdir()
+                present = eq.repositories(hub, "test")
+                self.assertEqual(present["status"], "ok")
+                self.assertIn("1 name-only entries (state unverified)", present["evidence"])
+                self.assertEqual([call.args[1] for call in inspect_repo.call_args_list], [hub, hub])
 
     def test_reconcile_offline_repo(self):
         with fixture() as folder:
             repo = Path(folder)
             git = ["git", "-C", str(repo)]
             self.assertIsNotNone(eq.run(git + ["init", "-q"]))
+            self.assertIsNotNone(eq.run(git + ["config", "status.showUntrackedFiles", "no"]))
             (repo / "sample").write_text("local changes")
             (repo / "achantas-fixture").mkdir()
             (repo / "achantas-fixture" / "private.md").touch()

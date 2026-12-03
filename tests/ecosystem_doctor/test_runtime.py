@@ -12,12 +12,13 @@ from doctor_fixtures import fixture
 class RuntimeTests(unittest.TestCase):
     def test_ownership_uses_ancestry(self):
         processes = {10: (1, "wrapper"), 11: (10, "AQWA"), 12: (1, "OrcaWave"),
-                     13: (11, "OrcaFlex Python"), 14: (1, "python")}
+                     13: (11, "OrcaFlex Python"), 14: (1, "python"), 15: (1, "OrcaFlex64.exe")}
         row = solver_status(processes, {10}, 0)
         self.assertEqual(row["status"], "warn")
         self.assertIn("OrcaWave pid=12", row["evidence"])
+        self.assertIn("OrcaFlex64 pid=15", row["evidence"])
         self.assertNotIn("pid=11", row["evidence"])
-        self.assertEqual(solver_status(processes, {10, 12}, 0)["status"], "ok")
+        self.assertEqual(solver_status(processes, {10, 12, 15}, 0)["status"], "ok")
 
     def test_chain_checks_current_terminal_footer(self):
         with fixture() as tmp:

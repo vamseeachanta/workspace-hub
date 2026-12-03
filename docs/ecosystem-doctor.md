@@ -38,7 +38,9 @@ Set the following arguments as applicable. Use only designated local metadata an
 
 ## Collect and compare
 
-The manager saves stdout to a local `<machine>.doctor.json` file and supplies that report through the existing collection route. Keep one report per machine per comparison. An hourly report older than two hours, a future timestamp, a different target digest or a missing check is flagged. With `--ledger`, every fleet row gets a column, including machines that submitted nothing. Without it the table covers only submitted reports. Read the corresponding JSON for the measured evidence. Full fleet qualification also requires the role-specific proof defined in fleet-ops.
+The collector assigns each file its source machine’s `<machine>.doctor.json` name. The rollup checks that name against the machine in the report and verifies the ledger row against the registry hostname (the machine label for unregistered machines). For a different ledger key, supply a repeatable `--machine-row MACHINE=ROW` from the collector’s independent mapping. A conflicting identity exits 2 before the table is printed.
+
+An hourly report older than two hours, a future timestamp, a different target digest or a missing check is flagged. With `--ledger`, every fleet row gets a column, including machines that submitted nothing. Without it the table covers only submitted reports. Full fleet qualification also requires the role-specific proof defined in fleet-ops.
 
 ```sh
 python3 -B scripts/ecosystem-doctor/rollup.py --ledger "$LEDGER" "$REPORTS"/*.doctor.json
@@ -47,34 +49,22 @@ python3 -B -m unittest discover -s tests/ecosystem_doctor -v
 
 ## Proposed hourly schedule
 
-After owner merge, each manager will choose a local reports directory and verify one hand run, including the machine and ledger keys. The following Bash wrapper is an installation example. Set absolute paths and the host-specific inputs in the wrapper's environment. `PYTHON` selects the working interpreter. Supply any optional probe arguments through the wrapper's argument list. Retain the last complete report when collection fails.
+After merge, each manager will select a private local reports directory, verify its collection mapping and run the checked-in wrapper once by hand. Use absolute paths for the interpreter, wrapper and input directories. Optional probe arguments such as `--task-pids` are forwarded. An independent collection override, if needed, uses the same `--machine-row` option as the rollup.
 
-```bash
-#!/usr/bin/env bash
-set -eu
-umask 077
-cd "$HUB"
-tmp=$(mktemp "$REPORTS/.doctor.XXXXXX")
-trap 'rm -f -- "$tmp"' EXIT
-rc=0
-args=(--machine "$MACHINE" --ledger "$LEDGER" --ledger-machine "$ROW" "$@")
-"$PYTHON" -B scripts/ecosystem-doctor/doctor_probe.py "${args[@]}" >"$tmp" || rc=$?
-case $rc in 0|1) ;; *) exit "$rc" ;; esac
-# A traceback or interrupted run can also exit 1. Publish only a complete report.
-"$PYTHON" -B -m json.tool "$tmp" >/dev/null
-report="$REPORTS/$MACHINE.doctor.json"
-mv -f -- "$tmp" "$report"
-if [ "$rc" = 1 ]; then
-  printf -v inputs '%q ' "${args[@]}"
-  claude --agent ecosystem-doctor -p "Review $report and the collected .doctor.json files in $REPORTS. Run the local probe with these manager-supplied arguments: $inputs"
-fi
+```sh
+"$PYTHON" -B "$HUB/scripts/ecosystem-doctor/hourly.py" --reports "$REPORTS" \
+  --machine "$MACHINE" --ledger "$LEDGER" --ledger-machine "$ROW"
 ```
+
+The wrapper runs the probe once. Before replacing the last report it verifies the source identity, all 19 check names, their statuses and evidence fields. It stages the JSON in the reports directory and replaces the previous file atomically. It then compares the collected reports against the ledger. A local probe warning or failure with a complete report starts the reviewer after a successful comparison. A healthy local probe uses no model tokens.
+
+The reviewer receives the local probe JSON and fleet comparison table on stdin. The agent declares an empty tool list. The CLI also supplies `--tools ""` and `--strict-mcp-config` with no MCP servers. The invocation uses `--settings '{"disableAllHooks":true}'` to disable hooks for this run, including the checkout’s session-start and session-end hooks. [Claude Code settings](https://code.claude.com/docs/en/settings) · [CLI reference](https://code.claude.com/docs/en/cli-reference)
 
 | Scheduler | Example entry for the manager |
 |---|---|
-| Windows Task Scheduler | Create a task under the manager account. Repeat every hour indefinitely, run whether the user is logged on or not, and select “Do not start a new instance”. Use Git's `bin/bash.exe` as the program with the installed wrapper's quoted Git Bash path as its argument. |
-| Linux or macOS user cron | `7 * * * * /bin/bash /absolute/path/to/doctor-hourly.sh`. Set the manager's tool PATH inside the wrapper. Sleeping machines report at their next scheduled run. |
+| Windows Task Scheduler | Use the manager’s Python executable as the program. Supply `-B`, the quoted absolute wrapper path and its arguments. Repeat hourly under the manager account and select “Do not start a new instance”. |
+| Linux or macOS user cron | Run the wrapper command above at `7 * * * *` with the manager’s tool PATH and configured paths. Sleeping machines report at their next scheduled run. |
 
-Only the exception branch starts a model. The probe, report comparison and healthy hourly path use no model tokens. The doctor returns a short list with machine, check, evidence, severity and owner route. Repair and scheduler installation belong to the responsible manager or desk.
+The reviewer returns machine, check, evidence, severity and owner route. Repair and scheduler installation belong to the responsible manager or desk.
 
 For two smaller reviews, split after the common report contract. The first PR will add equivalence, freshness, shared reconciliation and the rollup with their tests. The second will extend the check list with instruction and runtime checks, add their fixtures, and introduce the agent and schedule.

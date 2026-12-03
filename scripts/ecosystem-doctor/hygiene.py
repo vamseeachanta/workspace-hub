@@ -102,7 +102,6 @@ def checks(root, machine, targets, memory_dir=None):
     notes = files(memory, "KNOWLEDGE.md") + lessons + files(topics, "feedback_*.md")
     sources = harness + files(root / ".claude/rules", "*.md") + notes + ([index] if index else [])
     linked_topics, rules, sizes = set(), {}, []
-    reference_sources = set(notes + harness + indexes)
     script_flags = {}
     cap_count = 0
     size_status = "ok"
@@ -122,9 +121,8 @@ def checks(root, machine, targets, memory_dir=None):
                     size_status = "warn"
         for number, line in enumerate(lines, 1):
             where = f"{name}:{number}"
-            if path in reference_sources:
-                for detail in references(line, path, root, memory, topics, linked_topics if path == index else set(), script_flags):
-                    findings["references"].append(f"{where} {detail}")
+            for detail in references(line, path, root, memory, topics, linked_topics if path == index else set(), script_flags):
+                findings["references"].append(f"{where} {detail}")
             if path in lessons and (cap := CAP.search(line)):
                 cap_count += 1
                 limit = int(cap.group(1) or cap.group(2))
@@ -169,7 +167,7 @@ def checks(root, machine, targets, memory_dir=None):
             size_status = "warn"
     if index:
         findings["unlinked"] = [label(p) for p in sorted(memory_files - linked_topics)]
-    measured = {"size": sizes, "references": notes + harness or index, "rules": sources,
+    measured = {"size": sizes, "references": sources, "rules": sources,
                 "lessons": lessons, "unlinked": index}
     report = {}
     for name, entries in findings.items():

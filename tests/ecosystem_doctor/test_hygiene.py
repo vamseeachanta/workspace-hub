@@ -11,6 +11,16 @@ from doctor_fixtures import fixture
 
 
 class InstructionHygiene(unittest.TestCase):
+    def test_reference_in_rule_file(self):
+        with fixture() as hub:
+            rules = hub / ".claude/rules"
+            rules.mkdir(parents=True)
+            (rules / "review.md").write_text("[Guide](missing.md)")
+            row = hygiene.checks(hub, "test", TARGETS)["instructions.references"]
+            self.assertEqual(row["status"], "warn")
+            self.assertIn(".claude/rules/review.md:1 unresolved local reference: missing.md",
+                          row["evidence"])
+
     def test_scoped_entries(self):
         with fixture() as temp:
             hub = Path(temp)

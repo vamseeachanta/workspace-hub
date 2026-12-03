@@ -44,12 +44,13 @@ class Reports(unittest.TestCase):
             return dict(machine=machine, ledger_machine=machine, platform="Linux",
                         timestamp=self.now.isoformat(), targets_sha256="abc",
                         checks={"git": {"status": status, "evidence": "example"}})
-        reports = [report("alpha", "ok"), report("beta", "fail")]
+        alpha, beta = report("alpha", "ok"), report("beta", "fail")
+        reports = [("alpha", alpha), ("beta", beta)]
         table, exceptions = rollup.render(reports, ["alpha", "beta", "gamma"], "abc", 2, self.now)
         self.assertIn("| git | ok | **fail** | **missing** |", table)
         self.assertTrue(exceptions)
-        reports[1]["targets_sha256"] = "older"
-        reports[0]["timestamp"] = (self.now - timedelta(hours=3)).isoformat()
+        beta["targets_sha256"] = "older"
+        alpha["timestamp"] = (self.now - timedelta(hours=3)).isoformat()
         table, _ = rollup.render(reports, [], "abc", 2, self.now)
         self.assertIn("different targets", table)
         self.assertIn("stale", table)
@@ -62,6 +63,36 @@ class Reports(unittest.TestCase):
                      "client-wiki/MEMORY.md", "llm-wiki-private/notes.md", "../escape"]:
             self.assertFalse(safe_path(self.root / path), path)
         self.assertIn("ace-linux-1", registry(ROOT)["dev-primary"]["hostname"])
+
+    def test_rollup_checks_collected_machine_and_expected_ledger_row(self):
+        path = self.root / "alpha.doctor.json"
+        intake = self.root / "intake/fleet-sync"
+        intake.mkdir(parents=True)
+        (intake / "fleet-sync.json").write_text(json.dumps({"machines": [
+            {"machine": "alpha-row"}, {"machine": "beta"}]}))
+        report = dict(machine="alpha", ledger_machine="beta",
+                      timestamp=self.now.isoformat(), targets_sha256=read_targets()[1],
+                      checks={k: {"status": "ok", "evidence": "fixture"} for k in rollup.EXPECTED})
+
+        def collect(*options):
+            path.write_text(json.dumps(report))
+            return subprocess.run([sys.executable, "-B", str(ROOT / "scripts/ecosystem-doctor/rollup.py"),
+                                   "--ledger", self.root, *options, path], capture_output=True,
+                                  text=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+
+        wrong_row = collect()
+        self.assertEqual(wrong_row.returncode, 2, wrong_row.stdout)
+        self.assertEqual(wrong_row.stdout, "")
+        report["machine"] = "beta"
+        wrong_file = collect()
+        self.assertEqual(wrong_file.returncode, 2, wrong_file.stdout)
+        report.update(machine="alpha", ledger_machine="ALPHA-ROW")
+        mapped = collect("--machine-row", "alpha=alpha-row")
+        self.assertEqual(mapped.returncode, 1, mapped.stderr)  # beta is missing
+        self.assertIn("| Report | ok | **missing** |", mapped.stdout)
+        report["ledger_machine"] = "beta"
+        wrong_mapped_row = collect("--machine-row", "alpha=alpha-row")
+        self.assertEqual(wrong_mapped_row.returncode, 2, wrong_mapped_row.stdout)
 
     def test_two_saved_reports_through_cli(self):
         paths = []

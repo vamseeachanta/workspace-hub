@@ -118,7 +118,7 @@ foreach ($p in Get-Process -Name 'python*' -ErrorAction SilentlyContinue) {
 def solver_status(processes, owners, unknown):
     missing, total = [], 0
     for pid, (_, name) in processes.items():
-        match = re.fullmatch(r"(aqwa(?:64|gs|solve)?|orcawave|orcaflex(?: python)?)(?:\.exe)?",
+        match = re.fullmatch(r"(aqwa(?:64|gs|solve)?|orcawave|orcaflex(?:64| python)?)(?:\.exe)?",
                              name, re.I)
         if not match:
             continue
