@@ -4,12 +4,13 @@ import subprocess
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/ecosystem-doctor"))
 import doctor_probe
 import rollup
-from doctor_common import read_targets, registry, safe_path
+from doctor_common import personal_prefixes, read_targets, registry, safe_path
 from doctor_fixtures import fixture
 
 
@@ -25,15 +26,15 @@ class Reports(unittest.TestCase):
         state = self.root / ".claude/state"
         state.mkdir(parents=True)
         old = (self.now - timedelta(days=3)).isoformat()
-        (state / "equality-dev-primary.yaml").write_text(
-            f'machine: dev-primary\ngenerated_at: "{old}"\n')
+        (state / "equality-host-a.yaml").write_text(
+            f'machine: host-a\ngenerated_at: "{old}"\n')
         intake = self.root / "intake/fleet-sync"
         intake.mkdir(parents=True)
         (intake / "fleet-sync.json").write_text(json.dumps({"machines": [
             {"machine": "other", "updated_utc": old},
-            {"machine": "ACE-LINUX-1", "updated_utc": self.now.isoformat()}]}))
-        result = doctor_probe.freshness(self.root, "dev-primary", self.root,
-                                        "ace-linux-1", self.targets, self.now)
+            {"machine": "HOST-B", "updated_utc": self.now.isoformat()}]}))
+        result = doctor_probe.freshness(self.root, "host-a", self.root,
+                                        "host-b", self.targets, self.now)
         self.assertEqual(result["equality age"]["status"], "warn")
         self.assertEqual(result["fleet-sync age"]["status"], "ok")
         result = doctor_probe.freshness(self.root, "other", None, "other", self.targets, self.now)
@@ -59,10 +60,20 @@ class Reports(unittest.TestCase):
             rollup.render(reports + reports[:1], [], "abc", 2, self.now)
 
     def test_privacy_and_registry(self):
-        for path in ["achantas-test/memory.md", ".ssh/config", ".codex/auth.json",
+        prefixes = personal_prefixes("# example-data (Personal)\n# public-data (Work)\n")
+        with patch("doctor_common.PRIVATE_PREFIXES", prefixes):
+            self.assertFalse(safe_path(self.root / "example-test/memory.md"))
+            self.assertTrue(safe_path(self.root / "public-test/memory.md"))
+        for path in [".ssh/config", ".codex/auth.json",
                      "client-wiki/MEMORY.md", "llm-wiki-private/notes.md", "../escape"]:
             self.assertFalse(safe_path(self.root / path), path)
-        self.assertIn("ace-linux-1", registry(ROOT)["dev-primary"]["hostname"])
+        config = self.root / "config/workstations"
+        config.mkdir(parents=True)
+        (config / "registry.yaml").write_text("""workstations:
+  host-a:
+    hostname: host-b
+""")
+        self.assertEqual(registry(self.root)["host-a"]["hostname"], "host-b")
 
     def test_rollup_checks_collected_machine_and_expected_ledger_row(self):
         path = self.root / "alpha.doctor.json"

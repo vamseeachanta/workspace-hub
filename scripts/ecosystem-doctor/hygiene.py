@@ -3,9 +3,10 @@ import os
 from pathlib import Path
 import re
 import shutil
-from doctor_common import safe_path
+from doctor_common import PRIVATE_PREFIXES, safe_path
 
-PRIVATE = re.compile(r"achantas-|client|family|wiki|credential|secret|^\.ssh$|^\.env|^auth\.|token", re.I)
+PRIVATE = re.compile("|".join(map(re.escape, PRIVATE_PREFIXES))
+                     + r"|client|family|wiki|credential|secret|^\.ssh$|^\.env|^auth\.|token", re.I)
 RELATIVE = re.compile(r"[\w.-]+(?:/[\w.-]+)*/?")
 ENTRY = re.compile(r"\]\(([^ )#]+)(?:#[^ )]*)?\)|`([^`]+)`|\[\[([\w-]+)\]\]|"
                    r"(?<![\w./-])((?:scripts|config|docs|tests|\.claude)/[\w./-]+)")
@@ -152,12 +153,12 @@ def checks(root, machine, targets, memory_dir=None):
         if path.is_symlink():
             path = Path(os.path.normpath(path.parent / path.readlink()))
             if not path.as_posix().endswith("/config/agents/" + canonical) or not safe_path(path):
-                sizes.append(f"~/{local}: skipped unverified loader target")
+                sizes.append(f"installed {local}: skipped unverified loader target")
                 if size_status == "ok":
                     size_status = "warn"
                 continue
         if safe_path(path) and path.is_file():
-            sizes.append(f"~/{local}: {path.stat().st_size} bytes (installed loader)")
+            sizes.append(f"installed {local}: {path.stat().st_size} bytes (installed loader)")
     if root / "AGENTS.md" not in harness or not index:
         if root / "AGENTS.md" not in harness:
             sizes.append("skipped: AGENTS.md unavailable")

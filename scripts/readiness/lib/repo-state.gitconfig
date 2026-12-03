@@ -1,4 +1,4 @@
-# Local reconciliation observations shared by reconcile-ecosystem and the doctor.
+# Local reconciliation observations used by the doctor.
 [alias]
     reconcile-paths = status --porcelain --untracked-files=normal
     reconcile-upstream = rev-list --left-right --count HEAD...@{u}

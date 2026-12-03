@@ -5,7 +5,9 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-from doctor_common import LABEL, ROOT, age_hours, ledger_rows, local_text, read_targets, registry
+from doctor_common import LABEL, ROOT, age_hours, ledger_rows, read_targets, registry, safe_path
+
+MAX_REPORT_BYTES = 1024 * 1024
 
 EXPECTED = (
     "tool.claude", "tool.codex", "tool.gemini_agy", "tool.git", "tool.gh", "tool.python",
@@ -89,13 +91,23 @@ def render(reports, roster, digest, limit, now, expected=EXPECTED, *, rows=None)
     return "\n".join(lines), exceptions
 
 
+class ReportTooLarge(ValueError):
+    """The report exceeds the per-file byte limit."""
+
+
 def collect(paths, ledger, rows):
     targets, digest = read_targets()
     reports = []
     for path in paths:
         if not path.name.endswith(".doctor.json"):
             raise ValueError("expected a .doctor.json file")
-        reports.append((path.name.removesuffix(".doctor.json"), json.loads(local_text(path))))
+        if not safe_path(path) or not path.is_file():
+            raise OSError("local metadata unavailable")
+        with path.open("rb") as stream:
+            data = stream.read(MAX_REPORT_BYTES + 1)
+        if len(data) > MAX_REPORT_BYTES:
+            raise ReportTooLarge("peer report exceeds 1 MiB")
+        reports.append((path.name.removesuffix(".doctor.json"), json.loads(data.decode("utf-8-sig"))))
     roster = ledger_rows(ledger) if ledger else []
     return render(reports, roster, digest, float(targets["report_hours"]),
                   datetime.now(timezone.utc), rows=rows)

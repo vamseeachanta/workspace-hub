@@ -71,10 +71,14 @@ def main(argv=None):
     if comparison_error:
         packet["comparison_error"] = comparison_error
     packet = json.dumps(packet)
-    review = subprocess.run(["claude", "--agent", "ecosystem-doctor", "--tools", "", "--strict-mcp-config",
-                             "--disable-slash-commands", "--no-session-persistence",
-                             "--settings", '{"disableAllHooks":true}', "-p"],
-                            input=packet.encode("ascii"), cwd=ROOT, creationflags=flags).returncode
+    try:
+        review = subprocess.run(["claude", "--agent", "ecosystem-doctor", "--tools", "", "--strict-mcp-config",
+                                 "--disable-slash-commands", "--no-session-persistence",
+                                 "--settings", '{"disableAllHooks":true}', "-p"],
+                                input=packet.encode("ascii"), cwd=ROOT, creationflags=flags).returncode
+    except OSError as exc:
+        print(f"{parser.prog}: cannot launch reviewer ({type(exc).__name__})", file=sys.stderr)
+        review = 1
     # Precedence: a comparison failure exits 2 whatever the reviewer returned; otherwise the
     # reviewer's exit code is the result.
     return 2 if comparison_error else review

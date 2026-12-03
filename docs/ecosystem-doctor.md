@@ -30,7 +30,7 @@ Set the following arguments as applicable. Use only designated local metadata an
 |---|---|
 | Tool versions | Compare each installed CLI and the running Python against the exact proposed pins in `scripts/ecosystem-doctor/targets.yaml`. The Gemini/Agy row accepts either implementation and checks each present. Git uses the upstream version component. Each pin cites its source. Owner review establishes the tool baseline. |
 | Fleet permissions | Compare the published bundle version, installed settings marker and OS-specific allow/ask/deny lists. The doctor uses the hash-pinned comparison code from fleet-ops' cached ref. A changed checker requires review. Evidence contains counts only. |
-| Skills and repositories | Read the machine's dated `skill-link-health-*.json` audit. Compare the registered repo set with siblings of the canonical hub. The reconcile driver and probe share the same Git status and ahead/behind commands. Code repo state is relative to the cached upstream. Restricted repos receive name-only coverage. Dirty, absent and unverified states stay visible. |
+| Skills and repositories | Read the machine's dated `skill-link-health-*.json` audit. Compare the registered repo set with siblings of the canonical hub. The probe uses Git aliases for status and ahead/behind counts. The reconcile driver defines its commands separately. Code repo state is relative to the cached upstream. Restricted repos receive name-only coverage. Dirty, absent and unverified states stay visible. |
 | Instructions | Measure the root harness and memory index against their caps. Inspect hub rules, feedback and lesson notes for unresolved local links, named executables, flags absent from referenced scripts, repeated rule keys and exceeded stated lesson caps. List unlinked topics by name. Source and line identify the exact entry. A repeated key or an unresolved reference is a curation candidate that the desk verifies in context. Retired root CLAUDE.md is optional. |
 | Solvers | Match AQWA, OrcaWave and OrcaFlex images or a Python process with the OrcFxAPI module loaded. Trace parent PIDs to currently running Windows tasks, cron or supplied scheduler roots. A warning identifies a candidate orphan or unavailable ownership evidence. Detached and interactive jobs need the machine manager's interpretation. |
 | Chains and disk | Compare prompt modification time to the 120-minute proposed limit. A current log with a terminal numeric `rc=` line establishes completion, including unsuccessful exits. Only prompt metadata and the log footer are used. Compare unrounded local free bytes against the configured floors. |
@@ -53,18 +53,18 @@ After merge, each manager will select a private local reports directory, verify 
 
 ```sh
 "$PYTHON" -B "$HUB/scripts/ecosystem-doctor/hourly.py" --reports "$REPORTS" \
-  --machine "$MACHINE" --ledger "$LEDGER" --ledger-machine "$ROW"
+  --machine "$MACHINE" --ledger "$LEDGER" --ledger-machine "$ROW" --chain-dir "$CHAIN_DIR"
 ```
 
-The wrapper runs the probe once. Before replacing the last report it verifies the source identity, all 19 check names, their statuses and evidence fields, and passes the report alone through the comparison, so a report the comparison would reject (for example, one without a timestamp) never replaces the last complete report. It stages the JSON in the reports directory and replaces the previous file atomically. It then compares the collected reports against the ledger. A local probe warning or failure with a complete report starts the reviewer. If another machine's report breaks the comparison for any reason, including a decoder error on deeply nested JSON, the wrapper reports the error by exception type only, exits 2, and still sends the local report to the reviewer with the local-only table and the comparison error. A healthy local probe uses no model tokens.
+The wrapper runs the probe once. Before replacing the last report it verifies the source identity, all 19 check names, their statuses and evidence fields, and passes the report alone through the comparison, so a report the comparison would reject (for example, one without a timestamp) never replaces the last complete report. It stages the JSON in the reports directory and replaces the previous file atomically. It then compares the collected reports against the ledger. A local probe warning or failure with a complete report starts the reviewer. If another machine's report breaks the comparison for any reason, including a file over 1 MiB or a decoder error on deeply nested JSON, the wrapper reports the error by exception type only, exits 2, and still sends the local report to the reviewer with the local-only table and the comparison error. A healthy local probe uses no model tokens.
 
 Exit-code precedence, highest first:
 
 | Exit | Condition |
 |---|---|
 | probe code | The probe returned a code other than 0 or 1; nothing is published. |
-| 2 | The local report is invalid (nothing is published), or the comparison of collected reports failed. A comparison failure gives 2 after the triage attempt, whatever the reviewer returned. |
-| reviewer code | The local probe returned 1 and the comparison succeeded. |
+| 2 | The local report is invalid (nothing is published), or the comparison of collected reports failed. A comparison failure gives 2 even if the reviewer fails to launch. |
+| reviewer code | The local probe returned 1 and the comparison succeeded. A reviewer launch failure returns 1. |
 | 0 | The local probe returned 0 and the comparison succeeded. |
 
 The reviewer receives the local probe JSON and fleet comparison table on stdin. The agent declares an empty tool list. The CLI also supplies `--tools ""` and `--strict-mcp-config` with no MCP servers. The invocation uses `--settings '{"disableAllHooks":true}'` to disable hooks for this run, including the checkout’s session-start and session-end hooks. [Claude Code settings](https://code.claude.com/docs/en/settings) · [CLI reference](https://code.claude.com/docs/en/cli-reference)

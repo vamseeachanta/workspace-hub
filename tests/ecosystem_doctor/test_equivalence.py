@@ -67,9 +67,10 @@ class EquivalenceTests(unittest.TestCase):
             self.assertIsNotNone(eq.run(git + ["init", "-q"]))
             self.assertIsNotNone(eq.run(git + ["config", "status.showUntrackedFiles", "no"]))
             (repo / "sample").write_text("local changes")
-            (repo / "achantas-fixture").mkdir()
-            (repo / "achantas-fixture" / "private.md").touch()
-            self.assertEqual(eq.repo_state(ROOT, repo), "1 ? ?")
+            (repo / "example-fixture").mkdir()
+            (repo / "example-fixture" / "private.md").touch()
+            with patch.object(eq, "PRIVATE_PREFIXES", ("example-",)):
+                self.assertEqual(eq.repo_state(ROOT, repo), "1 ? ?")
             self.assertFalse((repo / ".git/index").exists())
 
     def test_untrusted_checker_is_never_executed(self):

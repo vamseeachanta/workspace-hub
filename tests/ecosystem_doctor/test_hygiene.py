@@ -32,7 +32,7 @@ class InstructionHygiene(unittest.TestCase):
             (mem / "loose-note.md").touch()
             (mem / "MEMORY.md").write_text(
                 "[live](topics/linked.md)\n[missing](topics/gone.md)\n"
-                "Run `edoc-absent-utility`\nRun `scripts/test.py --gone`\n"
+                "Run `fixture-absent-utility`\nRun `scripts/test.py --gone`\n"
                 "[external](../../.ssh/config)\n"
                 "Run scripts/retired.py and read [prior](../old-guide.md).\n")
             scripts = hub / "scripts"
@@ -42,7 +42,7 @@ class InstructionHygiene(unittest.TestCase):
             (hub / "AGENTS.md").write_text("- Publish: Always ask\n- Publish: Never ask\n")
             result = hygiene.checks(hub, "test", TARGETS)
             for key, part in [
-                ("references", "MEMORY.md:2"), ("references", "edoc-absent-utility"),
+                ("references", "MEMORY.md:2"), ("references", "fixture-absent-utility"),
                 ("references", "--gone"), ("rules", "AGENTS.md:1"), ("rules", "AGENTS.md:2"),
                 ("references", "scripts/retired.py"), ("references", "../old-guide.md"),
                 ("lessons", "solver-lessons.md:1"), ("unlinked", "orphan.md"),
@@ -83,7 +83,7 @@ class InstructionHygiene(unittest.TestCase):
                 other = hygiene.checks(hub, "test", TARGETS, local.parent / "unrelated")
             self.assertIn("live-memory/MEMORY.md:1", actual["instructions.references"]["evidence"])
             self.assertEqual(automatic, actual)
-            self.assertIn("~/.codex/AGENTS.md: 19 bytes", actual["instructions.size"]["evidence"])
+            self.assertIn("installed .codex/AGENTS.md: 19 bytes", actual["instructions.size"]["evidence"])
             self.assertIn("orphan.md", actual["instructions.unlinked"]["evidence"])
             self.assertEqual(other["instructions.unlinked"]["status"], "warn")
             self.assertTrue(other["instructions.unlinked"]["evidence"].startswith("skipped:"))

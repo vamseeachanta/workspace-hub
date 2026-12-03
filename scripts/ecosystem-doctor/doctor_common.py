@@ -8,6 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LABEL = re.compile(r"[a-z0-9][a-z0-9._-]{0,63}", re.I)
+# Bootstrap the local path guard before reading the repository inventory below.
+PRIVATE_PREFIXES = ()
 
 
 def safe_path(path):
@@ -17,7 +19,7 @@ def safe_path(path):
         return False
     for part in path.parts:
         name = part.casefold()
-        if (name.startswith(("achantas-", ".env", "llm-wiki-", "id_rsa", "id_ed25519"))
+        if (name.startswith((*PRIVATE_PREFIXES, ".env", "llm-wiki-", "id_rsa", "id_ed25519"))
                 or "client-wiki" in name or "credential" in name or "secret" in name
                 or name in {".ssh", ".aws", ".gnupg", ".netrc", "auth.json", ".kube"}
                 or name.endswith((".pem", ".key", ".pfx", ".p12"))):
@@ -40,6 +42,17 @@ def local_text(path):
     if not safe_path(path) or not path.is_file():
         raise OSError("local metadata unavailable")
     return path.read_text(encoding="utf-8-sig")
+
+
+def personal_prefixes(inventory):
+    """Use the namespaces of data and media repositories marked personal."""
+    prefixes = re.findall(r"^# ([\w-]+-)(?:data|media) \(Personal\)\s*$", inventory, re.M | re.I)
+    if not prefixes:
+        raise ValueError("personal repository namespaces unavailable")
+    return tuple(sorted({prefix.casefold() for prefix in prefixes}))
+
+
+PRIVATE_PREFIXES = personal_prefixes(local_text(ROOT / "config/repos.conf"))
 
 
 def read_targets():

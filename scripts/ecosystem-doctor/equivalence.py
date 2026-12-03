@@ -9,7 +9,7 @@ import shutil
 import subprocess
 from datetime import datetime, timezone
 
-from doctor_common import age_hours, local_text, registry, safe_path
+from doctor_common import PRIVATE_PREFIXES, age_hours, local_text, registry, safe_path
 
 # Public code checkouts eligible for git status. All other registry entries are
 # presence-only, using names from the parent directory without entering them.
@@ -104,7 +104,7 @@ def repo_state(root, repo):
     for key in keys.decode("utf-8", errors="replace").split("\0"):
         if re.fullmatch(r"filter\..+\.(clean|smudge|process|required)", key):
             git += ["-c", key + ("=false" if key.endswith(".required") else "=")]
-    private = ("achantas-*", "llm-wiki-*", "*client-wiki*", ".ssh", ".aws", ".gnupg", ".kube",
+    private = (*(prefix + "*" for prefix in PRIVATE_PREFIXES), "llm-wiki-*", "*client-wiki*", ".ssh", ".aws", ".gnupg", ".kube",
                ".env*", "*credential*", "*secret*", "id_rsa*", "id_ed25519*", "auth.json",
                ".netrc", "*.key", "*.pfx", "*.p12", "*.pem")
     exclusions = [f":(exclude,icase,glob)**/{p}{suffix}" for p in private for suffix in ("", "/**")]
