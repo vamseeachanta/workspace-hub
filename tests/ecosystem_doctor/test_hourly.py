@@ -60,6 +60,33 @@ class HourlyTests(unittest.TestCase):
         self.assertEqual(self.saved.read_bytes(), b"previous complete report")
         self.assertEqual(self.reviews, [])
 
+    def test_report_missing_timestamp_cannot_replace_saved_report(self):
+        self.saved.write_bytes(b"previous complete report")
+        del self.report["timestamp"]
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as stopped:
+            self.run_hourly(1)
+        self.assertEqual(stopped.exception.code, 2)
+        self.assertEqual(self.saved.read_bytes(), b"previous complete report")
+        self.assertEqual(self.reviews, [])
+
+    def test_malformed_peer_reports_error_and_still_triages_local_exception(self):
+        self.report["checks"]["runtime.disk"] = {"status": "warn", "evidence": "fixture"}
+        (self.folder / "beta.doctor.json").write_text("{not json")
+        errors = io.StringIO()
+        with redirect_stderr(errors):
+            code = self.run_hourly(1)
+        self.assertEqual(code, 2)
+        self.assertIn("cannot compare collected reports (JSONDecodeError)", errors.getvalue())
+        self.assertEqual(json.loads(self.saved.read_bytes()), self.report)
+        (command, stdin), = self.reviews
+        self.assertEqual(command[command.index("--tools") + 1], "")
+        self.assertIn("--strict-mcp-config", command)
+        self.assertEqual(json.loads(command[command.index("--settings") + 1]), {"disableAllHooks": True})
+        payload = json.loads(stdin)
+        self.assertEqual(payload["local_report"], self.report)
+        self.assertEqual(payload["comparison_error"], "cannot compare collected reports (JSONDecodeError)")
+        self.assertIn("| runtime.disk | **warn** |", payload["rollup"])
+
     def test_healthy_probe_publishes_without_model(self):
         self.assertEqual(self.run_hourly(0), 0)
         self.assertEqual(json.loads(self.saved.read_bytes()), self.report)

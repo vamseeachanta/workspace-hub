@@ -3,11 +3,12 @@ import argparse
 import json
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from doctor_common import ROOT, safe_path
-from rollup import EXPECTED, check_identity, collect, expected_rows
+from doctor_common import ROOT, read_targets, safe_path
+from rollup import EXPECTED, check_identity, collect, expected_rows, render
 
 
 def main(argv=None):
@@ -36,7 +37,12 @@ def main(argv=None):
                 any(row["status"] not in ("ok", "warn", "fail") or not isinstance(row["evidence"], str)
                     for row in checks.values())):
             raise ValueError("incomplete checks")
-    except (KeyError, TypeError, ValueError, AttributeError) as exc:
+        # Pass the local report alone through the comparison before publishing, so every field
+        # the comparison reads (timestamp, target digest, identity, statuses) is proven first.
+        targets, digest = read_targets()
+        local_table, _ = render([(args.machine, report)], [], digest, float(targets["report_hours"]),
+                                datetime.now(timezone.utc), rows=rows)
+    except (KeyError, TypeError, ValueError, AttributeError, OSError) as exc:
         parser.error(f"invalid local report ({exc})")
 
     destination = reports / (args.machine.casefold() + ".doctor.json")
@@ -49,18 +55,26 @@ def main(argv=None):
     finally:
         staged.unlink(missing_ok=True)
 
+    comparison_error = None
     try:
         table, _ = collect(reports.glob("*.doctor.json"), args.ledger, rows)
     except (KeyError, TypeError, ValueError, AttributeError, OSError) as exc:
-        parser.error(f"cannot compare collected reports ({type(exc).__name__})")
+        # Report the failed comparison, but keep triaging the validated local report.
+        comparison_error = f"cannot compare collected reports ({type(exc).__name__})"
+        print(f"{parser.prog}: error: {comparison_error}", file=sys.stderr)
+        table = local_table
     if probe.returncode == 0:
-        return 0
+        return 2 if comparison_error else 0
 
-    packet = json.dumps({"local_report": report, "rollup": table})
-    return subprocess.run(["claude", "--agent", "ecosystem-doctor", "--tools", "", "--strict-mcp-config",
-                           "--disable-slash-commands", "--no-session-persistence",
-                           "--settings", '{"disableAllHooks":true}', "-p"],
-                          input=packet.encode("ascii"), cwd=ROOT, creationflags=flags).returncode
+    packet = {"local_report": report, "rollup": table}
+    if comparison_error:
+        packet["comparison_error"] = comparison_error
+    packet = json.dumps(packet)
+    review = subprocess.run(["claude", "--agent", "ecosystem-doctor", "--tools", "", "--strict-mcp-config",
+                             "--disable-slash-commands", "--no-session-persistence",
+                             "--settings", '{"disableAllHooks":true}', "-p"],
+                            input=packet.encode("ascii"), cwd=ROOT, creationflags=flags).returncode
+    return review or (2 if comparison_error else 0)
 
 
 if __name__ == "__main__":
