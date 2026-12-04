@@ -1,0 +1,7 @@
+{
+  "note": "Gemini agy runs per UTC day, counted from RESULT comments on the fleet-ops ledger issue by scripts/fleet/gemini_agy_runs.py. A count, not a quota: the subscription exposes no percentage.",
+  "per_day": {
+    "2026-12-04": 11
+  },
+  "source": "fleet-ops ledger RESULT comments"
+}

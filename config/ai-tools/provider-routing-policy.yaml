@@ -33,6 +33,26 @@ roles:
   dispatch:    [hermes]                    # cross-provider dispatch / routing broker
 
 # ---------------------------------------------------------------------------
+# gemini: how the Gemini provider is actually run (added 2026-12-04, Gemini 4
+# Neon release). Advisory data for the orchestrator; the resolver above only
+# ranks providers and does not read this block.
+# ---------------------------------------------------------------------------
+gemini:
+  runner: agy                     # CLI signed in on the owner's Google subscription, not an API key
+  host: ace-linux-2               # Gemini runs on this host only
+  default_model: gemini-4-neon-high   # agy model flag; headless with --mode plan
+  default_for: [prose, review, research]   # prose passes, reviews, research calls
+  hardest_problems_model: gemini-4-carbon  # hardest review, architecture, debugging, security: TO CONFIRM on the Gemini host (agy model list) before use
+  everyday_coding_model: gemini-4-hydrogen # to confirm on the Gemini host; not used for review until confirmed
+  rules:
+    - "client documents go to Gemini only after codenaming"
+    - "runs only on the Gemini host, with the owner's typed go in that session"
+    - "one agy call per Bash call"
+    - "pre-log and RESULT-log every run on the fleet-ops ledger issue"
+  usage: "counted, not measured: see gemini-owner in ai-accounts.yaml and gemini-agy-runs.json"
+  api_pricing: "config/ai-tools/pricing.yaml, reference only (subscription use)"
+
+# ---------------------------------------------------------------------------
 # task_attributes: the typed attributes the resolver understands. Constraints
 # in machine_overrides match against these. Attrs are supplied per-call.
 # ---------------------------------------------------------------------------

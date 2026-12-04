@@ -3,7 +3,7 @@
 # cost_usd field in cost-tracking.jsonl is the PRIMARY source (recorded at session time).
 # This file is FALLBACK only — used to recalculate missing cost_usd entries.
 # Update manually when pricing changes.
-version: "2026-03-11"
+version: "2026-12-04"
 models:
   claude-opus-4-8:
     provider: claude
@@ -40,6 +40,36 @@ models:
     effective_from: "2026-01-01"
     input_per_1m: 0.075
     output_per_1m: 0.30
+  # Gemini 4 family, released 2026-12-04. PAID API tier, for reference only: the
+  # team runs Gemini on the owner's subscription through the agy CLI, so no API
+  # spend is incurred and these rates are not used to cost agy runs.
+  gemini-4-neon:
+    provider: gemini
+    effective_from: "2026-12-04"
+    tier: paid-api
+    input_per_1m: 3.00
+    cached_input_per_1m: 0.15
+    output_per_1m: 15.00
+    context_tokens: 1000000
+    use: "complex software engineering, knowledge work and science workflows; frontier-level intelligence with fast end-to-end task completion"
+  gemini-4-carbon:
+    provider: gemini
+    effective_from: "2026-12-04"
+    tier: paid-api
+    pricing: not-stated-in-release-notice
+    use: "hardest architecture, debugging, science and security problems"
+  gemini-4-hydrogen:
+    provider: gemini
+    effective_from: "2026-12-04"
+    tier: paid-api
+    pricing: not-stated-in-release-notice
+    use: "default for everyday coding and agentic workflows"
+  gemini-3.5-flash-lite:
+    provider: gemini
+    effective_from: "2026-12-04"
+    tier: paid-api
+    pricing: not-stated-in-release-notice
+    use: "high-volume, low-latency"
   # sonnet-4-6: legacy short-form alias for claude-sonnet-4-6 (same pricing)
 defaults:
   unknown_model:

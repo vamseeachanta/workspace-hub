@@ -40,6 +40,14 @@ accounts:
     holder: colleague
     access: limited
     fingerprint: c0c130b8018b   # confirmed 2026-10-10 from ace-win-1 probe (the only host on this seat)
+  gemini-owner:
+    provider: gemini
+    holder: owner            # owner's Google subscription, signed in through the agy CLI (not an API key)
+    access: full
+    fingerprint: null        # agy exposes no login fingerprint
+    hosts: [ace-linux-2]     # the only host that runs Gemini
+    model: gemini-4-neon-high   # agy model flag; runs use --mode plan
+    measured: false          # no quota percentage is exposed; runs are COUNTED, see gemini-agy-runs.json
 
 # Hosts to probe. `hub_path` is where the workspace-hub checkout lives on that
 # host (only used for logging; the probe is piped over stdin). `local: true`

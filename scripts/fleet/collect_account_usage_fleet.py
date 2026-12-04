@@ -47,6 +47,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fleet_snapshot_labels as fsl  # noqa: E402
+import gemini_agy_runs as gar  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PROBE = REPO_ROOT / "scripts/ai/assessment/collect-account-usage.py"
@@ -54,6 +55,9 @@ DEFAULT_CONFIG = REPO_ROOT / "config/ai-tools/ai-accounts.yaml"
 DEFAULT_OUT = REPO_ROOT / "config/ai-tools/account-usage-latest.json"
 DEFAULT_MD = REPO_ROOT / "docs/reports/ai-account-usage.md"
 PROVIDERS = ("claude", "codex")
+# Providers with no quota probe: reported as a counted proxy only (never a percentage).
+COUNTED_PROVIDERS = ("gemini",)
+DEFAULT_GEMINI_LEDGER = REPO_ROOT / "config/ai-tools/gemini-agy-runs.json"
 
 # Remote launcher: python3 where it actually RUNS (Linux/macOS), else python
 # (Windows Git Bash: python3 is the Microsoft Store redirector stub — it passes
@@ -272,7 +276,30 @@ def sample_rank(sample: dict) -> tuple:
     return (live, when)
 
 
-def aggregate(cfg: dict, records: list[dict], at: dt.datetime | None = None) -> dict:
+def counted_row(meta: dict, ledger: dict | None, at: dt.datetime) -> dict:
+    """Seat row for a provider whose quota is not exposed: runs counted, nothing measured."""
+    import gemini_agy_runs as gar
+    per_day = (ledger or {}).get("per_day") or {}
+    row = {
+        "status": "counted-only" if per_day else "not-reported",
+        "provider": meta.get("provider"),
+        "holder": meta.get("holder"),
+        "access": meta.get("access"),
+        "hosts": list(meta.get("hosts") or []),
+        "source": "agy-run-count",
+        "measured": False,
+        "headroom_pct": None,
+        "week_pct": None,
+        "five_hour_pct": None,
+        "model": meta.get("model"),
+        "note": "subscription quota percentage is not exposed; runs counted from ledger RESULT comments",
+    }
+    row.update(gar.summarise(per_day, at))
+    return row
+
+
+def aggregate(cfg: dict, records: list[dict], at: dt.datetime | None = None,
+              gemini_ledger: dict | None = None) -> dict:
     """Pure function: group per-host probe records into the per-account aggregate."""
     at = at or now()
     policy = cfg.get("policy") or {}
@@ -347,6 +374,9 @@ def aggregate(cfg: dict, records: list[dict], at: dt.datetime | None = None) -> 
     accounts_out: dict[str, dict] = {}
     for acct, meta in cfg["accounts"].items():
         meta = meta or {}
+        if meta.get("provider") in COUNTED_PROVIDERS:
+            accounts_out[acct] = counted_row(meta, gemini_ledger, at)
+            continue
         hosts_for = sorted(l for l, h in cfg["hosts"].items() if any((h or {}).get(p) == acct for p in PROVIDERS))
         fps = sorted({s["fingerprint"] for s in samples[acct] if s.get("fingerprint")})
         if len(fps) > 1:
@@ -437,6 +467,13 @@ def render_md(agg: dict) -> str:
         lines.append(f"| {name} | {r['provider']} | {r.get('holder','')} | {pct(r.get('five_hour_pct'))} | "
                      f"{pct(r.get('week_pct'))} | {pct(r.get('headroom_pct'))} | {r.get('week_resets_at') or ''} | "
                      f"{r.get('sampled_on') or ''} | {r.get('source')} | {r['status']} | {r.get('probed_at') or 'not probed'} |")
+    counted = {n: r for n, r in agg["accounts"].items() if r.get("measured") is False}
+    if counted:
+        lines += ["", "## Counted only (quota not exposed)", "",
+                  "| account | provider | model | runs today | runs last 7 days | note |", "|---|---|---|---|---|---|"]
+        for n, r in counted.items():
+            lines.append(f"| {n} | {r['provider']} | {r.get('model') or ''} | {r.get('runs_today')} | "
+                         f"{r.get('runs_last_7_days')} | {r.get('note')} |")
     lines += ["", "## Hosts", "", "| host | reachable | claude | codex | note |", "|---|---|---|---|---|"]
     for label, h in agg["hosts"].items():
         acc = h.get("accounts", {})
@@ -480,7 +517,7 @@ def main(argv: list[str] | None = None) -> int:
         records.append(rec)
         sys.stderr.write(f"{label}: {'ok' if rec.get('reachable') else 'unreachable ' + str(rec.get('note'))}\n")
 
-    agg = aggregate(cfg, records)
+    agg = aggregate(cfg, records, gemini_ledger=gar.load_ledger(DEFAULT_GEMINI_LEDGER))
     out_text = json.dumps(agg, indent=2, sort_keys=True) + "\n"
     md_text = render_md(agg)
     try:

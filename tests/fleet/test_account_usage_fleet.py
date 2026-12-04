@@ -201,3 +201,28 @@ def test_two_session_log_samples_rank_by_their_own_sampled_at_not_probe_time():
     agg = fleet.aggregate(cfg(), records, AT)
     assert agg["accounts"]["codex-owner"]["sampled_on"] == "ace-linux-1"
     assert agg["accounts"]["codex-owner"]["week_pct"] == 30
+
+
+# --- Gemini counted seat (agy runs; no quota percentage) ---
+
+def test_gemini_seat_is_counted_not_measured():
+    c = cfg()
+    c["accounts"]["gemini-owner"] = {"provider": "gemini", "holder": "owner", "access": "full",
+                                     "hosts": ["ace-linux-2"], "model": "gemini-4-neon-high"}
+    ledger = {"per_day": {"2026-09-26": 11, "2026-09-22": 4, "2026-09-10": 99}}
+    agg = fleet.aggregate(c, [], AT, gemini_ledger=ledger)
+    g = agg["accounts"]["gemini-owner"]
+    assert g["measured"] is False
+    assert g["status"] == "counted-only"
+    assert g["headroom_pct"] is None and g["week_pct"] is None
+    assert g["runs_today"] == 11
+    assert g["runs_last_7_days"] == 15
+    assert "gemini" not in agg["recommendation"]
+    assert "gemini-owner" in fleet.render_md(agg)
+
+
+def test_gemini_seat_without_ledger_is_not_reported():
+    c = cfg()
+    c["accounts"]["gemini-owner"] = {"provider": "gemini", "holder": "owner"}
+    g = fleet.aggregate(c, [], AT)["accounts"]["gemini-owner"]
+    assert g["status"] == "not-reported" and g["runs_today"] == 0
