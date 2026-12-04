@@ -40,35 +40,35 @@ models:
     effective_from: "2026-01-01"
     input_per_1m: 0.075
     output_per_1m: 0.30
-  # Gemini 4 family, released 2026-12-04. PAID API tier, for reference only: the
-  # team runs Gemini on the owner's subscription through the agy CLI, so no API
-  # spend is incurred and these rates are not used to cost agy runs.
+  # Reported model family, recorded 2026-12-04. Primary release and pricing
+  # evidence is not retained; these entries do not establish model availability.
+  # Subscription runs are counted separately and cannot establish API cost.
   gemini-4-neon:
     provider: gemini
     effective_from: "2026-12-04"
     tier: paid-api
-    input_per_1m: 3.00
-    cached_input_per_1m: 0.15
-    output_per_1m: 15.00
-    context_tokens: 1000000
-    use: "complex software engineering, knowledge work and science workflows; frontier-level intelligence with fast end-to-end task completion"
+    pricing: unverified
+    context: unverified
+    evidence_checked_on: "2026-12-04"
+    evidence_note: "No retrievable dated primary pricing or model citation is retained; rates and context limit are unavailable."
+    use: "reported for software engineering, knowledge work and science; unverified"
   gemini-4-carbon:
     provider: gemini
     effective_from: "2026-12-04"
     tier: paid-api
-    pricing: not-stated-in-release-notice
+    pricing: unverified
     use: "hardest architecture, debugging, science and security problems"
   gemini-4-hydrogen:
     provider: gemini
     effective_from: "2026-12-04"
     tier: paid-api
-    pricing: not-stated-in-release-notice
+    pricing: unverified
     use: "default for everyday coding and agentic workflows"
   gemini-3.5-flash-lite:
     provider: gemini
     effective_from: "2026-12-04"
     tier: paid-api
-    pricing: not-stated-in-release-notice
+    pricing: unverified
     use: "high-volume, low-latency"
   # sonnet-4-6: legacy short-form alias for claude-sonnet-4-6 (same pricing)
 defaults:

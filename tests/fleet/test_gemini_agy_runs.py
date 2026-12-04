@@ -3,7 +3,12 @@ from __future__ import annotations
 
 import datetime as dt
 import importlib.util
+import json
+import subprocess
+import sys
 from pathlib import Path
+
+import pytest
 
 SRC = Path(__file__).resolve().parents[2] / "scripts/fleet/gemini_agy_runs.py"
 spec = importlib.util.spec_from_file_location("gar", SRC)
@@ -41,3 +46,56 @@ def test_merge_is_idempotent(tmp_path, monkeypatch):
         monkeypatch.setattr(sys, "stdin", io.StringIO(payload))
         assert gar.main(["--merge", str(led)]) == 0
     assert json.loads(led.read_text())["per_day"] == {"2026-12-01": 2, "2026-12-04": 1}
+
+
+def run_cli(ledger, payload, *args):
+    return subprocess.run([sys.executable, str(SRC), "--merge", str(ledger), *args],
+                          input=payload, text=True, capture_output=True, timeout=10)
+
+
+def test_cli_reads_all_paginated_arrays(tmp_path):
+    ledger = tmp_path / "counts.json"
+    payload = "\n".join(json.dumps([c("2026-12-04", "RESULT agy ok")]) for _ in range(2))
+    result = run_cli(ledger, payload)
+    assert result.returncode == 0, result.stderr
+    assert json.loads(ledger.read_text())["per_day"] == {"2026-12-04": 2}
+
+
+@pytest.mark.parametrize("original", ['{broken', '[]', '{"per_day": []}',
+                                      '{"per_day": {"2026-12-04": -1}}'])
+def test_cli_rejects_malformed_existing_ledger_without_writing(tmp_path, original):
+    ledger = tmp_path / "counts.json"
+    ledger.write_text(original)
+    result = run_cli(ledger, json.dumps([c("2026-12-04", "RESULT agy ok")]))
+    assert result.returncode != 0
+    assert ledger.read_text() == original
+
+
+def test_complete_empty_collection_records_verified_zero(tmp_path):
+    ledger = tmp_path / "counts.json"
+    args = ("--complete-since", "2026-11-28", "--collected-at", "2026-12-04T12:00:00Z")
+    result = run_cli(ledger, '[]\n[]', *args)
+    assert result.returncode == 0, result.stderr
+    data = json.loads(ledger.read_text())
+    assert data["coverage_start"] == "2026-11-28"
+    assert data["last_complete_collection_at"] == "2026-12-04T12:00:00+00:00"
+    assert data["per_day"] == {}
+
+
+def test_complete_collection_replaces_window_and_partial_invalidates_coverage(tmp_path):
+    ledger = tmp_path / "counts.json"
+    ledger.write_text(json.dumps({"per_day": {"2026-11-27": 2, "2026-12-04": 8}}))
+    args = ("--complete-since", "2026-11-28", "--collected-at", "2026-12-04T12:00:00Z")
+    assert run_cli(ledger, '[]', *args).returncode == 0
+    assert json.loads(ledger.read_text())["per_day"] == {"2026-11-27": 2}
+    assert run_cli(ledger, '[]').returncode == 0
+    assert "last_complete_collection_at" not in json.loads(ledger.read_text())
+
+
+@pytest.mark.parametrize("payload", ['', '[1]', '{}', '[]\n{broken'])
+def test_invalid_input_preserves_ledger(tmp_path, payload):
+    ledger = tmp_path / "counts.json"
+    original = '{"per_day": {"2026-12-01": 2}}'
+    ledger.write_text(original)
+    assert run_cli(ledger, payload).returncode != 0
+    assert ledger.read_text() == original

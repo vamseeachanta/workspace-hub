@@ -203,26 +203,67 @@ def test_two_session_log_samples_rank_by_their_own_sampled_at_not_probe_time():
     assert agg["accounts"]["codex-owner"]["week_pct"] == 30
 
 
-# --- Gemini counted seat (agy runs; no quota percentage) ---
+# Gemini subscription counts do not establish quota usage.
 
-def test_gemini_seat_is_counted_not_measured():
+def test_gemini_counts_are_not_quota_measurements():
     c = cfg()
-    c["accounts"]["gemini-owner"] = {"provider": "gemini", "holder": "owner", "access": "full",
-                                     "hosts": ["ace-linux-2"], "model": "gemini-4-neon-high"}
-    ledger = {"per_day": {"2026-09-26": 11, "2026-09-22": 4, "2026-09-10": 99}}
+    c["accounts"]["gemini-maintainer"] = {"provider": "gemini", "holder": "maintainer", "access": "full",
+                                         "hosts": ["synthetic-host"], "model": "gemini-4-neon-high"}
+    ledger = {"per_day": {"2026-09-26": 11, "2026-09-22": 4, "2026-09-10": 99},
+              "coverage_start": "2026-09-20", "last_complete_collection_at": AT.isoformat()}
     agg = fleet.aggregate(c, [], AT, gemini_ledger=ledger)
-    g = agg["accounts"]["gemini-owner"]
+    g = agg["accounts"]["gemini-maintainer"]
     assert g["measured"] is False
     assert g["status"] == "counted-only"
     assert g["headroom_pct"] is None and g["week_pct"] is None
     assert g["runs_today"] == 11
     assert g["runs_last_7_days"] == 15
     assert "gemini" not in agg["recommendation"]
-    assert "gemini-owner" in fleet.render_md(agg)
+    assert "gemini-maintainer" in fleet.render_md(agg)
 
 
-def test_gemini_seat_without_ledger_is_not_reported():
+def test_gemini_without_ledger_is_not_reported():
     c = cfg()
-    c["accounts"]["gemini-owner"] = {"provider": "gemini", "holder": "owner"}
-    g = fleet.aggregate(c, [], AT)["accounts"]["gemini-owner"]
-    assert g["status"] == "not-reported" and g["runs_today"] == 0
+    c["accounts"]["gemini-maintainer"] = {"provider": "gemini", "holder": "maintainer"}
+    agg = fleet.aggregate(c, [], AT)
+    g = agg["accounts"]["gemini-maintainer"]
+    assert g["status"] == "not-reported" and g["runs_today"] is None
+    assert g["runs_last_7_days"] is None
+    assert "| unavailable | unavailable |" in fleet.render_md(agg)
+
+
+@pytest.mark.parametrize("ledger, today, week", [
+    ({"per_day": {"2026-09-01": 5}}, None, None),
+    ({"per_day": {}, "coverage_start": "2026-09-20",
+      "last_complete_collection_at": "2026-09-25T23:00:00Z"}, None, None),
+    ({"per_day": {}, "coverage_start": "2026-09-26",
+      "last_complete_collection_at": AT.isoformat()}, 0, None),
+    ({"per_day": {}, "coverage_start": "2026-09-20",
+      "last_complete_collection_at": AT.isoformat()}, 0, 0),
+    ({"per_day": {}, "coverage_start": "2026-09-20",
+      "last_complete_collection_at": "2026-09-27T12:00:00Z"}, None, None),
+])
+def test_count_coverage_through_renderer(ledger, today, week):
+    config = {"accounts": {"gemini-maintainer": {"provider": "gemini"}}, "hosts": {}}
+    agg = fleet.aggregate(config, [], AT, gemini_ledger=ledger)
+    row = agg["accounts"]["gemini-maintainer"]
+    assert row["runs_today"] == today and row["runs_last_7_days"] == week
+    cells = ["unavailable" if n is None else str(n) for n in (today, week)]
+    assert f"| {cells[0]} | {cells[1]} |" in fleet.render_md(agg)
+
+
+@pytest.mark.parametrize("content", [None, '{broken', '{"per_day": {}}'])
+def test_collector_writes_unavailable_counts_offline(tmp_path, monkeypatch, content):
+    config = {"accounts": {"gemini-maintainer": {"provider": "gemini"}}, "hosts": {}}
+    ledger = tmp_path / "counts.json"
+    if content is not None:
+        ledger.write_text(content)
+    monkeypatch.setattr(fleet, "load_config", lambda _: config)
+    monkeypatch.setattr(fleet.fsl, "load_map", lambda _: {})
+    monkeypatch.setattr(fleet, "assert_publishable", lambda *_: None)
+    monkeypatch.setattr(fleet, "DEFAULT_GEMINI_LEDGER", ledger)
+    output, markdown = tmp_path / "usage.json", tmp_path / "usage.md"
+    assert fleet.main(["--out", str(output), "--md", str(markdown)]) == 0
+    row = json.loads(output.read_text())["accounts"]["gemini-maintainer"]
+    assert row["runs_today"] is None and row["runs_last_7_days"] is None
+    assert "| unavailable | unavailable |" in markdown.read_text()

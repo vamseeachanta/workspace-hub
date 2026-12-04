@@ -277,11 +277,17 @@ def sample_rank(sample: dict) -> tuple:
 
 
 def counted_row(meta: dict, ledger: dict | None, at: dt.datetime) -> dict:
-    """Seat row for a provider whose quota is not exposed: runs counted, nothing measured."""
-    import gemini_agy_runs as gar
+    """Report counts only for periods covered by a complete current collection."""
     per_day = (ledger or {}).get("per_day") or {}
+    completed = parse_iso((ledger or {}).get("last_complete_collection_at"))
+    start = parse_iso((ledger or {}).get("coverage_start"))
+    at = at.astimezone(dt.timezone.utc)
+    current = bool(completed and start and start <= completed <= at
+                   and completed.astimezone(dt.timezone.utc).date() == at.date())
+    daily = bool(current and start.date() <= at.date())
+    weekly = bool(current and start.date() <= at.date() - dt.timedelta(days=6))
     row = {
-        "status": "counted-only" if per_day else "not-reported",
+        "status": "counted-only" if daily else "not-reported",
         "provider": meta.get("provider"),
         "holder": meta.get("holder"),
         "access": meta.get("access"),
@@ -292,9 +298,17 @@ def counted_row(meta: dict, ledger: dict | None, at: dt.datetime) -> dict:
         "week_pct": None,
         "five_hour_pct": None,
         "model": meta.get("model"),
-        "note": "subscription quota percentage is not exposed; runs counted from ledger RESULT comments",
+        "last_complete_collection_at": completed.isoformat() if completed else None,
+        "probed_at": None,
+        "note": "subscription quota percentage is unavailable; counts require complete coverage; "
+                "counts are as of the last complete collection: "
+                + (completed.isoformat() if completed else "unavailable"),
     }
     row.update(gar.summarise(per_day, at))
+    if not daily:
+        row["runs_today"] = None
+    if not weekly:
+        row["runs_last_7_days"] = None
     return row
 
 
@@ -472,8 +486,11 @@ def render_md(agg: dict) -> str:
         lines += ["", "## Counted only (quota not exposed)", "",
                   "| account | provider | model | runs today | runs last 7 days | note |", "|---|---|---|---|---|---|"]
         for n, r in counted.items():
-            lines.append(f"| {n} | {r['provider']} | {r.get('model') or ''} | {r.get('runs_today')} | "
-                         f"{r.get('runs_last_7_days')} | {r.get('note')} |")
+            today = r.get("runs_today")
+            week = r.get("runs_last_7_days")
+            lines.append(f"| {n} | {r['provider']} | {r.get('model') or ''} | "
+                         f"{today if today is not None else 'unavailable'} | "
+                         f"{week if week is not None else 'unavailable'} | {r.get('note')} |")
     lines += ["", "## Hosts", "", "| host | reachable | claude | codex | note |", "|---|---|---|---|---|"]
     for label, h in agg["hosts"].items():
         acc = h.get("accounts", {})
@@ -517,7 +534,12 @@ def main(argv: list[str] | None = None) -> int:
         records.append(rec)
         sys.stderr.write(f"{label}: {'ok' if rec.get('reachable') else 'unreachable ' + str(rec.get('note'))}\n")
 
-    agg = aggregate(cfg, records, gemini_ledger=gar.load_ledger(DEFAULT_GEMINI_LEDGER))
+    try:
+        gemini_ledger = gar.load_ledger(DEFAULT_GEMINI_LEDGER)
+    except (OSError, ValueError):
+        gemini_ledger = None
+        sys.stderr.write("usage ledger unreadable or invalid; counts unavailable\n")
+    agg = aggregate(cfg, records, gemini_ledger=gemini_ledger)
     out_text = json.dumps(agg, indent=2, sort_keys=True) + "\n"
     md_text = render_md(agg)
     try:
@@ -530,13 +552,13 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.write(out_text)
         return 0
     if not reachable:
-        sys.stderr.write("no host answered; publishing explicit seat statuses\n")
+        sys.stderr.write("no host answered; publishing explicit account statuses\n")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(out_text, encoding="utf-8")
     args.md.parent.mkdir(parents=True, exist_ok=True)
     args.md.write_text(md_text, encoding="utf-8")
-    for seat, row in agg["accounts"].items():
-        sys.stderr.write(f"seat {seat}: {row['status']}; probed_at={row['probed_at'] or 'not probed'}\n")
+    for account, row in agg["accounts"].items():
+        sys.stderr.write(f"account {account}: {row['status']}; probed_at={row['probed_at'] or 'not probed'}\n")
     for prov, rec in agg["recommendation"].items():
         detail = (f"{rec['account']} {rec['headroom_pct']}% weekly headroom"
                   if rec.get("account") else rec["reason"])

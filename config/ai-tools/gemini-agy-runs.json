@@ -1,7 +1,8 @@
 {
-  "note": "Gemini agy runs per UTC day, counted from RESULT comments on the fleet-ops ledger issue by scripts/fleet/gemini_agy_runs.py. A count, not a quota: the subscription exposes no percentage.",
+  "note": "Historical seed only: no reproducible source snapshot is retained. The counts are unverified and establish no daily or weekly coverage. Complete retrieval through scripts/fleet/gemini_agy_runs.py is required before reporting current counts.",
+  "seed_status": "unverified",
   "per_day": {
     "2026-12-04": 11
   },
-  "source": "fleet-ops ledger RESULT comments"
+  "source": "reported usage ledger RESULT comments; source snapshot unavailable"
 }
