@@ -42,8 +42,8 @@ gemini:
   host: ace-linux-2               # Gemini runs on this host only
   default_model: gemini-4-neon-high   # agy model flag; headless with --mode plan
   default_for: [prose, review, research]   # prose passes, reviews, research calls
-  hardest_problems_model: gemini-4-carbon  # hardest review, architecture, debugging, security: TO CONFIRM on the Gemini host (agy model list) before use
-  everyday_coding_model: gemini-4-hydrogen # to confirm on the Gemini host; not used for review until confirmed
+  hardest_problems_model: gemini-4-carbon-high  # hardest review, architecture, debugging, security; confirmed in agy models on the Gemini host 2026-12-04 (low, medium, high)
+  everyday_coding_model: gemini-4-hydrogen-high # confirmed in agy models 2026-12-04 (low to xhigh); agy stays review and editing only, not implementation
   rules:
     - "client documents go to Gemini only after codenaming"
     - "runs only on the Gemini host, with the owner's typed go in that session"
