@@ -33,6 +33,28 @@ roles:
   dispatch:    [hermes]                    # cross-provider dispatch / routing broker
 
 # ---------------------------------------------------------------------------
+# gemini: reported Gemini model configuration (recorded 2026-12-04).
+# Advisory data; the resolver above only
+# ranks providers and does not read this block.
+# ---------------------------------------------------------------------------
+gemini:
+  runner: agy                     # maintainer subscription access
+  model_status: unverified
+  evidence_checked_on: "2026-12-04"
+  evidence_note: "No retrievable dated model-list or primary release evidence is retained. Confirm availability before use."
+  default_model: gemini-4-neon-high   # agy model flag; headless with --mode plan
+  default_for: [prose, review, research]   # prose passes, reviews, research calls
+  hardest_problems_model: gemini-4-carbon-high  # unverified; confirm before use
+  everyday_coding_model: gemini-4-hydrogen-high # unverified; review and editing only
+  rules:
+    - "client documents go to Gemini only after codenaming"
+    - "runs require explicit maintainer authorization"
+    - "one agy call per Bash call"
+    - "pre-log and RESULT-log every run on the usage ledger issue"
+  usage: "counted, not measured: see gemini-maintainer in ai-accounts.yaml and gemini-agy-runs.json"
+  api_pricing: "config/ai-tools/pricing.yaml, reference only (subscription use)"
+
+# ---------------------------------------------------------------------------
 # task_attributes: the typed attributes the resolver understands. Constraints
 # in machine_overrides match against these. Attrs are supplied per-call.
 # ---------------------------------------------------------------------------
