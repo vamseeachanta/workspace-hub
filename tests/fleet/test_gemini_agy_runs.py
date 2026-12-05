@@ -99,3 +99,24 @@ def test_invalid_input_preserves_ledger(tmp_path, payload):
     ledger.write_text(original)
     assert run_cli(ledger, payload).returncode != 0
     assert ledger.read_text() == original
+
+
+def test_partial_merge_keeps_stored_day_counts(tmp_path):
+    """A partial input (no --complete-since) never replaces a stored day count; it only adds new days."""
+    ledger = tmp_path / "counts.json"
+    ledger.write_text(json.dumps({"per_day": {"2026-12-04": 8, "2026-12-01": 2}}))
+    payload = json.dumps([c("2026-12-04", "RESULT agy ok"), c("2026-12-05", "RESULT agy ok"),
+                          c("2026-12-05", "RESULT agy ok")])
+    result = run_cli(ledger, payload)
+    assert result.returncode == 0, result.stderr
+    data = json.loads(ledger.read_text())
+    assert data["per_day"] == {"2026-12-01": 2, "2026-12-04": 8, "2026-12-05": 2}
+    assert "last_complete_collection_at" not in data and "coverage_start" not in data
+
+
+def test_complete_merge_still_replaces_the_window(tmp_path):
+    ledger = tmp_path / "counts.json"
+    ledger.write_text(json.dumps({"per_day": {"2026-12-04": 8}}))
+    args = ("--complete-since", "2026-12-04", "--collected-at", "2026-12-04T23:00:00Z")
+    assert run_cli(ledger, json.dumps([c("2026-12-04", "RESULT agy ok")]), *args).returncode == 0
+    assert json.loads(ledger.read_text())["per_day"] == {"2026-12-04": 1}

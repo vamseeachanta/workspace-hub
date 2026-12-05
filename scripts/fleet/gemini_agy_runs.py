@@ -128,8 +128,14 @@ def main(argv: list[str] | None = None) -> int:
         ledger.pop("coverage_start", None)
         ledger.pop("last_complete_collection_at", None)
     counted = count_by_day(comments)
-    # Partial inputs retain historical days but cannot establish coverage.
-    ledger["per_day"].update(counted)
+    if args.complete_since:
+        # The covered window was cleared above; complete counts replace it.
+        ledger["per_day"].update(counted)
+    else:
+        # A partial input cannot lower or replace a stored day count; it only adds
+        # days the ledger lacks, and it cannot establish coverage.
+        for day, n in counted.items():
+            ledger["per_day"].setdefault(day, n)
     ledger["per_day"] = dict(sorted(ledger["per_day"].items()))
     args.merge.write_text(json.dumps(ledger, indent=2, sort_keys=True) + "\n",
                            encoding="utf-8")
