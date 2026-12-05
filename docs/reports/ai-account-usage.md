@@ -1,20 +1,20 @@
 # AI account usage (fleet)
 
-Generated 2026-12-04T23:14:13+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
+Generated 2026-12-05T00:14:13+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
 
 ## Recommendation
 
-- **claude**: `claude-owner` (33.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, gpu-claw
-- **codex**: `codex-owner` (38.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, fleet-collector, gpu-claw
+- **claude**: `claude-owner` (31.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, gpu-claw
+- **codex**: `codex-owner` (33.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, fleet-collector, gpu-claw
 
 ## Accounts
 
 | account | provider | holder | 5h used | week used | headroom | resets | sampled on | source | status | probed at |
 |---|---|---|---|---|---|---|---|---|---|---|
-| claude-owner | claude | owner |  | 67% | 33% | 2026-12-05T14:00:00.852017+00:00 | ace-win-2 | oauth-api | ok | 2026-12-04T23:13:59+00:00 |
-| claude-professional | claude | colleague |  | 96% | 4% | 2026-12-05T07:59:59.789124+00:00 | ace-win-1 | oauth-api | ok | 2026-12-04T23:14:05+00:00 |
-| codex-owner | codex | owner |  | 62% | 38% | 2026-12-10T07:46:11+00:00 | fleet-collector | app-server-live | ok | 2026-12-04T23:14:10+00:00 |
-| codex-professional | codex | colleague |  | 95% | 5% | 2026-12-10T07:29:33+00:00 | ace-win-1 | app-server-live | ok | 2026-12-04T23:14:05+00:00 |
+| claude-owner | claude | owner |  | 69% | 31% | 2026-12-05T14:00:00.314390+00:00 | ace-win-2 | oauth-api | ok | 2026-12-05T00:14:00+00:00 |
+| claude-professional | claude | colleague |  | 98% | 2% | 2026-12-05T08:00:00.373020+00:00 | ace-win-1 | oauth-api | ok | 2026-12-05T00:14:04+00:00 |
+| codex-owner | codex | owner |  | 67% | 33% | 2026-12-10T07:46:11+00:00 | fleet-collector | app-server-live | ok | 2026-12-05T00:14:09+00:00 |
+| codex-professional | codex | colleague |  | 98% | 2% | 2026-12-10T07:29:33+00:00 | ace-win-1 | app-server-live | ok | 2026-12-05T00:14:04+00:00 |
 
 ## Hosts
 
