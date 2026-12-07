@@ -8,14 +8,14 @@
           "resets_at": null
         },
         "seven_day": {
-          "pct": 26.0,
-          "resets_at": "2026-12-12T14:00:00.949492+00:00"
+          "pct": 27.0,
+          "resets_at": "2026-12-12T14:00:00.157604+00:00"
         }
       },
-      "captured_at": "2026-12-07T20:13:38+00:00",
+      "captured_at": "2026-12-07T21:14:11+00:00",
       "fingerprint": "78d7e174f2d1",
       "five_hour_pct": null,
-      "headroom_pct": 74.0,
+      "headroom_pct": 73.0,
       "holder": "owner",
       "hosts": [
         "ace-linux-1",
@@ -23,19 +23,20 @@
         "ace-win-2",
         "gpu-claw"
       ],
-      "probed_at": "2026-12-07T20:13:39+00:00",
+      "probed_at": "2026-12-07T21:13:40+00:00",
       "provider": "claude",
       "reachable_hosts": [
         "ace-linux-1",
         "ace-linux-2",
+        "ace-win-2",
         "gpu-claw"
       ],
-      "sampled_on": "gpu-claw",
+      "sampled_on": "ace-win-2",
       "source": "oauth-api",
       "status": "ok",
       "tier": "default_claude_max_20x",
-      "week_pct": 26.0,
-      "week_resets_at": "2026-12-12T14:00:00.949492+00:00"
+      "week_pct": 27.0,
+      "week_resets_at": "2026-12-12T14:00:00.157604+00:00"
     },
     "claude-professional": {
       "access": "limited",
@@ -46,10 +47,10 @@
         },
         "seven_day": {
           "pct": 10.0,
-          "resets_at": "2026-12-12T08:00:00.313592+00:00"
+          "resets_at": "2026-12-12T08:00:00.436499+00:00"
         }
       },
-      "captured_at": "2026-12-07T20:14:18+00:00",
+      "captured_at": "2026-12-07T21:14:16+00:00",
       "fingerprint": "c0c130b8018b",
       "five_hour_pct": null,
       "headroom_pct": 90.0,
@@ -57,7 +58,7 @@
       "hosts": [
         "ace-win-1"
       ],
-      "probed_at": "2026-12-07T20:13:47+00:00",
+      "probed_at": "2026-12-07T21:13:47+00:00",
       "provider": "claude",
       "reachable_hosts": [
         "ace-win-1"
@@ -67,12 +68,12 @@
       "status": "ok",
       "tier": "default_claude_max_20x",
       "week_pct": 10.0,
-      "week_resets_at": "2026-12-12T08:00:00.313592+00:00"
+      "week_resets_at": "2026-12-12T08:00:00.436499+00:00"
     },
     "codex-owner": {
       "access": "full",
       "buckets": null,
-      "captured_at": "2026-12-07T20:13:54+00:00",
+      "captured_at": "2026-12-07T21:13:52+00:00",
       "fingerprint": "78d7e174f2d1",
       "five_hour_pct": null,
       "headroom_pct": 0.0,
@@ -84,11 +85,12 @@
         "fleet-collector",
         "gpu-claw"
       ],
-      "probed_at": "2026-12-07T20:13:54+00:00",
+      "probed_at": "2026-12-07T21:13:52+00:00",
       "provider": "codex",
       "reachable_hosts": [
         "ace-linux-1",
         "ace-linux-2",
+        "ace-win-2",
         "fleet-collector",
         "gpu-claw"
       ],
@@ -103,7 +105,7 @@
     "codex-professional": {
       "access": "limited",
       "buckets": null,
-      "captured_at": "2026-12-07T20:14:18+00:00",
+      "captured_at": "2026-12-07T21:14:16+00:00",
       "fingerprint": "c0c130b8018b",
       "five_hour_pct": null,
       "headroom_pct": 59.0,
@@ -111,7 +113,7 @@
       "hosts": [
         "ace-win-1"
       ],
-      "probed_at": "2026-12-07T20:13:47+00:00",
+      "probed_at": "2026-12-07T21:13:47+00:00",
       "provider": "codex",
       "reachable_hosts": [
         "ace-win-1"
@@ -124,7 +126,7 @@
       "week_resets_at": "2026-12-12T19:52:36+00:00"
     }
   },
-  "generated_at": "2026-12-07T20:13:58+00:00",
+  "generated_at": "2026-12-07T21:13:54+00:00",
   "generated_by": "fleet-collector collect_account_usage_fleet",
   "hosts": {
     "ace-linux-1": {
@@ -132,18 +134,18 @@
         "claude": "claude-owner",
         "codex": "codex-owner"
       },
-      "captured_at": "2026-12-07T20:13:33+00:00",
+      "captured_at": "2026-12-07T21:13:35+00:00",
       "fingerprints": {
         "claude": "78d7e174f2d1",
         "codex": "78d7e174f2d1"
       },
       "providers": {
         "claude": {
-          "probed_at": "2026-12-07T20:13:31+00:00",
+          "probed_at": "2026-12-07T21:13:33+00:00",
           "status": "ok"
         },
         "codex": {
-          "probed_at": "2026-12-07T20:13:31+00:00",
+          "probed_at": "2026-12-07T21:13:33+00:00",
           "status": "ok"
         }
       },
@@ -154,18 +156,18 @@
         "claude": "claude-owner",
         "codex": "codex-owner"
       },
-      "captured_at": "2026-12-07T20:13:37+00:00",
+      "captured_at": "2026-12-07T21:13:37+00:00",
       "fingerprints": {
         "claude": "78d7e174f2d1",
         "codex": "78d7e174f2d1"
       },
       "providers": {
         "claude": {
-          "probed_at": "2026-12-07T20:13:34+00:00",
+          "probed_at": "2026-12-07T21:13:35+00:00",
           "status": "ok"
         },
         "codex": {
-          "probed_at": "2026-12-07T20:13:34+00:00",
+          "probed_at": "2026-12-07T21:13:35+00:00",
           "status": "ok"
         }
       },
@@ -176,18 +178,18 @@
         "claude": "claude-professional",
         "codex": "codex-professional"
       },
-      "captured_at": "2026-12-07T20:14:18+00:00",
+      "captured_at": "2026-12-07T21:14:16+00:00",
       "fingerprints": {
         "claude": "c0c130b8018b",
         "codex": "c0c130b8018b"
       },
       "providers": {
         "claude": {
-          "probed_at": "2026-12-07T20:13:47+00:00",
+          "probed_at": "2026-12-07T21:13:47+00:00",
           "status": "ok"
         },
         "codex": {
-          "probed_at": "2026-12-07T20:13:47+00:00",
+          "probed_at": "2026-12-07T21:13:47+00:00",
           "status": "ok"
         }
       },
@@ -198,30 +200,34 @@
         "claude": "claude-owner",
         "codex": "codex-owner"
       },
-      "note": "exit 255",
+      "captured_at": "2026-12-07T21:14:11+00:00",
+      "fingerprints": {
+        "claude": "78d7e174f2d1",
+        "codex": "c0c130b8018b"
+      },
       "providers": {
         "claude": {
-          "probed_at": "2026-12-07T20:13:39+00:00",
-          "status": "unreachable"
+          "probed_at": "2026-12-07T21:13:40+00:00",
+          "status": "ok"
         },
         "codex": {
-          "probed_at": "2026-12-07T20:13:39+00:00",
-          "status": "unreachable"
+          "probed_at": "2026-12-07T21:13:40+00:00",
+          "status": "not-reported"
         }
       },
-      "reachable": false
+      "reachable": true
     },
     "fleet-collector": {
       "accounts": {
         "codex": "codex-owner"
       },
-      "captured_at": "2026-12-07T20:13:54+00:00",
+      "captured_at": "2026-12-07T21:13:52+00:00",
       "fingerprints": {
         "codex": "78d7e174f2d1"
       },
       "providers": {
         "codex": {
-          "probed_at": "2026-12-07T20:13:54+00:00",
+          "probed_at": "2026-12-07T21:13:52+00:00",
           "status": "ok"
         }
       },
@@ -235,18 +241,18 @@
         "claude": "claude-owner",
         "codex": "codex-owner"
       },
-      "captured_at": "2026-12-07T20:13:38+00:00",
+      "captured_at": "2026-12-07T21:13:40+00:00",
       "fingerprints": {
         "claude": "78d7e174f2d1",
         "codex": "78d7e174f2d1"
       },
       "providers": {
         "claude": {
-          "probed_at": "2026-12-07T20:13:36+00:00",
+          "probed_at": "2026-12-07T21:13:37+00:00",
           "status": "ok"
         },
         "codex": {
-          "probed_at": "2026-12-07T20:13:36+00:00",
+          "probed_at": "2026-12-07T21:13:37+00:00",
           "status": "ok"
         }
       },
@@ -262,7 +268,7 @@
       "account": "claude-professional",
       "alternative": {
         "account": "claude-owner",
-        "headroom_pct": 74.0
+        "headroom_pct": 73.0
       },
       "headroom_pct": 90.0,
       "hosts": [
@@ -282,5 +288,7 @@
     }
   },
   "schema_version": 1,
-  "warnings": []
+  "warnings": [
+    "ace-win-2: codex fingerprint c0c130b8018b differs from codex-owner (78d7e174f2d1)"
+  ]
 }
