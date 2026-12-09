@@ -1,6 +1,6 @@
 # AI account usage (fleet)
 
-Generated 2026-12-09T11:13:49+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
+Generated 2026-12-09T12:13:52+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
 
 ## Recommendation
 
@@ -11,10 +11,10 @@ Generated 2026-12-09T11:13:49+00:00 by fleet-collector collect_account_usage_fle
 
 | account | provider | holder | 5h used | week used | headroom | resets | sampled on | source | status | probed at |
 |---|---|---|---|---|---|---|---|---|---|---|
-| claude-owner | claude | owner |  | 55% | 45% | 2026-12-12T14:00:00.151363+00:00 | gpu-claw | oauth-api | ok | 2026-12-09T11:13:38+00:00 |
-| claude-professional | claude | colleague |  | 31% | 69% | 2026-12-12T07:59:59.567104+00:00 | ace-win-1 | oauth-api | ok | 2026-12-09T11:13:39+00:00 |
-| codex-owner | codex | owner |  | 100% | 0% | 2026-12-12T08:50:35+00:00 | fleet-collector | app-server-live | ok | 2026-12-09T11:13:45+00:00 |
-| codex-professional | codex | colleague |  | 42% | 58% | 2026-12-12T19:52:36+00:00 | ace-win-1 | app-server-live | ok | 2026-12-09T11:13:39+00:00 |
+| claude-owner | claude | owner |  | 57% | 43% | 2026-12-12T14:00:00.574089+00:00 | ace-win-2 | oauth-api | ok | 2026-12-09T12:13:38+00:00 |
+| claude-professional | claude | colleague |  | 31% | 69% | 2026-12-12T07:59:59.668491+00:00 | ace-win-1 | oauth-api | ok | 2026-12-09T12:13:43+00:00 |
+| codex-owner | codex | owner |  | 100% | 0% | 2026-12-12T08:50:35+00:00 | fleet-collector | app-server-live | ok | 2026-12-09T12:13:48+00:00 |
+| codex-professional | codex | colleague |  | 42% | 58% | 2026-12-12T19:52:36+00:00 | ace-win-1 | app-server-live | ok | 2026-12-09T12:13:43+00:00 |
 
 ## Hosts
 
@@ -23,6 +23,10 @@ Generated 2026-12-09T11:13:49+00:00 by fleet-collector collect_account_usage_fle
 | ace-linux-1 | yes | claude-owner | codex-owner |  |
 | ace-linux-2 | yes | claude-owner | codex-owner |  |
 | gpu-claw | yes | claude-owner | codex-owner |  |
-| ace-win-2 | no | claude-owner | codex-owner | exit 255 |
+| ace-win-2 | yes | claude-owner | codex-owner |  |
 | ace-win-1 | yes | claude-professional | codex-professional |  |
 | fleet-collector | yes |  | codex-owner | claude: credentials file has no accessToken |
+
+## Warnings
+
+- ace-win-2: codex fingerprint c0c130b8018b differs from codex-owner (78d7e174f2d1)
