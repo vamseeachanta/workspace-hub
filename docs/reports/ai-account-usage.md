@@ -1,20 +1,20 @@
 # AI account usage (fleet)
 
-Generated 2026-12-09T17:14:01+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
+Generated 2026-12-09T18:14:15+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
 
 ## Recommendation
 
-- **claude**: `claude-professional` (64.0% weekly headroom) on ace-win-1
+- **claude**: `claude-professional` (63.0% weekly headroom) on ace-win-1
 - **codex**: `codex-professional` (58.0% weekly headroom) on ace-win-1
 
 ## Accounts
 
 | account | provider | holder | 5h used | week used | headroom | resets | sampled on | source | status | probed at |
 |---|---|---|---|---|---|---|---|---|---|---|
-| claude-owner | claude | owner |  | 61% | 39% | 2026-12-12T13:59:59.161807+00:00 | ace-win-2 | oauth-api | ok | 2026-12-09T17:13:45+00:00 |
-| claude-professional | claude | colleague |  | 36% | 64% | 2026-12-12T08:00:00.088328+00:00 | ace-win-1 | oauth-api | ok | 2026-12-09T17:13:51+00:00 |
-| codex-owner | codex | owner |  | 100% | 0% | 2026-12-12T08:50:35+00:00 | fleet-collector | app-server-live | ok | 2026-12-09T17:13:57+00:00 |
-| codex-professional | codex | colleague |  | 42% | 58% | 2026-12-12T19:52:36+00:00 | ace-win-1 | app-server-live | ok | 2026-12-09T17:13:51+00:00 |
+| claude-owner | claude | owner |  | 61% | 39% | 2026-12-12T13:59:59.766093+00:00 | ace-win-2 | oauth-api | ok | 2026-12-09T18:13:57+00:00 |
+| claude-professional | claude | colleague |  | 37% | 63% | 2026-12-12T08:00:00.474154+00:00 | ace-win-1 | oauth-api | ok | 2026-12-09T18:14:03+00:00 |
+| codex-owner | codex | owner |  | 100% | 0% | 2026-12-12T08:50:35+00:00 | fleet-collector | app-server-live | ok | 2026-12-09T18:14:10+00:00 |
+| codex-professional | codex | colleague |  | 42% | 58% | 2026-12-12T19:52:36+00:00 | ace-win-1 | app-server-live | ok | 2026-12-09T18:14:03+00:00 |
 
 ## Hosts
 
