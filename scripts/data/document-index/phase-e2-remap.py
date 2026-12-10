@@ -133,7 +133,7 @@ PATH_RULES: list[tuple[str, Optional[set[str]], str, list[str], str]] = [
     ("dde/documents/614 Sewol",         None,   "marine",               [],                                     "dde_sewol"),
     ("dde/documents/simulation",        None,   "structural",           ["digitalmodel"],                       "dde_simulation"),
     ("dde/documents/0168_Python",       None,   "project-management",   ["mkt_a"],                      "dde_0168_python"),
-    ("dde/documents/0163 FDAS",         None,   "energy-economics",     ["worldenergydata"],                    "dde_0163_fdas"),
+    ("dde/documents/0163 ",         None,   "energy-economics",     ["worldenergydata"],                    "dde_0163_client-a"),
     # All remaining numbered mkt_a project folders (0NNN prefix handled below by regex in apply_path_rules)
     # Fallback: any remaining dde/documents/ → mkt_a
     ("dde/documents/",                  None,   "project-management",   ["mkt_a"],                      "dde_mkt_a_projects"),

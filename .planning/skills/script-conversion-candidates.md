@@ -118,8 +118,8 @@ Skills with purely deterministic content (bash commands only, no reasoning).
 | semantic-search-setup-model-selection | `.claude/skills/data/documents/semantic-search-setup/model-selection/SKILL.md` |
 | semantic-search-setup-step-1-install-dependencies | `.claude/skills/data/documents/semantic-search-setup/step-1-install-dependencies/SKILL.md` |
 | bsee-data-extractor-basic-queries | `.claude/skills/data/energy/bsee-data-extractor/basic-queries/SKILL.md` |
-| fdas-economics | `.claude/skills/data/energy/fdas-economics/SKILL.md` |
-| fdas-economics-development-systems | `.claude/skills/data/energy/fdas-economics/development-systems/SKILL.md` |
+| field-economics | `.claude/skills/data/energy/field-economics/SKILL.md` |
+| field-economics-development-systems | `.claude/skills/data/energy/field-economics/development-systems/SKILL.md` |
 | marine-safety-incidents | `.claude/skills/data/energy/marine-safety-incidents/SKILL.md` |
 | metocean-data-fetcher-best-practices | `.claude/skills/data/energy/metocean-data-fetcher/best-practices/SKILL.md` |
 | metocean-data-fetcher-data-sources | `.claude/skills/data/energy/metocean-data-fetcher/data-sources/SKILL.md` |
@@ -1483,10 +1483,10 @@ Mixed signals — may be convertible with refactoring.
 | economic-sensitivity-analyzer-spider-diagram-analysis | `.claude/skills/data/energy/economic-sensitivity-analyzer/spider-diagram-analysis/SKILL.md` | 1 | 0 |
 | economic-sensitivity-analyzer-yaml-configuration | `.claude/skills/data/energy/economic-sensitivity-analyzer/yaml-configuration/SKILL.md` | 0 | 0 |
 | energy-data-visualizer | `.claude/skills/data/energy/energy-data-visualizer/SKILL.md` | 0 | 0 |
-| fdas-economics-1-financial-metrics-calculation | `.claude/skills/data/energy/fdas-economics/1-financial-metrics-calculation/SKILL.md` | 0 | 0 |
-| fdas-economics-best-practices | `.claude/skills/data/energy/fdas-economics/best-practices/SKILL.md` | 0 | 1 |
-| fdas-economics-financial-metrics-json | `.claude/skills/data/energy/fdas-economics/financial-metrics-json/SKILL.md` | 0 | 0 |
-| fdas-economics-validation | `.claude/skills/data/energy/fdas-economics/validation/SKILL.md` | 0 | 0 |
+| field-economics-1-financial-metrics-calculation | `.claude/skills/data/energy/field-economics/1-financial-metrics-calculation/SKILL.md` | 0 | 0 |
+| field-economics-best-practices | `.claude/skills/data/energy/field-economics/best-practices/SKILL.md` | 0 | 1 |
+| field-economics-financial-metrics-json | `.claude/skills/data/energy/field-economics/financial-metrics-json/SKILL.md` | 0 | 0 |
+| field-economics-validation | `.claude/skills/data/energy/field-economics/validation/SKILL.md` | 0 | 0 |
 | field-analyzer-best-practices | `.claude/skills/data/energy/field-analyzer/best-practices/SKILL.md` | 0 | 0 |
 | hse-risk-analyzer | `.claude/skills/data/energy/hse-risk-analyzer/SKILL.md` | 0 | 0 |
 | hse-risk-analyzer-basic-operator-safety-assessment | `.claude/skills/data/energy/hse-risk-analyzer/basic-operator-safety-assessment/SKILL.md` | 1 | 0 |

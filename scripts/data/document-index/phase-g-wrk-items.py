@@ -56,7 +56,7 @@ REPO_MISSION_ITEMS = [
      "standards": [],
      "priority": "medium"},
     {"repo": "worldenergydata", "group": "G-7",
-     "title": "Integrated web dashboard — Plotly Dash for BSEE and FDAS",
+     "title": "Integrated web dashboard — Plotly Dash for BSEE and FieldEcon",
      "standards": [],
      "priority": "medium"},
     {"repo": "worldenergydata", "group": "G-8",

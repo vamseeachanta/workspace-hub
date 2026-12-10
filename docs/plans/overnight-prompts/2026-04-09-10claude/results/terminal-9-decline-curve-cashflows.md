@@ -37,7 +37,7 @@
 | `worldenergydata/src/worldenergydata/bsee/analysis/forecasting/decline_analysis.py` | `DeclineAnalysis` | exponential, hyperbolic, harmonic + AIC selection |
 | `worldenergydata/src/worldenergydata/sodir/forecasting.py` | `ProductionForecaster`, `DeclineCurve` | exponential, hyperbolic, harmonic, linear |
 | `worldenergydata/src/worldenergydata/reservoir/resource_estimation.py` | `MonteCarloEngine`, `run_resource_estimation()` | OOIP → EUR via P10/P50/P90 Monte Carlo |
-| `worldenergydata/src/worldenergydata/fdas/data/production.py` | `ProductionForecaster` | exponential, hyperbolic |
+| `worldenergydata/src/worldenergydata/fieldecon/data/production.py` | `ProductionForecaster` | exponential, hyperbolic |
 | `worldenergydata/src/worldenergydata/eia_us/analysis/basin_decline.py` | `arps_hyperbolic()`, `HyperbolicDeclineModel` | Arps hyperbolic with terminal switch |
 
 ### 1.2 Tests Already Present

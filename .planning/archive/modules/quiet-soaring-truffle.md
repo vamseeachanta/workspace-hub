@@ -264,7 +264,7 @@ Independent of Phases A–F. Can be created this session.
 | ID | Title | Dependency |
 |----|-------|-----------|
 | G-3 | NDBC buoy data ingestion for metocean | NOAA NDBC API (existing client) |
-| G-7 | Integrated web dashboard — Plotly Dash (BSEE + FDAS) | BSEE live API |
+| G-7 | Integrated web dashboard — Plotly Dash (BSEE + FieldEcon) | BSEE live API |
 | G-8 | Production forecasting — Arps decline curve | Existing BSEE data |
 | G-9 | Real-time EIA/IEA feed ingestion (weekly) | EIA API key |
 | G-10 | MAIB + NTSB incident correlation with USCG MISLE | IMO GISIS + USCG |

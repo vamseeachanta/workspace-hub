@@ -34,7 +34,7 @@ by static analysis: tracing the awk parsing logic in `skill_graph.sh` against th
 | Feeds-from: orcaflex-modeling | `--feeds-from "digitalmodel/orcaflex-modeling"` | 1 result: orcaflex-post-processing (feeds) | Correct -- only 1 edge with from=orcaflex-modeling and type=feeds (line 757) | PASS |
 | Feeds-to: orcaflex-post-processing | `--feeds-to "digitalmodel/orcaflex-post-processing"` | 1 result: orcaflex-modeling (feeds) | Correct -- only 1 edge with to=orcaflex-post-processing (line 757) | PASS |
 | Feeds-from: bsee-data-extractor | `--feeds-from "worldenergydata/bsee-data-extractor"` | 3 results: field-analyzer (feeds), well-production-dashboard (feeds), sodir-data-extractor (alternative) | Correct -- edges at lines 818, 828, 863 | PASS |
-| Feeds-from: field-analyzer | `--feeds-from "worldenergydata/field-analyzer"` | 2 results: fdas-economics (feeds), energy-data-visualizer (feeds) | Correct -- edges at lines 838, 843 | PASS |
+| Feeds-from: field-analyzer | `--feeds-from "worldenergydata/field-analyzer"` | 2 results: field-economics (feeds), energy-data-visualizer (feeds) | Correct -- edges at lines 838, 843 | PASS |
 | Feeds-to: engineering-report-generator | `--feeds-to "workspace-hub/engineering-report-generator"` | 3 results: xlsx (feeds), orcaflex-post-processing (feeds), plotly-visualization (feeds) | Correct -- edges at lines 884, 920, 925 (theme-factory edge is composition, not feeds, but still returned since the function returns ALL edge types) | PASS |
 
 **Note on --feeds-from / --feeds-to semantics:** These functions return edges of ALL types

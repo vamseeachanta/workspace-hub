@@ -55,11 +55,16 @@ def machine_label() -> str:
         return os.environ["EQ_MACHINE"]
     host = (os.uname().nodename if hasattr(os, "uname") else os.environ.get("COMPUTERNAME", "")).lower()
     table = {"ace-linux-1": "dev-primary", "ace-linux-2": "dev-secondary",
-             "ace-win-1": "ace-win-1", "licensed-win-1": "ace-win-1", "acma-ansys05": "ace-win-1",
-             "ace-win-2": "ace-win-2", "licensed-win-2": "ace-win-2", "acma-ws014": "ace-win-2"}
+             "ace-win-1": "ace-win-1", "licensed-win-1": "ace-win-1",
+             "ace-win-2": "ace-win-2", "licensed-win-2": "ace-win-2"}
     for key, label in table.items():
         if host.startswith(key):
             return label
+    sys.path.insert(0, str(REPO / "scripts" / "lib"))
+    from machine_identity import identity_label
+    declared = identity_label(host)
+    if declared:
+        return declared
     return ("macbook-portable" if "macbook" in host else (host or "unknown"))
 
 

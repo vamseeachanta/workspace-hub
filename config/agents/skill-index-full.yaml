@@ -874,17 +874,17 @@ skills:
   name: energy-data-visualizer
   when_to_use: 'Use this skill when you need to: - Create production time series charts - Visualize decline curves and forecasts - Build economic scenario comparison charts - Generate field/block comparison visualizations - Create interactive HTML dashboards'
   when_to_use_source: section
-- description: Perform offshore field development economic analysis with NPV, MIRR, IRR, and payback calculations. Use for investment analysis, cashflow modeling, BSEE data integration, development system classification, and Excel report generation.
-  family: data
-  id: data/energy/fdas-economics
-  name: fdas-economics
-  when_to_use: '- NPV (Net Present Value) calculations for field developments - MIRR (Modified Internal Rate of Return) analysis - IRR (Internal Rate of Return) evaluation - Cashflow modeling for offshore projects - Development system classification (dry, subsea15, subsea20) - Production forecasting and analysis - Drilling timeline extraction and cost modeling - BSEE data integration for economic analysis - Excel report generation for stakeholder presentation'
-  when_to_use_source: section
 - description: Deepwater field-specific analysis for major Gulf of Mexico developments and production aggregation
   family: data
   id: data/energy/field-analyzer
   name: field-analyzer
   when_to_use: 'Use this skill when you need to: - Analyze specific deepwater fields (Anchor, Julia, Jack, St. Malo) - Aggregate production by field across multiple wells/leases - Compare field performance and economics - Build field-level type curves - Track development history and milestones'
+  when_to_use_source: section
+- description: Perform offshore field development economic analysis with NPV, MIRR, IRR, and payback calculations. Use for investment analysis, cashflow modeling, BSEE data integration, development system classification, and Excel report generation.
+  family: data
+  id: data/energy/field-economics
+  name: field-economics
+  when_to_use: '- NPV (Net Present Value) calculations for field developments - MIRR (Modified Internal Rate of Return) analysis - IRR (Internal Rate of Return) evaluation - Cashflow modeling for offshore projects - Development system classification (dry, subsea15, subsea20) - Production forecasting and analysis - Drilling timeline extraction and cost modeling - BSEE data integration for economic analysis - Excel report generation for stakeholder presentation'
   when_to_use_source: section
 - description: Analyze BSEE HSE (Health, Safety, Environment) incident data for risk assessment. Use for operator safety scoring, incident trend analysis, compliance tracking, and ESG-integrated economic evaluation.
   family: data

@@ -2441,7 +2441,7 @@
   {
     "name": "SKILL",
     "repo": "workspace-hub",
-    "rel_path": "data/energy/fdas-economics/SKILL.md",
+    "rel_path": "data/energy/field-economics/SKILL.md",
     "description": "Perform offshore field development economic analysis with NPV, MIRR, IRR, and payback calculations. Use for investment analysis, cashflow modeling, BSEE data integration, development system classifica",
     "domains": [
       "drilling",
@@ -11080,7 +11080,7 @@
   {
     "name": "SKILL",
     "repo": "worldenergydata",
-    "rel_path": "fdas-economics/SKILL.md",
+    "rel_path": "field-economics/SKILL.md",
     "description": "Perform offshore field development economic analysis with NPV, MIRR, IRR, and payback calculations. Use for investment analysis, cashflow modeling, BSEE data integration, development system classifica",
     "domains": [
       "drilling",

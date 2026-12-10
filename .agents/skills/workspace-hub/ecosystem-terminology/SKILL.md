@@ -68,7 +68,7 @@ type: reference
 | client-c | `client-c` | client | client-c, clientprojects |
 | CAD-DEVELOPMENTS | `CAD-DEVELOPMENTS` | cad | cad-developments, cad_developments |
 | lng-a | `lng-a` | tools | — |
-| client-a | `client-a` | data | frontier_deepwater, client-a |
+| client-a | `client-a` | data | client-a |
 | hobbies | `hobbies` | personal | — |
 | investments | `investments` | finance | — |
 | pdf/large-reader | `pdf/large-reader` | tools | pdf_large_reader |

@@ -2152,7 +2152,7 @@ skills:
     framework_usage: false
     tier: hot
     path: engineering/marine-offshore/fatigue-analysis
-  fdas-economics:
+  field-economics:
     baseline_usage_rate: 0.0417
     calls_in_period: 0
     reference_count: 1
@@ -2160,7 +2160,7 @@ skills:
     effective_reference_count: 1
     framework_usage: false
     tier: dead
-    path: data/energy/fdas-economics
+    path: data/energy/field-economics
   fe-analyst:
     baseline_usage_rate: 0.0
     calls_in_period: 0

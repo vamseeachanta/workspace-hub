@@ -1,6 +1,6 @@
 ---
 title: "Field Development Economics"
-description: "Integrated field development economics framework, wiring worldenergydata's extensive FDAS and economics modules into the digitalmodel field_development package"
+description: "Integrated field development economics framework, wiring worldenergydata's extensive FieldEcon and economics modules into the digitalmodel field_development package"
 keywords: "field-development, economics, npv, irr, capex, opex, fiscal-regime, dcf"
 author: "ACE Engineer"
 url: "/knowledge/engineering/field-development-economics"
@@ -12,13 +12,13 @@ domain: "engineering"
 
 *By [ACE Engineer](https://aceengineer.com) -- Expert Offshore and Marine Engineering Consulting*
 
-Integrated field development economics framework, wiring worldenergydata's extensive FDAS and economics modules into the digitalmodel field_development package
+Integrated field development economics framework, wiring worldenergydata's extensive FieldEcon and economics modules into the digitalmodel field_development package
 
 ## Capabilities
 
 | Module | Source | Coverage |
 |--------|--------|----------|
-| FDAS (13 files) | worldenergydata | NPV, MIRR, IRR, payback, cashflow engine, price deck manager |
+| FieldEcon (13 files) | worldenergydata | NPV, MIRR, IRR, payback, cashflow engine, price deck manager |
 | Economics (3 files) | worldenergydata | CashFlowSchedule, carbon NPV, breakeven, tornado charts |
 | Cost module (6 files) | worldenergydata | ML-based cost predictor + 71 real sanctioned project benchmarks |
 | BSEE cost analysis (10 files) | worldenergydata | Cost engine, calibration, 120+ synthetic records |
@@ -42,7 +42,7 @@ Five country-specific fiscal regime models:
 
 ## Architecture
 
-`digitalmodel/field_development/economics.py` serves as a facade importing from worldenergydata modules, with a unified input schema matching FDAS + cost predictor needs.
+`digitalmodel/field_development/economics.py` serves as a facade importing from worldenergydata modules, with a unified input schema matching FieldEcon + cost predictor needs.
 
 ## Cross-References
 

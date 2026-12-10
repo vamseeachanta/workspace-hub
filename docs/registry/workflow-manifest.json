@@ -3117,19 +3117,19 @@
       "determinism": null
     },
     {
-      "workflow_id": "worldenergydata:fdas-field-npv@1",
-      "routing_id": "worldenergydata:fdas-field-npv",
-      "id": "fdas-field-npv",
+      "workflow_id": "worldenergydata:fieldecon-field-npv@1",
+      "routing_id": "worldenergydata:fieldecon-field-npv",
+      "id": "fieldecon-field-npv",
       "repo": "worldenergydata",
       "version": 1,
       "status": "stable",
       "latest": false,
-      "basename": "fdas",
-      "title": "FDAS field economics NPV from bundled cashflow CSV",
-      "input": "examples/workflows/fdas-field-npv/input.yml",
+      "basename": "fieldecon",
+      "title": "FieldEcon field economics NPV from bundled cashflow CSV",
+      "input": "examples/workflows/fieldecon-field-npv/input.yml",
       "outputs": [
-        "examples/workflows/fdas-field-npv/outputs/fdas_field_npv_metrics.csv",
-        "examples/workflows/fdas-field-npv/outputs/fdas_field_npv_summary.json"
+        "examples/workflows/fieldecon-field-npv/outputs/fieldecon_field_npv_metrics.csv",
+        "examples/workflows/fieldecon-field-npv/outputs/fieldecon_field_npv_summary.json"
       ],
       "runtime": "offline",
       "invocation": "uv run python -m worldenergydata {input}",
@@ -3141,19 +3141,19 @@
       "determinism": null
     },
     {
-      "workflow_id": "worldenergydata:fdas-npv-sensitivity@1",
-      "routing_id": "worldenergydata:fdas-npv-sensitivity",
-      "id": "fdas-npv-sensitivity",
+      "workflow_id": "worldenergydata:fieldecon-npv-sensitivity@1",
+      "routing_id": "worldenergydata:fieldecon-npv-sensitivity",
+      "id": "fieldecon-npv-sensitivity",
       "repo": "worldenergydata",
       "version": 1,
       "status": "stable",
       "latest": false,
-      "basename": "fdas",
-      "title": "FDAS NPV sensitivity matrix for price and production rate",
-      "input": "examples/workflows/fdas-npv-sensitivity/input.yml",
+      "basename": "fieldecon",
+      "title": "FieldEcon NPV sensitivity matrix for price and production rate",
+      "input": "examples/workflows/fieldecon-npv-sensitivity/input.yml",
       "outputs": [
-        "examples/workflows/fdas-npv-sensitivity/outputs/fdas_npv_sensitivity_matrix.csv",
-        "examples/workflows/fdas-npv-sensitivity/outputs/fdas_npv_sensitivity_summary.json"
+        "examples/workflows/fieldecon-npv-sensitivity/outputs/fieldecon_npv_sensitivity_matrix.csv",
+        "examples/workflows/fieldecon-npv-sensitivity/outputs/fieldecon_npv_sensitivity_summary.json"
       ],
       "runtime": "offline",
       "invocation": "uv run python -m worldenergydata {input}",
@@ -3430,8 +3430,8 @@
     "digitalmodel:wellpath": "digitalmodel:wellpath@1",
     "worldenergydata:bsee-production-summary": "worldenergydata:bsee-production-summary@1",
     "worldenergydata:bsee-well-comparison": "worldenergydata:bsee-well-comparison@1",
-    "worldenergydata:fdas-field-npv": "worldenergydata:fdas-field-npv@1",
-    "worldenergydata:fdas-npv-sensitivity": "worldenergydata:fdas-npv-sensitivity@1",
+    "worldenergydata:fieldecon-field-npv": "worldenergydata:fieldecon-field-npv@1",
+    "worldenergydata:fieldecon-npv-sensitivity": "worldenergydata:fieldecon-npv-sensitivity@1",
     "worldenergydata:marine-safety-stats": "worldenergydata:marine-safety-stats@1",
     "worldenergydata:pipeline-safety-ffs": "worldenergydata:pipeline-safety-ffs@1",
     "worldenergydata:production-forecast-arps": "worldenergydata:production-forecast-arps@1",

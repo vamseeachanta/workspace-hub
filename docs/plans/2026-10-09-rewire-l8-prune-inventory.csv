@@ -414,7 +414,7 @@ data/energy/api12-drilling-analyzer,data,0,keep,domain or infrastructure
 data/energy/bsee-data-extractor,data,28,keep,domain or infrastructure
 data/energy/economic-sensitivity-analyzer,data,0,keep,domain or infrastructure
 data/energy/energy-data-visualizer,data,0,keep,domain or infrastructure
-data/energy/fdas-economics,data,0,keep,domain or infrastructure
+data/energy/field-economics,data,0,keep,domain or infrastructure
 data/energy/field-analyzer,data,0,keep,domain or infrastructure
 data/energy/hse-risk-analyzer,data,0,keep,domain or infrastructure
 data/energy/marine-safety-incidents,data,0,keep,domain or infrastructure

@@ -82,12 +82,12 @@ Issue #1859 from the Claude queue. The worldenergydata repository contains vesse
 
 ---
 
-## Issue 3: Integrate worldenergydata FDAS + economics into field_development module
+## Issue 3: Integrate worldenergydata FieldEcon + economics into field_development module
 **Labels**: agent:claude, cat:engineering, field-development
 
 ## Context
 
-Issue #1858 from the Claude queue. The worldenergydata repository contains Field Development Analysis System (FDAS) data and economic models that complement tonight's concept_selection.py implementation.
+Issue #1858 from the Claude queue. The worldenergydata repository contains FieldEcon field economics data and economic models that complement tonight's concept_selection.py implementation.
 
 ## Scope
 

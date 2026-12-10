@@ -1,5 +1,5 @@
 ---
-name: fdas-economics
+name: field-economics
 description: Perform offshore field development economic analysis with NPV, MIRR,
   IRR, and payback calculations. Use for investment analysis, cashflow modeling, BSEE
   data integration, development system classification, and Excel report generation.
@@ -11,7 +11,7 @@ category: data
 version: 1.0.0
 ---
 
-# Fdas Economics
+# Field Economics
 
 ## When to Use
 
@@ -36,7 +36,7 @@ version: 1.0.0
 ### Financial Calculations
 
 ```python
-from worldenergydata.fdas import (
+from worldenergydata.fieldecon import (
     calculate_npv,
     excel_like_mirr,
     calculate_irr,
@@ -50,7 +50,7 @@ import numpy as np
 ### Assumptions Management
 
 ```python
-from worldenergydata.fdas import AssumptionsManager, classify_dev_system_by_depth
+from worldenergydata.fieldecon import AssumptionsManager, classify_dev_system_by_depth
 
 # Load assumptions from Excel
 mgr = AssumptionsManager.from_excel('lease_assumptions.xlsx')
@@ -64,7 +64,7 @@ dev_system = classify_dev_system_by_depth(water_depth=4500)
 ### Production Processing
 
 ```python
-from worldenergydata.fdas.data import ProductionProcessor
+from worldenergydata.fieldecon.data import ProductionProcessor
 import pandas as pd
 
 # Load production data
@@ -78,7 +78,7 @@ monthly = processor.aggregate_monthly(by='DEV_NAME')
 ### Drilling Timeline Extraction
 
 ```python
-from worldenergydata.fdas.data import DrillingTimelineExtractor
+from worldenergydata.fieldecon.data import DrillingTimelineExtractor
 
 # Extract drilling timeline
 extractor = DrillingTimelineExtractor(well_data)
@@ -95,7 +95,7 @@ print(f"Total Drilling Months: {len(timeline['drilling_monthly'])}")
 ### Cashflow Engine
 
 ```python
-from worldenergydata.fdas.analysis import CashflowEngine
+from worldenergydata.fieldecon.analysis import CashflowEngine
 from datetime import datetime
 
 # Initialize cashflow engine
@@ -109,7 +109,7 @@ cashflows = engine.generate_monthly_cashflow(
 ### BSEE Data Integration
 
 ```python
-from worldenergydata.fdas import BseeAdapter
+from worldenergydata.fieldecon import BseeAdapter
 from pathlib import Path
 
 # Initialize BSEE adapter
@@ -123,10 +123,10 @@ production = dev_data['production']
 ### Excel Report Generation
 
 ```python
-from worldenergydata.fdas.reports import FDASReportBuilder
+from worldenergydata.fieldecon.reports import FieldEconReportBuilder
 
 # Generate formatted Excel report
-builder = FDASReportBuilder(
+builder = FieldEconReportBuilder(
     development_name='ANCHOR',
     cashflows=cashflows,
     assumptions=assumptions_mgr,
@@ -139,12 +139,12 @@ print("Excel report generated: anchor_economics.xlsx")
 ### Complete Workflow Example
 
 ```python
-from worldenergydata.fdas import (
+from worldenergydata.fieldecon import (
     AssumptionsManager,
     BseeAdapter,
     calculate_all_metrics
 )
-from worldenergydata.fdas.data import (
+from worldenergydata.fieldecon.data import (
     ProductionProcessor,
     DrillingTimelineExtractor
 )
@@ -164,7 +164,7 @@ from worldenergydata.fdas.data import (
 | `DrillingTimelineExtractor` | Extract drilling schedules |
 | `CashflowEngine` | Generate monthly cashflow projections |
 | `BseeAdapter` | BSEE data loading and integration |
-| `FDASReportBuilder` | Excel report generation |
+| `FieldEconReportBuilder` | Excel report generation |
 
 ## Related Skills
 
@@ -174,7 +174,7 @@ from worldenergydata.fdas.data import (
 
 ## References
 
-- FDAS V30 Original Implementation
+- client-a V30 Original Implementation
 - DNV Financial Analysis Guidelines
 - SPE Economic Evaluation Guidelines
 

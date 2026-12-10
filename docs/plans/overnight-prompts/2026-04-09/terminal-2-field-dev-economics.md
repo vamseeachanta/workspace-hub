@@ -10,7 +10,7 @@ Run `git pull origin main` before every push.
 IMPORTANT: first inspect current state before coding.
 1. Read the current issue body for #1858.
 2. Inspect existing `field_development/` economics-related modules.
-3. Inspect `worldenergydata` packages that already expose FDAS/economics/cost functionality.
+3. Inspect `worldenergydata` packages that already expose FieldEcon/economics/cost functionality.
 4. Narrow to the missing delta only.
 
 Do NOT write to paths owned by other terminals:
@@ -45,7 +45,7 @@ Minimum deliverables:
 
 Suggested workflow:
 1. Inspect `capex_estimator.py`, `opex_estimator.py`, and any existing field-development patterns.
-2. Inspect worldenergydata economics/FDAS interfaces.
+2. Inspect worldenergydata economics/FieldEcon interfaces.
 3. Write tests first using mocks/fakes.
 4. Implement only the facade + adapter layer, not a large workflow engine.
 5. Run targeted tests.

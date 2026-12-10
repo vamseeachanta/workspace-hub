@@ -8501,8 +8501,8 @@
       ]
     },
     {
-      "path": "workspace-hub/.claude/skills/data/energy/fdas-economics/SKILL.md",
-      "name": "fdas-economics",
+      "path": "workspace-hub/.claude/skills/data/energy/field-economics/SKILL.md",
+      "name": "field-economics",
       "category": "data",
       "status": "pass",
       "issues": [

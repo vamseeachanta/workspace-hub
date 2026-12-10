@@ -55,7 +55,7 @@ When presenting a 12-hour burn plan, include:
 
 High-confidence autonomous lanes:
 - `assetutilities`: merge-marker/editable-install and CI dependency-path cleanup.
-- `worldenergydata`: scheduler no-op diagnosis, CLI smoke tests, and bounded FDAS migration refactors.
+- `worldenergydata`: scheduler no-op diagnosis, CLI smoke tests, and bounded FieldEcon migration refactors.
 - `workspace-hub`: Hermes/workstation preflight readiness and repo-local scheduled-task/runbook automation.
 
 Caution lanes:

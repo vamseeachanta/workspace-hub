@@ -236,7 +236,7 @@ client_patterns:
     replacement: 'CLIENT'
   - pattern: '(?i)\b(prelude|GoM well A|GoM spar A|stones|marlin|boreas|carcara|piklis)\b'
     replacement: 'FIELD'
-  - pattern: '(?i)\b(cosl|disys|sta|tjg|fdas|tvo|bopt|rii|wcot|kbr)\b'
+  - pattern: '(?i)\b(cosl|disys|sta|tjg|client-a|tvo|bopt|rii|wcot|kbr)\b'
     replacement: 'CONTRACTOR'
 ```
 

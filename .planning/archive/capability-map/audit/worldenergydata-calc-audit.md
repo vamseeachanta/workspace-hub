@@ -162,9 +162,9 @@ Generated: 2026-03-13 | WRK-1179 Stream B Task 4
 
 **Status:** Substantial calculation module. Statistical analysis, time series decomposition, NLP classification, and risk scoring.
 
-### 11. FDAS (Field Development Analysis System)
+### 11. FieldEcon field economics
 
-**Directory:** `fdas/`
+**Directory:** `fieldecon/`
 
 | File | Key functions | Description |
 |------|--------------|-------------|
@@ -193,7 +193,7 @@ Generated: 2026-03-13 | WRK-1179 Stream B Task 4
 | File | Key functions | Description |
 |------|--------------|-------------|
 | `views_decline.py` | `fit_exponential_decline`, `fit_hyperbolic_decline`, `forecast_production`, `calculate_eur` | Decline curve fitting (duplicate of `production/forecast/decline.py`) |
-| `views_financial.py` | `calculate_revenue`, `calculate_npv`, `calculate_irr`, `calculate_payback_period` | Financial calculations (duplicate of `economics/dcf.py` and `fdas/core/financial.py`) |
+| `views_financial.py` | `calculate_revenue`, `calculate_npv`, `calculate_irr`, `calculate_payback_period` | Financial calculations (duplicate of `economics/dcf.py` and `fieldecon/core/financial.py`) |
 | `well_production.py` | `calculate_npv`, `calculate_decline_rate`, `forecast_production` | More duplicated calc functions |
 
 **Status:** Contains duplicated calculation logic from other modules. Refactoring opportunity.
@@ -208,7 +208,7 @@ Generated: 2026-03-13 | WRK-1179 Stream B Task 4
 | 4 | Production forecasting beyond Arps | MEDIUM | No DCA alternatives: stretched exponential (SEPD), power-law exponential, Duong method for unconventionals |
 | 5 | Pore pressure prediction | MEDIUM | `drilling_pressure_management/` has ECD/MPD but no pore pressure from logs (Eaton, Bowers methods) |
 | 6 | Confidence intervals on decline curves | LOW | `ForecastResult` has `lower_ci`/`upper_ci` fields but they are never populated |
-| 7 | Duplicate calculation consolidation | LOW | Decline curve and NPV/IRR logic duplicated across `production/forecast/`, `economics/`, `fdas/`, and `well_production_dashboard/` |
+| 7 | Duplicate calculation consolidation | LOW | Decline curve and NPV/IRR logic duplicated across `production/forecast/`, `economics/`, `fieldecon/`, and `well_production_dashboard/` |
 
 ### Gap relationship to existing WRKs
 
@@ -231,7 +231,7 @@ Missing dependencies causing test errors:
 
 ## Observations
 
-1. **Strong economics stack**: NPV, MIRR, carbon sensitivity, tornado charts, and FDAS financial metrics are all well-implemented with proper dataclass outputs.
+1. **Strong economics stack**: NPV, MIRR, carbon sensitivity, tornado charts, and FieldEcon financial metrics are all well-implemented with proper dataclass outputs.
 2. **Arps decline curves complete**: All three classical models with scipy curve_fit, R-squared, and EUR computation.
 3. **Significant duplication**: Decline curve and financial calculations exist in at least 3-4 locations. A consolidation pass would reduce maintenance burden.
 4. **Dependency gaps**: `sklearn` is used in several modules but not reliably in the dependency group, causing test failures.

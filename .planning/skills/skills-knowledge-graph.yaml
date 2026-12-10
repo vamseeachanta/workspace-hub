@@ -487,7 +487,7 @@ nodes:
       - "Access wellbore, facility, and pipeline information"
     python_packages: [pandas, requests]
 
-  - id: "worldenergydata/fdas-economics"
+  - id: "worldenergydata/field-economics"
     repo: worldenergydata
     category: energy_data
     domain: energy_data
@@ -743,7 +743,7 @@ edges:
     note: "SODIR well data displayed in production dashboards"
 
   - from: "worldenergydata/field-analyzer"
-    to: "worldenergydata/fdas-economics"
+    to: "worldenergydata/field-economics"
     type: feeds
     note: "Field production trends inform economic model inputs"
 
@@ -752,10 +752,10 @@ edges:
     type: feeds
     note: "Field analysis results visualized interactively"
 
-  - from: "worldenergydata/fdas-economics"
+  - from: "worldenergydata/field-economics"
     to: "worldenergydata/npv-analyzer"
     type: composition
-    note: "FDAS and NPV commonly used together for investment decisions"
+    note: "FieldEcon and NPV commonly used together for investment decisions"
 
   - from: "worldenergydata/web-scraper-energy"
     to: "worldenergydata/bsee-data-extractor"
@@ -772,10 +772,10 @@ edges:
     type: alternative
     note: "Both extract production data; BSEE for US GoM, SODIR for Norway"
 
-  - from: "worldenergydata/fdas-economics"
+  - from: "worldenergydata/field-economics"
     to: "worldenergydata/npv-analyzer"
     type: alternative
-    note: "Both perform economic analysis; FDAS is field-level, NPV is asset-level"
+    note: "Both perform economic analysis; FieldEcon is field-level, NPV is asset-level"
 
   # ── Document generation compositions ──────
   - from: "workspace-hub/engineering-report-generator"
@@ -921,7 +921,7 @@ coverage:
     skills:
       - "worldenergydata/bsee-data-extractor"
       - "worldenergydata/sodir-data-extractor"
-      - "worldenergydata/fdas-economics"
+      - "worldenergydata/field-economics"
       - "worldenergydata/npv-analyzer"
       - "worldenergydata/well-production-dashboard"
       - "worldenergydata/marine-safety-incidents"

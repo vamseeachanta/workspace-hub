@@ -321,7 +321,7 @@ def pytest_ignore_collect(collection_path, config):
         tests/
         ├── unit/           # Module-grouped unit tests
         │   ├── bsee/
-        │   ├── fdas/
+        │   ├── fieldecon/
         │   ├── marine_safety/
         │   ├── hse/
         │   ├── reporting/
@@ -389,7 +389,7 @@ def pytest_ignore_collect(collection_path, config):
         # worldenergydata.bsee.analysis.type_curves.blasingame missing
         _Path("tests/modules/bsee/analysis/test_type_curves.py"),
         # basename collides with tests/integration/workflows/test_end_to_end.py
-        _Path("tests/modules/fdas/integration/test_end_to_end.py"),
+        _Path("tests/modules/fieldecon/integration/test_end_to_end.py"),
         # worldenergydata.modules.* dashboard submodules missing
         _Path("tests/modules/well_production_dashboard/test_monitoring.py"),
         _Path("tests/modules/well_production_dashboard/test_well_production_dashboard.py"),

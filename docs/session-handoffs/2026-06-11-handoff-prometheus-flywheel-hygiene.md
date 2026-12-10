@@ -20,7 +20,7 @@
 - **deckhand:** 100 dirty files → 0; pushed client-e scope-onboarding commit + content sweep; **81 tracked `__pycache__/*.pyc` untracked + gitignored** (permanent churn fix). Live bot unaffected.
 - **aceengineer-strategy:** roster relocation update committed/pushed (PII stays in this private repo).
 - **digitalmodel:** synced to main (picked up DNV F106 helpers); `uv.lock` re-resolve drift parked in stash@{0} (regen with `uv lock` if wanted); stale March whole-tree-churn stash dropped (sha `099021b9...` recoverable until gc).
-- **Fast-forwarded:** aceengineer-admin, achantas-data, assethold, assetutilities, hobbies, teamresumes, worldenergydata, llm-wiki-fdas, sabithaandkrishnaestates.
+- **Fast-forwarded:** aceengineer-admin, achantas-data, assethold, assetutilities, hobbies, teamresumes, worldenergydata, llm-wiki-client-a, sabithaandkrishnaestates.
 
 ## Expected residual state (do NOT "fix")
 1. **workspace-hub** dirty files = a **live plan-review session** (issue #2026 email-state-tracking, review rounds r10/r11 ongoing at exit). Its files are in flight; leave them to that session.

@@ -415,7 +415,7 @@
       "data/energy/bsee-data-extractor/SKILL.md",
       "data/energy/economic-sensitivity-analyzer/SKILL.md",
       "data/energy/energy-data-visualizer/SKILL.md",
-      "data/energy/fdas-economics/SKILL.md",
+      "data/energy/field-economics/SKILL.md",
       "data/energy/field-analyzer/SKILL.md",
       "data/energy/hse-risk-analyzer/SKILL.md",
       "data/energy/marine-safety-incidents/SKILL.md",
@@ -45456,8 +45456,8 @@
       "review_depth": "full-text structural scan; not individual semantic approval"
     },
     {
-      "path": ".claude/skills/data/energy/fdas-economics/SKILL.md",
-      "name": "fdas-economics",
+      "path": ".claude/skills/data/energy/field-economics/SKILL.md",
+      "name": "field-economics",
       "family": "data",
       "category": "source-data",
       "classification_method": "family/path heuristic; provisional",

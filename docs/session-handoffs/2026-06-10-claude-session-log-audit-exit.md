@@ -33,7 +33,7 @@ The posted comment captured:
 - Sessions with recent records: 56.
 - Main cwd distribution:
   - `/mnt/local-analysis/deckhand`: 17 sessions.
-  - `/home/vamsee/llm-wiki-fdas`: 12 sessions.
+  - `/home/vamsee/llm-wiki-client-a`: 12 sessions.
   - `/mnt/local-analysis`: 11 sessions.
   - `/mnt/local-analysis/workspace-hub`: 10 sessions.
 - Tool mix:
@@ -52,7 +52,7 @@ The posted comment captured:
 The key workflow conclusions were:
 
 1. Deckhand became the dominant product/workflow stream.
-2. `llm-wiki-fdas` used a strong issue/PR batch pattern: read authoritative vocabulary first, operate on one issue/PR, update existing PRs in place, then stop.
+2. `llm-wiki-client-a` used a strong issue/PR batch pattern: read authoritative vocabulary first, operate on one issue/PR, update existing PRs in place, then stop.
 3. Claude sessions are often acting as ecosystem orchestrators, not just code editors.
 4. The workflow needs better support for resumable "next logical step" execution.
 5. Subagent output needs landed-artifact verification.

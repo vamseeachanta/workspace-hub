@@ -296,11 +296,11 @@ MODULE_MAP: Dict[str, Dict[str, Dict]] = {
                 "platform removal", "plug and abandon",
             ],
         },
-        "fdas": {
+        "fieldecon": {
             "disciplines": ["energy-economics"],
             "orgs": [],
             "keywords": [
-                "field development", "fdas", "appraisal", "development plan",
+                "field development", "fieldecon", "appraisal", "development plan",
                 "reserves", "resources",
             ],
         },

@@ -8,7 +8,7 @@ Built epic **#3078** end-to-end (mission → workflow → metrics → context-fl
 ### Epic #3078 — 7 sub-issues, all merged + closed
 | # | Deliverable (on `origin/main`) |
 |---|---|
-| #3079 | `config/mission/mission-map.yaml` — ecosystem mission → 5 tiers → 21 repos (interactive VA decisions: business-only mission, personal out except teamresumes tier-1, llm-wiki-fdas O2+O3, namespace dirs excluded) |
+| #3079 | `config/mission/mission-map.yaml` — ecosystem mission → 5 tiers → 21 repos (interactive VA decisions: business-only mission, personal out except teamresumes tier-1, llm-wiki-client-a O2+O3, namespace dirs excluded) |
 | #3080 | `config/mission/workflow-inventory.yaml` — 53 workflows → O1–O4, overlaps, orphans (verified ground-truth) |
 | #3081 | Verified → re-scoped: the alleged "CRITICAL unguarded deploy-orchestration" was disproven on inspection |
 | #3082 | `config/mission/flywheel-scorecard.yaml` — 6 measured baselines; key signal: ~79% of workflows serve O4 (self-health) vs ~3/53 business |
@@ -22,7 +22,7 @@ Built epic **#3078** end-to-end (mission → workflow → metrics → context-fl
 - **PR #3110 (merged):** cleared the live agent-library's dangling refs to the deleted scripts (registry path values → RETIRED notes; README usage examples → live `@`-ref pattern). No live agent def touched.
 
 ## Context-flow rollout — per-repo scoped memory (PRs all merged)
-workspace-hub, llm-wiki, kaggle-rogii (pre-existing) + digitalmodel #761, assetutilities #92, worldenergydata #478, worldenergydata-wiki #1, aceengineer-website #18, aceengineer-admin #27, aceengineer-strategy #72/#73, deckhand #357, llm-wiki-mkt-a #32, llm-wiki-fdas #55, raw-to-knowledge-playbook #45, CAD-DEVELOPMENTS #2 (on the `bakkiprasad5669` fork). Tool: workspace-hub PR #3100.
+workspace-hub, llm-wiki, kaggle-rogii (pre-existing) + digitalmodel #761, assetutilities #92, worldenergydata #478, worldenergydata-wiki #1, aceengineer-website #18, aceengineer-admin #27, aceengineer-strategy #72/#73, deckhand #357, llm-wiki-mkt-a #32, llm-wiki-client-a #55, raw-to-knowledge-playbook #45, CAD-DEVELOPMENTS #2 (on the `bakkiprasad5669` fork). Tool: workspace-hub PR #3100.
 
 ## Repo states (at exit)
 - **workspace-hub:** my work all merged to `origin/main`. NOTE: the shared checkout's working branch is a PARALLEL session's (`fix/cron-render-mkdir-and-flywheel-glob` — hardening the flywheel-review glob/mkdir I shipped). I did NOT touch it.

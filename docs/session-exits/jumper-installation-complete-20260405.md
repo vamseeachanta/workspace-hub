@@ -36,8 +36,8 @@ spec.yml -> jumper_lift.run_jumper_analysis() -> go_no_go.evaluate_go_no_go() ->
 | **480** | digitalmodel | BUG: Verify PLET-PLEM segment lengths | ace-win-2 | Pending |
 | **479** | digitalmodel | HTML/PDF report renderer | ace-linux-1 | Pending |
 | **478** | digitalmodel | OrcaFlex model generator integration | ace-linux-1 | Pending |
-| **1953** | workspace-hub | Batch 2: FDAS Riser Engineering conversions | ace-win-2 | Pending |
-| 477 | digitalmodel | Batch 2: FDAS Riser Engineering | ace-win-2 | Pending |
+| **1953** | workspace-hub | Batch 2: client-a Riser Engineering conversions | ace-win-2 | Pending |
+| 477 | digitalmodel | Batch 2: client-a Riser Engineering | ace-win-2 | Pending |
 | 476 | digitalmodel | Connect to OrcaFlex model generator | ace-linux-1 | Same as #478 |
 | 475 | digitalmodel | pytest test suite (81 tests DONE) | - | DONE |
 | 474 | digitalmodel | Verify PLET-PLEM segment lengths | ace-win-2 | Same as #480 |
@@ -73,7 +73,7 @@ spec.yml -> jumper_lift.run_jumper_analysis() -> go_no_go.evaluate_go_no_go() ->
 **ace-win-2 (Windows):**
 - #480: Verify PLET-PLEM segment lengths from workbook
 - #481: Convert PLET-PLEM workbook via Claude cowork
-- #1953: Batch 2 FDAS Riser Engineering conversions (20+ workbooks)
+- #1953: Batch 2 client-a Riser Engineering conversions (20+ workbooks)
 
 ### Commits Summary
 
@@ -95,7 +95,7 @@ spec.yml -> jumper_lift.run_jumper_analysis() -> go_no_go.evaluate_go_no_go() ->
 2. #480: Verify PLET-PLEM on ace-win-2
 3. #478: Connect to model generator
 4. #481: Convert PLET-PLEM workbook
-5. #1953: FDAS workbook batch conversions
+5. #1953: client-a workbook batch conversions
 
 ### Notes
 - Pipeline is FUNCTIONAL and INTEGRATED (tested successfully)

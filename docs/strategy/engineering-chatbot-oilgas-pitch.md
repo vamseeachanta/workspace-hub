@@ -42,7 +42,7 @@ A domain-specific AI chatbot built on large language model technology, tailored 
 **Capabilities:**
 
 - Query project standards (API, DNV, ABS) in natural language
-- On-demand methodology explainers (fatigue analysis, CALM buoy mooring, FDAS systems)
+- On-demand methodology explainers (fatigue analysis, CALM buoy mooring, FieldEcon systems)
 - Automated glossary and acronym resolution
 - Onboarding tool for engineers joining projects mid-stream
 

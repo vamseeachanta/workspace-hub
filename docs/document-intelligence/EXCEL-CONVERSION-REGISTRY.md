@@ -16,7 +16,7 @@
 | # | Source Path | File | Domain | Sheets | Complexity | Status | Target Module |
 |---|-------------|------|--------|--------|------------|--------|---------------|
 | 1 | `/mnt/ace/client-b/s7/gom-tieback-a/Jumper_Manifold to PLET/` | `Jumper_Input_gom_tieback_a_Manifold-PLET V2.xlsx` | Jumper lift/installation engineering (pipe geometry, buoyancy, strake, rigging, crane capacity, weight check) | 7 | Medium | INVENTORY | `digitalmodel/install/lift_analysis.py` |
-| 2 | `client-c/energy_engineering/003 fdas-report/Ph1/Cal/` | `614-CAL-2217-01 (SideLift Case 2-1 Plate Buckling_1P04g).xlsm` | Plate buckling analysis (FDAS) | TBD | High | INVENTORY | `digitalmodel/structural/plate_buckling.py` |
+| 2 | `client-c/energy_engineering/003 client-a-report/Ph1/Cal/` | `614-CAL-2217-01 (SideLift Case 2-1 Plate Buckling_1P04g).xlsm` | Plate buckling analysis (client-a) | TBD | High | INVENTORY | `digitalmodel/structural/plate_buckling.py` |
 | 3 | `client-c/energy_engineering/015 Plate Buckling/Ref/` | `614-CAL-2215-01 (SEWOL ANSYS Buckling Template) DRAFT2.xlsm` | ANSYS buckling template | TBD | High | INVENTORY | `digitalmodel/structural/plate_buckling.py` |
 
 ### Tier 2: Riser/Intervention Engineering
@@ -26,9 +26,9 @@
 | 4 | `client-c/energy_tei/17-087 TEI Intervention Riser/RiserAbaqus/` | `InterventionRiser.xlsm` (+ Rev1/Rev2 variants) | Intervention riser Abaqus model generation | High | INVENTORY | `digitalmodel/riser/intervention.py` |
 | 5 | `client-c/energy_tei/17-087 TEI Intervention Riser/RiserAbaqus/` | `drillingriser.xlsm` (+ HWCG variant) | Drilling riser Abaqus model generation | High | INVENTORY | `digitalmodel/riser/drilling.py` |
 | 6 | `client-c/energy_tei/17-087 TEI Intervention Riser/RiserAbaqus/` | `CoilTubingRiser1.xlsm` | Coil tubing riser analysis | Medium | INVENTORY | `digitalmodel/riser/coil_tubing.py` |
-| 7 | `/mnt/ace/client-c/0163-FDAS/FDAS/Engineering/risers/` | `Riser Sizing and Top Tension1.xlsx` | Riser sizing/top tension calc | Medium | INVENTORY | `digitalmodel/riser/top_tension.py` |
-| 8 | `/mnt/ace/client-c/0163-FDAS/FDAS/Engineering/risers/` | `20160730 Riser Stroke-Stretch v WSirius Heave (VA).xlsx` | Riser stroke/stretch analysis | High | INVENTORY | `digitalmodel/riser/stroke_stretch.py` |
-| 9 | `/mnt/ace/client-c/0163-FDAS/FDAS/Engineering/risers/assembly/Rev20/` | Telescopic Joint, Tree, Stem Joint models (12+ files) | Riser component assembly models | Medium | INVENTORY | `digitalmodel/riser/assembly/` |
+| 7 | `/mnt/ace/client-c/0163-client-a/client-a/Engineering/risers/` | `Riser Sizing and Top Tension1.xlsx` | Riser sizing/top tension calc | Medium | INVENTORY | `digitalmodel/riser/top_tension.py` |
+| 8 | `/mnt/ace/client-c/0163-client-a/client-a/Engineering/risers/` | `20160730 Riser Stroke-Stretch v WSirius Heave (VA).xlsx` | Riser stroke/stretch analysis | High | INVENTORY | `digitalmodel/riser/stroke_stretch.py` |
+| 9 | `/mnt/ace/client-c/0163-client-a/client-a/Engineering/risers/assembly/Rev20/` | Telescopic Joint, Tree, Stem Joint models (12+ files) | Riser component assembly models | Medium | INVENTORY | `digitalmodel/riser/assembly/` |
 
 ### Tier 3: Umbilical/SCR Installation (client-d Guyana field A)
 

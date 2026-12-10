@@ -24,7 +24,7 @@ Started as a recall query ("where is the GTM material from 3 days ago / last wee
 | Date | Bundle | Path |
 |---|---|---|
 | 2026-05-08 | lng-a client follow-up + ecosystem flowchart | `docs/gtm/sendable-bundles/2026-05-08/` |
-| 2026-05-04 | worldenergydata GTM reports (FDAS, decline, BSEE) | `worldenergydata/reports/gtm/2026-05-04-*.html` |
+| 2026-05-04 | worldenergydata GTM reports (FieldEcon, decline, BSEE) | `worldenergydata/reports/gtm/2026-05-04-*.html` |
 
 ### Full picture after user correction
 

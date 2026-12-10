@@ -21,7 +21,9 @@ DRY_RUN=0
 [[ "${2:-}" == "--dry-run" ]] && DRY_RUN=1
 
 HUB="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-REPO="vamseeachanta/llm-wiki-${CLIENT}"
+# A client codename resolves to the real repository through the private overlay
+# (repos.aliases in scripts/lib/private_overlay.py).
+REPO="$(cd "$HUB/scripts/lib" && python3 -c 'import sys, private_overlay as p; print(p.resolve_repo(sys.argv[1], p.repo_aliases()))' "vamseeachanta/llm-wiki-${CLIENT}")"
 REF="${TEAM_SUMMARY_REF:-main}"
 AGENT="${TEAM_SUMMARY_AGENT:-codex}"
 DIR="reports/team-summary"

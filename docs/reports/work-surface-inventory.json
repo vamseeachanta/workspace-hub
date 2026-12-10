@@ -260,7 +260,7 @@
         "root_claude_md": true
       },
       "mcp_required": false,
-      "name": "llm-wiki-fdas",
+      "name": "llm-wiki-client-a",
       "observed_local": true,
       "profile": "knowledge",
       "sensitivity": "client-confidential",

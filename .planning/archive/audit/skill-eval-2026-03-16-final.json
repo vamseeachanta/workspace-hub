@@ -29194,8 +29194,8 @@
       ]
     },
     {
-      "path": "workspace-hub/.claude/skills/data/energy/fdas-economics/1-financial-metrics-calculation/SKILL.md",
-      "name": "fdas-economics-1-financial-metrics-calculation",
+      "path": "workspace-hub/.claude/skills/data/energy/field-economics/1-financial-metrics-calculation/SKILL.md",
+      "name": "field-economics-1-financial-metrics-calculation",
       "category": "data",
       "status": "pass",
       "issues": [
@@ -29214,8 +29214,8 @@
       ]
     },
     {
-      "path": "workspace-hub/.claude/skills/data/energy/fdas-economics/SKILL.md",
-      "name": "fdas-economics",
+      "path": "workspace-hub/.claude/skills/data/energy/field-economics/SKILL.md",
+      "name": "field-economics",
       "category": "data",
       "status": "pass",
       "issues": [
@@ -29228,28 +29228,8 @@
       ]
     },
     {
-      "path": "workspace-hub/.claude/skills/data/energy/fdas-economics/best-practices/SKILL.md",
-      "name": "fdas-economics-best-practices",
-      "category": "data",
-      "status": "pass",
-      "issues": [
-        {
-          "severity": "warning",
-          "check": "description_too_short",
-          "message": "Description has 5 words (min 10)",
-          "fix": "Expand description to at least 10 words"
-        },
-        {
-          "severity": "info",
-          "check": "metrics_section_missing",
-          "message": "Optional section '## Metrics' not found",
-          "fix": "Consider adding '## Metrics' section"
-        }
-      ]
-    },
-    {
-      "path": "workspace-hub/.claude/skills/data/energy/fdas-economics/development-systems/SKILL.md",
-      "name": "fdas-economics-development-systems",
+      "path": "workspace-hub/.claude/skills/data/energy/field-economics/best-practices/SKILL.md",
+      "name": "field-economics-best-practices",
       "category": "data",
       "status": "pass",
       "issues": [
@@ -29268,8 +29248,28 @@
       ]
     },
     {
-      "path": "workspace-hub/.claude/skills/data/energy/fdas-economics/financial-metrics-json/SKILL.md",
-      "name": "fdas-economics-financial-metrics-json",
+      "path": "workspace-hub/.claude/skills/data/energy/field-economics/development-systems/SKILL.md",
+      "name": "field-economics-development-systems",
+      "category": "data",
+      "status": "pass",
+      "issues": [
+        {
+          "severity": "warning",
+          "check": "description_too_short",
+          "message": "Description has 5 words (min 10)",
+          "fix": "Expand description to at least 10 words"
+        },
+        {
+          "severity": "info",
+          "check": "metrics_section_missing",
+          "message": "Optional section '## Metrics' not found",
+          "fix": "Consider adding '## Metrics' section"
+        }
+      ]
+    },
+    {
+      "path": "workspace-hub/.claude/skills/data/energy/field-economics/financial-metrics-json/SKILL.md",
+      "name": "field-economics-financial-metrics-json",
       "category": "data",
       "status": "pass",
       "issues": [
@@ -29288,8 +29288,8 @@
       ]
     },
     {
-      "path": "workspace-hub/.claude/skills/data/energy/fdas-economics/validation/SKILL.md",
-      "name": "fdas-economics-validation",
+      "path": "workspace-hub/.claude/skills/data/energy/field-economics/validation/SKILL.md",
+      "name": "field-economics-validation",
       "category": "data",
       "status": "pass",
       "issues": [

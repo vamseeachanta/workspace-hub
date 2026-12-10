@@ -39,7 +39,7 @@ The sole remaining checklist item on #1858:
 
 ## Issue checklist — now complete
 - [x] Create economics.py as facade
-- [x] Import worldenergydata.fdas for NPV/IRR/MIRR
+- [x] Import worldenergydata.fieldecon for NPV/IRR/MIRR
 - [x] Import worldenergydata.cost for CAPEX estimation
 - [x] Import worldenergydata.economics for DCF + carbon sensitivity
 - [x] Import worldenergydata.decommissioning for ABEX

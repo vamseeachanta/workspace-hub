@@ -48,8 +48,8 @@
 
 ---
 
-### 4. Riser Stroke-Stretch vs Vessel Heave (FDAS)
-**Source**: `/mnt/ace/client-c/0163-FDAS/FDAS/Engineering/risers/stroke/20160730 Riser Stroke-Stretch v WSirius Heave.xlsx` (+ variants)
+### 4. Riser Stroke-Stretch vs Vessel Heave (client-a)
+**Source**: `/mnt/ace/client-c/0163-client-a/client-a/Engineering/risers/stroke/20160730 Riser Stroke-Stretch v WSirius Heave.xlsx` (+ variants)
 **Domain**: Drilling riser kinematics under vessel motion
 **Complexity**: High
 **Est tokens**: ~2.5M
@@ -58,8 +58,8 @@
 
 ---
 
-### 5. Riser Sizing and Top Tension (FDAS)
-**Source**: `/mnt/ace/client-c/0163-FDAS/FDAS/Engineering/risers/Riser Sizing and Top Tension*.xlsx` (+ multiple copies)
+### 5. Riser Sizing and Top Tension (client-a)
+**Source**: `/mnt/ace/client-c/0163-client-a/client-a/Engineering/risers/Riser Sizing and Top Tension*.xlsx` (+ multiple copies)
 **Domain**: Riser weight, buoyancy module sizing, top tension envelope
 **Complexity**: Medium
 **Est tokens**: ~1.5M
@@ -68,8 +68,8 @@
 
 ---
 
-### 6. Plate Buckling: SideLift (FDAS)
-**Source**: `client-c/energy_engineering/003 fdas-report/Ph1/Py/Plate Buckling/Rev2/614-CAL-2217-01 (SideLift Case 2-1 Plate Buckling_1P04g).xlsm`
+### 6. Plate Buckling: SideLift (client-a)
+**Source**: `client-c/energy_engineering/003 client-a-report/Ph1/Py/Plate Buckling/Rev2/614-CAL-2217-01 (SideLift Case 2-1 Plate Buckling_1P04g).xlsm`
 **Domain**: Structural plate buckling with ANSYS correlation
 **Complexity**: High
 **Est tokens**: ~2.5M
@@ -98,8 +98,8 @@
 
 ---
 
-### 9. Riser Assembly Models (FDAS)
-**Source**: `/mnt/ace/client-c/0163-FDAS/FDAS/Engineering/risers/assembly/Rev20/` (14+ workbooks: Telescopic Joint, Tree, Stem Bell Mouth, Taper Stress Joint, etc.)
+### 9. Riser Assembly Models (client-a)
+**Source**: `/mnt/ace/client-c/0163-client-a/client-a/Engineering/risers/assembly/Rev20/` (14+ workbooks: Telescopic Joint, Tree, Stem Bell Mouth, Taper Stress Joint, etc.)
 **Domain**: Complete drilling riser assembly component geometry
 **Complexity**: High
 **Est tokens**: ~3M
@@ -208,8 +208,8 @@
 
 ---
 
-### 20. FDAS Riser Analysis Load/RAO (0127/1000yr)
-**Source**: `/mnt/ace/client-c/0163-FDAS/FDAS/Engineering/ace/LoadRAO/0127/` (<document-number> Riser Analysis, <document-number> RAO's)
+### 20. client-a Riser Analysis Load/RAO (0127/1000yr)
+**Source**: `/mnt/ace/client-c/0163-client-a/client-a/Engineering/ace/LoadRAO/0127/` (<document-number> Riser Analysis, <document-number> RAO's)
 **Domain**: Riser analysis with load case RAO processing
 **Complexity**: High
 **Est tokens**: ~2.5M
@@ -269,8 +269,8 @@
 
 ---
 
-### 26. Pipe Burst/Collapse and Drilling Calcs (FDAS)
-**Source**: `/mnt/ace/client-c/0163-FDAS/FDAS/Engineering/Calculation Spreadsheets/` (multiple: Pipe Burst and Collapse, MASP, kill calcs, casing sizing, gas gradient)
+### 26. Pipe Burst/Collapse and Drilling Calcs (client-a)
+**Source**: `/mnt/ace/client-c/0163-client-a/client-a/Engineering/Calculation Spreadsheets/` (multiple: Pipe Burst and Collapse, MASP, kill calcs, casing sizing, gas gradient)
 **Domain**: Casing/drilling riser pressure ratings
 **Complexity**: Medium
 **Est tokens**: ~2M
@@ -286,12 +286,12 @@
 | 1 | GoM tieback A Jumper | 1 | Medium | 1.5 | Demo ready | NO - needs copy |
 | 2 | GoM tieback A SUT Mudmat | 5 | High | 3.0 | Reusable tool | NO |
 | 3 | GoM tieback A PLET-LEM Jumper | 2 | Medium | 1.5 | Complements #1 | NO |
-| 4 | FDAS Riser Stroke-Stretch | 3+ | High | 2.5 | Demo ready | NO (raw) |
-| 5 | FDAS Riser Sizing/TT | 3+ | Medium | 1.5 | Universal | NO (raw) |
-| 6 | FDAS Plate Buckling | 1 | High | 2.5 | Structural demo | YES |
+| 4 | client-a Riser Stroke-Stretch | 3+ | High | 2.5 | Demo ready | NO (raw) |
+| 5 | client-a Riser Sizing/TT | 3+ | Medium | 1.5 | Universal | NO (raw) |
+| 6 | client-a Plate Buckling | 1 | High | 2.5 | Structural demo | YES |
 | 7 | SEWOL ANSYS Buckling | 1 | High | 2.5 | Structural demo | YES |
 | 8 | Padeye/Lifting (EPIC) | 4 | Medium | 1.5 | Universal | NO (raw) |
-| 9 | FDAS Riser Assembly | 14+ | High | 3.0 | Deepwater demo | NO (raw) |
+| 9 | client-a Riser Assembly | 14+ | High | 3.0 | Deepwater demo | NO (raw) |
 | 10 | Intervention Riser Abaqus | 10+ | High | 3.0 | Model gen | YES |
 | 11 | SCR Design (DNV OS F201) | 12+ | High | 4.0 | Major deliverable | NO (raw) |
 | 12 | DNV WTD/Monte Carlo | 6+ | Medium | 1.5 | Fundamental | NO (raw) |
@@ -302,7 +302,7 @@
 | 17 | AQWA Damping Setup | 2 | High | 2.0 | AQWA integration | YES (mkt-a) |
 | 18 | Mooring Static Output | 4 | Medium | 1.5 | Mooring domain | YES (mkt-a) |
 | 19 | RAO Processing | 5 | Medium | 1.5 | Hydro base | Mixed |
-| 20 | FDAS Load/RAO Analysis | 2 | High | 2.5 | Riser/RAO | NO (raw) |
+| 20 | client-a Load/RAO Analysis | 2 | High | 2.5 | Riser/RAO | NO (raw) |
 | 21 | Production Eng Library | 48 | Mixed | 6.0 | HUGE domain | YES |
 | 22 | SRP/Dynacard Library | 10+ | Medium | 2.0 | Artificial lift | YES |
 | 23 | an Indian operator Umbilical Refs | 9 | Medium | 2.0 | Installation ref | NO (raw) |
@@ -314,7 +314,7 @@
 
 | Up to Rank | Cumulative ~M Tokens | Workbooks Included |
 |------------|---------------------|-------------------|
-| 1-5 | 10M | GoM tieback A jumper set + FDAS riser basics |
+| 1-5 | 10M | GoM tieback A jumper set + client-a riser basics |
 | 1-10 | 22M | + Structural buckling, padeye, assembly models, Abaqus gen |
 | 1-15 | 31M | + SCR design, umbilical installation, passing ship forces |
 | 1-20 | 42M | + Stability, AQWA, mooring, RAO processing, Load/RAO |
@@ -333,7 +333,7 @@
 | `/mnt/ace/client-b/s7/analysis_general/train/SCR/` | 12 | `engineering_training/SCR_design/` | COPY NEEDED |
 | `/mnt/ace/client-b/s7/analysis_general/train/wall_thickness/` | 6 | `engineering_training/wall_thickness/` | COPY NEEDED |
 | `/mnt/ace/client-b/s7/BP_MD2_FJR/` | 9 | `BP_MD2_FJR/` | COPY NEEDED |
-| `/mnt/ace/client-c/0163-FDAS/` | 182 | `0163-FDAS/` (already in repo) | ALREADY TRACKED |
+| `/mnt/ace/client-c/0163-client-a/` | 182 | `0163-client-a/` (already in repo) | ALREADY TRACKED |
 | `mkt-a/_engineering/passing_ship/` | 7 | `_engineering/passing_ship/` | NEEDS TRANSFER |
 | `mkt-a/job-code/stability/` | 10+ | `job-code/stability/` | NEEDS TRANSFER |
 | `mkt-a/_aqwa/` | 2 | `_aqwa/` | NEEDS TRANSFER |

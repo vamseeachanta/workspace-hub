@@ -302,7 +302,7 @@ CAD-DEVELOPMENTS/.claude/skills|ydata-profiling|CAD-DEVELOPMENTS/.claude/skills/
 .claude/skills|expense-tracking|.claude/skills/business/admin/expense-tracking/SKILL.md
 .claude/skills|extreme-analysis|.claude/skills/engineering/marine-offshore/orcaflex/extreme-analysis/SKILL.md
 .claude/skills|fatigue-analysis|.claude/skills/engineering/marine-offshore/fatigue-analysis/SKILL.md
-.claude/skills|fdas-economics|.claude/skills/data/energy/fdas-economics/SKILL.md
+.claude/skills|field-economics|.claude/skills/data/energy/field-economics/SKILL.md
 .claude/skills|fe-analyst|.claude/skills/engineering/marine-offshore/fe-analyst/SKILL.md
 .claude/skills|feature-spec|.claude/skills/business/product/feature-spec/SKILL.md
 .claude/skills|field-analyzer|.claude/skills/data/energy/field-analyzer/SKILL.md
@@ -588,7 +588,7 @@ worldenergydata/.claude/skills|bsee-data-extractor|worldenergydata/.claude/skill
 worldenergydata/.claude/skills|context-management|worldenergydata/.claude/skills/context-management/SKILL.md
 worldenergydata/.claude/skills|economic-sensitivity-analyzer|worldenergydata/.claude/skills/economic-sensitivity-analyzer/SKILL.md
 worldenergydata/.claude/skills|energy-data-visualizer|worldenergydata/.claude/skills/energy-data-visualizer/SKILL.md
-worldenergydata/.claude/skills|fdas-economics|worldenergydata/.claude/skills/fdas-economics/SKILL.md
+worldenergydata/.claude/skills|field-economics|worldenergydata/.claude/skills/field-economics/SKILL.md
 worldenergydata/.claude/skills|field-analyzer|worldenergydata/.claude/skills/field-analyzer/SKILL.md
 worldenergydata/.claude/skills|hse-risk-analyzer|worldenergydata/.claude/skills/hse-risk-analyzer/SKILL.md
 worldenergydata/.claude/skills|marine-safety-incidents|worldenergydata/.claude/skills/marine-safety-incidents/SKILL.md

@@ -2599,8 +2599,8 @@
       "tier": "dead"
     },
     {
-      "skill": "fdas-economics",
-      "path": "data/energy/fdas-economics",
+      "skill": "field-economics",
+      "path": "data/energy/field-economics",
       "reference_count": 0,
       "in_recent_commits": false,
       "tier": "dead"

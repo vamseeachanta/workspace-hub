@@ -186,7 +186,7 @@ Live GitHub and local evidence audit for the tier-1 repos: workspace-hub, digita
 - digitalmodel #279: missing plan + approval marker — WRK-129: Standardize analysis reporting for each OrcaFlex structure type (https://github.com/vamseeachanta/digitalmodel/issues/279)
 - worldenergydata #394: missing plan + approval marker — chore(repo-structure): normalize worldenergydata folder/file structure (https://github.com/vamseeachanta/worldenergydata/issues/394)
 - worldenergydata #368: missing approval marker — chore(hygiene): periodic verifier for recently-closed issues — catch claimed-shipped vs not-actually-shipped drift (https://github.com/vamseeachanta/worldenergydata/issues/368)
-- worldenergydata #367: missing approval marker — refactor(bsee): migrate ProductionAPI12 NPV from legacy path to FDAS forward layer (#357 follow-up) (https://github.com/vamseeachanta/worldenergydata/issues/367)
+- worldenergydata #367: missing approval marker — refactor(bsee): migrate ProductionAPI12 NPV from legacy path to FieldEcon forward layer (#357 follow-up) (https://github.com/vamseeachanta/worldenergydata/issues/367)
 - worldenergydata #366: missing approval marker — feat(data): HSE bulk deduplication + ingest pipeline (unlocks 6.8 GB at /mnt/ace) (https://github.com/vamseeachanta/worldenergydata/issues/366)
 - worldenergydata #365: missing approval marker — feat(data): BSEE binary tier decompression + ingest pipeline (unlocks 2.7 GB) (https://github.com/vamseeachanta/worldenergydata/issues/365)
 - worldenergydata #364: missing approval marker — docs(gtm): publish capability matrix — production-ready vs sample-only vs roadmap (https://github.com/vamseeachanta/worldenergydata/issues/364)

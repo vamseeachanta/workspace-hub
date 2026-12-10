@@ -81,7 +81,7 @@ Skills with purely deterministic content (bash commands only, no reasoning).
 | pdf-utilities | `.claude/skills/data/documents/pdf-utilities/SKILL.md` |
 | rag-system-builder | `.claude/skills/data/documents/rag-system-builder/SKILL.md` |
 | semantic-search-setup | `.claude/skills/data/documents/semantic-search-setup/SKILL.md` |
-| fdas-economics | `.claude/skills/data/energy/fdas-economics/SKILL.md` |
+| field-economics | `.claude/skills/data/energy/field-economics/SKILL.md` |
 | marine-safety-incidents | `.claude/skills/data/energy/marine-safety-incidents/SKILL.md` |
 | production-forecaster | `.claude/skills/data/energy/production-forecaster/SKILL.md` |
 | well-production-dashboard | `.claude/skills/data/energy/well-production-dashboard/SKILL.md` |

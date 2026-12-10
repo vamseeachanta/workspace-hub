@@ -48,10 +48,10 @@ sodir:
   src: src/worldenergydata/sodir
   tests: tests/modules/sodir
 
-fdas:
+fieldecon:
   repo: worldenergydata
-  src: src/worldenergydata/fdas
-  tests: tests/modules/fdas
+  src: src/worldenergydata/fieldecon
+  tests: tests/modules/fieldecon
 
 well_production_dashboard:
   repo: worldenergydata

@@ -58,9 +58,9 @@
 
 # worldenergydata (energy economics / BSEE / USCG)
 - repo: worldenergydata
-  title: "Integrated web dashboard — Plotly Dash for BSEE + FDAS"
+  title: "Integrated web dashboard — Plotly Dash for BSEE + FieldEcon"
   description: >-
-    Build Plotly Dash app exposing BSEE and FDAS data
+    Build Plotly Dash app exposing BSEE and FieldEcon data
     with interactive visualizations.
   domain: energy-economics
   priority: medium

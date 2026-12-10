@@ -284,8 +284,8 @@ tier_d_flagged:
 - name: knowledge-base-builder
   path: /mnt/local-analysis/workspace-hub/.claude/skills/data/documents/knowledge-base-builder/SKILL.md
   word_count: 509
-- name: fdas-economics
-  path: /mnt/local-analysis/workspace-hub/.claude/skills/data/energy/fdas-economics/SKILL.md
+- name: field-economics
+  path: /mnt/local-analysis/workspace-hub/.claude/skills/data/energy/field-economics/SKILL.md
   word_count: 509
 - name: python-pptx-5-image-and-shape-manipulation
   path: /mnt/local-analysis/workspace-hub/.claude/skills/data/office/python-pptx/5-image-and-shape-manipulation/SKILL.md
@@ -3159,22 +3159,22 @@ skills:
 - name: fatigue-analysis-example-1-complete-fatigue-assessment
   tier: C
   word_count: 341
-- name: fdas-economics
+- name: field-economics
   tier: D
   word_count: 509
-- name: fdas-economics-1-financial-metrics-calculation
+- name: field-economics-1-financial-metrics-calculation
   tier: C
   word_count: 141
-- name: fdas-economics-best-practices
+- name: field-economics-best-practices
   tier: C
   word_count: 62
-- name: fdas-economics-development-systems
+- name: field-economics-development-systems
   tier: C
   word_count: 46
-- name: fdas-economics-financial-metrics-json
+- name: field-economics-financial-metrics-json
   tier: C
   word_count: 41
-- name: fdas-economics-validation
+- name: field-economics-validation
   tier: C
   word_count: 26
 - name: fe-analyst

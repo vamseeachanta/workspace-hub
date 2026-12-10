@@ -101,13 +101,13 @@ repos:
     objectives: [per-client knowledge, no bleed to public]
     explicit: true
     status: active
-  - repo: llm-wiki-fdas
+  - repo: llm-wiki-client-a
     tier: knowledge-wiki
     profile: knowledge
     sensitivity: client-confidential
     mcp_required: false
     serves: [O2, O3]   # per-repo override: knowledge AND go-to-market (corpus doubles as marketing material)
-    mission: "Private project wiki for client-a (FDAS): ingest the engineering source corpus into queryable, provenance-tracked knowledge + screening/analysis (riser, mooring, etc.), AND surface it as marketing / capability-showcase material."
+    mission: "Private project wiki for client-a: ingest the engineering source corpus into queryable, provenance-tracked knowledge + screening/analysis (riser, mooring, etc.), AND surface it as marketing / capability-showcase material."
     objectives: [engineering corpus ingest + analysis, marketing/capability showcase from the corpus]
     explicit: true
     status: active
@@ -116,7 +116,7 @@ repos:
     profile: code
     sensitivity: public
     mcp_required: true
-    mission: "Python data library + unified CLI for BSEE/marine-safety/FDAS: economic, safety, production analysis."
+    mission: "Python data library + unified CLI for BSEE/marine-safety/FieldEcon: economic, safety, production analysis."
     objectives: [public-data access + analysis framework]
     explicit: true
     status: active
@@ -237,7 +237,7 @@ repos:
 
 # Decision log (VA, interactive 2026-06-14):
 #  D1. Ecosystem mission = AceEngineer BUSINESS only; personal repos dropped from the spine. [DONE]
-#  D2. llm-wiki-fdas confirmed: serves O2+O3 (engineering knowledge AND marketing showcase). [DONE]
+#  D2. llm-wiki-client-a confirmed: serves O2+O3 (engineering knowledge AND marketing showcase). [DONE]
 #  D4. personal tier is OUT of the business mission (shares harness only). EXCEPTION: teamresumes
 #      is a tier-1 continual-improvement target (VA resume only). [DONE]
 #

@@ -34,7 +34,7 @@ excel-translation|data/analysis/excel-translation|data/analysis|exists|domain_ac
 expense-tracking|business/admin/expense-tracking|business/admin|exists|domain_active
 extreme-analysis|engineering/marine-offshore/orcaflex/extreme-analysis|engineering/marine-offshore|exists|domain_active
 fatigue-analysis|engineering/marine-offshore/fatigue-analysis|engineering/marine-offshore|exists|domain_active
-fdas-economics|data/energy/fdas-economics|data/energy|exists|domain_active
+field-economics|data/energy/field-economics|data/energy|exists|domain_active
 fe-analyst|engineering/marine-offshore/fe-analyst|engineering/marine-offshore|exists|domain_active
 field-analyzer|data/energy/field-analyzer|data/energy|exists|domain_active
 file-conversion|engineering/marine-offshore/orcaflex/file-conversion|engineering/marine-offshore|exists|domain_active

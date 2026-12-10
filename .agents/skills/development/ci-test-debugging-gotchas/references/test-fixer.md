@@ -211,18 +211,18 @@ Then update fixtures to match canonical field names (e.g. `company_name=`, `coun
 When tests import from `worldenergydata.modules.X.Y.Z` but the canonical layout is `worldenergydata.X.Y.Z`:
 - `_compat.py` handles top-level redirect (`worldenergydata.modules.bsee` -> `worldenergydata.bsee`) but NOT deep nested subpackages
 - Fix deep nesting via symlink: `ln -s ../../modules/bsee/analysis/type_curves src/worldenergydata/bsee/analysis/type_curves`
-- For test files with wrong prefixes (e.g. `src.worldenergydata.modules.fdas`, `sodir_module.*`), fix the test imports directly to canonical paths
+- For test files with wrong prefixes (e.g. `src.worldenergydata.modules.fieldecon`, `sodir_module.*`), fix the test imports directly to canonical paths
 
 **Wrong prefix patterns seen in practice:**
 ```python
 # BAD — src. prefix invalid when package is installed
-from src.worldenergydata.modules.fdas.analysis.cashflow import CashflowEngine
+from src.worldenergydata.modules.fieldecon.analysis.cashflow import CashflowEngine
 
 # BAD — stale module name no longer exists  
 from sodir_module.analysis import SodirAnalyzer
 
 # GOOD — canonical path
-from worldenergydata.fdas.analysis.cashflow import CashflowEngine
+from worldenergydata.fieldecon.analysis.cashflow import CashflowEngine
 from worldenergydata.sodir.analysis import SodirAnalyzer
 ```
 

@@ -30,14 +30,12 @@ if [[ "$MACHINE" != "dev-primary" && "$MACHINE" != "ace-linux-1" ]]; then
   echo "comprehensive-learning runs on dev-primary only."
   echo "From this machine, commit state files and push:"
   
-  # State files to commit — guarded loop skips missing paths (cross-platform safe)
+  # State files to commit — guarded loop skips missing paths (cross-platform safe).
+  # Agent logs are not listed: they go to the private snapshot repository
+  # (scripts/cron/lib/private-snapshot.sh).
   STATE_PATHS=(
       ".claude/state/candidates/"
-      ".claude/state/corrections/"
-      ".claude/state/patterns/"
-      ".claude/state/reflect-history/"
       ".claude/state/trends/"
-      ".claude/state/session-signals/"
       ".claude/state/cc-insights/"
       ".claude/state/learned-patterns.json"
       ".claude/state/skill-scores.yaml"

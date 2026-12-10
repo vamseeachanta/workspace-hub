@@ -167,7 +167,7 @@ wed_route() {
     well-*)                  echo "data/energy" ;;
     production-*)            echo "data/energy" ;;
     npv-*)                   echo "data/energy" ;;
-    fdas-*)                  echo "data/energy" ;;
+    field-economics*)        echo "data/energy" ;;
     economic-*)              echo "data/energy" ;;
     api12-*)                 echo "data/energy" ;;
     hse-*)                   echo "data/energy" ;;

@@ -317,7 +317,7 @@ droid exec "Create interactive energy trends report from data/processed/energy_d
 # Complex workflow leveraging multiple agents
 cd digitalmodel
 
-droid exec "Implement FDAS analysis module with:
+droid exec "Implement FieldEcon analysis module with:
 1. Data validation from CSV
 2. Statistical analysis
 3. Interactive Plotly dashboard

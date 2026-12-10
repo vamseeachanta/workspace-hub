@@ -98,8 +98,8 @@
     98|- Oil/gas price assumptions, working interest, net revenue interest
     99|
    100|### 1.9 worldenergydata/src/worldenergydata/lower_tertiary/npv.py (219 lines)
-   101|**Purpose**: Lower Tertiary field-level NPV with FDAS lease mappings
-   102|- load_lease_mapping() — FDAS lease mapping with normalized lease numbers
+   101|**Purpose**: Lower Tertiary field-level NPV with FieldEcon lease mappings
+   102|- load_lease_mapping() — FieldEcon lease mapping with normalized lease numbers
    103|- load_field_inputs() — Modular field configurations
    104|
    105|### 1.10 worldenergydata/src/worldenergydata/drilling/batch_economics/economics.py (256 lines)
@@ -164,8 +164,8 @@
    164|  - Log curves (GR, RHOB, NPHI, RT), stratigraphy, log analysis, volumetrics
    165|  - Recovery factors: primary 8%, secondary 12%, enhanced 15%
    166|
-   167|### 2.7 Client Project FDAS Data (Historical)
-   168|- `client-c/energy_fdas/` — Cascade/Chinook field development visualizations
+   167|### 2.7 Client Project Data (Historical)
+   168|- `client-c/energy_client_a/` — Cascade/Chinook field development visualizations
    169|  - Production profiles, well paths, east-north plots
    170|- `client-c/energy_bsee/` — BigFoot, Jack, St. Malo, Stones, Julia
    171|  - Field development production & well plots
@@ -176,7 +176,7 @@
    176|
    177|### 3.1 Capability Tiers (.planning/architecture/capability-tiers.yaml)
    178|- worldenergydata key gaps:
-   179|  - WRK-317: Plotly Dash dashboard for BSEE/FDAS
+   179|  - WRK-317: Plotly Dash dashboard for BSEE/FieldEcon
    180|  - WRK-318: Arps decline curve production forecasting module
    181|  - WRK-319: Real-time EIA/IEA feed ingestion
    182|  - WRK-321: MIRR/NPV with carbon cost sensitivity (partially implemented)
@@ -249,9 +249,9 @@
    249|  - DCF: NPV + MIRR                        - npv-field-development.html
    250|  - Carbon cost sensitivity                 - npv-calculator-engine.js
    251|  - Norwegian fiscal regime
-   252|  - Lower Tertiary NPV + FDAS
+   252|  - Lower Tertiary NPV + FieldEcon
    253|
-   254|worldenergydata/drilling/batch_economics/  Client FDAS data (historical)
+   254|worldenergydata/drilling/batch_economics/  Client data (historical)
    255|  - Learning curve, break-even              - Cascade/Chinook, BigFoot, Jack
    256|```
    257|

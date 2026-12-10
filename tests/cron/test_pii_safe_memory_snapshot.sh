@@ -16,7 +16,7 @@ echo "lesson: always verify" > "$src/feedback_verify.md"
 echo "see https://x" > "$src/reference_link.md"
 echo "# memory" > "$src/MEMORY.md"
 # engagement-specific (must NOT copy)
-echo "client campaign details" > "$src/project_fdas_corpus.md"
+echo "client campaign details" > "$src/project_client_a_corpus.md"
 # deny-list match in a non-project file (must NOT copy)
 echo "work on the Acme Field project" > "$src/feedback_acme.md"
 # pre-existing leak already in dest (must be self-healed away)
@@ -28,7 +28,7 @@ echo "$out"
 [ -f "$dest/feedback_verify.md" ]; check "$?" 0 "generalizable feedback_ copied"
 [ -f "$dest/reference_link.md" ];  check "$?" 0 "reference_ copied"
 [ -f "$dest/MEMORY.md" ];          check "$?" 0 "MEMORY.md copied"
-[ ! -f "$dest/project_fdas_corpus.md" ]; check "$?" 0 "project_* NOT copied (structural)"
+[ ! -f "$dest/project_client_a_corpus.md" ]; check "$?" 0 "project_* NOT copied (structural)"
 [ ! -f "$dest/feedback_acme.md" ];       check "$?" 0 "deny-list match NOT copied (defense-in-depth)"
 [ ! -f "$dest/project_old_client.md" ];  check "$?" 0 "pre-existing project_* self-healed (removed)"
 

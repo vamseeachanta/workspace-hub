@@ -141,7 +141,7 @@ Ranking criteria: (1) standard doc available, (2) workflow pattern dependency,
 | B20 | Advanced DCA (SEPD, Duong) | Only Arps implemented; unconventional methods missing | Medium |
 
 **Not ranked but noted:** Duplicate decline/NPV implementations across
-`production/forecast/`, `economics/`, `fdas/`, and `well_production_dashboard/`
+`production/forecast/`, `economics/`, `fieldecon/`, and `well_production_dashboard/`
 need consolidation (refactor, not new implementation).
 
 ---

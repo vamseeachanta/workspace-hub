@@ -639,7 +639,7 @@ commitments. The WRK queue is the authoritative source of current status.
 ### worldenergydata — Path to Tier 2 (target: end 2026)
 
 #### Q1 2026 — Data Layer
-- [ ] **WRK-317**: Plotly Dash dashboard — BSEE + FDAS interactive visualisation
+- [ ] **WRK-317**: Plotly Dash dashboard — BSEE + FieldEcon interactive visualisation
 - [ ] **WRK-318**: Arps decline curve module (exponential, hyperbolic, harmonic)
 - [ ] **WRK-319**: Real-time EIA/IEA feed ingestion — weekly automated updates
 

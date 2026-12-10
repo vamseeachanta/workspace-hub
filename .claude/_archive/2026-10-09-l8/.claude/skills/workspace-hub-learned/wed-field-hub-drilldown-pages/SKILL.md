@@ -37,7 +37,7 @@ Live site: https://vamseeachanta.github.io/worldenergydata/
   Thin populations → explicit "insufficient (n=X)" badge, never a fabricated norm.
 - **Like-for-like bases:** never compare native V30 rig-days against calendar-day proxies; tag
   every metric with its basis and compute deltas only within one basis (wed#848 rule).
-- **Curated over raw:** play-level D&C stats come from the curated FDAS_V30 xlsx (drop the blank +
+- **Curated over raw:** play-level D&C stats come from the curated CLIENT_A_V30 xlsx (drop the blank +
   TOTALS trailer rows — filter on LEASE_NAME notna), NOT raw WAR extraction (wed#846: raw overshoots
   published figures).
 
@@ -45,7 +45,7 @@ Live site: https://vamseeachanta.github.io/worldenergydata/
 
 | Source | What it gives |
 |---|---|
-| `docs/modules/bsee/analysis/production/FDAS_V30/drilling_and_completion_days.xlsx` | LT play population, native rig-days (SPUD/TD dates, DRILLING_DAYS, COMPLETION_DAYS, TVD, mud wt) |
+| `docs/modules/bsee/analysis/production/CLIENT_A_V30/drilling_and_completion_days.xlsx` | LT play population, native rig-days (SPUD/TD dates, DRILLING_DAYS, COMPLETION_DAYS, TVD, mud wt) |
 | `reports/lower_tertiary/lt_well_benchmark_lower_tertiary_2010_latest.csv` | 56 wells, field-crosswalked: api12, days, first_oil, cum_oil, uptime, interventions, decline |
 | `data/modules/bsee/current/wells/well_data.csv` | 57k GoM boreholes: SPUD/TD dates (calendar proxy only), BOTM_FLD_NAME_CD, BOREHOLE_STAT_CD (PA/TA), TVD |
 | `reports/lower_tertiary/lifecycle/_facts.json` | list of 10 field dicts (id, play, gates, reservoir, provenance) |

@@ -100,7 +100,7 @@ Proposed metadata migration:
 |---|---|---|
 | `workspace-hub`, `deckhand`, `aceengineer-strategy` | control-product | public for `workspace-hub`/`deckhand`; business-internal for strategy |
 | `digitalmodel`, `assetutilities`, `CAD-DEVELOPMENTS`, `worldenergydata` | code | public |
-| `llm-wiki`, `llm-wiki-mkt-a`, `llm-wiki-fdas` | knowledge | client-confidential |
+| `llm-wiki`, `llm-wiki-mkt-a`, `llm-wiki-client-a` | knowledge | client-confidential |
 | `worldenergydata-wiki`, `raw-to-knowledge-playbook` | knowledge | public |
 | `aceengineer-website` | code | public |
 | `aceengineer-admin` | code | business-internal |

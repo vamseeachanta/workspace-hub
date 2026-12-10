@@ -1707,7 +1707,7 @@ modules:
     summary: ''
     status: gap
   unlinked_doc_count: 0
-- module: fdas
+- module: fieldecon
   standards_count: 0
   standards: []
   unlinked_doc_count: 0

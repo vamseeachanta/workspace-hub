@@ -180,7 +180,7 @@ execution-checklist,_internal/builders/web-artifacts-builder/execution-checklist
 expense-tracking,business/admin/expense-tracking
 extreme-analysis,engineering/marine-offshore/orcaflex/extreme-analysis
 fatigue-analysis,engineering/marine-offshore/fatigue-analysis
-fdas-economics,data/energy/fdas-economics
+field-economics,data/energy/field-economics
 fe-analyst,engineering/marine-offshore/fe-analyst
 feature-spec,business/product/feature-spec
 field-analyzer,data/energy/field-analyzer

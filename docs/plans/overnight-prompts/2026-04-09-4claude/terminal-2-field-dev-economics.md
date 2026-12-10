@@ -19,7 +19,7 @@ Launch requirement:
 First inspect current state:
 1. Read GH issue #1858.
 2. Inspect economics-related modules under `digitalmodel/src/digitalmodel/field_development/`.
-3. Inspect relevant `worldenergydata` economics / FDAS interfaces.
+3. Inspect relevant `worldenergydata` economics / FieldEcon interfaces.
 4. Inspect whether broader workflow integration is still missing.
 5. Implement only the missing delta.
 

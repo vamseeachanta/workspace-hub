@@ -554,7 +554,7 @@ skills:
     gaps:
       - no_frontmatter_scripts
       - no_exec_pattern
-  - path: /mnt/local-analysis/workspace-hub/.claude/skills/data/energy/fdas-economics/SKILL.md
+  - path: /mnt/local-analysis/workspace-hub/.claude/skills/data/energy/field-economics/SKILL.md
     has_script_ref: false
     gaps:
       - no_frontmatter_scripts

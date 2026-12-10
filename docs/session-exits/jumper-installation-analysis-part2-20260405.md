@@ -21,7 +21,7 @@
 | **480** | digitalmodel | BUG: Verify PLET-PLEM segment lengths | ace-win-2 | Pending |
 | **479** | digitalmodel | HTML/PDF report renderer | ace-linux-1 | Pending |
 | **478** | digitalmodel | OrcaFlex model generator integration | ace-linux-1 | Pending |
-| **1953** | workspace-hub | Batch 2: FDAS Riser conversions | ace-win-2 | Pending |
+| **1953** | workspace-hub | Batch 2: client-a Riser conversions | ace-win-2 | Pending |
 
 Plus 7 issues from earlier session: #471, #472, #473, #474, #475 (DONE), #476, #477, and aceengineer-website#5
 
@@ -42,7 +42,7 @@ Plus 7 issues from earlier session: #471, #472, #473, #474, #475 (DONE), #476, #
 ### ace-win-2 (Windows)  
 - Issue #480: Verify PLET-PLEM segment lengths
 - Issue #481: Convert PLET-PLEM workbook via cowork
-- Issue #1953: Batch 2 FDAS workbook conversions (20+ workbooks)
+- Issue #1953: Batch 2 client-a workbook conversions (20+ workbooks)
 
 ## Recommended Next Steps
 
@@ -69,7 +69,7 @@ Plus 7 issues from earlier session: #471, #472, #473, #474, #475 (DONE), #476, #
    - ~2 hours
 
 ### Medium Term (Next Week)
-5. **#1953** (ace-win-2): Batch 2 FDAS conversions
+5. **#1953** (ace-win-2): Batch 2 client-a conversions
    - 20+ workbooks, one at a time
    - ~2-3 hours each = 1-2 days total
 

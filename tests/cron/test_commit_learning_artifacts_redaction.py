@@ -25,6 +25,7 @@ SYNTH = "zorblaxcorp"
 NEEDED = [
     "scripts/cron/commit-learning-artifacts.sh",
     "scripts/cron/lib/pii-safe-memory-snapshot.sh",
+    "scripts/cron/lib/private-snapshot.sh",
     "scripts/legal/public_redaction.py",
     "scripts/legal/check_identifiers.py",
     ".legal-identifier-gate.yaml",
@@ -125,11 +126,11 @@ def _install_fake_gh_and_git(tmp_path: Path, env: dict[str, str]) -> None:
         "if [[ \"$1\" == -C && \"$3\" == pull && \"$4\" == --ff-only ]]; then exit 0; fi\n"
         "if [[ \"$1\" == -C && \"$3\" == push ]]; then [[ -n \"${FAKE_GIT_PUSH_MARKER:-}\" ]] && touch \"$FAKE_GIT_PUSH_MARKER\"; exit 0; fi\n"
         "if [[ \"$1\" == push ]]; then [[ -n \"${FAKE_GIT_PUSH_MARKER:-}\" ]] && touch \"$FAKE_GIT_PUSH_MARKER\"; exit 0; fi\n"
-        "exec " + real_git + " \"$@\"\n",
+        "exec \"" + Path(real_git).as_posix() + "\" \"$@\"\n",
         encoding="utf-8",
     )
     fake_git.chmod(0o755)
-    env["PATH"] = f"{fake_bin}:{env['PATH']}"
+    env["PATH"] = f"{fake_bin}{os.pathsep}{env['PATH']}"
 
 
 def _prepend_failing_rsync(tmp_path: Path, env: dict[str, str]) -> None:
@@ -138,7 +139,7 @@ def _prepend_failing_rsync(tmp_path: Path, env: dict[str, str]) -> None:
     fake_rsync = fake_bin / "rsync"
     fake_rsync.write_text("#!/usr/bin/env bash\nexit 23\n", encoding="utf-8")
     fake_rsync.chmod(0o755)
-    env["PATH"] = f"{fake_bin}:{env['PATH']}"
+    env["PATH"] = f"{fake_bin}{os.pathsep}{env['PATH']}"
 
 
 def _init_private_repo(path: Path, env: dict[str, str], repo_name: str = "local/private") -> None:
@@ -207,7 +208,7 @@ def test_run_rejects_wrong_private_snapshot_remote(tmp_path):
         encoding="utf-8",
     )
     fake_gh.chmod(0o755)
-    env["PATH"] = f"{fake_bin}:{env['PATH']}"
+    env["PATH"] = f"{fake_bin}{os.pathsep}{env['PATH']}"
     env["CLAUDE_MEMORY_SNAPSHOT_PRIVATE_CLONE"] = str(private_repo)
     r = subprocess.run([_bash(), "scripts/cron/commit-learning-artifacts.sh"],
                        cwd=repo, env=env, capture_output=True, text=True)
@@ -231,7 +232,7 @@ def test_run_rejects_private_snapshot_clone_inside_public_checkout_before_clone(
         encoding="utf-8",
     )
     fake_gh.chmod(0o755)
-    env["PATH"] = f"{fake_bin}:{env['PATH']}"
+    env["PATH"] = f"{fake_bin}{os.pathsep}{env['PATH']}"
     inside_public = repo / "private-memory"
     env["CLAUDE_MEMORY_SNAPSHOT_PRIVATE_CLONE"] = str(inside_public)
     r = subprocess.run([_bash(), "scripts/cron/commit-learning-artifacts.sh"],
@@ -463,3 +464,67 @@ def test_private_snapshot_two_hosts_write_separate_subfolders(tmp_path):
     root = private_repo / "hosts"
     assert (root / "ace-linux-1/config/agents/claude/memory-snapshots/linux.md").exists()
     assert (root / "ace-linux-2/config/agents/claude/memory-snapshots/linux2.md").exists()
+
+
+LOG_DIRS = ("corrections", "patterns", "reflect-history", "session-signals")
+
+
+@pytest.mark.parametrize("script", [
+    "scripts/cron/commit-learning-artifacts.sh",
+    "scripts/cron/win-session-state-commit.sh",
+    "scripts/learning/comprehensive-learning.sh",
+])
+def test_agent_log_folders_are_not_listed_by_public_publishers(script):
+    """Owner decision 2b: the four log folders go to the private repository only."""
+    text = (ROOT / script).read_text(encoding="utf-8")
+    for name in LOG_DIRS:
+        assert f".claude/state/{name}/\"" not in text, (script, name)
+        assert f"  .claude/state/{name}" not in text, (script, name)
+
+
+def test_agent_log_folders_are_ignored_and_routed_privately():
+    lib = (ROOT / "scripts/cron/lib/private-snapshot.sh").read_text(encoding="utf-8")
+    moved = (ROOT / "config/agents/private-log-paths.txt").read_text(encoding="utf-8").split()
+    for name in LOG_DIRS:
+        assert f"  .claude/state/{name}\n" in lib
+        assert f".claude/state/{name}" in moved
+    probes = [f".claude/state/{name}/probe.jsonl" for name in LOG_DIRS]
+    r = subprocess.run(["git", "check-ignore", "--no-index", *probes],
+                       cwd=ROOT, capture_output=True, text=True)
+    assert r.stdout.split() == probes
+
+
+@pytest.mark.skipif(_bash() is None, reason="no POSIX bash")
+def test_agent_logs_reach_only_the_private_repo(tmp_path):
+    repo, env = _setup(tmp_path, None)
+    subprocess.run(["git", "update-ref", "refs/remotes/origin/main", "HEAD"],
+                   cwd=repo, check=True, env=env)
+    _install_fake_gh_and_git(tmp_path, env)
+    private_repo = tmp_path / "private-memory"
+    _init_private_repo(private_repo, env)
+    env["CLAUDE_MEMORY_SNAPSHOT_REPO"] = "local/private"
+    env["CLAUDE_MEMORY_SNAPSHOT_PRIVATE_CLONE"] = str(private_repo)
+    env["CLAUDE_MEMORY_SNAPSHOT_HOST"] = "ace-linux-1"
+    for name in LOG_DIRS:
+        folder = repo / ".claude/state" / name
+        folder.mkdir(parents=True)
+        (folder / "log.jsonl").write_text("{}\n", encoding="utf-8")
+    signals = repo / ".claude/state/session-signals"
+    (signals / "cost-tracking.jsonl").write_text("{}\n", encoding="utf-8")
+    (signals / "archive").mkdir()
+    (signals / "archive/old.jsonl").write_text("{}\n", encoding="utf-8")
+    (signals / "archive/old.jsonl.gz").write_bytes(b"gz")
+
+    r = subprocess.run([_bash(), "scripts/cron/commit-learning-artifacts.sh"],
+                       cwd=repo, env=env, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+    tracked = subprocess.run(["git", "ls-files", ".claude/state"], cwd=repo, env=env,
+                             capture_output=True, text=True, check=True).stdout
+    assert tracked == ""
+    state = private_repo / "hosts/ace-linux-1/.claude/state"
+    for name in LOG_DIRS:
+        assert (state / name / "log.jsonl").exists()
+    assert (state / "session-signals/archive/old.jsonl.gz").exists()
+    assert not (state / "session-signals/archive/old.jsonl").exists()
+    assert not (state / "session-signals/cost-tracking.jsonl").exists()

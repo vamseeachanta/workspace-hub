@@ -58,11 +58,11 @@ pass |
 ```
 
   - 084e8a53 chore: reconcile kanban board
-  - 1c8aff44 docs: record Exmar FDAS handoff closeout state
+  - 1c8aff44 docs: record client handoff closeout state
   - 34ecd71b chore: reconcile kanban board
   - 35138fd7 chore: reconcile kanban board
-  - 46cd6859 docs: route Exmar FDAS basis to private wiki
-  - 4929a300 docs: add Exmar FDAS exit handoff
+  - 46cd6859 docs: route client basis to private wiki
+  - 4929a300 docs: add client exit handoff
   - 4aa4dbc5 chore: reconcile kanban board
   - 554a8f3d chore: reconcile kanban board
   - 599e6270 feat(equivalence): fleet publish-health monitoring in the equality matrix (#3502) (#3503)

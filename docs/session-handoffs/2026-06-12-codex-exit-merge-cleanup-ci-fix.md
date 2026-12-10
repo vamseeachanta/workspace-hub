@@ -57,7 +57,7 @@ local branch:
 - `kaggle-rogii-2026`
 - `llm-wiki`
 - `llm-wiki-mkt-a`
-- `llm-wiki-fdas`
+- `llm-wiki-client-a`
 - `raw-to-knowledge-playbook`
 - `sabithaandkrishnaestates`
 - `teamresumes`

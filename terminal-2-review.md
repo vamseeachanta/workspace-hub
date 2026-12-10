@@ -1,6 +1,6 @@
 # Terminal 2 — Field Development Economics Facade Review
 
-## Issue: #1858 — Integrate worldenergydata FDAS + economics into field development workflow
+## Issue: #1858 — Integrate worldenergydata FieldEcon + economics into field development workflow
 
 ## What was found at session start
 
@@ -9,7 +9,7 @@ The economics facade (`economics.py`, 474 lines) was **substantially complete**:
 - `CostEstimates`, `EvaluationMetrics`, `EconomicsResult` output types
 - CAPEX adapter → `digitalmodel.field_development.capex_estimator` (GoM benchmark)
 - ABEX adapter → `worldenergydata.decommissioning.DecommissioningCostEstimator`
-- Financial adapter → `worldenergydata.fdas.calculate_all_metrics` (with numpy fallback)
+- Financial adapter → `worldenergydata.fieldecon.calculate_all_metrics` (with numpy fallback)
 - OPEX estimation → `digitalmodel.field_development.opex_estimator`
 - Cashflow construction with CAPEX spread, plateau/decline, carbon cost
 - `evaluate_economics()` entry point
@@ -21,7 +21,7 @@ The economics facade (`economics.py`, 474 lines) was **substantially complete**:
 | Issue checkbox | Status before | After |
 |---|---|---|
 | Create economics.py as facade | Done | — |
-| Import worldenergydata.fdas for NPV/IRR/MIRR | Done | — |
+| Import worldenergydata.fieldecon for NPV/IRR/MIRR | Done | — |
 | **Import worldenergydata.cost for CAPEX estimation** | **Missing** | **Wired** |
 | Import worldenergydata.economics for DCF + carbon sensitivity | Partial | **Wired** |
 | Import worldenergydata.decommissioning for ABEX | Done | — |

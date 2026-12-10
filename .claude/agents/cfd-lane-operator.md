@@ -30,8 +30,8 @@ not 33. The other speeds are recovered analytically through `C_f(Re)`.
 
 | lane | ssh host | cores | ranks/case | root |
 |---|---|---|---|---|
-| gpu-claw | `gpu-claw-ts` | 8 | 8 | `/home/undi/cfd/b1552` |
-| ace-linux-2 | `vamsee@ace-linux-2` | 32 | 16 | `/home/vamsee/cfd/b1552` |
+| gpu-claw | `gpu-claw-ts` | 8 | 8 | `/home/undi/cfd/<job>` |
+| ace-linux-2 | `vamsee@ace-linux-2` | 32 | 16 | `/home/vamsee/cfd/<job>` |
 
 **gpu-claw is 4.2× the per-core throughput of ace-linux-2 and 8.2× faster at
 meshing.** Prefer it. ace-linux-2's value is 2 concurrent slots, not speed.
@@ -48,11 +48,11 @@ adapts the decomposition to the host's core count.
 - freestream `ν_t/ν = 10`
 - **residual stopping disabled** (`residualControl` entries at `1e-12`) on every
   case, so runs are endTime-driven and gated on force drift
-- model Reynolds number: `DM_B1552_MODEL_SCALE=21.318` — the full-scale geometry
+- model Reynolds number: `DM_<JOB>_MODEL_SCALE=21.318` — the full-scale geometry
   run at the Re of a 1:21.3 model. A double-body run has no free surface, so
   only Re and geometric similarity matter; the geometry is **not** rescaled.
 
-Build: `DM_B1552_MODEL_SCALE=21.318 DM_B1552_Y_PLUS=30 DM_B1552_CASE_SUFFIX=_ms
+Build: `DM_<JOB>_MODEL_SCALE=21.318 DM_<JOB>_Y_PLUS=30 DM_<JOB>_CASE_SUFFIX=_ms
 uv run --with loguru --with numpy --with scipy --with pyyaml python
 <analysis>/scripts/build_db_matrix.py --only <Gxx>` from `/mnt/ace/ws/digitalmodel`.
 

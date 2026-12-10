@@ -166,7 +166,7 @@ Planning-only wave over the tier-1 Kanban boards generated from live GitHub issu
     - Issues:
       - [#392 public well-log datasets ingest](https://github.com/vamseeachanta/worldenergydata/issues/392)
       - [#387 pyWAsP evaluation](https://github.com/vamseeachanta/worldenergydata/issues/387)
-      - [#367 ProductionAPI12 NPV FDAS migration](https://github.com/vamseeachanta/worldenergydata/issues/367)
+      - [#367 ProductionAPI12 NPV FieldEcon migration](https://github.com/vamseeachanta/worldenergydata/issues/367)
       - [#361 calc-citation-contract](https://github.com/vamseeachanta/worldenergydata/issues/361)
     - Recommended sequence:
       1. citation contract;

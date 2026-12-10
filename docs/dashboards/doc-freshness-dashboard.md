@@ -2262,7 +2262,7 @@
 | `docs/session-handoffs/2026-07-02-handoff-equality-matrix-always-committed.md` | 23 | 2026-07-02 | git |
 | `docs/standards/canonical-drive-references.md` | 23 | 2026-07-02 | git |
 | `docs/session-handoffs/2026-07-03-cross-machine-consistency-prompt.md` | 22 | 2026-07-03 | git |
-| `docs/session-handoffs/2026-07-03-handoff-subsea7-preread-logo-portability.md` | 22 | 2026-07-03 | git |
+| `docs/session-handoffs/2026-07-03-handoff-contractor-preread-logo-portability.md` | 22 | 2026-07-03 | git |
 | `docs/session-handoffs/2026-07-04-dev-secondary-equality-reconcile-exit.md` | 21 | 2026-07-04 | git |
 | `docs/orchestrator-consistency/2026-07-05-matrix.md` | 20 | 2026-07-05 | filesystem |
 | `docs/plans/2026-07-06-issue-3384-bridge-commit-self-stash.md` | 19 | 2026-07-06 | git |
@@ -2287,7 +2287,7 @@
 | `docs/session-handoffs/2026-07-08-reconcile-ace-win-2-exit.md` | 17 | 2026-07-08 | git |
 | `docs/session-handoffs/2026-06-30-handoff-voice-dictation-ecosystem.md` | 16 | 2026-07-09 | git |
 | `docs/session-handoffs/2026-07-09-email-to-gh-issues-exit.md` | 16 | 2026-07-09 | git |
-| `docs/session-handoffs/2026-07-09-exmar-fdas-gmail-facilities-review-exit.md` | 16 | 2026-07-09 | git |
+| `docs/session-handoffs/2026-07-09-client-facilities-review-exit.md` | 16 | 2026-07-09 | git |
 | `docs/plans/2026-07-10-issue-wed-946-explorer-shell-tracer.md` | 15 | 2026-07-10 | git |
 | `docs/plans/2026-07-11-issue-wed-947-global-spine-wave1.md` | 15 | 2026-07-10 | git |
 | `docs/session-handoffs/2026-07-09-ace-win-1-ecosystem-reconcile-entry-prompt.md` | 15 | 2026-07-10 | git |

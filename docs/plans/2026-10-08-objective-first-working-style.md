@@ -4,7 +4,7 @@
 - Suggested home: `workspace-hub/docs/plans/2026-10-08-objective-first-working-style.md`
 - Source of the style: Matt Maher, "The New Way to Work With AI" (YouTube, 7 Oct 2026, 18:42). Built from the video's chapters and description; the transcript itself would not load.
 - Evidence base: workspace-hub at `f460708b` (2026-10-08) plus digitalmodel, assetutilities, worldenergydata, raw-to-knowledge-playbook, aceengineer-agents and deckhand-sandbox. Private repos (deckhand, llm-wiki-*) were not read.
-- **Gap:** ws014 (acma-ws014 = ace-win-2) is 115 commits behind with 239 uncommitted files (fleet snapshot `docs/reports/fleet-snapshots/2026-10-08.json`). Its newest work is not in this analysis. Phase 0 fixes that first.
+- **Gap:** ace-win-2 is 115 commits behind with 239 uncommitted files (fleet snapshot `docs/reports/fleet-snapshots/2026-10-08.json`). Its newest work is not in this analysis. Phase 0 fixes that first.
 
 ---
 
@@ -46,7 +46,7 @@
 - **Briefs can be shorter and outcome-shaped.** Current frontier models (Opus 5.5, Sonnet 5.5, Haiku 5.5; Fable 5.1 where access exists) plan multi-step work well on their own. Long prescriptive instructions now cost more than they help.
 - **One strong independent verifier beats four review rounds.** Keep adversarial review for high-risk work; for routine work a single fresh-context verifier is enough.
 - **Coordinator + cheap workers.** Use the strongest model as coordinator and for hard reasoning; Sonnet/Haiku-tier for search, recon, drafting, bulk checks.
-- **Less scaffolding.** GSD-style phase files and 3,000-skill libraries were compensating for weaker models. Keep only skills that encode *your* domain knowledge (OrcaFlex, API 2RD, DNV, fatigue, FDAS) or *your* infrastructure.
+- **Less scaffolding.** GSD-style phase files and 3,000-skill libraries were compensating for weaker models. Keep only skills that encode *your* domain knowledge (OrcaFlex, API 2RD, DNV, fatigue, FieldEcon) or *your* infrastructure.
 
 ## 4. Transition plan
 
@@ -61,7 +61,7 @@ Each phase is itself written as an objective, so it can be run in the new style.
 - Move root clutter (`issue-*-impl.diff`, `*-review.md`, `draft_*`, `final_*`, `sendready_*`, `gmail_*`, `issue2_*`, `nohup.out`, empty `Defines`/`Planning`) to `_archive/2026-10-root-cleanup/`. Personal email drafts belong in a private repo, not the public hub.
 - Freeze: no new skills, hooks, or standards until Phase 4.
 
-**Done when:** fleet snapshot shows every reachable host (ace-linux-1, ace-linux-2, acma-ws014, acma-hou-rds02) 0 behind / ~0 dirty, and the hub root holds only project files.
+**Done when:** fleet snapshot shows every reachable host (ace-linux-1, ace-linux-2, ace-win-2, ace-win-1) 0 behind / ~0 dirty, and the hub root holds only project files.
 
 ### Phase 1 — Model refresh and instruction plumbing (week 1)
 

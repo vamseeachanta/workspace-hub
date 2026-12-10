@@ -321,7 +321,7 @@ def pytest_ignore_collect(collection_path, config):
         tests/
         ├── unit/           # Module-grouped unit tests
         │   ├── bsee/
-        │   ├── fdas/
+        │   ├── fieldecon/
         │   ├── marine_safety/
         │   ├── hse/
         │   ├── reporting/

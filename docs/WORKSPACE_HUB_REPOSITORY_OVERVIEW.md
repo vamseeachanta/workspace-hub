@@ -33,7 +33,7 @@ This is discovery evidence only. It is not a routing, placement, or membership a
 | hobbies | knowledge | personal-sensitive | declared-missing | no | no | incomplete |
 | kaggle-rogii-2026 | code | personal-sensitive | declared-missing | no | no | incomplete |
 | llm-wiki | knowledge | client-confidential | observed-unregistered | no | yes | incomplete |
-| llm-wiki-fdas | knowledge | client-confidential | observed-unregistered | no | yes | incomplete |
+| llm-wiki-client-a | knowledge | client-confidential | observed-unregistered | no | yes | incomplete |
 | llm-wiki-mkt-a | knowledge | client-confidential | declared-missing | no | no | incomplete |
 | raw-to-knowledge-playbook | knowledge | public | observed-unregistered | no | yes | incomplete |
 | sabithaandkrishnaestates | code | personal-sensitive | observed-unregistered | no | yes | complete |

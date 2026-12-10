@@ -39,7 +39,7 @@ by_domain:
   energy_data:
     - worldenergydata/bsee-data-extractor
     - worldenergydata/energy-data-visualizer
-    - worldenergydata/fdas-economics
+    - worldenergydata/field-economics
     - worldenergydata/field-analyzer
     - worldenergydata/marine-safety-incidents
     - worldenergydata/npv-analyzer
@@ -83,7 +83,7 @@ by_input_type:
   client_data:
     - aceengineer-admin/invoice-automation
   cost_estimates:
-    - worldenergydata/fdas-economics
+    - worldenergydata/field-economics
   csv_data:
     - aceengineer-admin/expense-tracking
     - assetutilities/data-management
@@ -128,7 +128,7 @@ by_input_type:
     - worldenergydata/field-analyzer
     - worldenergydata/sodir-data-extractor
   field_parameters:
-    - worldenergydata/fdas-economics
+    - worldenergydata/field-economics
   file_list:
     - workspace-hub/parallel-file-processor
   financial_records:
@@ -161,7 +161,7 @@ by_input_type:
   pdf_file:
     - workspace-hub/pdf
   price_scenarios:
-    - worldenergydata/fdas-economics
+    - worldenergydata/field-economics
     - worldenergydata/npv-analyzer
   prior_year_returns:
     - aceengineer-admin/tax-preparation
@@ -281,7 +281,7 @@ by_output_type:
   cash_flow_plot:
     - worldenergydata/npv-analyzer
   cash_flow_table:
-    - worldenergydata/fdas-economics
+    - worldenergydata/field-economics
   categorized_expenses:
     - aceengineer-admin/expense-tracking
   change_log:
@@ -313,7 +313,7 @@ by_output_type:
   docx_invoice:
     - aceengineer-admin/invoice-automation
   economic_model:
-    - worldenergydata/fdas-economics
+    - worldenergydata/field-economics
   expense_report:
     - aceengineer-admin/expense-tracking
   extracted_tables:
@@ -409,7 +409,7 @@ by_output_type:
   screenshots:
     - workspace-hub/webapp-testing
   sensitivity_results:
-    - worldenergydata/fdas-economics
+    - worldenergydata/field-economics
   skill_md:
     - workspace-hub/skill-creator
   spectral_results:
@@ -449,9 +449,9 @@ by_output_type:
     - workspace-hub/xlsx
 
 feed_chains:
-  - [worldenergydata/bsee-data-extractor, worldenergydata/field-analyzer, worldenergydata/fdas-economics]
+  - [worldenergydata/bsee-data-extractor, worldenergydata/field-analyzer, worldenergydata/field-economics]
   - [worldenergydata/bsee-data-extractor, worldenergydata/field-analyzer, worldenergydata/energy-data-visualizer]
-  - [worldenergydata/sodir-data-extractor, worldenergydata/field-analyzer, worldenergydata/fdas-economics]
+  - [worldenergydata/sodir-data-extractor, worldenergydata/field-analyzer, worldenergydata/field-economics]
   - [worldenergydata/sodir-data-extractor, worldenergydata/field-analyzer, worldenergydata/energy-data-visualizer]
   - [worldenergydata/web-scraper-energy, worldenergydata/bsee-data-extractor, worldenergydata/field-analyzer]
   - [worldenergydata/web-scraper-energy, worldenergydata/bsee-data-extractor, worldenergydata/well-production-dashboard]

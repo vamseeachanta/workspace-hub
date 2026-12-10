@@ -79,7 +79,7 @@ SUBCOMMANDS
       Route to worldenergydata (Typer CLI).
       Example: ace we --help
       Example: ace we bsee --help
-      Example: ace we fdas calculate-npv --discount-rate 0.10
+      Example: ace we fieldecon calculate-npv --discount-rate 0.10
 
   au  [--help | <config.yaml>]
       Route to assetutilities (YAML-driven engine).

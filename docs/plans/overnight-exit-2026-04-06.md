@@ -23,7 +23,7 @@
 |---|-------|-------|----------|
 | #1972 | Test coverage uplift for overnight modules | codex | medium |
 | #1973 | Integrate worldenergydata vessel fleet/hull models | claude | medium |
-| #1974 | Integrate worldenergydata FDAS + economics | claude | high |
+| #1974 | Integrate worldenergydata FieldEcon + economics | claude | high |
 | #1975 | Seakeeping module: 6-DOF motion analysis | claude | medium |
 | #1976 | Resume Gemini overnight batch when credits refresh | gemini | high |
 
@@ -63,7 +63,7 @@ worldenergydata (#1973, #1974) → field_development module
 
 ## What's Ready By Morning
 
-- **Claude** can build on concept_selection.py + subsea_bridge.py for #1858/#1974 (FDAS/economics)
+- **Claude** can build on concept_selection.py + subsea_bridge.py for #1858/#1974 (FieldEcon/economics)
 - **Claude** can build seakeeping module (#1975) on top of gyradius.py + floating_platform_stability.py
 - **Codex** can run test coverage uplift (#1972) on the 4 new modules
 - **Gemini** is paused — wait for credits on #1976

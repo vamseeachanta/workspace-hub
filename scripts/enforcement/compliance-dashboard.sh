@@ -131,7 +131,7 @@ classify_commit() {
   # Needs review: feat, fix, refactor, perf, security (excluding skip patterns above)
   if echo "$lower" | grep -qE '^(feat|fix|refactor|perf|security)\('; then
     # Additional check: is this an engineering-critical commit?
-    if echo "$lower" | grep -qE 'cat:engineering|cat:data-pipeline|engineering|calculation|pipeline|orcaflex|riser|mooring|fdas'; then
+    if echo "$lower" | grep -qE 'cat:engineering|cat:data-pipeline|engineering|calculation|pipeline|orcaflex|riser|mooring|fieldecon|field-economics'; then
       echo "engineering"
     else
       echo "feature"

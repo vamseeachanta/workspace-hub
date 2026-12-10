@@ -162,7 +162,7 @@ repos:
       No production forecasting module. No unified query API. Dashboard not built.
     key_wrk:
       - id: WRK-317
-        description: Plotly Dash dashboard for BSEE and FDAS data
+        description: Plotly Dash dashboard for BSEE and FieldEcon data
       - id: WRK-318
         description: Arps decline curve production forecasting module
       - id: WRK-319

@@ -55,7 +55,7 @@ final cleanup agent for WRK-567 after the parallel wave completes.
   DNV-RP-F109 (on-bottom stability), DNV-RP-F110 (upheaval buckling), pipelay calcs.
   Query `index.jsonl` for matching files using `scripts/readiness/query-docs.sh`.
 - WRK-565: Add `calc_examples:` section to client-d.yaml and client-b.yaml —
-  pipelay analysis (0611-RES-0175-01), tensioner/FDAS calcs (0145-CAL series).
+  pipelay analysis (0611-RES-0175-01), tensioner/client-a calcs (0145-CAL series).
 **Commit:** one per WRK item
 
 ### Agent Gamma — tooling + script audit

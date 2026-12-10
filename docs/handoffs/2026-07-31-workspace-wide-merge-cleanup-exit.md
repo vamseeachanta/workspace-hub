@@ -33,7 +33,7 @@ The final fleet audit covered these 19 repositories:
 7. `llm-wiki-client-g`
 8. `llm-wiki-lng-a`
 9. `llm-wiki-family`
-10. `llm-wiki-fdas`
+10. `llm-wiki-client-a`
 11. `llm-wiki-hd`
 12. `llm-wiki-client-e`
 13. `llm-wiki-packs`

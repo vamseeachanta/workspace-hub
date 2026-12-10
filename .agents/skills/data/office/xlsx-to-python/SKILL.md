@@ -279,7 +279,7 @@ For multi-workbook conversion campaigns, create a parent feature issue + child i
 gh issue create --title "FEATURE: Excel-to-Code Conversion Pipeline — N workbooks via ace-win-2" \
   --label "cat:engineering" --label "cat:data-pipeline"
 
-# Child issues: one per domain (e.g. GoM tieback A, FDAS, umbilical project A)
+# Child issues: one per domain (e.g. GoM tieback A, client-a, umbilical project A)
 gh issue create --title "Batch 1: GoM tieback A Jumper — 10 workbooks" \
   --add-label "cat:engineering,cat:data-pipeline,domain:document-intelligence"
 ```

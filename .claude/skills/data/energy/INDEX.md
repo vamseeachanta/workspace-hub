@@ -8,7 +8,7 @@
 | [bsee-data-extractor](bsee-data-extractor/SKILL.md) |  | — |
 | [economic-sensitivity-analyzer](economic-sensitivity-analyzer/SKILL.md) |  | — |
 | [energy-data-visualizer](energy-data-visualizer/SKILL.md) | Energy Data Visualizer (user) | — |
-| [fdas-economics](fdas-economics/SKILL.md) | Perform offshore field development economic analysis with NPV, MIRR, IRR, and pa | — |
+| [field-economics](field-economics/SKILL.md) | Perform offshore field development economic analysis with NPV, MIRR, IRR, and pa | — |
 | [field-analyzer](field-analyzer/SKILL.md) | Field Analyzer (user) | — |
 | [hse-risk-analyzer](hse-risk-analyzer/SKILL.md) | Analyze BSEE HSE (Health, Safety, Environment) incident data for risk assessment | — |
 | [marine-safety-incidents](marine-safety-incidents/SKILL.md) | Collect, analyze, and report marine safety incident data from 7 global maritime  | — |

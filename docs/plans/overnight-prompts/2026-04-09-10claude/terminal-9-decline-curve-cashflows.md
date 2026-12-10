@@ -12,7 +12,7 @@ Source issue body:
 The economics facade (#1858) uses a simplified production profile: flat plateau for 60% of field life, then linear decline to 20%. worldenergydata has proper decline curve models:
 
 - `worldenergydata.bsee.reports.comprehensive.templates.economic_models` — field-level decline
-- `worldenergydata.fdas.data.production` — historical production data
+- `worldenergydata.fieldecon.data.production` — historical production data
 - `worldenergydata.reservoir` — OOIP, EUR, Monte Carlo
 
 ## What to do
@@ -23,7 +23,7 @@ The economics facade (#1858) uses a simplified production profile: flat plateau 
 
 ## Files
 - `digitalmodel/src/digitalmodel/field_development/economics.py` — `_build_annual_cashflows()`
-- `worldenergydata/src/worldenergydata/fdas/data/production.py`
+- `worldenergydata/src/worldenergydata/fieldecon/data/production.py`
 
 ## Parent
 Part of #1858 epic. Related to #1845 (production profiles).

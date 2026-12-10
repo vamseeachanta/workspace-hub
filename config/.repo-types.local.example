@@ -7,5 +7,5 @@
 #   type is one of: python_analysis | engineering | web_app
 #   '#' starts a comment; blank lines ignored.
 # Example:
-# digitalmodel|python_analysis|Digital Model & FDAS|Python, NumPy, Pandas, Plotly
+# digitalmodel|python_analysis|Digital Model & FieldEcon|Python, NumPy, Pandas, Plotly
 # worldenergydata|python_analysis|World Energy Data Analysis|Python, Pandas, Plotly, UV

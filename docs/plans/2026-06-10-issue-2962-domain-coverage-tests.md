@@ -74,7 +74,7 @@ DEFAULT_REPOS = [
     "vamseeachanta/investments",
     "vamseeachanta/llm-wiki",
     "vamseeachanta/llm-wiki-mkt-a",
-    "vamseeachanta/llm-wiki-fdas",
+    "vamseeachanta/llm-wiki-client-a",
     "vamseeachanta/sabithaandkrishnaestates",
     "vamseeachanta/teamresumes",
     "vamseeachanta/workspace-hub",

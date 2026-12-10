@@ -44,7 +44,7 @@ Two jumper models from one code path:
 | 474 | digitalmodel | Verify PLET-PLEM segment lengths | Bug |
 | 475 | digitalmodel | pytest 81 tests (DONE - closed) | Done |
 | 476 | digitalmodel | OrcaFlex model generator integration | Medium |
-| 477 | digitalmodel | Batch 2: FDAS Riser Engineering | Medium |
+| 477 | digitalmodel | Batch 2: client-a Riser Engineering | Medium |
 | GTM5 | aceengineer-website | GTM Demo 4: Jumper Installation | Feature |
 | 1933-1940 | workspace-hub | Excel conversion registry + 6 batch issues | Feature |
 

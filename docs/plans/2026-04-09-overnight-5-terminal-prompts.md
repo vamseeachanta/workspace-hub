@@ -91,7 +91,7 @@ Launch all 5 in separate terminals.
 | Issue | Title | Terminal |
 |------:|-------|----------|
 | #1861 | SubseaIQ-to-field-development bridge | T1 |
-| #1858 | worldenergydata FDAS + economics integration | T2 |
+| #1858 | worldenergydata FieldEcon + economics integration | T2 |
 | #1859 | vessel fleet + hull models integration | T3 |
 | #1855 | weekly AI credit utilization tracker | T4 |
 | #1856 | Hermes quick model switching + dispatch | T4 |

@@ -2574,7 +2574,7 @@ d	0	1777316421.8269294000	ace2-codex-work/issue-2464/.claude/skills/data/energy/
 d	0	1777316421.8280994000	ace2-codex-work/issue-2464/.claude/skills/data/energy/bsee-data-extractor
 d	0	1777316421.8292306000	ace2-codex-work/issue-2464/.claude/skills/data/energy/economic-sensitivity-analyzer
 d	0	1777316421.8303416000	ace2-codex-work/issue-2464/.claude/skills/data/energy/energy-data-visualizer
-d	0	1777316421.8316378000	ace2-codex-work/issue-2464/.claude/skills/data/energy/fdas-economics
+d	0	1777316421.8316378000	ace2-codex-work/issue-2464/.claude/skills/data/energy/field-economics
 d	0	1777316421.8328444000	ace2-codex-work/issue-2464/.claude/skills/data/energy/field-analyzer
 d	0	1777316421.8339704000	ace2-codex-work/issue-2464/.claude/skills/data/energy/hse-risk-analyzer
 d	0	1777316421.8351802000	ace2-codex-work/issue-2464/.claude/skills/data/energy/marine-safety-incidents
@@ -15240,7 +15240,7 @@ f	52769	1777316428.8145625000	ace2-codex-work/issue-2464/docs/document-intellige
 f	5277	1777316447.0794897000	ace2-codex-work/issue-2464/scripts/data/document-index/validate-classification.py
 f	5277	1777316451.9962932000	ace2-codex-work/issue-2464/tests/quality/test_secrets_scan.sh
 f	5279	1777316418.5572472000	ace2-codex-work/issue-2464/.claude/memory/orcawave-lessons.md
-f	5280	1777316421.8319080000	ace2-codex-work/issue-2464/.claude/skills/data/energy/fdas-economics/SKILL.md
+f	5280	1777316421.8319080000	ace2-codex-work/issue-2464/.claude/skills/data/energy/field-economics/SKILL.md
 f	52805	1777316427.0205474000	ace2-codex-work/issue-2464/_archive/skills/communication/slack-api/SKILL.md
 f	5281	1777316447.0534734000	ace2-codex-work/issue-2464/scripts/data/document-index/remap_og_standards_paths.py
 f	528	1777316420.6156973000	ace2-codex-work/issue-2464/.claude/skills/_archive/engineering/marine-offshore/orcaflex-post-processing/version-metadata/SKILL.md
@@ -27981,7 +27981,7 @@ f	618	1777316437.7848279000	ace2-codex-work/issue-2464/knowledge/wikis/marine-en
 f	618	1777316444.1133702000	ace2-codex-work/issue-2464/knowledge/wikis/marine-engineering/wiki/sources/paper-15-1-yong-luo.md
 f	618	1777316444.1357081000	ace2-codex-work/issue-2464/knowledge/wikis/marine-engineering/wiki/sources/paper-26-4-jim-mann.md
 f	618	1777316444.1714855000	ace2-codex-work/issue-2464/knowledge/wikis/marine-engineering/wiki/sources/robert-thomas-35.md
-f	618	1777316444.1751792000	ace2-codex-work/issue-2464/knowledge/wikis/marine-engineering/wiki/sources/roy-shilling-139.md
+f	618	1777316444.1751792000	ace2-codex-work/issue-2464/knowledge/wikis/marine-engineering/wiki/sources/client-a-139.md
 f	618	1777316444.4565443000	ace2-codex-work/issue-2464/knowledge/wikis/marine-engineering/wiki/sources/t2s6o1-karunakaran.md
 f	618	1777316444.4929998000	ace2-codex-work/issue-2464/knowledge/wikis/marine-engineering/wiki/sources/theo-mallinson-6.md
 f	6185	1777316447.9172009000	ace2-codex-work/issue-2464/scripts/review/results/2026-04-21-plan-2289-claude-v6.md

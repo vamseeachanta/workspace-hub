@@ -69,7 +69,7 @@ This confirms the `test` job collects from `tests/` — not a narrower subdirect
 The 22 erroring paths:
 ```
 tests/modules/bsee/analysis/test_type_curves.py
-tests/modules/fdas/integration/test_end_to_end.py
+tests/modules/fieldecon/integration/test_end_to_end.py
 tests/modules/sodir-integration/test_api_client.py
 tests/modules/sodir-integration/test_cross_regional_validation.py
 tests/modules/sodir-integration/test_integration.py
@@ -161,8 +161,8 @@ broken_module_tests = {
     Path("tests/modules/sodir-integration/test_performance.py"),
     # type_curves missing
     Path("tests/modules/bsee/analysis/test_type_curves.py"),
-    # fdas duplicate basename
-    Path("tests/modules/fdas/integration/test_end_to_end.py"),
+    # fieldecon duplicate basename
+    Path("tests/modules/fieldecon/integration/test_end_to_end.py"),
     # well_production_dashboard missing
     Path("tests/modules/well_production_dashboard/test_monitoring.py"),
     Path("tests/modules/well_production_dashboard/test_well_production_dashboard.py"),
