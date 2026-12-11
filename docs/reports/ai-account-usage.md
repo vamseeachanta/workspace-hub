@@ -1,20 +1,20 @@
 # AI account usage (fleet)
 
-Generated 2026-12-11T19:14:03+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
+Generated 2026-12-11T20:14:01+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
 
 ## Recommendation
 
 - **claude**: `claude-owner` (22.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, gpu-claw -- within 15 pts of claude-professional: stay on whichever host you are on
-- **codex**: `codex-professional` (44.0% weekly headroom) on ace-win-1
+- **codex**: `codex-professional` (42.0% weekly headroom) on ace-win-1
 
 ## Accounts
 
 | account | provider | holder | 5h used | week used | headroom | resets | sampled on | source | status | probed at |
 |---|---|---|---|---|---|---|---|---|---|---|
-| claude-owner | claude | owner |  | 78% | 22% | 2026-12-12T13:59:59.649299+00:00 | ace-win-2 | oauth-api | ok | 2026-12-11T19:13:42+00:00 |
-| claude-professional | claude | colleague |  | 85% | 15% | 2026-12-12T07:59:59.995166+00:00 | ace-win-1 | oauth-api | ok | 2026-12-11T19:13:51+00:00 |
-| codex-owner | codex | owner |  | 100% | 0% | 2026-12-12T08:50:35+00:00 | fleet-collector | app-server-live | ok | 2026-12-11T19:13:59+00:00 |
-| codex-professional | codex | colleague |  | 56% | 44% | 2026-12-12T19:52:36+00:00 | ace-win-1 | app-server-live | ok | 2026-12-11T19:13:51+00:00 |
+| claude-owner | claude | owner |  | 78% | 22% | 2026-12-12T14:00:00.118442+00:00 | ace-win-2 | oauth-api | ok | 2026-12-11T20:13:46+00:00 |
+| claude-professional | claude | colleague |  | 85% | 15% | 2026-12-12T07:59:59.749242+00:00 | ace-win-1 | oauth-api | ok | 2026-12-11T20:13:52+00:00 |
+| codex-owner | codex | owner |  | 100% | 0% | 2026-12-12T08:50:35+00:00 | fleet-collector | app-server-live | ok | 2026-12-11T20:13:56+00:00 |
+| codex-professional | codex | colleague |  | 58% | 42% | 2026-12-12T19:52:36+00:00 | ace-win-1 | app-server-live | ok | 2026-12-11T20:13:52+00:00 |
 
 ## Hosts
 
