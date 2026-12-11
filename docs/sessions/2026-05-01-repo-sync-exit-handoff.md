@@ -20,7 +20,7 @@ Trigger: `/repo-sync` + commit-untracked + sparse-disable + worktree sweep
 ### aceengineer-admin token push
 - Branch: `codex/burn-20260427-issue-2493` pushed to GitHub (https://github.com/vamseeachanta/aceengineer-admin)
 - Commit: `bfe00da chore(admin): note telegram bot token in private admin doc`
-- Token: `8288748751:AAH58KoD6oRB2G9PIEWvz9ELBx5NUSSjoZM` — **STILL VALID UNLESS ROTATED via @BotFather /revoke**
+- Token: [token removed] — **STILL VALID UNLESS ROTATED via @BotFather /revoke**
 - Repo is private, so blast radius is limited to repo collaborators
 - **RECOMMENDATION**: Rotate token via @BotFather (5-minute task), update private secrets store, force-push amended commit if you want to scrub from history
 

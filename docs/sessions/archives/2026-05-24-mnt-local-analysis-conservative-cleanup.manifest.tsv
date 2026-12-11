@@ -4362,7 +4362,7 @@ d	4096	1777316426.0247711000	ace2-codex-work/issue-2464/.planning/handoffs
 d	4096	1777316426.0589757000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/01-accelerate-digitalmodel-development
 d	4096	1777316426.0888727000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/02-accelerate-worldenergydata-pipelines
 d	4096	1777316426.0995169000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/03-gtm-and-marketing-aceengineer-website
-d	4096	1777316426.1090062000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-client-acquisition-3-5-clients-broad-individual-user-base
+d	4096	1777316426.1090062000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-fdascquisition-3-5-clients-broad-individual-user-base
 d	4096	1777316426.1158761000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/05-nightly-research-automation
 d	4096	1777316426.1164738000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases
 d	4096	1777316426.1486278000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/06-update-plan-and-vision-for-digitalmodel-repo
@@ -7279,7 +7279,7 @@ f	1470	1777316424.9804655000	ace2-codex-work/issue-2464/.github/workflows/skills
 f	1470	1777316427.3490247000	ace2-codex-work/issue-2464/config/agents/claude/memory-snapshots/feedback_claude_in_chrome_session_scoped.md
 f	14709	1777316447.1690303000	ace2-codex-work/issue-2464/scripts/data/og-standards/extract.py
 f	1471	1777316425.4480453000	ace2-codex-work/issue-2464/.planning/archive/modules/dedup-scan-digitalmodel-og-standards.md
-f	14713	1777316426.1086174000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-client-acquisition-3-5-clients-broad-individual-user-base/04-UI-SPEC.md
+f	14713	1777316426.1086174000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-fdascquisition-3-5-clients-broad-individual-user-base/04-UI-SPEC.md
 f	14718	1777316423.7635287000	ace2-codex-work/issue-2464/.claude/state/patterns/conversations_2026-01-29_05-00-01.json
 f	1472	1777316418.5768425000	ace2-codex-work/issue-2464/.claude/skills/SKILLS_GRAPH.yaml
 f	1473	1777316418.9063464000	ace2-codex-work/issue-2464/.claude/skills/_archive/business/communication/internal-comms/tone-by-communication-type/SKILL.md
@@ -8609,7 +8609,7 @@ f	1922	1777316428.9985911000	ace2-codex-work/issue-2464/docs/handoffs/2026-04-10
 f	19235	1777316446.2457638000	ace2-codex-work/issue-2464/pylib/urllib3/util/retry.py
 f	19241	1777316426.0907526000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/03-gtm-and-marketing-aceengineer-website/03-01-PLAN.md
 f	1924	1777316421.5894599000	ace2-codex-work/issue-2464/.claude/skills/business/product/commands/competitive-brief.md
-f	19250	1777316426.1028213000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-client-acquisition-3-5-clients-broad-individual-user-base/04-02-PLAN.md
+f	19250	1777316426.1028213000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-fdascquisition-3-5-clients-broad-individual-user-base/04-02-PLAN.md
 f	192505	1777316444.7563760000	ace2-codex-work/issue-2464/logs/orchestrator/codex/session_20260306.jsonl
 f	1925	1777316446.5773683000	ace2-codex-work/issue-2464/scripts/animations/data/mooring_config.yaml
 f	19261	1777316421.7565348000	ace2-codex-work/issue-2464/.claude/skills/creative/popular-web-designs/templates/raycast.md
@@ -8999,7 +8999,7 @@ f	2076	1777316421.0769416000	ace2-codex-work/issue-2464/.claude/skills/_archive/
 f	2077	1777316424.7708877000	ace2-codex-work/issue-2464/.gemini/commands/gsd/workstreams.toml
 f	20784	1777316427.2473472000	ace2-codex-work/issue-2464/analysis/cross-agent-audit-20260402/phase-e-agent-routing.md
 f	2079	1777316429.2393701000	ace2-codex-work/issue-2464/docs/modules/testing/testing-templates/package.json.jest.template
-f	20810	1777316426.1044598000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-client-acquisition-3-5-clients-broad-individual-user-base/04-03-PLAN.md
+f	20810	1777316426.1044598000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-fdascquisition-3-5-clients-broad-individual-user-base/04-03-PLAN.md
 f	2081	1777316419.7806387000	ace2-codex-work/issue-2464/.claude/skills/_archive/development/documentation/documentation/mkdocs-setup/SKILL.md
 f	2081	1777316448.1696630000	ace2-codex-work/issue-2464/scripts/review/results/2026-04-27-code-2518-codex.md
 f	20814	1777316446.6348288000	ace2-codex-work/issue-2464/scripts/automation/consolidate_commands.py
@@ -11078,7 +11078,7 @@ f	29036	1777316426.6126164000	ace2-codex-work/issue-2464/.planning/quick/review-
 f	2904	1777316424.0379465000	ace2-codex-work/issue-2464/.claude/state/session-signals/2026-03-06.jsonl
 f	2904	1777316433.8286507000	ace2-codex-work/issue-2464/knowledge/wikis/engineering/raw/papers/dark-intelligence-api-rp-2geo-alpha-method.yaml
 f	29064	1777316425.4197356000	ace2-codex-work/issue-2464/.planning/archive/modules/breezy-toasting-scone.md
-f	29068	1777316426.1012436000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-client-acquisition-3-5-clients-broad-individual-user-base/04-01-PLAN.md
+f	29068	1777316426.1012436000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-fdascquisition-3-5-clients-broad-individual-user-base/04-01-PLAN.md
 f	2907	1777316426.5766093000	ace2-codex-work/issue-2464/.planning/quick/review-2332-codex-r6.out
 f	2908	1777316418.2599806000	ace2-codex-work/issue-2464/.claude/docs/multi-machine-setup.md
 f	2909	1777316428.7658086000	ace2-codex-work/issue-2464/docs/content-pipeline/output/engineering/hydrodynamic-analysis.md
@@ -11659,7 +11659,7 @@ f	31924	1777316426.6224149000	ace2-codex-work/issue-2464/.planning/quick/review-
 f	3193	1777316419.4879379000	ace2-codex-work/issue-2464/.claude/skills/_archive/data/analytics/data-validation/join-explosion/SKILL.md
 f	3193	1777316448.7009927000	ace2-codex-work/issue-2464/scripts/review/results/20260422T112104Z-2026-04-22-issue-2451-worldenergydata-test-followup.md-plan-codex.md
 f	3194	1777316447.2216541000	ace2-codex-work/issue-2464/scripts/data/pipeline/pipelines/yfinance_prices.py
-f	31951	1777316426.1077838000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-client-acquisition-3-5-clients-broad-individual-user-base/04-RESEARCH.md
+f	31951	1777316426.1077838000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-fdascquisition-3-5-clients-broad-individual-user-base/04-RESEARCH.md
 f	3195	1777316815.7786110000	ace2-codex-work/issue-2464/.venv/lib/python3.11/site-packages/greenlet/greenlet_msvc_compat.hpp
 f	3198	1777316421.4809400000	ace2-codex-work/issue-2464/.claude/skills/autonomous-ai-agents/claude-plugin-update-id-scope/SKILL.md
 f	3198	1777316430.6477434000	ace2-codex-work/issue-2464/examples/claude-code-course/uigen/.next/server/app/page.js
@@ -11793,7 +11793,7 @@ f	3264	1777316421.4981465000	ace2-codex-work/issue-2464/.claude/skills/business/
 f	3264	1777316815.7450111000	ace2-codex-work/issue-2464/.venv/lib/python3.11/site-packages/greenlet/TGreenletGlobals.cpp
 f	32642	1777316433.7121100000	ace2-codex-work/issue-2464/knowledge/dark-intelligence/xlsx-poc/spotfire-formulas-for-calc-variables/tests/test_spotfire-formulas-for-calc-variables.py
 f	3265	1777316420.8619804000	ace2-codex-work/issue-2464/.claude/skills/_archive/engineering/workflows/cfd-pipeline/path-a-freecadcad-to-gmsh/SKILL.md
-f	3265	1777316426.1091753000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-client-acquisition-3-5-clients-broad-individual-user-base/04-VALIDATION.md
+f	3265	1777316426.1091753000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-fdascquisition-3-5-clients-broad-individual-user-base/04-VALIDATION.md
 f	32660	1777316424.4290991000	ace2-codex-work/issue-2464/.claude/state/skill-eval-results/2026-04-08.jsonl
 f	32660	1777316424.4299457000	ace2-codex-work/issue-2464/.claude/state/skill-eval-results/2026-04-09.jsonl
 f	32660	1777316424.4308681000	ace2-codex-work/issue-2464/.claude/state/skill-eval-results/2026-04-10.jsonl
@@ -12880,7 +12880,7 @@ f	395	1777316419.3270448000	ace2-codex-work/issue-2464/.claude/skills/_archive/b
 f	395	1777316420.2125201000	ace2-codex-work/issue-2464/.claude/skills/_archive/engineering/cad/cad-engineering/version-metadata/SKILL.md
 f	395	1777316420.8006838000	ace2-codex-work/issue-2464/.claude/skills/_archive/engineering/marine-offshore/signal-analysis/version-metadata/SKILL.md
 f	395	1777316421.1518380000	ace2-codex-work/issue-2464/.claude/skills/_archive/workspace-hub/agent-teams/idle-state/SKILL.md
-f	395	1777316425.3674569000	ace2-codex-work/issue-2464/.planning/archive/data-sources/client-a.yaml
+f	395	1777316425.3674569000	ace2-codex-work/issue-2464/.planning/archive/data-sources/fdas.yaml
 f	39522	1777316815.7802216000	ace2-codex-work/issue-2464/.venv/lib/python3.11/site-packages/pdfminer/cmap/UniJIS-UCS2-H.json.gz
 f	39531	1777316426.4420020000	ace2-codex-work/issue-2464/.planning/quick/rereview16-2045-codex.out
 f	3953	1777316421.2282702000	ace2-codex-work/issue-2464/.claude/skills/_core/bash/json-config-loader/1-keyvalue-configuration-parsing/SKILL.md
@@ -14399,7 +14399,7 @@ f	496	1777316422.7867834000	ace2-codex-work/issue-2464/.claude/skills/research/m
 f	496	1777316422.8693659000	ace2-codex-work/issue-2464/.claude/skills/research/research-paper-writing/templates/colm2025/colm2025_conference.bib
 f	496	1777316427.6396659000	ace2-codex-work/issue-2464/data/document-index/checkpoints/checkpoint-wrk-1188-batch-final-20260315-095221.yaml
 f	496	1777316447.5659809000	ace2-codex-work/issue-2464/scripts/productivity/sections/repo-health.sh
-f	4962	1777316426.1019706000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-client-acquisition-3-5-clients-broad-individual-user-base/04-01-SUMMARY.md
+f	4962	1777316426.1019706000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-fdascquisition-3-5-clients-broad-individual-user-base/04-01-SUMMARY.md
 f	4964	1777316422.6133676000	ace2-codex-work/issue-2464/.claude/skills/operations/devtools/background-service-manager/SKILL.md
 f	49657	1777316815.3988846000	ace2-codex-work/issue-2464/.venv/lib/python3.11/site-packages/pdfminer/pdfinterp.py
 f	4968	1777316421.9669259000	ace2-codex-work/issue-2464/.claude/skills/development/github/workflow/SKILL.md
@@ -27981,7 +27981,7 @@ f	618	1777316437.7848279000	ace2-codex-work/issue-2464/knowledge/wikis/marine-en
 f	618	1777316444.1133702000	ace2-codex-work/issue-2464/knowledge/wikis/marine-engineering/wiki/sources/paper-15-1-yong-luo.md
 f	618	1777316444.1357081000	ace2-codex-work/issue-2464/knowledge/wikis/marine-engineering/wiki/sources/paper-26-4-jim-mann.md
 f	618	1777316444.1714855000	ace2-codex-work/issue-2464/knowledge/wikis/marine-engineering/wiki/sources/robert-thomas-35.md
-f	618	1777316444.1751792000	ace2-codex-work/issue-2464/knowledge/wikis/marine-engineering/wiki/sources/roy-shilling-139.md
+f	618	1777316444.1751792000	ace2-codex-work/issue-2464/knowledge/wikis/marine-engineering/wiki/sources/fdas-139.md
 f	618	1777316444.4565443000	ace2-codex-work/issue-2464/knowledge/wikis/marine-engineering/wiki/sources/t2s6o1-karunakaran.md
 f	618	1777316444.4929998000	ace2-codex-work/issue-2464/knowledge/wikis/marine-engineering/wiki/sources/theo-mallinson-6.md
 f	6185	1777316447.9172009000	ace2-codex-work/issue-2464/scripts/review/results/2026-04-21-plan-2289-claude-v6.md
@@ -35528,7 +35528,7 @@ f	72826	1777316448.2798330000	ace2-codex-work/issue-2464/scripts/review/results/
 f	7283	1777316418.1099700000	ace2-codex-work/issue-2464/.claude/agents/gsd-research-synthesizer.md
 f	72834	1777316424.0630957000	ace2-codex-work/issue-2464/.claude/state/session-signals/2026-03-17.jsonl
 f	7284	1777316451.4428437000	ace2-codex-work/issue-2464/scripts/tests/test_ace.sh
-f	7285	1777316426.1051275000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-client-acquisition-3-5-clients-broad-individual-user-base/04-03-SUMMARY.md
+f	7285	1777316426.1051275000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-fdascquisition-3-5-clients-broad-individual-user-base/04-03-SUMMARY.md
 f	7285	1777316429.7255339000	ace2-codex-work/issue-2464/docs/reports/2026-04-11-session-log-portability-transfer.md
 f	7286	1777316429.0221963000	ace2-codex-work/issue-2464/docs/handoffs/2026-04-24-orcaflex-orcawave-batch-execution-handoff.md
 f	7287	1777316426.8253227000	ace2-codex-work/issue-2464/.planning/skills/skill-graph-validation.md
@@ -35657,7 +35657,7 @@ f	7351803	1777316427.8358792000	ace2-codex-work/issue-2464/data/document-index/c
 f	73529	1777316815.9122335000	ace2-codex-work/issue-2464/.venv/lib/python3.11/site-packages/pdfminer/cmap/HKscs-B5-H.json.gz
 f	7353	1777316448.7542339000	ace2-codex-work/issue-2464/scripts/review/results/20260424T202908Z-plan-2126-v4.md-plan-claude.md
 f	7356	1777316421.4863394000	ace2-codex-work/issue-2464/.claude/skills/autonomous-ai-agents/opencode/SKILL.md
-f	7358	1777316426.1035034000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-client-acquisition-3-5-clients-broad-individual-user-base/04-02-SUMMARY.md
+f	7358	1777316426.1035034000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-fdascquisition-3-5-clients-broad-individual-user-base/04-02-SUMMARY.md
 f	736	1777316420.2812076000	ace2-codex-work/issue-2464/.claude/skills/_archive/engineering/doc-extraction/cp/dnv-rp-f103-extensions/SKILL.md
 f	736	1777316420.7222021000	ace2-codex-work/issue-2464/.claude/skills/_archive/engineering/marine-offshore/orcawave-damping-sweep/best-practices/SKILL.md
 f	736	1777316426.6323659000	ace2-codex-work/issue-2464/.planning/quick/review-2417-compact-prompt.md
@@ -36835,7 +36835,7 @@ f	862	1777316423.1798348000	ace2-codex-work/issue-2464/.claude/skills/workspace-
 f	862	1777316437.7501709000	ace2-codex-work/issue-2464/knowledge/wikis/marine-engineering/wiki/sources/iso-051-ambrosecchia-a-five-year-journey-to-excellence-rev2.md
 f	862	1777316444.2428053000	ace2-codex-work/issue-2464/knowledge/wikis/marine-engineering/wiki/sources/sigtto-mooring-single-point-moorings.md
 f	862	1777316444.4920814000	ace2-codex-work/issue-2464/knowledge/wikis/marine-engineering/wiki/sources/the-importance-of-verifiable-fire-protection-design.md
-f	8624	1777316433.9118666000	ace2-codex-work/issue-2464/knowledge/wikis/engineering/wiki/concepts/energy-field-economics.md
+f	8624	1777316433.9118666000	ace2-codex-work/issue-2464/knowledge/wikis/engineering/wiki/concepts/energy-fdas-economics.md
 f	8625	1777316422.6216843000	ace2-codex-work/issue-2464/.claude/skills/productivity/google-workspace/SKILL.md
 f	8627	1777316448.3013026000	ace2-codex-work/issue-2464/scripts/review/results/20260223T162004Z-wrk-309-plan-review-input.md-implementation-codex.md
 f	863	1777316420.3118982000	ace2-codex-work/issue-2464/.claude/skills/_archive/engineering/drilling/drillbotics/open-source-building-blocks/SKILL.md
@@ -36898,7 +36898,7 @@ f	870	1777316448.2528953000	ace2-codex-work/issue-2464/scripts/review/results/20
 f	8702	1777316444.6632702000	ace2-codex-work/issue-2464/logs/orchestrator/codex/session_20260224.jsonl
 f	8704	1777316447.8337029000	ace2-codex-work/issue-2464/scripts/review/results/2026-04-19-revision-2207-claude-review.md
 f	87071	1777316433.8070316000	ace2-codex-work/issue-2464/knowledge/wikis/engineering/raw/papers/api-surface-map.yaml
-f	8711	1777316426.1065930000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-client-acquisition-3-5-clients-broad-individual-user-base/04-DISCUSSION-LOG.md
+f	8711	1777316426.1065930000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-fdascquisition-3-5-clients-broad-individual-user-base/04-DISCUSSION-LOG.md
 f	871	1777316423.1393498000	ace2-codex-work/issue-2464/.claude/skills/workspace-hub/learned/diagnose-shebang-venv-import-errors/SKILL.md
 f	871	1777316426.4099420000	ace2-codex-work/issue-2464/.planning/quick/recommendation-comments/2046.md
 f	871	1777316437.4186847000	ace2-codex-work/issue-2464/knowledge/wikis/marine-engineering/wiki/sources/huse-e-experimental-investigation-of-deep-sea-riser-interaction.md
@@ -37073,7 +37073,7 @@ f	895	1777316418.7290332000	ace2-codex-work/issue-2464/.claude/skills/_archive/a
 f	895	1777316420.4534695000	ace2-codex-work/issue-2464/.claude/skills/_archive/engineering/marine-offshore/mesh-utilities/quick-reference/SKILL.md
 f	895	1777316423.2292729000	ace2-codex-work/issue-2464/.claude/skills/workspace-hub/learned/tax-software-duplicate-adjustment-debugging/SKILL.md
 f	895	1777316429.6860193000	ace2-codex-work/issue-2464/docs/plans/overnight-prompts/2026-04-09-claude-stage3/terminal-5-next-wave-prompts.md
-f	8955	1777316428.7620508000	ace2-codex-work/issue-2464/docs/content-pipeline/output/engineering/energy-field-economics.md
+f	8955	1777316428.7620508000	ace2-codex-work/issue-2464/docs/content-pipeline/output/engineering/energy-fdas-economics.md
 f	8960	1777316446.2320834000	ace2-codex-work/issue-2464/pylib/urllib3/contrib/emscripten/connection.py
 f	8961	1777317094.4394331000	ace2-codex-work/issue-2464/.venv/lib/python3.11/site-packages/yaml/__pycache__/reader.cpython-311.pyc
 f	896	1777316419.7214433000	ace2-codex-work/issue-2464/.claude/skills/_archive/development/automation/automation/available-skills/SKILL.md
@@ -37083,7 +37083,7 @@ f	896	1777316447.7124047000	ace2-codex-work/issue-2464/scripts/review/results/20
 f	8963	1777316816.1024593000	ace2-codex-work/issue-2464/.venv/lib/python3.11/site-packages/sqlalchemy/dialects/mssql/information_schema.py
 f	8967	1777316427.3028856000	ace2-codex-work/issue-2464/assets/WRK-657/wrk-657-agent-orchestrator-report.html
 f	8967	1777316429.7457586000	ace2-codex-work/issue-2464/docs/reports/2026-04-21-claude-design-trial-2435-design-system.md
-f	8969	1777316426.1058751000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-client-acquisition-3-5-clients-broad-individual-user-base/04-CONTEXT.md
+f	8969	1777316426.1058751000	ace2-codex-work/issue-2464/.planning/milestones/v1.0-phases/04-fdascquisition-3-5-clients-broad-individual-user-base/04-CONTEXT.md
 f	897	1777316421.1938656000	ace2-codex-work/issue-2464/.claude/skills/_core/agents/agent-index.md
 f	897	1777316421.5212352000	ace2-codex-work/issue-2464/.claude/skills/business/customer-support/INDEX.md
 f	8974	1777316447.7606565000	ace2-codex-work/issue-2464/scripts/review/results/2026-04-15-plan-2045-codex-rereview23.md

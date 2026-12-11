@@ -77,8 +77,8 @@ case "$HOST" in
   ace-linux-1*) MACHINE="dev-primary" ;;
   ace-linux-2*) MACHINE="dev-secondary" ;;
   *macbook*)    MACHINE="macbook-portable" ;;
-  ace-win-1*|licensed-win-1*|acma-ansys05*) MACHINE="ace-win-1" ;;
-  ace-win-2*|licensed-win-2*|acma-ws014*)   MACHINE="ace-win-2" ;;
+  ace-win-1*|licensed-win-1*) MACHINE="ace-win-1" ;;
+  ace-win-2*|licensed-win-2*)   MACHINE="ace-win-2" ;;
   *)
     # env override > identity file > raw hostname (#3571; rc 1 = malformed file, fail loud)
     MACHINE="${RECONCILE_MACHINE:-}"
