@@ -1,4 +1,4 @@
-"""The nightly learning run reads the shared learnings file (owner decision 2, 11 Dec 2026).
+"""The nightly learning run reads the shared learnings file (decision 2, 11 Dec 2026).
 
 Raw agent logs stay on the machine that wrote them; what all machines have learned
 arrives as learnings/agent-learnings.md in the private snapshot repository. These
@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -91,7 +93,86 @@ def test_phase_0_writes_a_local_index(learnings_file, tmp_path, monkeypatch):
 
 def test_candidate_already_in_learnings_is_recognised(learnings_file):
     items = pipeline.load_shared_learnings()
-    assert pipeline.covered_by_shared_learning("blocks absolute paths", items)
-    assert pipeline.covered_by_shared_learning("bare_python3", items)
+    assert pipeline.covered_by_shared_learning("C-001", items)
+    assert pipeline.covered_by_shared_learning(items[-1]["text"].upper(), items)
+    assert pipeline.covered_by_shared_learning(
+        "whole_candidate", [{"id": "C-002", "text": "Whole candidate"}]
+    )
+    for name in ("python", "commit", "blocks absolute paths", "bare_python3"):
+        assert not pipeline.covered_by_shared_learning(name, items)
     assert not pipeline.covered_by_shared_learning("unrelated candidate name", items)
     assert not pipeline.covered_by_shared_learning("the", items)
+
+
+def test_phase_7_reports_exact_matches_without_dropping_generic_names(
+    learnings_file, tmp_path, monkeypatch
+):
+    candidates = tmp_path / "candidates"
+    candidates.mkdir()
+    (candidates / "skill-candidates.md").write_text(
+        "- **python** — score: 0.9\n"
+        "- **commit** — score: 0.9\n"
+        "- **C-001** — score: 0.9\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(pipeline, "CANDIDATES_DIR", str(candidates))
+    monkeypatch.setattr(pipeline, "STATE_DIR", str(tmp_path / "state"))
+    monkeypatch.setattr(pipeline, "CORRECTIONS_DIR", str(tmp_path / "corrections"))
+    created = []
+    monkeypatch.setattr(pipeline, "create_wrk_item", lambda **item: created.append(item))
+    status, summary = pipeline.phase_7_action_candidates()
+    assert status == "DONE"
+    assert len(created) == 2
+    assert "1 candidate skipped (shared learnings)" in summary
+    assert any("python" in item["title"] for item in created)
+    assert any("commit" in item["title"] for item in created)
+
+
+def git_env():
+    return {key: value for key, value in os.environ.items()
+            if key not in ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_INDEX_FILE")}
+
+
+@pytest.mark.parametrize("relative", [
+    "state/session-signals/future.jsonl",
+    "state/reflect-history/2026-12-12.md",
+    "state/learned-patterns.jsonl",
+    ".planning/quick/review-9999-codex.out",
+])
+def test_raw_logs_are_ignored(relative):
+    result = subprocess.run(
+        ["git", "check-ignore", "--no-index", "-q", relative],
+        cwd=ROOT, env=git_env(), capture_output=True,
+    )
+    assert result.returncode == 0
+
+
+def test_root_raw_logs_leave_the_working_tree():
+    assert not list((ROOT / "state/session-signals").rglob("*.*"))
+    assert not list((ROOT / "state/reflect-history").rglob("*.*"))
+    assert not (ROOT / "state/learned-patterns.jsonl").exists()
+
+
+def test_daily_reflect_writes_ignored_output_and_is_idempotent(tmp_path):
+    workspace = tmp_path / "workspace"
+    command = ["bash", str(ROOT / "scripts/analysis/daily-reflect.sh"),
+               "--workspace", str(workspace), "--date", "2026-12-12"]
+    first = subprocess.run(command, env=git_env(), capture_output=True)
+    assert first.returncode == 0
+    report = workspace / ".claude/state/reflect-history/2026-12-12.md"
+    assert report.is_file()
+    before = report.read_bytes()
+    assert subprocess.run(command, env=git_env(), capture_output=True).returncode == 0
+    assert report.read_bytes() == before
+    assert not (workspace / "state/reflect-history").exists()
+
+
+def test_daily_reflect_dry_run_creates_no_output(tmp_path):
+    workspace = tmp_path / "workspace"
+    result = subprocess.run(
+        ["bash", str(ROOT / "scripts/analysis/daily-reflect.sh"),
+         "--workspace", str(workspace), "--date", "2026-12-12", "--dry-run"],
+        env=git_env(), capture_output=True,
+    )
+    assert result.returncode == 0
+    assert not workspace.exists()

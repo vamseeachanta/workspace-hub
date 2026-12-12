@@ -92,7 +92,7 @@ def machine_label() -> str:
     declared = identity_label(host)
     if declared:
         return declared
-    return host or "unknown"
+    raise ValueError("No declared machine label; report generation stopped")
 
 
 def _scan_dir(root: Path, suffixes: tuple[str, ...], cap: int) -> tuple[int, int, float]:
@@ -302,7 +302,11 @@ def main(argv=None) -> int:
             print(f"wrote {out}")
         return 0
 
-    machine = a.machine or machine_label()
+    try:
+        machine = a.machine or machine_label()
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
     home = Path(a.home)
     state, changed, providers = build_state(machine, home)
 

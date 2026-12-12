@@ -21,7 +21,7 @@ CANDIDATES_DIR = os.path.join(STATE_DIR, "candidates")
 MEMORY_DIR = os.path.join(WS_HUB, ".claude", "memory")
 NEXT_ID_LOCK = "/tmp/workspace-hub-next-id.lock"
 
-# Raw agent logs stay on the machine that wrote them (owner decision 2,
+# Raw agent logs stay on the machine that wrote them (decision 2,
 # 11 December 2026). What all machines have learned arrives as one distilled
 # file in the private snapshot repository; see docs/governance/agent-learnings.md.
 SHARED_LEARNINGS_INDEX = os.path.join(STATE_DIR, "shared-learnings-index.json")
@@ -61,15 +61,15 @@ def load_shared_learnings(path=None):
 
 
 def covered_by_shared_learning(name, learnings):
-    """True when a candidate name already appears in a shared learning (case-insensitive)."""
-    needle = re.sub(r"[\s_-]+", " ", (name or "").lower()).strip()
-    if len(needle) < 4:
+    """Match a learning ID or its whole text after case and separator normalisation."""
+    def normalise(value):
+        return re.sub(r"[\s_-]+", " ", value.casefold()).strip()
+
+    needle = normalise(name or "")
+    if not needle:
         return False
-    for item in learnings:
-        hay = re.sub(r"[\s_-]+", " ", item["text"].lower())
-        if needle in hay:
-            return True
-    return False
+    return any(needle in (normalise(item["id"]), normalise(item["text"]))
+               for item in learnings)
 
 
 def phase_0_shared_learnings():
@@ -553,6 +553,7 @@ def phase_7_action_candidates():
     }
     
     wrk_created = 0
+    shared_skipped = 0
     shared = load_shared_learnings()
     now_iso = datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -590,6 +591,7 @@ def phase_7_action_candidates():
                 continue
 
             if covered_by_shared_learning(name, shared):
+                shared_skipped += 1
                 print(f"    SKIP (shared learning): '{name[:60]}' is already recorded")
                 continue
 
@@ -691,7 +693,9 @@ def phase_7_action_candidates():
                     )
                     wrk_created += 1
 
-    return "DONE", f"Created {wrk_created} WRK items"
+    noun = "candidate" if shared_skipped == 1 else "candidates"
+    return "DONE", (f"Created {wrk_created} WRK items; "
+                    f"{shared_skipped} {noun} skipped (shared learnings)")
 
 # --- Phase 8: Report Review ---
 def phase_8_report_review():

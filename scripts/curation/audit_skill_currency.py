@@ -65,7 +65,9 @@ def machine_label() -> str:
     declared = identity_label(host)
     if declared:
         return declared
-    return ("macbook-portable" if "macbook" in host else (host or "unknown"))
+    if "macbook" in host:
+        return "macbook-portable"
+    raise ValueError("No declared machine label; report generation stopped")
 
 
 def _git_tree_skillmd(prefix: str) -> list[str] | None:
@@ -181,7 +183,11 @@ def main(argv=None) -> int:
     ap.add_argument("--machine", default=None)
     ap.add_argument("--stdout", action="store_true", help="print state JSON, do not write")
     a = ap.parse_args(argv)
-    machine = a.machine or machine_label()
+    try:
+        machine = a.machine or machine_label()
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
     state = audit(machine)
     if a.stdout:
         print(json.dumps(state, indent=2))

@@ -175,6 +175,10 @@ data/document-index/*.jsonl.backup-*
 # Agent logs (corrections, patterns, reflect-history, session-signals) hold prompt text word
 # for word. They stay on the machine that wrote them; the shared learnings drawn from them
 # are in the private snapshot repository (docs/governance/agent-learnings.md).
+/state/session-signals/
+/state/reflect-history/
+/state/learned-patterns.jsonl
+/.planning/quick/*.out
 # State sub-directories committed for cross-machine comprehensive-learning analysis
 # Raw transcripts (sessions/, archive/, session-reports/) stay local — too large
 /docs/strategy/gtm/job-market-scan/archive/
