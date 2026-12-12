@@ -92,7 +92,7 @@ def machine_label() -> str:
     declared = identity_label(host)
     if declared:
         return declared
-    return host or "unknown"
+    raise SystemExit("machine identity is unavailable; no output written")
 
 
 def _scan_dir(root: Path, suffixes: tuple[str, ...], cap: int) -> tuple[int, int, float]:

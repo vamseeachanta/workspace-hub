@@ -65,7 +65,9 @@ def machine_label() -> str:
     declared = identity_label(host)
     if declared:
         return declared
-    return ("macbook-portable" if "macbook" in host else (host or "unknown"))
+    if "macbook" in host:
+        return "macbook-portable"
+    raise SystemExit("machine identity is unavailable; no output written")
 
 
 def _git_tree_skillmd(prefix: str) -> list[str] | None:

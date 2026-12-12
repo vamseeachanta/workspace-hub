@@ -1,6 +1,6 @@
 # Agent logs and shared learnings
 
-Owner decision 2, 11 December 2026. Agent logs record prompts word for word, so client text
+Decision of 11 December 2026. Agent logs record prompts word for word, so client text
 kept reaching this public repository. The logs are no longer shared; the learnings drawn from
 them are.
 
@@ -10,7 +10,11 @@ them are.
   `.claude/state/reflect-history/` and `.claude/state/session-signals/` are no longer tracked.
   Neither are the Codex prompt history and session index
   (`config/agents/codex/state-snapshots/history.jsonl`, `session_index.jsonl`) or the four
-  one-off `.planning/quick/review-2760-*.out` files. `.gitignore` keeps new logs out.
+  one-off `.planning/quick/review-2760-*.out` files. The root-level
+  `state/session-signals/`, `state/reflect-history/` and `state/learned-patterns.jsonl`
+  are also removed, together with the remaining `.planning/quick/*.out` tool output.
+  `.gitignore` keeps new raw output out. Daily reflection writes to the ignored
+  `.claude/state/reflect-history/` directory.
 - Raw logs are not committed anywhere central. `scripts/cron/commit-learning-artifacts.sh`
   (nightly) no longer stages the four folders or copies the Codex history to the private
   snapshot repository. `scripts/cron/win-session-state-commit.sh` (Windows, daily) no longer
@@ -26,8 +30,9 @@ The nightly run reads the logs on its own machine, as before, plus the shared le
 (phase 0 in `scripts/analysis/comprehensive_learning_pipeline.py`). It finds the file through
 `AGENT_LEARNINGS_FILE`, or else `learnings/agent-learnings.md` in the private snapshot clone
 (`CLAUDE_MEMORY_SNAPSHOT_PRIVATE_CLONE`). Phase 0 keeps a local index in
-`.claude/state/shared-learnings-index.json`, which is ignored. Phase 7 does not raise a work
-item for a candidate that the shared file already records.
+`.claude/state/shared-learnings-index.json`, which is ignored. Phase 7 suppresses a
+candidate only when its ID or entire normalised name matches a shared learning;
+the phase summary reports the number suppressed.
 
 When a machine learns something new that others should know, add it to the shared file in
 the private repository as a new item. Do not copy log text into it, and keep client, person
@@ -36,8 +41,9 @@ and machine names out.
 ## Before this change merges
 
 Merging deletes the tracked log files from every checkout at its next `git pull`. Each
-machine copies its four log folders outside the repository first, then copies them back after
-the pull; they are ignored from then on, so the hooks and the nightly run keep working. The
-receipts are tracked in fleet-ops #908.
+machine copies its log folders, root-level raw state and tool outputs outside the
+repository first, then restores the logs after the pull; they are ignored from
+then on, so the hooks and the nightly run keep working. The maintainers retain
+the copy receipts privately.
 
 Git history is not rewritten, so the old versions stay in history.

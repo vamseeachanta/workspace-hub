@@ -18,7 +18,7 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-REFLECT_DIR="${WORKSPACE}/state/reflect-history"
+REFLECT_DIR="${WORKSPACE}/.claude/state/reflect-history"
 REPORT_FILE="${REFLECT_DIR}/${DATE}.md"
 
 [[ "$DRY_RUN" == "true" ]] && { echo "daily-reflect: dry-run mode — no writes"; exit 0; }

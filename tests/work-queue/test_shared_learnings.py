@@ -1,4 +1,4 @@
-"""The nightly learning run reads the shared learnings file (owner decision 2, 11 Dec 2026).
+"""The nightly learning run reads the shared learnings file (decision of 11 Dec 2026).
 
 Raw agent logs stay on the machine that wrote them; what all machines have learned
 arrives as learnings/agent-learnings.md in the private snapshot repository. These
@@ -91,7 +91,34 @@ def test_phase_0_writes_a_local_index(learnings_file, tmp_path, monkeypatch):
 
 def test_candidate_already_in_learnings_is_recognised(learnings_file):
     items = pipeline.load_shared_learnings()
-    assert pipeline.covered_by_shared_learning("blocks absolute paths", items)
-    assert pipeline.covered_by_shared_learning("bare_python3", items)
+    assert not pipeline.covered_by_shared_learning("blocks absolute paths", items)
+    assert not pipeline.covered_by_shared_learning("bare_python3", items)
     assert not pipeline.covered_by_shared_learning("unrelated candidate name", items)
     assert not pipeline.covered_by_shared_learning("the", items)
+
+
+def test_candidates_match_only_ids_or_entire_normalised_names(learnings_file):
+    items = pipeline.load_shared_learnings()
+    assert pipeline.covered_by_shared_learning("c_001", items)
+    assert pipeline.covered_by_shared_learning("A_hook_that_blocks_absolute_paths_in_scripts.", items)
+    assert not pipeline.covered_by_shared_learning("python", items)
+    assert not pipeline.covered_by_shared_learning("commit", items)
+    assert not pipeline.covered_by_shared_learning("", items)
+
+
+def test_phase_7_counts_shared_matches(learnings_file, tmp_path, monkeypatch):
+    candidates = tmp_path / "candidates"
+    candidates.mkdir()
+    (candidates / "skill-candidates.md").write_text(
+        "- **C-001** — 3 occurrences\n- **python** — 3 occurrences\n"
+    )
+    monkeypatch.setattr(pipeline, "CANDIDATES_DIR", str(candidates))
+    monkeypatch.setattr(pipeline, "STATE_DIR", str(tmp_path))
+    monkeypatch.setattr(pipeline, "CORRECTIONS_DIR", str(tmp_path / "corrections"))
+    created = []
+    monkeypatch.setattr(pipeline, "create_wrk_item", lambda **kwargs: created.append(kwargs))
+    status, summary = pipeline.phase_7_action_candidates()
+    assert status == "DONE"
+    assert len(created) == 1
+    assert "python" in created[0]["title"]
+    assert "1 candidates skipped (shared learnings)" in summary

@@ -677,3 +677,9 @@ docs/reports/fleet-snapshots/.fleet-label-*.tmp
 /.planning/intel/elements-ingest/source-sha256-under-100mb.txt
 /config/agents/codex/state-snapshots/history.jsonl
 /config/agents/codex/state-snapshots/session_index.jsonl
+
+# Raw agent output stays local; publish distilled learnings instead.
+/state/session-signals/
+/state/reflect-history/
+/state/learned-patterns.jsonl
+/.planning/quick/*.out
