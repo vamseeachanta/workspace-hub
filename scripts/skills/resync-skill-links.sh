@@ -89,6 +89,8 @@ esac
 HOST="${EQ_HOST_OVERRIDE:-$(hostname 2>/dev/null | tr '[:upper:]' '[:lower:]')}"
 PLATFORM="unix"; [[ "$OS" == "windows" ]] && PLATFORM="windows"
 
+# shellcheck source=scripts/readiness/lib/machine-identity.sh
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../readiness/lib/machine-identity.sh"
 MACHINE=""
 resolve_machine() {
   # Reuses the EXACT mapping collect-equality.sh uses, INCLUDING its fail-closed exit-1 for an
@@ -100,14 +102,20 @@ resolve_machine() {
     ace-linux-1*) MACHINE="dev-primary";;
     ace-linux-2*) MACHINE="dev-secondary";;
     *macbook*)    MACHINE="macbook-portable";;
-    ace-win-1*|licensed-win-1*|acma-ansys05*) MACHINE="ace-win-1";;
-    ace-win-2*|licensed-win-2*|acma-ws014*)   MACHINE="ace-win-2";;
+    ace-win-1*|licensed-win-1*) MACHINE="ace-win-1";;
+    ace-win-2*|licensed-win-2*)   MACHINE="ace-win-2";;
     *)
-      if [[ "$OS" == "windows" ]]; then
+      # Hostnames that must stay out of this public map resolve through the off-repo identity file.
+      if _identity="$(resolve_identity_file "$HOST")"; then
+        MACHINE="${_identity%% *}"
+      elif [[ $? -eq 1 ]]; then
+        exit 1
+      elif [[ "$OS" == "windows" ]]; then
         echo "resync-skill-links.sh: unknown Windows host '$HOST'; pass --machine ace-win-1 or ace-win-2" >&2
         exit 1
-      fi
-      MACHINE="${HOST:-unknown}";;
+      else
+        MACHINE="${HOST:-unknown}"
+      fi;;
   esac
 }
 

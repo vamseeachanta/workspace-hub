@@ -71,8 +71,8 @@ if [[ -z "$PUBLIC_LABEL" ]]; then
     ace-linux-1*) PUBLIC_LABEL="dev-primary" ;;
     ace-linux-2*) PUBLIC_LABEL="dev-secondary" ;;
     *macbook*)    PUBLIC_LABEL="macbook-portable" ;;
-    ace-win-1*|licensed-win-1*|acma-ansys05*) PUBLIC_LABEL="ace-win-1" ;;
-    ace-win-2*|licensed-win-2*|acma-ws014*)   PUBLIC_LABEL="ace-win-2" ;;
+    ace-win-1*|licensed-win-1*) PUBLIC_LABEL="ace-win-1" ;;
+    ace-win-2*|licensed-win-2*)   PUBLIC_LABEL="ace-win-2" ;;
     *)
       if _identity="$(resolve_identity_file "$HOST")"; then
         PUBLIC_LABEL="${_identity##* }"

@@ -44,6 +44,12 @@ def load_config(path: Path) -> dict[str, Any]:
     config.setdefault("worktree_root", str(DEFAULT_WORKTREE_ROOT))
     config.setdefault("job_timeout_seconds", 900)
     config.setdefault("owner", "vamseeachanta")
+    # Codenames in the public file resolve through the private overlay (repos.aliases).
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "lib"))
+    import private_overlay
+    aliases = private_overlay.repo_aliases()
+    for repo_cfg in config.get("repos") or []:
+        repo_cfg["name"] = private_overlay.resolve_repo(repo_cfg["name"], aliases)
     return config
 def load_state(state_dir: Path) -> dict[str, Any]:
     state_path = state_dir / "state.json"

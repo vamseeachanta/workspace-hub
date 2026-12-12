@@ -31,7 +31,7 @@ Every branch listed has a clear next-action. No "unknown WIP" remains in the eco
 
 ## Security Incident (resolved)
 
-`aceengineer-admin` branch `codex/burn-20260427-issue-2493` commit `bfe00da chore(admin): note telegram bot token in private admin doc` contained a live Telegram Bot token (`8288748751:...`) pasted verbatim from BotFather output into `admin/software.md`.
+`aceengineer-admin` branch `codex/burn-20260427-issue-2493` commit `bfe00da chore(admin): note telegram bot token in private admin doc` contained a live Telegram Bot token (value removed) pasted verbatim from BotFather output into `admin/software.md`.
 
 **Resolution:**
 1. Token revoked via BotFather `/revoke` (user, out-of-band)

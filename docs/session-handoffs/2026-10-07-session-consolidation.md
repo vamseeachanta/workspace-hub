@@ -34,7 +34,7 @@ peer agents' work (`[Self-Approval]`, "Merge Without Review"), from launching `c
 | aceengineer-strategy #282 (CP growth plan Rev 01, M1–M7 resolved) | Merge with a **merge commit** (not squash); the plan cites commit 7d6eed9 |
 | digitalmodel #2280 (BRep experiment) | Needs a second-provider review, then owner merge |
 | llm-wiki-fdas #87, #91–#94 | verify-gate needs the review record + `verified` label; #87 has Claude PASS and Codex PASS (round 3); merge #94 after #92 |
-| llm-wiki-acma #398 | Conflicts with #415 in five files; decide which retention record wins |
+| llm-wiki-mkt-a #398 | Conflicts with #415 in five files; decide which retention record wins |
 | worldenergydata #1146 | Clean; merge it, then `@dependabot rebase` #1133/#1135/#1136 and merge |
 | digitalmodel-data #35 (888 MB, 7,300 per-case JSON files) | Recommendation: move the 877 MB of per-case results to ace-linux-1 `/mnt/ace` with a SHA-256 manifest; keep ~11 MB of ledgers/summaries in git. Then update #38 (`capacity`→`allowable`, `missing` cases, stroke excursion; full list in the #38 thread) |
 | ~15 owner-decision PRs | FFS / ship-plate / CP preliminary studies (dm #2289/#2290/#2291 + data #44/#46/#47), dm #2146 #2114 #2102 #2116, llm-wiki #942 #947, aceengineer-admin #54, hobbies #4, teamresumes #31 |
@@ -63,7 +63,7 @@ Start with the owner-action table above. Do not re-triage the backlog; the class
 Landed after the first draft of this handoff: digitalmodel-data #35 (per-case results moved to
 `/mnt/ace` with a SHA-256 manifest, mirrored on ace-linux-2), #38 (W5 rerun on current digitalmodel), #53
 (#33 stack-length gap closed at 19.686 m from the archived decks); llm-wiki-fdas #87, #91, #92, #94, #93;
-llm-wiki-acma #398, #399. Parallel sessions merged workspace-hub #3786, aceengineer-admin #54,
+llm-wiki-mkt-a #398, #399. Parallel sessions merged workspace-hub #3786, aceengineer-admin #54,
 digitalmodel #2102 and #2116, and worldenergydata #1147, which superseded #1146 (closed; dependabot rebases
 requested).
 
@@ -71,7 +71,7 @@ The remaining items are cards on the owner's all-sessions decision board (2026-1
 A03 (#2280 review), A04 (study PRs dm #2289/#2290/#2291 + data #46/#44/#47), A05 (record the ace-linux-2
 mirror; a ready patch is in this session's scratchpad as `a05/a05-mirror-manifest.patch`; open a backup
 issue), T06 (marine-equipment pages to a draft PR), E09 (llm-wiki housekeeping). Most depend on the E01
-settings change. llm-wiki-acma #409 fails only checks that also fail on main (hostname violations from #416,
+settings change. llm-wiki-mkt-a #409 fails only checks that also fail on main (hostname violations from #416,
 workbook tests fixed by #418) and is ready once the owner accepts that reading.
 
 ## Final update 2026-10-09 (session exit)

@@ -30,14 +30,12 @@ if [[ "$MACHINE" != "dev-primary" && "$MACHINE" != "ace-linux-1" ]]; then
   echo "comprehensive-learning runs on dev-primary only."
   echo "From this machine, commit state files and push:"
   
-  # State files to commit — guarded loop skips missing paths (cross-platform safe)
+  # State files to commit — guarded loop skips missing paths (cross-platform safe).
+  # Raw agent logs (corrections, patterns, reflect-history, session-signals) stay on
+  # this machine; see docs/governance/agent-learnings.md.
   STATE_PATHS=(
       ".claude/state/candidates/"
-      ".claude/state/corrections/"
-      ".claude/state/patterns/"
-      ".claude/state/reflect-history/"
       ".claude/state/trends/"
-      ".claude/state/session-signals/"
       ".claude/state/cc-insights/"
       ".claude/state/learned-patterns.json"
       ".claude/state/skill-scores.yaml"
@@ -118,6 +116,13 @@ run_py_phase() {
 # --- Step 0: Git Pull (Aggregate contributions) ---
 echo "--- Step 0: Aggregating machine contributions ---"
 git -C "$WS_HUB" pull --no-rebase origin main --quiet || echo "Warning: git pull failed"
+
+# --- Phase 0: Shared learnings ---
+# Raw agent logs stay on the machine that wrote them. This run reads the local logs plus
+# the distilled learnings shared by all machines (learnings/agent-learnings.md in the
+# private snapshot clone; docs/governance/agent-learnings.md).
+export AGENT_LEARNINGS_FILE="${AGENT_LEARNINGS_FILE:-${CLAUDE_MEMORY_SNAPSHOT_PRIVATE_CLONE:-${HOME}/.local/share/claude-memory-snapshots}/learnings/agent-learnings.md}"
+run_py_phase "0" "Shared Learnings"
 
 # --- Pre-Phase 1: Codex session ingestion (best-effort, WRK-1102 Fix 6) ---
 echo "--- Pre-Phase 1: Codex Ingestion ---"

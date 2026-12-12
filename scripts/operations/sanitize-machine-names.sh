@@ -32,7 +32,7 @@ SED_ARGS=(
   -e 's/user: devuser/user: devuser/g'
 )
 
-SEARCH='ace-linux|acma-ansys|home-win|ACMA-ANSYS|licensed-win-2|macbook-portable|100\.107\.64\.76|100\.93\.161\.27|192\.168\.1\.(100|103|148|166)|vamsee\.achanta|devuser2@10'
+SEARCH='ace-linux|home-win|licensed-win-2|macbook-portable|100\.107\.64\.76|100\.93\.161\.27|192\.168\.1\.(100|103|148|166)|vamsee\.achanta|devuser2@10'
 
 GLOBS=(--include '*.md' --include '*.yaml' --include '*.yml' --include '*.json' --include '*.sh' --include '*.py' --include '*.txt' --include '*.toml' --include '*.jsonl')
 
