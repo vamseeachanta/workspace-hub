@@ -1,20 +1,20 @@
 # AI account usage (fleet)
 
-Generated 2026-12-12T00:14:04+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
+Generated 2026-12-12T01:14:02+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
 
 ## Recommendation
 
-- **claude**: `claude-owner` (18.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, gpu-claw -- within 15 pts of claude-professional: stay on whichever host you are on
+- **claude**: `claude-owner` (17.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, gpu-claw -- within 15 pts of claude-professional: stay on whichever host you are on
 - **codex**: `codex-professional` (42.0% weekly headroom) on ace-win-1
 
 ## Accounts
 
 | account | provider | holder | 5h used | week used | headroom | resets | sampled on | source | status | probed at |
 |---|---|---|---|---|---|---|---|---|---|---|
-| claude-owner | claude | owner |  | 82% | 18% | 2026-12-12T14:00:00.237583+00:00 | ace-win-2 | oauth-api | ok | 2026-12-12T00:13:47+00:00 |
-| claude-professional | claude | colleague |  | 92% | 8% | 2026-12-12T08:00:00.495102+00:00 | ace-win-1 | oauth-api | ok | 2026-12-12T00:13:53+00:00 |
-| codex-owner | codex | owner |  | 100% | 0% | 2026-12-12T08:50:35+00:00 | fleet-collector | app-server-live | ok | 2026-12-12T00:13:59+00:00 |
-| codex-professional | codex | colleague |  | 58% | 42% | 2026-12-12T19:52:36+00:00 | ace-win-1 | app-server-live | ok | 2026-12-12T00:13:53+00:00 |
+| claude-owner | claude | owner |  | 83% | 17% | 2026-12-12T14:00:00.028419+00:00 | ace-win-2 | oauth-api | ok | 2026-12-12T01:13:46+00:00 |
+| claude-professional | claude | colleague |  | 92% | 8% | 2026-12-12T07:59:59.978091+00:00 | ace-win-1 | oauth-api | ok | 2026-12-12T01:13:54+00:00 |
+| codex-owner | codex | owner |  | 100% | 0% | 2026-12-12T08:50:35+00:00 | fleet-collector | app-server-live | ok | 2026-12-12T01:13:59+00:00 |
+| codex-professional | codex | colleague |  | 58% | 42% | 2026-12-12T19:52:36+00:00 | ace-win-1 | app-server-live | ok | 2026-12-12T01:13:54+00:00 |
 
 ## Hosts
 
