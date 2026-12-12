@@ -1,6 +1,6 @@
 # AI account usage (fleet)
 
-Generated 2026-12-12T15:14:47+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
+Generated 2026-12-12T16:14:36+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
 
 ## Recommendation
 
@@ -11,10 +11,10 @@ Generated 2026-12-12T15:14:47+00:00 by fleet-collector collect_account_usage_fle
 
 | account | provider | holder | 5h used | week used | headroom | resets | sampled on | source | status | probed at |
 |---|---|---|---|---|---|---|---|---|---|---|
-| claude-owner | claude | owner |  | 0% | 100% | 2026-12-19T14:00:00.207519+00:00 | ace-win-2 | oauth-api | ok | 2026-12-12T15:13:45+00:00 |
-| claude-professional | claude | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-12T15:14:39+00:00 |
-| codex-owner | codex | owner |  | 4% | 96% | 2026-12-19T04:52:20+00:00 | fleet-collector | app-server-live | ok | 2026-12-12T15:14:43+00:00 |
-| codex-professional | codex | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-12T15:14:39+00:00 |
+| claude-owner | claude | owner |  | 0% | 100% | 2026-12-19T14:00:00.323443+00:00 | ace-win-2 | oauth-api | ok | 2026-12-12T16:13:39+00:00 |
+| claude-professional | claude | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-12T16:14:29+00:00 |
+| codex-owner | codex | owner |  | 4% | 96% | 2026-12-19T04:52:20+00:00 | fleet-collector | app-server-live | ok | 2026-12-12T16:14:32+00:00 |
+| codex-professional | codex | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-12T16:14:29+00:00 |
 
 ## Hosts
 
@@ -23,7 +23,7 @@ Generated 2026-12-12T15:14:47+00:00 by fleet-collector collect_account_usage_fle
 | ace-linux-1 | yes | claude-owner | codex-owner |  |
 | ace-linux-2 | yes | claude-owner | codex-owner |  |
 | gpu-claw | yes | claude-owner | codex-owner |  |
-| ace-win-2 | yes | claude-owner | codex-owner |  |
+| ace-win-2 | yes | claude-owner | codex-owner | codex: no live app-server answer and no session log with rate_limits |
 | ace-win-1 | no | claude-professional | codex-professional | exit 3 |
 | fleet-collector | yes |  | codex-owner | claude: credentials file has no accessToken |
 
