@@ -1,0 +1,74 @@
+{
+  "generated_at": "2026-12-14T12:14:47.846853+00:00",
+  "generated_by": "muse-vm fleet-daily-collector",
+  "date": "2026-12-14",
+  "origin_main": "25d58d3c8",
+  "fleet_size": 8,
+  "reporting": 5,
+  "report": {
+    "latest_snapshot": "2026-12-14",
+    "stale_days": 0
+  },
+  "machines": [
+    {
+      "name": "muse-vm",
+      "reachable": true,
+      "branch": "main",
+      "head": "c08201f5f",
+      "behind": 0,
+      "ahead": 0,
+      "dirty": 0
+    },
+    {
+      "name": "ace-linux-1",
+      "reachable": false,
+      "note": "ssh_unreachable"
+    },
+    {
+      "name": "ace-linux-2",
+      "reachable": true,
+      "branch": "main",
+      "head": "c08201f5f",
+      "behind": 1,
+      "ahead": 0,
+      "dirty": 0
+    },
+    {
+      "name": "gpu-claw",
+      "reachable": true,
+      "branch": "main",
+      "head": "228d360b7",
+      "behind": 52,
+      "ahead": 0,
+      "dirty": 9
+    },
+    {
+      "name": "acma-ws014",
+      "reachable": true,
+      "branch": "main",
+      "head": "7187bdf45",
+      "behind": 6,
+      "ahead": 0,
+      "dirty": 41
+    },
+    {
+      "name": "acma-hou-rds02",
+      "reachable": true,
+      "branch": "main",
+      "head": "c03e2fead",
+      "behind": 526,
+      "ahead": 0,
+      "dirty": 3189
+    },
+    {
+      "name": "macbook-air",
+      "reachable": false,
+      "note": "ssh_unreachable"
+    },
+    {
+      "name": "spark-a681",
+      "reachable": false,
+      "note": "ssh_unreachable"
+    }
+  ]
+}
