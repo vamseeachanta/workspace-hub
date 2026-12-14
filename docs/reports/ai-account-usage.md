@@ -1,20 +1,20 @@
 # AI account usage (fleet)
 
-Generated 2026-12-11T15:14:01+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
+Generated 2026-12-14T21:13:59+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
 
 ## Recommendation
 
-- **claude**: `claude-owner` (23.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, gpu-claw -- within 15 pts of claude-professional: stay on whichever host you are on
-- **codex**: `codex-professional` (58.0% weekly headroom) on ace-win-1
+- **claude**: `claude-owner` (93.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, gpu-claw
+- **codex**: `codex-owner` (75.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, fleet-collector, gpu-claw
 
 ## Accounts
 
 | account | provider | holder | 5h used | week used | headroom | resets | sampled on | source | status | probed at |
 |---|---|---|---|---|---|---|---|---|---|---|
-| claude-owner | claude | owner |  | 77% | 23% | 2026-12-12T13:59:59.820698+00:00 | ace-win-2 | oauth-api | ok | 2026-12-11T15:13:45+00:00 |
-| claude-professional | claude | colleague |  | 80% | 20% | 2026-12-12T08:00:00.415692+00:00 | ace-win-1 | oauth-api | ok | 2026-12-11T15:13:51+00:00 |
-| codex-owner | codex | owner |  | 100% | 0% | 2026-12-12T08:50:35+00:00 | fleet-collector | app-server-live | ok | 2026-12-11T15:13:55+00:00 |
-| codex-professional | codex | colleague |  | 42% | 58% | 2026-12-12T19:52:36+00:00 | ace-win-1 | app-server-live | ok | 2026-12-11T15:13:51+00:00 |
+| claude-owner | claude | owner |  | 7% | 93% | 2026-12-19T13:59:59.698215+00:00 | ace-win-2 | oauth-api | ok | 2026-12-14T21:13:49+00:00 |
+| claude-professional | claude | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-14T21:13:52+00:00 |
+| codex-owner | codex | owner |  | 25% | 75% | 2026-12-19T04:52:21+00:00 | fleet-collector | app-server-live | ok | 2026-12-14T21:13:55+00:00 |
+| codex-professional | codex | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-14T21:13:52+00:00 |
 
 ## Hosts
 
@@ -24,7 +24,7 @@ Generated 2026-12-11T15:14:01+00:00 by fleet-collector collect_account_usage_fle
 | ace-linux-2 | yes | claude-owner | codex-owner |  |
 | gpu-claw | yes | claude-owner | codex-owner |  |
 | ace-win-2 | yes | claude-owner | codex-owner |  |
-| ace-win-1 | yes | claude-professional | codex-professional |  |
+| ace-win-1 | no | claude-professional | codex-professional | exit 3 |
 | fleet-collector | yes |  | codex-owner | claude: credentials file has no accessToken |
 
 ## Warnings
