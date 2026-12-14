@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-10-29T11:13:43.395321+00:00",
-  "generated_by": "muse-vm fleet-daily-collector",
+  "generated_by": "fleet-collector fleet-daily-collector",
   "date": "2026-10-29",
   "origin_main": "89bd0ee13",
   "fleet_size": 8,
@@ -11,7 +11,7 @@
   },
   "machines": [
     {
-      "name": "muse-vm",
+      "name": "fleet-collector",
       "reachable": true,
       "branch": "main",
       "head": "4e1679d34",
@@ -47,22 +47,22 @@
       "dirty": 0
     },
     {
-      "name": "acma-ws014",
+      "name": "ace-win-2",
       "reachable": false,
       "note": "ssh_unreachable"
     },
     {
-      "name": "acma-hou-rds02",
+      "name": "ace-win-1",
       "reachable": false,
       "note": "ssh_unreachable"
     },
     {
-      "name": "macbook-air",
+      "name": "mac-1",
       "reachable": false,
       "note": "ssh_unreachable"
     },
     {
-      "name": "spark-a681",
+      "name": "spark-1",
       "reachable": false,
       "note": "ssh_unreachable"
     }

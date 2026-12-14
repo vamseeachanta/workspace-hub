@@ -1,0 +1,4 @@
+# Local reconciliation observations used by the doctor.
+[alias]
+    reconcile-paths = status --porcelain --untracked-files=normal
+    reconcile-upstream = rev-list --left-right --count HEAD...@{u}

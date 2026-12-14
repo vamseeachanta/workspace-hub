@@ -1,0 +1,33 @@
+# Candidate pins for owner review. Fleet-ops infra/equivalence/README.md dimension 2 calls the existing inventory unscored.
+# 1 Dec fleet-sync equivalence observation from the primary development machine.
+claude: 2.1.333
+# Same 1 Dec observation and fleet-ops docs/knowledge-maps/machines.yaml R06 expected column.
+codex: 0.172.0
+# Fleet-ops machines.yaml R06 observed Gemini version, proposed when Gemini is installed.
+gemini: 0.71.1
+# Fleet-ops machines.yaml R06 expected Agy version, proposed when Agy is installed.
+agy: 1.5.18
+# Fleet-ops machines.yaml R06 expected Git version (compare upstream semver across platforms).
+git: 2.55.0
+# Fleet-ops machines.yaml R06 expected gh version.
+gh: 2.103.3
+# Fleet-ops machines.yaml R06: 3.12 target, proposed exact patch from the Windows observation.
+python: 3.12.10
+# Fleet-ops infra/claude-permissions/fleet-permissions.json version at 5a57e1684.
+permissions: 2026-11-26.1
+# Fleet-ops infra/equivalence/README.md dimension 10 sets 24 hours.
+equality_hours: 24
+# Issue #3819 proposed fleet-sync row age, aligned with the dimension 10 evidence window.
+fleet_sync_hours: 24
+# Issue #3819 proposed report age: two hourly samples.
+report_hours: 2
+# scripts/enforcement/check-harness-file-size.sh line cap.
+harness_lines: 20
+# scripts/enforcement/check-memory-index-size.sh warning threshold.
+index_warn_kib: 17
+# scripts/enforcement/check-memory-index-size.sh failure threshold.
+index_fail_kib: 24
+# Issue #3819 proposed Codex chain limit: two hourly samples.
+chain_limit_minutes: 120
+# scripts/operations/storage/README.md job-checkout default, in GiB.
+workspace_floor_gib: 50
