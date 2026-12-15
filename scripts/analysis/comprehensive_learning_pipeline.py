@@ -21,6 +21,73 @@ CANDIDATES_DIR = os.path.join(STATE_DIR, "candidates")
 MEMORY_DIR = os.path.join(WS_HUB, ".claude", "memory")
 NEXT_ID_LOCK = "/tmp/workspace-hub-next-id.lock"
 
+# Raw agent logs stay on the machine that wrote them (owner decision 2,
+# 11 December 2026). What all machines have learned arrives as one distilled
+# file in the private snapshot repository; see docs/governance/agent-learnings.md.
+SHARED_LEARNINGS_INDEX = os.path.join(STATE_DIR, "shared-learnings-index.json")
+_LEARNING_ITEM = re.compile(r"^- \[([RLPC])-(\d{3})\]\s+(.+?)\s*$")
+_LEARNING_SECTIONS = {"R": "rules", "L": "lessons", "P": "patterns", "C": "candidates"}
+
+
+def shared_learnings_path():
+    """The shared learnings file: AGENT_LEARNINGS_FILE, else the private snapshot clone."""
+    explicit = os.environ.get("AGENT_LEARNINGS_FILE")
+    if explicit:
+        return explicit
+    clone = os.environ.get(
+        "CLAUDE_MEMORY_SNAPSHOT_PRIVATE_CLONE",
+        os.path.join(os.path.expanduser("~"), ".local", "share", "claude-memory-snapshots"),
+    )
+    return os.path.join(clone, "learnings", "agent-learnings.md")
+
+
+def load_shared_learnings(path=None):
+    """Parse the shared learnings file into [{id, kind, text}]; [] when it is absent."""
+    path = path or shared_learnings_path()
+    items = []
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                m = _LEARNING_ITEM.match(line.rstrip("\n"))
+                if m:
+                    items.append({
+                        "id": f"{m.group(1)}-{m.group(2)}",
+                        "kind": _LEARNING_SECTIONS[m.group(1)],
+                        "text": m.group(3),
+                    })
+    except OSError:
+        return []
+    return items
+
+
+def covered_by_shared_learning(name, learnings):
+    """True when a candidate name already appears in a shared learning (case-insensitive)."""
+    needle = re.sub(r"[\s_-]+", " ", (name or "").lower()).strip()
+    if len(needle) < 4:
+        return False
+    for item in learnings:
+        hay = re.sub(r"[\s_-]+", " ", item["text"].lower())
+        if needle in hay:
+            return True
+    return False
+
+
+def phase_0_shared_learnings():
+    """Read the shared learnings file and keep a local index for the later phases."""
+    print("--- Phase 0: Shared Learnings ---")
+    path = shared_learnings_path()
+    items = load_shared_learnings(path)
+    if not items:
+        return "SKIP", "no shared learnings file (learnings/agent-learnings.md in the private snapshot clone)"
+    counts = {}
+    for item in items:
+        counts[item["kind"]] = counts.get(item["kind"], 0) + 1
+    os.makedirs(STATE_DIR, exist_ok=True)
+    with open(SHARED_LEARNINGS_INDEX, "w", encoding="utf-8") as fh:
+        json.dump({"source": "learnings/agent-learnings.md", "items": items}, fh, indent=1)
+    summary = ", ".join(f"{n} {k}" for k, n in sorted(counts.items()))
+    return "DONE", f"{len(items)} shared learnings read ({summary})"
+
 def get_hostname():
     try:
         import socket
@@ -486,8 +553,9 @@ def phase_7_action_candidates():
     }
     
     wrk_created = 0
+    shared = load_shared_learnings()
     now_iso = datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
-    
+
     # Standard candidate files.
     # Supports two line formats written by session-analysis.sh:
     #   Legacy:  - **name** — N occurrences (session: ...)
@@ -519,6 +587,10 @@ def phase_7_action_candidates():
                     continue
                 meta = f"Score: {score:.2f}"
             else:
+                continue
+
+            if covered_by_shared_learning(name, shared):
+                print(f"    SKIP (shared learning): '{name[:60]}' is already recorded")
                 continue
 
             create_wrk_item(
@@ -708,6 +780,8 @@ if __name__ == "__main__":
     phase = sys.argv[1] if len(sys.argv) > 1 else "all"
     
     results = {}
+    if phase == "0" or phase == "all":
+        results["0"] = phase_0_shared_learnings()
     if phase == "1" or phase == "all":
         results["1"] = phase_1_session_quality_signals()
     if phase == "3" or phase == "all":

@@ -2262,7 +2262,7 @@
 | `docs/session-handoffs/2026-07-02-handoff-equality-matrix-always-committed.md` | 23 | 2026-07-02 | git |
 | `docs/standards/canonical-drive-references.md` | 23 | 2026-07-02 | git |
 | `docs/session-handoffs/2026-07-03-cross-machine-consistency-prompt.md` | 22 | 2026-07-03 | git |
-| `docs/session-handoffs/2026-07-03-handoff-subsea7-preread-logo-portability.md` | 22 | 2026-07-03 | git |
+| `docs/session-handoffs/2026-07-03-handoff-contractor-preread-logo-portability.md` | 22 | 2026-07-03 | git |
 | `docs/session-handoffs/2026-07-04-dev-secondary-equality-reconcile-exit.md` | 21 | 2026-07-04 | git |
 | `docs/orchestrator-consistency/2026-07-05-matrix.md` | 20 | 2026-07-05 | filesystem |
 | `docs/plans/2026-07-06-issue-3384-bridge-commit-self-stash.md` | 19 | 2026-07-06 | git |

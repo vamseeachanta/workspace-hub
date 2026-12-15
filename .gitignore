@@ -172,6 +172,9 @@ data/document-index/*.jsonl.backup-*
 .claude/checkpoints/
 .claude/outputs/
 .claude/plans/
+# Agent logs (corrections, patterns, reflect-history, session-signals) hold prompt text word
+# for word. They stay on the machine that wrote them; the shared learnings drawn from them
+# are in the private snapshot repository (docs/governance/agent-learnings.md).
 # State sub-directories committed for cross-machine comprehensive-learning analysis
 # Raw transcripts (sessions/, archive/, session-reports/) stay local — too large
 /docs/strategy/gtm/job-market-scan/archive/
@@ -180,8 +183,6 @@ data/document-index/*.jsonl.backup-*
 # untracked so the bridge's §8 stash/pop never churns it (the candidate *.md IS tracked + committed
 # by commit-learning-artifacts.sh).
 .claude/state/candidates/hermes-patterns-last-seen-*.json
-!.claude/state/corrections/
-!.claude/state/patterns/
 # #3384: the memory-bridge liveness heartbeat MUST be committed — its git-commit time is the
 # freshness clock for memory_freshness (audit_memory_freshness.py). Date-only, machine-independent.
 !.claude/state/memory-bridge-heartbeat.json
@@ -195,13 +196,7 @@ data/document-index/*.jsonl.backup-*
 !.claude/state/skill-link-health-*.json
 !.claude/state/correction-confidence-threshold.json
 !.claude/state/skill-scope-classification.json
-!.claude/state/reflect-history/
 !.claude/state/trends/
-!.claude/state/session-signals/
-.claude/state/session-signals/cost-tracking.jsonl
-# #2070: rotated archives — ignore directory contents, re-include only .gz files
-.claude/state/session-signals/archive/*
-!.claude/state/session-signals/archive/*.gz
 !.claude/state/cc-insights/
 !.claude/state/learned-patterns.json
 !.claude/state/skill-scores.yaml
@@ -672,3 +667,13 @@ docs/reports/fleet-snapshots/.fleet-label-*.tmp
 !/tests/lib/
 /tests/lib/*
 !/tests/lib/test_strict_json_boundaries.py
+
+# Client data inventories are held in a private store; keep regenerated copies out of this public repo.
+/data/document-index/shards/
+/teams-bot-issue2/knowledge-pack-index.jsonl
+/teams-bot-issue2/knowledge-pack-manifest.json
+/teams-bot-issue2/knowledge-pack.html
+/.planning/riser-eng-job-dedup-report.txt
+/.planning/intel/elements-ingest/source-sha256-under-100mb.txt
+/config/agents/codex/state-snapshots/history.jsonl
+/config/agents/codex/state-snapshots/session_index.jsonl
