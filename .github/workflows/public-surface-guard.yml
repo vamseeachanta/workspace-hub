@@ -57,6 +57,9 @@ jobs:
         uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
+          # Self-hosted: keep ~/.cache/uv between jobs; no GitHub download, upload or prune.
+          restore-cache: ${{ runner.environment != 'self-hosted' }}
+          save-cache: ${{ runner.environment != 'self-hosted' }}
 
       - name: Scan PR added lines
         working-directory: target
@@ -98,6 +101,9 @@ jobs:
         uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
+          # Self-hosted: keep ~/.cache/uv between jobs; no GitHub download, upload or prune.
+          restore-cache: ${{ runner.environment != 'self-hosted' }}
+          save-cache: ${{ runner.environment != 'self-hosted' }}
 
       - name: Build warning comment
         id: identifiers

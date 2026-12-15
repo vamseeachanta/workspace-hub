@@ -161,3 +161,30 @@ def test_public_surface_guard_runner_switch(token, event, repository, head, expe
     context["github.event_name"] = event
     for job in document["jobs"].values():
         assert evaluate(job["runs-on"], context) == expected
+
+
+def test_self_hosted_jobs_keep_the_uv_cache_on_the_host():
+    """Self-hosted runners neither download, upload nor prune the uv cache.
+
+    They sit on metered lines and ~/.cache/uv outlives the job. ``enable-cache``
+    stays true so setup-uv still exports UV_CACHE_DIR; without it uv-env.sh falls
+    back to a cache inside the checkout. Hosted runners keep the GitHub cache.
+    """
+    checked = set()
+    for path in sorted((ROOT / ".github/workflows").glob("*.yml")):
+        for job_id, job in yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"].items():
+            for step in job.get("steps", []):
+                options = step.get("with", {})
+                if not step.get("uses", "").startswith("astral-sh/setup-uv@") or "enable-cache" not in options:
+                    continue
+                checked.add(path.name)
+                assert options["enable-cache"] is True, (path.name, job_id)
+                for environment, expected in (("self-hosted", False), ("github-hosted", True)):
+                    context = {"runner.environment": environment}
+                    for key in ("restore-cache", "save-cache"):
+                        assert evaluate(options[key], context) is expected, (path.name, job_id, key)
+    assert checked == {
+        "baseline-check.yml", "domain-matrix.yml", "enforcement-gate.yml", "fleet-snapshot-labels.yml",
+        "main-full-run.yml", "pr-fast-gate.yml", "public-surface-guard.yml", "scheduler-mutation-main.yml",
+        "skills-validation.yml",
+    }
