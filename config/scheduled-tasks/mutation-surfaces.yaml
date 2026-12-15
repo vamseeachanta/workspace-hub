@@ -397,4 +397,7 @@ resolved_dispositions:
     # (cron_render.py quotes the rendered log parent argument) landed without a
     # digest refresh. 72 of 81 canonical cron line hashes change because of the
     # quoting fix; no task, schedule, machine or mutation surface was added.
-    source_digest: 2339cac9f38cc69753f360b9c25ac4294639724d1f28dedc945e04b2ec1c37e1
+    # Re-affirmed 2026-12-15 (PR #4566): registry.yaml drops one stale Windows
+    # hostname alias. No task, schedule, cron line or mutation surface changes,
+    # so the #3475 disposition still holds. Digest computed on Linux.
+    source_digest: b7e81b8a7dc74c2f74b1715f04933dd5dda0d1093aca3856b9071ff20c2d1dd9
