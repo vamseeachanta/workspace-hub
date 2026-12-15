@@ -1,20 +1,20 @@
 # AI account usage (fleet)
 
-Generated 2026-12-15T04:14:02+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
+Generated 2026-12-15T05:15:21+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
 
 ## Recommendation
 
 - **claude**: `claude-owner` (92.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, gpu-claw
-- **codex**: `codex-owner` (70.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, fleet-collector, gpu-claw
+- **codex**: `codex-owner` (68.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, fleet-collector, gpu-claw
 
 ## Accounts
 
 | account | provider | holder | 5h used | week used | headroom | resets | sampled on | source | status | probed at |
 |---|---|---|---|---|---|---|---|---|---|---|
-| claude-owner | claude | owner |  | 8% | 92% | 2026-12-19T14:00:00.135965+00:00 | ace-win-2 | oauth-api | ok | 2026-12-15T04:13:51+00:00 |
-| claude-professional | claude | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-15T04:13:54+00:00 |
-| codex-owner | codex | owner |  | 30% | 70% | 2026-12-19T04:52:20+00:00 | fleet-collector | app-server-live | ok | 2026-12-15T04:13:58+00:00 |
-| codex-professional | codex | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-15T04:13:54+00:00 |
+| claude-owner | claude | owner |  | 8% | 92% | 2026-12-19T13:59:59.983263+00:00 | ace-win-2 | oauth-api | ok | 2026-12-15T05:15:07+00:00 |
+| claude-professional | claude | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-15T05:15:09+00:00 |
+| codex-owner | codex | owner |  | 32% | 68% | 2026-12-19T04:52:20+00:00 | gpu-claw | app-server-live | ok | 2026-12-15T05:15:12+00:00 |
+| codex-professional | codex | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-15T05:15:09+00:00 |
 
 ## Hosts
 
@@ -30,3 +30,4 @@ Generated 2026-12-15T04:14:02+00:00 by fleet-collector collect_account_usage_fle
 ## Warnings
 
 - ace-win-2: codex fingerprint c0c130b8018b differs from codex-owner (78d7e174f2d1)
+- fleet-collector: codex sample's weekly window reset at 2026-09-26T13:42:52+00:00; ignored
