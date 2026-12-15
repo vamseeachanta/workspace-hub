@@ -1,6 +1,6 @@
 # AI account usage (fleet)
 
-Generated 2026-12-15T16:14:01+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
+Generated 2026-12-15T17:14:00+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
 
 ## Recommendation
 
@@ -11,10 +11,10 @@ Generated 2026-12-15T16:14:01+00:00 by fleet-collector collect_account_usage_fle
 
 | account | provider | holder | 5h used | week used | headroom | resets | sampled on | source | status | probed at |
 |---|---|---|---|---|---|---|---|---|---|---|
-| claude-owner | claude | owner |  | 9% | 91% | 2026-12-19T13:59:59.660555+00:00 | ace-win-2 | oauth-api | ok | 2026-12-15T16:13:45+00:00 |
-| claude-professional | claude | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-15T16:13:48+00:00 |
-| codex-owner | codex | owner |  | 42% | 58% | 2026-12-19T04:52:20+00:00 | gpu-claw | app-server-live | ok | 2026-12-15T16:13:52+00:00 |
-| codex-professional | codex | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-15T16:13:48+00:00 |
+| claude-owner | claude | owner |  | 9% | 91% | 2026-12-19T13:59:59.721600+00:00 | ace-win-2 | oauth-api | ok | 2026-12-15T17:13:45+00:00 |
+| claude-professional | claude | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-15T17:13:48+00:00 |
+| codex-owner | codex | owner |  | 42% | 58% | 2026-12-19T04:52:20+00:00 | gpu-claw | app-server-live | ok | 2026-12-15T17:13:52+00:00 |
+| codex-professional | codex | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-15T17:13:48+00:00 |
 
 ## Hosts
 
