@@ -85,22 +85,24 @@ class CronReadError(RuntimeError):
 
 
 def read_crontab(_run=subprocess.run) -> str:
-    r = _run(["crontab", "-l"], capture_output=True, text=True)
+    # Python 3.12 subprocess, Frequently Used Arguments: text mode normalizes
+    # newlines. Decode explicitly so CAS/readback sees the original byte stream.
+    r = _run(["crontab", "-l"], capture_output=True)
     if r.returncode == 0:
-        return r.stdout
+        return r.stdout.decode("utf-8", errors="surrogateescape")
     # `crontab -l` exits non-zero in TWO very different cases:
     #   (a) the user has no crontab yet  → legitimately empty, safe to proceed
     #   (b) a real error (permissions, crond down, command missing) → MUST NOT be
     #       treated as empty, or backup/rollback would write an empty crontab (#2969
     #       code-review MAJOR #2). Distinguish by stderr and FAIL CLOSED on (b).
-    err = (r.stderr or "").lower()
+    err = (r.stderr or b"").decode("utf-8", errors="replace").lower()
     if "no crontab" in err:
         return ""
     raise CronReadError(f"crontab -l failed (rc={r.returncode}): {r.stderr.strip()!r}")
 
 
 def write_crontab(text: str, _run=subprocess.run) -> None:
-    _run(["crontab", "-"], input=text, text=True, check=True)
+    _run(["crontab", "-"], input=text.encode("utf-8", errors="surrogateescape"), check=True)
 
 
 def create_backup(machine_id: str, tag: str | None, text: str) -> Path:
@@ -112,8 +114,8 @@ def create_backup(machine_id: str, tag: str | None, text: str) -> Path:
     if not re.fullmatch(r"[A-Za-z0-9_.-]+", tag):
         raise ValueError("backup tag contains unsafe characters")
     path = BACKUP_DIR / f"{machine_id}-{tag}.crontab"
-    with path.open("x", encoding="utf-8") as handle:
-        handle.write(text)
+    with path.open("xb") as handle:
+        handle.write(text.encode("utf-8", errors="surrogateescape"))
         handle.flush()
         os.fsync(handle.fileno())
     return path
@@ -209,7 +211,7 @@ def external_fingerprints(state_classes: dict) -> list[dict]:
 
 
 def _state_diagnostics(text: str) -> dict:
-    encoded = text.encode("utf-8")
+    encoded = text.encode("utf-8", errors="surrogateescape")
     return {
         "sha256": hashlib.sha256(encoded).hexdigest(),
         "bytes": len(encoded),

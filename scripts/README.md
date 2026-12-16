@@ -32,3 +32,10 @@ Most scripts should be run from the workspace root:
 ./scripts/workspace --help
 ./scripts/repository_sync --help
 ```
+
+## Repair-tool conventions
+
+[Byte-preserving repairs](../docs/modules/development/byte-preserving-repairs.md)
+shall capture file content as bytes and retain unrelated bytes through decoding,
+replacement, writing and recovery. The guide includes a worked CRLF example and
+the current capture inventory.

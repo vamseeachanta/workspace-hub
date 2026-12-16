@@ -38,8 +38,8 @@ def test_read_crontab_fails_closed_on_error(monkeypatch):
     # a REAL crontab -l error (not "no crontab") must raise, never return "" (#2 fix)
     class R:
         returncode = 1
-        stdout = ""
-        stderr = "crontab: permission denied"
+        stdout = b""
+        stderr = b"crontab: permission denied"
     raised = False
     try:
         ca.read_crontab(_run=lambda *a, **k: R())
@@ -51,8 +51,8 @@ def test_read_crontab_fails_closed_on_error(monkeypatch):
 def test_read_crontab_empty_when_no_crontab(monkeypatch):
     class R:
         returncode = 1
-        stdout = ""
-        stderr = "no crontab for vamsee"
+        stdout = b""
+        stderr = b"no crontab"
     assert ca.read_crontab(_run=lambda *a, **k: R()) == ""
 
 

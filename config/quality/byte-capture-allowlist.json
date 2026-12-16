@@ -1,0 +1,15 @@
+{
+  "scripts/cron/cron_apply.py": [],
+  "scripts/readiness/repair-sibling-sso-flow.py": [
+    {
+      "call_sha256": "1d1f35b0d320c912670c00f357782d808e6b6aff2a461691a8f34afe610ca189",
+      "reason": "Metadata-only wrapper: filesystem type, Git status, branch and revision counts; the bounded pointer repair and recovery backups use read_bytes/write_bytes."
+    },
+    {
+      "call_sha256": "48b40d4dc96c5f76597b38e879e23c874e43e3b274bcb085cb208bc1ef903eb4",
+      "reason": "GitHub label metadata only; no file payload is reconstructed from stdout."
+    }
+  ],
+  "scripts/legal/public_redaction.py": [],
+  "scripts/data/document-index/phase-c-classify.py": []
+}
