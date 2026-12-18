@@ -33,7 +33,8 @@ baseline (#4532).
    `scripts/operations/workstation-hygiene.sh` (report only). It lists duplicate clones,
    linked worktrees and caches, and marks each SAFE, DIRTY, UNPUSHED, LOCKED or IN USE (a process running inside it, Linux). `--apply` removes only
    SAFE items; `--apply --caches` also prunes npm, uv and pip caches. DIRTY and UNPUSHED items
-   are reported to the owner, never deleted.
+   are reported to the owner, never deleted. A dated rollback clone (`*.pre-rollout-*`, or a
+   push URL of `no-push-guard://`) is reported KEPT and removed only by explicit path.
 3. **Bulky output and cold reference files do not go into Git.** Per-case solver results,
    large generated artifacts and cold non-source references use the one manifest-and-fetch
    layout in [`DATA_PLACEMENT.md`](../../docs/standards/DATA_PLACEMENT.md): committed manifest,

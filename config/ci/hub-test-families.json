@@ -626,6 +626,7 @@
       "tests/enforcement/test_compliance_cron.py",
       "tests/enforcement/test_compliance_dashboard.py",
       "tests/enforcement/test_extract_pr_issue_references.py",
+      "tests/enforcement/test_install_hooks_precommit_size_guard.py",
       "tests/enforcement/test_install_hooks_stage_prompt_drift.py",
       "tests/enforcement/test_issue_1249_generator_and_claude_gate.py",
       "tests/enforcement/test_no_abs_paths_ci_report.py",
@@ -1180,21 +1181,10 @@
       "tests/utilities/test_phone_media.py"
     ],
     "tests/work-queue": [
-      "tests/work-queue/test_engine_integration.py",
       "tests/work-queue/test_learning_pipeline_fixes.py",
-      "tests/work-queue/test_plan_mode_annotation.py",
       "tests/work-queue/test_queue_refresh.py",
-      "tests/work-queue/test_resolve_contract.py",
-      "tests/work-queue/test_run_log.py",
       "tests/work-queue/test_session_governor.py",
-      "tests/work-queue/test_shared_learnings.py",
-      "tests/work-queue/test_stage_lifecycle.py",
-      "tests/work-queue/test_stage_mapping.py",
-      "tests/work-queue/test_stderr_cleanup.py",
-      "tests/work-queue/test_transition_hardening.py",
-      "tests/work-queue/test_transition_table.py",
-      "tests/work-queue/test_urgency_score.py",
-      "tests/work-queue/test_wrk_index.py"
+      "tests/work-queue/test_shared_learnings.py"
     ],
     "tests/workflow": [
       "tests/workflow/test_build_session_review.py",
@@ -1235,7 +1225,7 @@
       "tests/worktree_guard/test_worktree_guard_cli.py"
     ]
   },
-  "file_count": 1026,
+  "file_count": 1016,
   "pattern": "test_*.py",
   "schema_version": 1
 }
