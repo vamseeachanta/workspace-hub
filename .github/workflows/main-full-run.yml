@@ -21,6 +21,12 @@ permissions:
   contents: read
   issues: read
 
+# Use the interpreter setup-python installs. On the self-hosted runner uv
+# otherwise picks its own bundled build, whose fcntl module lacks the F_SEAL_*
+# constants the sealed-memfd tests need.
+env:
+  UV_PYTHON_PREFERENCE: system
+
 concurrency:
   group: main-full-run-${{ github.ref }}
   cancel-in-progress: true
@@ -56,7 +62,7 @@ jobs:
       - name: Run every hub test family
         run: >-
           uv run python -I scripts/ci/hub_family_run.py --all
-          --scratch "$RUNNER_TEMP/full-run"
+          --scratch "$RUNNER_TEMP/full-run" --jobs 4
           --junit-dir "$RUNNER_TEMP/full-run-junit"
           --json "$RUNNER_TEMP/full-run-families.json"
 
