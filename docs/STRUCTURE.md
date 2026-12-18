@@ -108,7 +108,6 @@
 | assets/WRK-686/ | Plan and implementation reviews with variation test results for WRK-686 |  |  |
 | assets/WRK-687/ | Draft plan review for WRK-687 |  |  |
 | assets/shared/ | Shared stylesheet for work-item review pages |  |  |
-| claude_unattended_test_accept/ | UNKNOWN - contains a single text marker with a greeting |  |  |
 | compute-program/ | Plan and status of licensed and open-source solver workstreams |  |  |
 | config/ | Configuration, registries, schemas and policies consumed by workspace tools |  |  |
 | config/agents/ | Shared and provider-specific instructions, role definitions and runtime configuration |  |  |
@@ -192,6 +191,7 @@
 | docs/handoffs/ | Dated transfers of work between engineering and agent sessions |  |  |
 | docs/incidents/ | Incident record of a stash cleanup operation |  |  |
 | docs/integrations/ | Evaluations of external document conversion and section analysis libraries |  |  |
+| docs/knowledge-maps/ | One-page maps of machines, repositories, seats, skills and file structure |  |  |
 | docs/lessons/ | Lessons retained from technical analyses and retired projects |  |  |
 | docs/maps/ | Operator map for the wave and line dynamics analysis tools |  |  |
 | docs/marketing/ | Guidance for API documentation banners |  |  |
@@ -316,6 +316,7 @@
 | scripts/document_intelligence/ | Parses OCR output and extracts spreadsheet formulas. |  |  |
 | scripts/domain-tag/ | Classifies records by domain and generates index entries in batches. |  |  |
 | scripts/dotfiles/ | Applies the terminal theme and profile. |  |  |
+| scripts/ecosystem-doctor/ | Health probes, comparison and roll-up for fleet machines |  |  |
 | scripts/ecosystem-sync/ | Produces cross-repository synchronization digests from configuration and issues. |  |  |
 | scripts/email/ | Normalizes contacts, routes mail and manages queue and unsubscribe operations. |  |  |
 | scripts/enforcement/ | Checks repository artifacts and scripts against workspace rules. |  |  |
@@ -439,6 +440,7 @@
 | tests/document_intelligence/ | Tests the document freshness governance contract. |  |  |
 | tests/e2e/ | Exercises complete workflows end to end. |  |  |
 | tests/ecosystem-sync/ | Tests synchronization configuration, digests and issue handling against fixtures. |  |  |
+| tests/ecosystem_doctor/ | Tests for the ecosystem doctor probes and reports |  |  |
 | tests/email/ | Tests email queue contracts, interfaces, operations and state. |  |  |
 | tests/enforcement/ | Exercises policy checks and the fixtures used to test their boundaries. |  |  |
 | tests/exposure/ | Tests disclosure rules and their CLI using synthetic registry records. |  |  |

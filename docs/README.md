@@ -10,63 +10,88 @@ Workspace-hub is a centralized repository management system that helps developme
 
 ## Documentation Structure
 
-```
-docs/
-├── README.md                        # This file - main index
-├── WORKSPACE_HUB_CAPABILITIES_SUMMARY.md  # Full capabilities overview
-├── WORKSPACE_HUB_REPOSITORY_OVERVIEW.md   # Repository relationships & navigation
-├── REPO_MISSION_PORTFOLIO.md              # Per-repo mission/objective + routing rules (#2533)
-│
-├── modules/                         # All module documentation
-│   ├── ai/                          # AI agent & Claude documentation
-│   │   ├── AI_AGENT_GUIDELINES.md   # AI agent workflow rules (MANDATORY)
-│   │   ├── AI_USAGE_GUIDELINES.md   # AI effectiveness patterns
-│   │   ├── AI_HELPER_EXAMPLES.md    # Example interactions
-│   │   ├── MCP_SETUP_GUIDE.md       # MCP server configuration
-│   │   ├── CLAUDE_INTERACTION_GUIDE.md
-│   │   ├── agent-patterns/          # Agent organization & conversion guides
-│   │   └── skills/                  # Skill deployment & templates
-│   │
-│   ├── workflow/                    # Development workflow documentation
-│   │   ├── DEVELOPMENT_WORKFLOW.md  # Main workflow guide
-│   │   ├── DEVELOPMENT_WORKFLOW_GUIDELINES.md
-│   │   └── IMPLEMENTATION_ROADMAP.md
-│   │
-│   ├── standards/                   # Standards & compliance
-│   │   ├── FILE_ORGANIZATION_STANDARDS.md
-│   │   ├── LOGGING_STANDARDS.md
-│   │   ├── TESTING_FRAMEWORK_STANDARDS.md
-│   │   ├── HTML_REPORTING_STANDARDS.md
-│   │   └── COMPLIANCE_ENFORCEMENT.md
-│   │
-│   ├── cli/                         # CLI & tools documentation
-│   │   ├── WORKSPACE_CLI.md         # Main CLI guide
-│   │   ├── CLI_MENU_STRUCTURE.md
-│   │   └── REPOSITORY_SYNC.md
-│   │
-│   ├── repository/                  # Repository management
-│   │   ├── REPOSITORY_ANALYSIS_RECOMMENDATIONS.md
-│   │   ├── REPOSITORY_IMPROVEMENT_TRACKER.md
-│   │   └── SELF_IMPROVING_REPOSITORIES_FRAMEWORK.md
-│   │
-│   ├── tiers/                       # Repository tier assessments
-│   │   ├── TIER2_ASSESSMENT_DEPLOYMENT_PLAN.md
-│   │   ├── TIER2_REPOSITORY_INDEX.md
-│   │   └── TIER_3_MINIMAL_ASSESSMENT.md
-│   │
-│   ├── archive/                     # Archived documentation
-│   │
-│   ├── ai-native/                   # AI-native infrastructure
-│   ├── automation/                  # AI agent orchestration
-│   ├── testing/                     # Testing infrastructure
-│   ├── ci-cd/                       # CI/CD pipelines
-│   ├── environment/                 # UV environment management
-│   ├── architecture/                # System architecture
-│   └── monitoring/                  # Monitoring & metrics
-│
-├── api/                             # API documentation (future)
-└── pseudocode/                      # Pseudocode for implementations
-```
+Top-level entry points:
+
+| Document | Use |
+| --- | --- |
+| [Routing index](ROUTING_INDEX.md) | Find the repository and path for an issue type |
+| [Repository overview](WORKSPACE_HUB_REPOSITORY_OVERVIEW.md) | How the repositories relate |
+| [Repository mission portfolio](REPO_MISSION_PORTFOLIO.md) | Mission and routing rules per repository |
+| [Capabilities summary](WORKSPACE_HUB_CAPABILITIES_SUMMARY.md) | What the hub provides |
+| [Business brain](BUSINESS_BRAIN.md) | Business context for agents |
+| [Skills index](SKILLS_INDEX.md) | Available agent skills |
+| [Data residence policy](DATA_RESIDENCE_POLICY.md) | Where each kind of data lives |
+| [Repository structure](STRUCTURE.md) | Every folder in the repository, rendered from [structure.yaml](structure.yaml) |
+
+Folders under `docs/`:
+
+| Folder | Contents |
+| --- | --- |
+| [agents/](agents/) | Audit and routing instructions for hub agents |
+| [ai/](ai/) | Evaluation of behavioral parity between AI providers |
+| [architecture/](architecture/) | Architecture decisions, data contracts and interface maps |
+| [assessments/](assessments/) | System assessments, model selection findings and implementation summaries |
+| [assets/](assets/) | Shared stylesheet for published documentation |
+| [audits/](audits/) | Dated audits of engineering wiki coverage and resource registries |
+| [business/](business/) | Strategy for gathering market intelligence from job listings |
+| [ci/](ci/) | Reference for test families, reusable workflows and CI baselines |
+| [content-pipeline/](content-pipeline/) | Content calendar and pipeline operating guidance |
+| [dashboards/](dashboards/) | Summaries of test health, error triage and document freshness |
+| [data/](data/) | Readiness assessment of the CAD catalog |
+| [deckhand/](deckhand/) | Relocation notice for the retired project documentation |
+| [design/](design/) | Design and state schema for processing email as a work queue |
+| [document-intelligence/](document-intelligence/) | Registries, priorities and instructions for converting source documents |
+| [domains/](domains/) | Default source directory for standards documents processed by the ingestion tool |
+| [ecosystem/](ecosystem/) | Cross-repository navigation and platform-specific integration notes |
+| [email/](email/) | Mail workflow, state labels and filter installation procedures |
+| [enforcement/](enforcement/) | Definitions and known defects of repository enforcement checks |
+| [engineering/](engineering/) | Operator guidance for engineering software, review packs and result precision |
+| [examples/](examples/) | Example records and explanations for published specification formats |
+| [field-development/](field-development/) | Investigations and resource inventories supporting offshore field development |
+| [governance/](governance/) | Designs and decisions governing data routing, objectives and engineering workflows |
+| [gtm/](gtm/) | Capability statements, conversion workflows and market development material |
+| [guides/](guides/) | Operator guides for workspace setup, security and automation |
+| [handoffs/](handoffs/) | Dated transfers of work between engineering and agent sessions |
+| [incidents/](incidents/) | Incident record of a stash cleanup operation |
+| [integrations/](integrations/) | Evaluations of external document conversion and section analysis libraries |
+| [knowledge-maps/](knowledge-maps/) | One-page maps of machines, repositories, seats, skills and file structure |
+| [lessons/](lessons/) | Lessons retained from technical analyses and retired projects |
+| [maps/](maps/) | Operator map for the wave and line dynamics analysis tools |
+| [marketing/](marketing/) | Guidance for API documentation banners |
+| [methodology/](methodology/) | Descriptions of cross-review, compliance reporting and knowledge publication methods |
+| [modules/](modules/) | Documentation grouped by technical module |
+| [monitoring/](monitoring/) | Audit of clock domains used in monitoring |
+| [notes/](notes/) | Research notes on opportunities for agent-assisted media workflows |
+| [operations/](operations/) | Procedures for queue cleanup, alerts, model checks and other operations |
+| [ops/](ops/) | Infrastructure operating notes for machine baselines, compute access and scheduling |
+| [orchestrator-consistency/](orchestrator-consistency/) | Weekly agent consistency matrices and guidance on recording drift |
+| [plans/](plans/) | Issue plans, designs and implementation proposals |
+| [projects/](projects/) | Project-specific documentation organized by project |
+| [quality/](quality/) | Reference for test-health telemetry |
+| [readiness/](readiness/) | Isolation requirements for the equality collector |
+| [registry/](registry/) | Workflow manifest, schema, examples and readiness guidance |
+| [reports/](reports/) | Dated engineering, session and compliance reports |
+| [research/](research/) | Evaluations of solver tools, report practices and integration candidates |
+| [resources/](resources/) | Reference lists for CAD, fluid dynamics, data science and marine engineering |
+| [review/](review/) | Guidance for transporting plan reviews and replaying Python runs |
+| [reviews/](reviews/) | Findings and records from policy and implementation reviews |
+| [roadmaps/](roadmaps/) | Sequences of planned work for engineering capabilities and skills |
+| [runbooks/](runbooks/) | Step-by-step procedures for dispatch, evidence collection and fleet operations |
+| [security/](security/) | Security guidance, incident verification and input validation practices |
+| [session-exits/](session-exits/) | Exit records from completed or paused work sessions |
+| [session-handoffs/](session-handoffs/) | Continuation records with issue status and remaining actions |
+| [sessions/](sessions/) | Dated working records and accompanying media from operator sessions |
+| [setup/](setup/) | Instructions for machine setup, registry updates and provider authentication |
+| [solver/](solver/) | Operating and qualification guidance for solver execution |
+| [standards/](standards/) | Shared requirements and contracts for repository and engineering workflows |
+| [strategy/](strategy/) | Engagement plans, technical proposals and market development strategy |
+| [superpowers/](superpowers/) | Plans and specifications from the development workflow |
+| [sync-reports/](sync-reports/) | Digest reports produced by repository synchronization jobs |
+| [templates/](templates/) | Reusable documentation and pytest configuration instructions |
+| [testing/](testing/) | Test collection, fixture, interface parity and installation verification guidance |
+| [utilities/](utilities/) | Operating guide for phone media utilities |
+| [vision/](vision/) | Workspace vision and its supporting documentation |
+| [workstations/](workstations/) | Guidance on workstation equivalence and repository checkout profiles |
 
 ## Quick Links
 
@@ -261,30 +286,6 @@ Operational lessons from running production AI-augmented engineering workflows.
 | Setup monitoring | [modules/monitoring/metrics-collection-framework.md](modules/monitoring/metrics-collection-framework.md) |
 | Use workspace CLI | [modules/cli/WORKSPACE_CLI.md](modules/cli/WORKSPACE_CLI.md) |
 
-## Directory Reference
-
-### Repository Structure
-```
-workspace-hub/
-├── .agent-os/              # Agent OS configuration
-│   └── product/            # Product docs (mission, tech-stack, roadmap, decisions)
-├── docs/                   # THIS DOCUMENTATION
-│   └── modules/            # All module documentation
-│       ├── ai/             # AI agent documentation
-│       ├── workflow/       # Development workflow
-│       ├── standards/      # Standards & compliance
-│       ├── cli/            # CLI documentation
-│       ├── testing/        # Testing infrastructure
-│       ├── ci-cd/          # CI/CD pipelines
-│       └── ...             # Other modules
-├── specs/                  # Feature specifications
-├── modules/                # Functional modules (workspace-level)
-├── scripts/                # Automation scripts
-├── config/                 # Configuration files
-├── templates/              # Document & config templates
-└── README.md               # Main repository README
-```
-
 ## Contributing to Documentation
 
 ### Documentation Standards
@@ -292,7 +293,7 @@ workspace-hub/
 - ✅ Create **README.md** in each module directory
 - ✅ Include **code examples** and **quick starts**
 - ✅ Add **cross-references** to related documentation
-- ✅ Update **this index** when adding new documents
+- ✅ Update **this index** when adding a folder (`tests/docs/test_docs_index_links.py` checks links and folders)
 
 ### File Naming
 - Use **UPPER_SNAKE_CASE** for standards/guidelines: `AI_AGENT_GUIDELINES.md`
@@ -301,12 +302,6 @@ workspace-hub/
 
 ## Related Resources
 
-### Product Documentation
-- [Mission & Vision](../.agent-os/product/mission.md)
-- [Technical Stack](../.agent-os/product/tech-stack.md)
-- [Development Roadmap](../.agent-os/product/roadmap.md)
-- [Product Decisions](../.agent-os/product/decisions.md)
-
 ### External Resources
 - [Claude Flow Documentation](https://github.com/ruvnet/claude-flow)
 - [UV Package Manager](https://github.com/astral-sh/uv)
@@ -314,5 +309,4 @@ workspace-hub/
 
 ---
 
-*Last Updated: 2026-01-24*
 *Part of the workspace-hub documentation infrastructure*

@@ -2406,10 +2406,10 @@ def test_invalid_username(service):
 - [Factory Boy](https://factoryboy.readthedocs.io/)
 
 ### Related Workspace Hub Documentation
-- [File Organization Standards](docs/modules/standards/FILE_ORGANIZATION_STANDARDS.md)
-- [Development Workflow](docs/modules/workflow/DEVELOPMENT_WORKFLOW.md)
-- [HTML Reporting Standards](docs/modules/standards/HTML_REPORTING_STANDARDS.md)
-- [Logging Standards](docs/modules/standards/LOGGING_STANDARDS.md)
+- [File Organization Standards](../standards/FILE_ORGANIZATION_STANDARDS.md)
+- [Development Workflow](../workflow/DEVELOPMENT_WORKFLOW.md)
+- [HTML Reporting Standards](../standards/HTML_REPORTING_STANDARDS.md)
+- [Logging Standards](../standards/LOGGING_STANDARDS.md)
 
 ### Tools
 - **pytest:** Test framework - https://pytest.org/

@@ -270,4 +270,4 @@ The workspace-hub document-index system (`data/document-index/`) uses a JSONL-ba
 - [PDF Table Extraction Showdown](https://boringbot.substack.com/p/pdf-table-extraction-showdown-docling) -- docling vs LlamaParse vs Unstructured
 - [IBM Multimodal RAG Tutorial](https://www.ibm.com/think/tutorials/build-multimodal-rag-langchain-with-docling-granite)
 - [Docling AAAI 2025 Paper](https://research.ibm.com/publications/docling-an-efficient-open-source-toolkit-for-ai-driven-document-conversion)
-- [Marker Evaluation](docs/research/marker-eval.md) -- companion evaluation in this repo
+- [Marker Evaluation](marker-eval.md) -- companion evaluation in this repo
