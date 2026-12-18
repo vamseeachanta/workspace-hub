@@ -52,5 +52,18 @@ fixture_git_init "$MB/dup"
 eq "both-present picks nested" "$(resolve_tier1_repo_path dup 2>/dev/null)" "$MB/hub/dup"
 if resolve_tier1_repo_path dup 2>&1 >/dev/null | grep -q "multiple layouts"; then ok "both-present warns on stderr"; else bad "both-present warns on stderr"; fi
 
+# linked worktree outside the workspace -> siblings of the main checkout (#3436)
+wt="$MB/elsewhere/wt"
+fixture_git_init "$MB/hub"
+(
+    while IFS= read -r name; do unset "$name"; done <<< "$(git rev-parse --local-env-vars)"
+    git -C "$MB/hub" -c user.name=t -c user.email=t@example.com commit -q --allow-empty -m init
+    git -C "$MB/hub" worktree add -q "$wt" 2>/dev/null
+)
+same() { eq "$1" "$(cd "$2" 2>/dev/null && pwd -P)" "$(cd "$3" && pwd -P)"; }
+same "worktree: sibling of main checkout" "$(REPO_ROOT="$wt" resolve_tier1_repo_path siblingrepo)" "$MB/siblingrepo"
+same "worktree: nested in main checkout" "$(REPO_ROOT="$wt" resolve_tier1_repo_path nestedrepo)" "$MB/hub/nestedrepo"
+REPO_ROOT="$wt" resolve_tier1_repo_path absent >/dev/null 2>&1; [[ $? -eq 1 ]] && ok "worktree: absent fails closed" || bad "worktree: absent fails closed"
+
 printf '\n[test_tier1_repo_resolver] PASS=%d FAIL=%d\n' "$PASS" "$FAIL"
 [[ "$FAIL" -eq 0 ]]

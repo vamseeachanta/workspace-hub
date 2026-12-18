@@ -710,6 +710,7 @@
       "tests/hooks/test_install_hooks_extension_point.py",
       "tests/hooks/test_pre_push.py",
       "tests/hooks/test_session_logger.py",
+      "tests/hooks/test_skill_content_hook.py",
       "tests/hooks/test_state_size_settings_wiring.py",
       "tests/hooks/test_stop_hooks.py"
     ],
@@ -1234,7 +1235,7 @@
       "tests/worktree_guard/test_worktree_guard_cli.py"
     ]
   },
-  "file_count": 1025,
+  "file_count": 1026,
   "pattern": "test_*.py",
   "schema_version": 1
 }
