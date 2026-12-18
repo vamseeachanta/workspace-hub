@@ -11,6 +11,7 @@ Existing checks and branch protection are unchanged.
 |---|---|---|
 | 1 | 2026-10-22 | Add directory inventory, explanations and conservative advisory execution. |
 | 2 | 2026-10-28 | Owner ruling: the family selection becomes the required PR fast gate; the full run moves to a daily main run; failing-on-main tests are quarantined. |
+| 3 | 2026-12-18 | Families run four at a time, slow families are split into shards, and the fast gate checks the inventory. |
 
 ## Fast gate, daily full run and quarantine (revision 2)
 
@@ -43,9 +44,21 @@ and the full suite runs once a day on main.
   skipped. A node id without `[parameter]` covers every parametrization.
   Fixing a test means removing its line and ticking it on the tracking issue.
 
+### Parallel runs and shards (revision 3)
+
+Both workflows pass `--jobs 4`, so up to four pytest processes run at a time.
+`shards` in `config/ci/fast-gate.json` splits a slow family by file into that
+many processes; `tests/enforcement` took 172 s in one process and set the
+length of the whole gate. Every test still runs once. Output is printed per
+family in a fixed order, and JUnit files are named per shard.
+
+The daily run sets `UV_PYTHON_PREFERENCE=system`. Without it uv uses its own
+bundled Python on the self-hosted runners, which lacks the `fcntl.F_SEAL_*`
+constants; `tests/security/test_seal_constants.py` reports that directly.
+
 The inventory is regenerated in memory by `hub_family_run.py`, so a new test
-file is covered on its first PR; the committed inventory's currency is checked
-daily. `Enforcement Gate` is unchanged, because its scheduler job is a digested
+file is covered on its first PR. The fast gate and the daily run both check that
+the committed inventory is current. `Enforcement Gate` is unchanged, because its scheduler job is a digested
 scheduler-mutation surface; its jobs are not required checks.
 
 ## Inventory and mapping
