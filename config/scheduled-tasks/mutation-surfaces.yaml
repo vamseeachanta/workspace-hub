@@ -400,4 +400,8 @@ resolved_dispositions:
     # Re-affirmed 2026-12-15 (PR #4566): registry.yaml drops one stale Windows
     # hostname alias. No task, schedule, cron line or mutation surface changes,
     # so the #3475 disposition still holds. Digest computed on Linux.
-    source_digest: b7e81b8a7dc74c2f74b1715f04933dd5dda0d1093aca3856b9071ff20c2d1dd9
+    # Re-affirmation proposed 2026-12-18 (#4107); effective only on owner merge.
+    # schedule-tasks.yaml drops two retired tasks whose scripts no longer exist
+    # (licensed-run-alarm, deckhand-api-presence-sync) and registry.yaml drops a
+    # stale comment. No task, cron line or mutation surface is added or changed.
+    source_digest: 171197f84b62521046d33247cfbda0e2d648237ecd4c72f145f181248f1638ca
