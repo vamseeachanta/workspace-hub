@@ -1,20 +1,20 @@
 # AI account usage (fleet)
 
-Generated 2026-12-18T22:14:40+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
+Generated 2026-12-18T23:14:00+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
 
 ## Recommendation
 
-- **claude**: `claude-owner` (49.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, gpu-claw
+- **claude**: `claude-owner` (48.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, gpu-claw
 - **codex**: `codex-owner` (6.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, fleet-collector, gpu-claw -- every codex account is below 10% weekly headroom; defer marathons
 
 ## Accounts
 
 | account | provider | holder | 5h used | week used | headroom | resets | sampled on | source | status | probed at |
 |---|---|---|---|---|---|---|---|---|---|---|
-| claude-owner | claude | owner |  | 51% | 49% | 2026-12-19T14:00:00+00:00 | ace-win-2 | oauth-api | ok | 2026-12-18T22:14:23+00:00 |
-| claude-professional | claude | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-18T22:14:27+00:00 |
-| codex-owner | codex | owner |  | 94% | 6% | 2026-12-19T04:52:20+00:00 | gpu-claw | app-server-live | ok | 2026-12-18T22:14:32+00:00 |
-| codex-professional | codex | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-18T22:14:27+00:00 |
+| claude-owner | claude | owner |  | 52% | 48% | 2026-12-19T14:00:00+00:00 | ace-win-2 | oauth-api | ok | 2026-12-18T23:13:49+00:00 |
+| claude-professional | claude | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-18T23:13:52+00:00 |
+| codex-owner | codex | owner |  | 94% | 6% | 2026-12-19T04:52:20+00:00 | fleet-collector | app-server-live | ok | 2026-12-18T23:13:56+00:00 |
+| codex-professional | codex | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-18T23:13:52+00:00 |
 | gemini-maintainer | gemini | maintainer |  |  |  |  |  | agy-run-count | not-reported | not probed |
 
 ## Counted only (quota not exposed)
@@ -37,4 +37,3 @@ Generated 2026-12-18T22:14:40+00:00 by fleet-collector collect_account_usage_fle
 ## Warnings
 
 - ace-win-2: codex fingerprint c0c130b8018b differs from codex-owner (78d7e174f2d1)
-- fleet-collector: codex sample's weekly window reset at 2026-09-26T13:42:52+00:00; ignored
