@@ -1,5 +1,9 @@
 {
   "comment": "PR fast gate (owner ruling 2026-10-28). A changed path that no family rule maps (rule unmapped-code) would select every family, which takes about 30 minutes; the fast gate runs these core contract families for such paths instead, and the daily main-full-run.yml runs every family. Measured on ace-linux-1, 2026-10-28: about 45 s together.",
+  "shards_comment": "Slow families split by file into this many pytest processes (hub_family_run.py). tests/enforcement took 172 s of a 180 s gate in one process on a hosted runner, 2026-12-15.",
+  "shards": {
+    "tests/enforcement": 3
+  },
   "unmapped_fallback": [
     "tests/ci",
     "tests/ci_smoke",

@@ -54,8 +54,8 @@ Located in `../../../modules/automation/`:
 ```
 
 ## Related Documentation
-- [Claude Interaction Guide](../../guides/CLAUDE_INTERACTION_GUIDE.md)
-- [MCP Setup Guide](../../guides/MCP_SETUP_GUIDE.md)
+- [Claude Interaction Guide](../ai/CLAUDE_INTERACTION_GUIDE.md)
+- [MCP Setup Guide](../ai/MCP_SETUP_GUIDE.md)
 - [Factory AI Enhanced Guide](FACTORY_AI_ENHANCED_GUIDE.md)
 
 ---

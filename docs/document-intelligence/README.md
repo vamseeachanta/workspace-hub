@@ -25,13 +25,12 @@
 
 | Domain | Index | Scale |
 |---|---|---|
-| Engineering | [wiki/index.md](../../knowledge/wikis/engineering/wiki/index.md) | ~78 pages |
-| Marine Engineering | [wiki/index.md](../../knowledge/wikis/marine-engineering/wiki/index.md) | ~19,168 pages |
-| Maritime Law | [wiki/index.md](../../knowledge/wikis/maritime-law/wiki/index.md) | ~22 pages |
-| Naval Architecture | [wiki/index.md](../../knowledge/wikis/naval-architecture/wiki/index.md) | ~45 pages |
+| Engineering | [llm-wiki: engineering](https://github.com/vamseeachanta/llm-wiki/tree/main/wikis/engineering) | ~78 pages |
+| Marine Engineering | [llm-wiki: marine-engineering](https://github.com/vamseeachanta/llm-wiki/tree/main/wikis/marine-engineering) | ~19,168 pages |
+| Maritime Law | [llm-wiki: maritime-law](https://github.com/vamseeachanta/llm-wiki/tree/main/wikis/maritime-law) | ~22 pages |
+| Naval Architecture | [llm-wiki: naval-architecture](https://github.com/vamseeachanta/llm-wiki/tree/main/wikis/naval-architecture) | ~45 pages |
 | Personal | [wiki/index.md](../../knowledge/wikis/personal/wiki/index.md) | ~5 pages |
-| Cross-wiki references | [cross-links.md](../../knowledge/wikis/cross-links.md) | 25 links |
-| Knowledge seeds | [knowledge/seeds/](../../knowledge/seeds/) | 6 seed files |
+| Cross-wiki references and knowledge seeds | [Moved to the llm-wiki repository](../../knowledge/wikis/README.md) | see the move note |
 
 ## Registries & Provenance (Operational)
 
