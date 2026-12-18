@@ -34,9 +34,3 @@ repos:
     avg_cc: 3.07
     updated_at: "2026-03-10"
     note: "1 D+ function, 1 E+ function (daily_strategy.__main__.main)"
-  ogmanufacturing:
-    high_cc_count: 0
-    very_high_cc_count: 0
-    avg_cc: 1.72
-    updated_at: "2026-03-10"
-    note: "Clean — no complexity violations"

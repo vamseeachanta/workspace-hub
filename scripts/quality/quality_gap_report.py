@@ -33,7 +33,6 @@ REPO_MAP: dict[str, str] = {
     "digitalmodel": "digitalmodel",
     "worldenergydata": "worldenergydata",
     "assethold": "assethold",
-    "ogmanufacturing": "OGManufacturing",
 }
 
 # ---------------------------------------------------------------------------
@@ -103,26 +102,26 @@ _COVERAGE_MAP: dict[str, dict[str, Any]] = {
 _CROSS_CUTTING_MAP: dict[str, dict[str, Any]] = {
     "pydocstyle": {
         "description": "docstring style enforcement",
-        "missing_in": ["assetutilities", "worldenergydata", "assethold", "ogmanufacturing"],
+        "missing_in": ["assetutilities", "worldenergydata", "assethold"],
         "tool": "ruff-pydocstyle",
         "effort": "low",
     },
     "radon_complexity": {
         "description": "cyclomatic complexity gate",
-        "missing_in": ["assetutilities", "worldenergydata", "assethold", "ogmanufacturing"],
+        "missing_in": ["assetutilities", "worldenergydata", "assethold"],
         "tool": "radon",
         "effort": "low",
     },
     "vulture_dead_code": {
         "description": "dead code detection",
-        "missing_in": ["assetutilities", "worldenergydata", "assethold", "ogmanufacturing"],
+        "missing_in": ["assetutilities", "worldenergydata", "assethold"],
         "tool": "vulture",
         "effort": "low",
     },
     "commitizen": {
         "description": "conventional commit linting",
         # worldenergydata already has commitizen
-        "missing_in": ["assetutilities", "digitalmodel", "assethold", "ogmanufacturing"],
+        "missing_in": ["assetutilities", "digitalmodel", "assethold"],
         "tool": "commitizen",
         "effort": "low",
     },
@@ -135,13 +134,13 @@ _CROSS_CUTTING_MAP: dict[str, dict[str, Any]] = {
     },
     "api_audit": {
         "description": "public API docstring coverage audit",
-        "missing_in": ["assetutilities", "digitalmodel", "worldenergydata", "assethold", "ogmanufacturing"],
+        "missing_in": ["assetutilities", "digitalmodel", "worldenergydata", "assethold"],
         "tool": "api-audit.py",
         "effort": "low",
     },
     "ratchet_gates": {
         "description": "mypy and complexity ratchet gates in pre-commit",
-        "missing_in": ["assetutilities", "digitalmodel", "worldenergydata", "assethold", "ogmanufacturing"],
+        "missing_in": ["assetutilities", "digitalmodel", "worldenergydata", "assethold"],
         "tool": "check_mypy_ratchet.py / check_complexity_ratchet.py",
         "effort": "medium",
     },

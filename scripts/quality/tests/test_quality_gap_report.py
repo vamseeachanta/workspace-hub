@@ -70,7 +70,7 @@ def test_classify_partial_dir_notebooks_digitalmodel():
 
 def test_all_repos_walked():
     """REPO_MAP contains all 5 tier-1 repos."""
-    expected = {"assetutilities", "digitalmodel", "worldenergydata", "assethold", "ogmanufacturing"}
+    expected = {"assetutilities", "digitalmodel", "worldenergydata", "assethold"}
     assert set(qgr.REPO_MAP.keys()) == expected
 
 
