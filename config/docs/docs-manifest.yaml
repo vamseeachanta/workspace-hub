@@ -34,9 +34,3 @@ repos:
     site_dir: assethold/site
     enabled: true
 
-  - name: ogmanufacturing
-    path: OGManufacturing
-    mkdocs_config: OGManufacturing/mkdocs.yml
-    docs_dir: OGManufacturing/docs/api
-    site_dir: OGManufacturing/site
-    enabled: true

@@ -16,41 +16,49 @@ MAP="${WS}/.claude/hooks/ecosystem-domain-map.json"
 command -v jq >/dev/null 2>&1 || exit 0
 [[ -f "$MAP" ]] || exit 0
 
-INPUT="$(cat 2>/dev/null || true)"
-PROMPT="$(printf '%s' "$INPUT" | jq -r '.prompt // empty' 2>/dev/null)"
-SID="$(printf '%s' "$INPUT" | jq -r '.session_id // "nosession"' 2>/dev/null)"
-[[ -n "$PROMPT" ]] || exit 0
+INPUT=""
+IFS= read -r -d '' INPUT || true   # builtin stdin slurp (no cat spawn)
 
-# lower-case the prompt for matching
-PROMPT_LC="$(printf '%s' "$PROMPT" | tr '[:upper:]' '[:lower:]')"
+# One jq spawn per prompt (#3349): it parses stdin and emits, per domain, the
+# name, home repo, precedent flag and one keyword alternation. Matching is bash
+# [[ =~ ]], so no process starts per keyword. Control characters in the prompt
+# become spaces, which keeps the output line-based. Bad stdin -> no output.
+US=$'\x1f'
+CFG="$(printf '%s' "$INPUT" | jq -r --slurpfile m "$MAP" '
+    def esc: gsub("(?<c>[.\\[\\]\\\\*^$()+?{}|])"; "\\" + .c);
+    ((.session_id // "nosession") | tostring | gsub("[^a-zA-Z0-9._-]"; "-")),
+    ((.prompt // "") | tostring | ascii_downcase | gsub("[[:cntrl:]]"; " ")),
+    ($m[0].domains | to_entries | sort_by(.key)[]
+      | [.key, (.value.repo_home // ""), (.value.has_ace_share_precedent | tostring),
+         ([.value.keywords[]? | select(. != "") | ascii_downcase | esc] | join("|"))]
+      | join("\u001f"))
+  ' 2>/dev/null)" || true
+[[ -n "$CFG" ]] || exit 0
+# read loops, not mapfile: macOS still ships bash 3.2.
+{
+IFS= read -r SID; IFS= read -r PROMPT_LC
+[[ -n "$PROMPT_LC" ]] || exit 0
+
 # State dir is injectable for test isolation; production defaults to /tmp
 # (session_id is globally unique per session, so the once-per-session key is safe).
-STATE_DIR="${ECOSYSTEM_NUDGE_STATE_DIR:-/tmp}"
-STATE="${STATE_DIR}/claude-${SID}-ecodomains"
-touch "$STATE" 2>/dev/null || true
+STATE="${ECOSYSTEM_NUDGE_STATE_DIR:-/tmp}/claude-${SID}-ecodomains"
+SEEN="$US"
+if [[ -f "$STATE" ]]; then
+    while IFS= read -r domain; do SEEN+="${domain}${US}"; done < "$STATE"
+fi 2>/dev/null
 
-# Iterate domains; on first keyword hit not yet fired this session, emit + record.
-while IFS= read -r domain; do
-    # already surfaced this domain this session?
-    grep -qxF "$domain" "$STATE" 2>/dev/null && continue
-    # collect this domain's keywords, match on word boundary
-    matched=""
-    while IFS= read -r kw; do
-        [[ -z "$kw" ]] && continue
-        if printf '%s' "$PROMPT_LC" | grep -qiE "(^|[^a-z0-9])$(printf '%s' "$kw" | sed 's/[.[\*^$()+?{|]/\\&/g')([^a-z0-9]|$)" 2>/dev/null; then
-            matched="$kw"; break
-        fi
-    done < <(jq -r --arg d "$domain" '.domains[$d].keywords[]?' "$MAP" 2>/dev/null)
-
-    if [[ -n "$matched" ]]; then
-        repo="$(jq -r --arg d "$domain" '.domains[$d].repo_home // ""' "$MAP" 2>/dev/null)"
-        prec="$(jq -r --arg d "$domain" '.domains[$d].has_ace_share_precedent' "$MAP" 2>/dev/null)"
-        extra=""
-        [[ "$prec" == "true" ]] && extra=" Latent ACE_SHARE precedent exists; read it."
-        echo "[ecosystem-data] This looks like **${domain}** work (home: ${repo:-?}). We likely already have data — see llm-wiki \`data/domain-database-index.yml\` and invoke the \`ecosystem-data-sources\` skill for sources + the domain-database issue.${extra}"
-        echo "$domain" >> "$STATE" 2>/dev/null || true
-        exit 0
-    fi
-done < <(jq -r '.domains | keys[]' "$MAP" 2>/dev/null)
+# First domain with a keyword hit that has not fired this session: emit + record.
+while IFS="$US" read -r domain repo prec keywords; do
+    [[ -n "$domain" && -n "$keywords" ]] || continue
+    [[ "$SEEN" == *"${US}${domain}${US}"* ]] && continue
+    RE="(^|[^a-z0-9])(${keywords})([^a-z0-9]|$)"
+    [[ "$PROMPT_LC" =~ $RE ]] || continue
+    extra=""
+    [[ "$prec" == "true" ]] && extra=" Latent ACE_SHARE precedent exists; read it."
+    echo "[ecosystem-data] This looks like **${domain}** work (home: ${repo:-?}). We likely already have data — see llm-wiki \`data/domain-database-index.yml\` and invoke the \`ecosystem-data-sources\` skill for sources + the domain-database issue.${extra}"
+    { printf '%s\n' "$domain" >> "$STATE"; } 2>/dev/null || true
+    exit 0
+done
+} <<< "${CFG//$'\r'/}"
 
 exit 0

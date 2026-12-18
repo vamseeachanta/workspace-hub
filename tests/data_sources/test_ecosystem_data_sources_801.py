@@ -114,3 +114,37 @@ def test_hook_failopen_without_map(tmp_path):
     p = _run_hook("riser fatigue", "test-" + tmp_path.name, str(tmp_path))
     assert p.returncode == 0
     assert p.stdout.strip() == ""
+
+
+def test_hook_matches_special_characters_and_flattened_whitespace(ws):
+    """A keyword with a slash matches literally, also next to a newline."""
+    path = os.path.join(ws, ".claude", "hooks", "ecosystem-domain-map.json")
+    with open(path, encoding="utf-8") as handle:
+        data = json.load(handle)
+    data["domains"]["metocean"]["keywords"] = ["hs/tp", "c++ (wave)"]
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump(data, handle)
+    for index, prompt in enumerate(("one\nHS/TP\nthree", "the C++ (wave) code")):
+        p = _run_hook(prompt, _sid(ws, f"-special{index}"), ws)
+        assert p.returncode == 0
+        assert "metocean" in p.stdout
+    assert _run_hook("hsxtp", _sid(ws, "-miss"), ws).stdout == ""
+
+
+@pytest.mark.skipif(os.name == "nt", reason="needs executable shell shims on PATH")
+def test_hook_starts_one_jq_and_no_other_tool(ws, tmp_path, monkeypatch):
+    """#3349: a non-matching prompt is the worst case; it may start jq once only."""
+    shims = tmp_path / "shims"
+    shims.mkdir()
+    log = tmp_path / "spawned"
+    for tool in ("jq", "grep", "sed", "tr", "cat", "touch"):
+        real = shutil.which(tool)
+        assert real, tool
+        shim = shims / tool
+        shim.write_text(f'#!/bin/sh\necho {tool} >> "{log}"\nexec "{real}" "$@"\n')
+        shim.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{shims}{os.pathsep}{os.environ['PATH']}")
+    p = _run_hook("fix the failing job", _sid(ws, "-spawn"), ws)
+    assert p.returncode == 0
+    assert p.stdout == ""
+    assert log.read_text().split() == ["jq"]
