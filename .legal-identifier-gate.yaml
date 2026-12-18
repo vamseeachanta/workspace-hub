@@ -220,144 +220,15 @@ exclusions:
   - path: '.claude/state/candidates/hermes-pattern-candidates.md'
     reason: >-
       C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/corrections/session_20260213.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/corrections/session_20260220.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/corrections/session_20260222.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/corrections/session_20260312.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/corrections/session_20260316.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/corrections/session_20260317.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/corrections/session_20260409.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/corrections/session_20260420.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/corrections/session_20260501.jsonl'
-    reason: >-
-      C15 reported; C19 cleaned the contractor names, client email domains and mailbox addresses in it. Other identifier classes remain in this verbatim log. Owner decision pending (delete or move private).
-  - path: '.claude/state/corrections/session_20260503.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/corrections/session_20260509.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/corrections/session_20260514.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/corrections/session_20260520.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/corrections/session_20260521.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/patterns/corrections_2026-02-22_07-19-29.json'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/patterns/corrections_2026-02-22_07-27-05.json'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/patterns/corrections_2026-02-22_09-29-00.json'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/reflect-history/analysis_2026-02-04_05-00-01.json'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/reflect-history/analysis_2026-02-05_05-00-02.json'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/reflect-history/analysis_2026-02-06_05-00-01.json'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/reflect-history/analysis_2026-02-22_07-19-29.json'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/reflect-history/analysis_2026-02-22_07-27-05.json'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/reflect-history/analysis_2026-02-22_09-29-00.json'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/session-signals/2026-02-22.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/session-signals/2026-02-23.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/session-signals/2026-02-24.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/session-signals/2026-02-25.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/session-signals/2026-02-26.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/session-signals/2026-03-06.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/session-signals/2026-03-09.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/session-signals/2026-03-10.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/session-signals/2026-03-11.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/session-signals/2026-04-03.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/session-signals/2026-04-05.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.claude/state/session-signals/test-health.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
   - path: '.legal-deny-list.yaml'
     reason: >-
       C15 reported: the legacy legal-sanity-scan.sh rules list names in plain text; moving them private is an owner decision.
-  - path: '.planning/intel/elements-ingest/source-sha256-under-100mb.txt'
-    reason: >-
-      C15 reported: generated index or cache of the private archive drive or of issue data; regenerated by its builder, so a hand edit is overwritten. Owner decision pending (delete, move private or regenerate redacted).
   - path: '.planning/quick/review-2554-codex.out'
     reason: >-
       C15 reported; C19 cleaned the contractor names, client email domains and mailbox addresses in it. Other identifier classes remain in this verbatim log. Owner decision pending (delete or move private).
   - path: '.planning/quick/review-2555-codex.out'
     reason: >-
       C15 reported: raw model review output recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.planning/quick/review-2760-claude.out'
-    reason: >-
-      C15 reported: raw model review output recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.planning/quick/review-2760-codex.out'
-    reason: >-
-      C15 reported: raw model review output recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.planning/quick/review-2760-focused-source-update-claude.out'
-    reason: >-
-      C15 reported: raw model review output recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.planning/quick/review-2760-focused-source-update-codex.out'
-    reason: >-
-      C15 reported: raw model review output recorded verbatim. Owner decision pending (delete or move private).
-  - path: '.planning/riser-eng-job-dedup-report.txt'
-    reason: >-
-      C15 reported: generated index or cache of the private archive drive or of issue data; regenerated by its builder, so a hand edit is overwritten. Owner decision pending (delete, move private or regenerate redacted).
-  - path: 'config/agents/codex/state-snapshots/history.jsonl'
-    reason: >-
-      C15 reported; C19 cleaned the contractor names, client email domains and mailbox addresses in it. Other identifier classes remain in this verbatim log. Owner decision pending (delete or move private).
-  - path: 'config/agents/codex/state-snapshots/session_index.jsonl'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
   - path: 'config/scheduled-tasks/schedule-tasks.yaml'
     reason: >-
       C15 reported: governed scheduler catalogue; it is an input of the attested cron identity inventory (#3475), so an edit, even to a comment, needs the inventory regenerated and re-attested. Owner decision pending.
@@ -371,36 +242,6 @@ exclusions:
     reason: >-
       C15 reported: generated index or cache of the private archive drive or of issue data; regenerated by its builder, so a hand edit is overwritten. Owner decision pending (delete, move private or regenerate redacted).
   - path: 'data/document-index/online-resource-registry.yaml'
-    reason: >-
-      C15 reported: generated index or cache of the private archive drive or of issue data; regenerated by its builder, so a hand edit is overwritten. Owner decision pending (delete, move private or regenerate redacted).
-  - path: 'data/document-index/shards/shard-00.json'
-    reason: >-
-      C15 reported: generated index or cache of the private archive drive or of issue data; regenerated by its builder, so a hand edit is overwritten. Owner decision pending (delete, move private or regenerate redacted).
-  - path: 'data/document-index/shards/shard-01.json'
-    reason: >-
-      C15 reported: generated index or cache of the private archive drive or of issue data; regenerated by its builder, so a hand edit is overwritten. Owner decision pending (delete, move private or regenerate redacted).
-  - path: 'data/document-index/shards/shard-02.json'
-    reason: >-
-      C15 reported: generated index or cache of the private archive drive or of issue data; regenerated by its builder, so a hand edit is overwritten. Owner decision pending (delete, move private or regenerate redacted).
-  - path: 'data/document-index/shards/shard-03.json'
-    reason: >-
-      C15 reported: generated index or cache of the private archive drive or of issue data; regenerated by its builder, so a hand edit is overwritten. Owner decision pending (delete, move private or regenerate redacted).
-  - path: 'data/document-index/shards/shard-04.json'
-    reason: >-
-      C15 reported: generated index or cache of the private archive drive or of issue data; regenerated by its builder, so a hand edit is overwritten. Owner decision pending (delete, move private or regenerate redacted).
-  - path: 'data/document-index/shards/shard-05.json'
-    reason: >-
-      C15 reported: generated index or cache of the private archive drive or of issue data; regenerated by its builder, so a hand edit is overwritten. Owner decision pending (delete, move private or regenerate redacted).
-  - path: 'data/document-index/shards/shard-06.json'
-    reason: >-
-      C15 reported: generated index or cache of the private archive drive or of issue data; regenerated by its builder, so a hand edit is overwritten. Owner decision pending (delete, move private or regenerate redacted).
-  - path: 'data/document-index/shards/shard-07.json'
-    reason: >-
-      C15 reported: generated index or cache of the private archive drive or of issue data; regenerated by its builder, so a hand edit is overwritten. Owner decision pending (delete, move private or regenerate redacted).
-  - path: 'data/document-index/shards/shard-08.json'
-    reason: >-
-      C15 reported: generated index or cache of the private archive drive or of issue data; regenerated by its builder, so a hand edit is overwritten. Owner decision pending (delete, move private or regenerate redacted).
-  - path: 'data/document-index/shards/shard-09.json'
     reason: >-
       C15 reported: generated index or cache of the private archive drive or of issue data; regenerated by its builder, so a hand edit is overwritten. Owner decision pending (delete, move private or regenerate redacted).
   - path: 'data/field-development/gom-field-development-unblock-2112.json'
@@ -577,15 +418,6 @@ exclusions:
   - path: 'state/reflect-history/2026-05-21.md'
     reason: >-
       C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: 'teams-bot-issue2/knowledge-pack-index.jsonl'
-    reason: >-
-      C15 reported: generated index or cache of the private archive drive or of issue data; regenerated by its builder, so a hand edit is overwritten. Owner decision pending (delete, move private or regenerate redacted).
-  - path: 'teams-bot-issue2/knowledge-pack-manifest.json'
-    reason: >-
-      C15 reported: generated index or cache of the private archive drive or of issue data; regenerated by its builder, so a hand edit is overwritten. Owner decision pending (delete, move private or regenerate redacted).
-  - path: 'teams-bot-issue2/knowledge-pack.html'
-    reason: >-
-      C15 reported: generated index or cache of the private archive drive or of issue data; regenerated by its builder, so a hand edit is overwritten. Owner decision pending (delete, move private or regenerate redacted).
   - path: 'tests/analysis/test_claude_session_ecosystem_audit.py'
     reason: >-
       C15 reported: test pinned to the live workstation registry; it clears when the registry does.

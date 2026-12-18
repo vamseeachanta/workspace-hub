@@ -273,6 +273,7 @@
       "tests/ci/test_domain_matrix_aggregate.py",
       "tests/ci/test_domain_matrix_aggregate_cli.py",
       "tests/ci/test_domain_matrix_workflow.py",
+      "tests/ci/test_hub_family_run.py",
       "tests/ci/test_hub_test_health.py",
       "tests/ci/test_hub_test_inventory.py",
       "tests/ci/test_hub_test_select.py",
@@ -310,6 +311,8 @@
       "tests/client_llm_wiki/test_bootstrap_snapshot.py",
       "tests/client_llm_wiki/test_bootstrap_transport.py",
       "tests/client_llm_wiki/test_client_llm_wiki_factory_artifacts.py",
+      "tests/client_llm_wiki/test_home_projection.py",
+      "tests/client_llm_wiki/test_home_projection_ui.py",
       "tests/client_llm_wiki/test_promotion_ledger.py"
     ],
     "tests/config": [
@@ -520,6 +523,7 @@
     "tests/docs": [
       "tests/docs/test_banned_stale_references.py",
       "tests/docs/test_byte_preservation_audit_example.py",
+      "tests/docs/test_docs_index_links.py",
       "tests/docs/test_drive_search_playbook_3340.py",
       "tests/docs/test_engineering_analysis_routing.py",
       "tests/docs/test_gemini_workflow_links.py",
@@ -571,6 +575,13 @@
       "tests/ecosystem-sync/test_signals_release.py",
       "tests/ecosystem-sync/test_signals_showcase.py",
       "tests/ecosystem-sync/test_state.py"
+    ],
+    "tests/ecosystem_doctor": [
+      "tests/ecosystem_doctor/test_equivalence.py",
+      "tests/ecosystem_doctor/test_hourly.py",
+      "tests/ecosystem_doctor/test_hygiene.py",
+      "tests/ecosystem_doctor/test_reports.py",
+      "tests/ecosystem_doctor/test_runtime.py"
     ],
     "tests/email": [
       "tests/email/test_email_queue_contract_artifacts.py",
@@ -699,6 +710,7 @@
       "tests/hooks/test_install_hooks_extension_point.py",
       "tests/hooks/test_pre_push.py",
       "tests/hooks/test_session_logger.py",
+      "tests/hooks/test_skill_content_hook.py",
       "tests/hooks/test_state_size_settings_wiring.py",
       "tests/hooks/test_stop_hooks.py"
     ],
@@ -706,6 +718,9 @@
       "tests/hygiene/test_build_commands.py",
       "tests/hygiene/test_build_commands_docs.py",
       "tests/hygiene/test_build_commands_matrix_integration.py",
+      "tests/hygiene/test_cleanup_plan.py",
+      "tests/hygiene/test_fleet_baseline.py",
+      "tests/hygiene/test_host_baseline.py",
       "tests/hygiene/test_inventory.py",
       "tests/hygiene/test_inventory_cli_privacy.py",
       "tests/hygiene/test_inventory_hardlinks.py",
@@ -817,6 +832,8 @@
       "tests/operations/storage/test_repository_size_guard.py",
       "tests/operations/storage/test_tmp_sweep.py",
       "tests/operations/storage/test_worktree_location_guard.py",
+      "tests/operations/test_check_structure_guide.py",
+      "tests/operations/test_check_work_layout.py",
       "tests/operations/test_dispatch_lease.py",
       "tests/operations/test_dispatch_lease_namespace.py",
       "tests/operations/test_dispatch_pull.py",
@@ -982,6 +999,7 @@
       "tests/review/test_agy_payload_delivery_edges.py",
       "tests/review/test_attest_plan_claims.py",
       "tests/review/test_build_review_packet.py",
+      "tests/review/test_codex_stdin_regression.py",
       "tests/review/test_dispatcher_shell_invocation.py",
       "tests/review/test_html_review_layer.py",
       "tests/review/test_python_replay.py",
@@ -1018,7 +1036,9 @@
       "tests/security/test_descriptor_readers.py",
       "tests/security/test_input_boundaries.py",
       "tests/security/test_integer_validation_boundaries.py",
-      "tests/security/test_nested_integer_validation_boundaries.py"
+      "tests/security/test_nested_integer_validation_boundaries.py",
+      "tests/security/test_seal_constants.py",
+      "tests/security/test_skill_unicode_scan.py"
     ],
     "tests/semiconductor": [
       "tests/semiconductor/test_package_fem_benchmark.py"
@@ -1167,6 +1187,7 @@
       "tests/work-queue/test_resolve_contract.py",
       "tests/work-queue/test_run_log.py",
       "tests/work-queue/test_session_governor.py",
+      "tests/work-queue/test_shared_learnings.py",
       "tests/work-queue/test_stage_lifecycle.py",
       "tests/work-queue/test_stage_mapping.py",
       "tests/work-queue/test_stderr_cleanup.py",
@@ -1206,14 +1227,15 @@
       "tests/workstations/test_registry.py",
       "tests/workstations/test_repo_footprint.py",
       "tests/workstations/test_resolver_coherence_cases.py",
-      "tests/workstations/test_workspace_root_aliases.py"
+      "tests/workstations/test_workspace_root_aliases.py",
+      "tests/workstations/test_ws_hygiene_audit.py"
     ],
     "tests/worktree_guard": [
       "tests/worktree_guard/test_worktree_guard.py",
       "tests/worktree_guard/test_worktree_guard_cli.py"
     ]
   },
-  "file_count": 1006,
+  "file_count": 1026,
   "pattern": "test_*.py",
   "schema_version": 1
 }

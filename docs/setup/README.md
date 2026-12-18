@@ -58,5 +58,5 @@ After running setup on a new machine, post the contents of `config/machine-basel
 - **Build issue**: [#2751](https://github.com/vamseeachanta/workspace-hub/issues/2751) — `status:plan-approved` 2026-05-19, implementation in progress (this doc set)
 - **Operational tracker**: [#2753](https://github.com/vamseeachanta/workspace-hub/issues/2753) — evergreen
 - **Review artifacts**:
-  - [`scripts/review/results/2026-05-19-plan-2751-claude.md`](../../scripts/review/results/2026-05-19-plan-2751-claude.md) (r1 MAJOR, all 12 findings absorbed)
-  - [`scripts/review/results/2026-05-19-plan-2751-codex.md`](../../scripts/review/results/2026-05-19-plan-2751-codex.md) (r2 MAJOR, all 8 findings absorbed)
+  - `scripts/review/results/2026-05-19-plan-2751-claude.md` (not retained) (r1 MAJOR, all 12 findings absorbed)
+  - `scripts/review/results/2026-05-19-plan-2751-codex.md` (not retained) (r2 MAJOR, all 8 findings absorbed)

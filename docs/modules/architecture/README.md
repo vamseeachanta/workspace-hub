@@ -111,7 +111,7 @@ repository/
 ## Architecture Decision Records (ADRs)
 
 Architecture decisions are documented in:
-- [Product Decisions](../../../.agent-os/product/decisions.md)
+- [Plans index](../../plans/README.md)
 - Module-specific ADRs in respective documentation
 
 ### ADR Template
@@ -197,7 +197,6 @@ Architecture decisions are documented in:
 - [API Layer External Integrations](api-layer-external-integrations.md)
 - [Configuration Management System](configuration-management-system.md)
 - [Scalability Framework](scalability-extensibility-framework.md)
-- [Technical Stack](../../../.agent-os/product/tech-stack.md)
 
 ---
 *Part of the workspace-hub architecture foundation*

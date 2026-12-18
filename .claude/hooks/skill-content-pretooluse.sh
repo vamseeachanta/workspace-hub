@@ -50,15 +50,10 @@ SCAN_OUTPUT="$(bash "$SCANNER" --scan-file "$FILE_PATH" 2>&1)" || {
   # Scanner found threats — emit advisory warning via hook output
   # Note: we emit as advisory (exit 0 with context) rather than blocking,
   # because Read is used broadly and we don't want false-positive deadlocks.
-  ESCAPED_OUTPUT="$(echo "$SCAN_OUTPUT" | head -20 | jq -Rs '.' 2>/dev/null || echo '"scan output unavailable"')"
-  cat <<ENDJSON
-{
-  "hookSpecificOutput": {
-    "hookEventName": "PreToolUse",
-    "additionalContext": "SECURITY WARNING: Skill file ${FILE_PATH} contains potential threats. Scanner output: ${SCAN_OUTPUT}"
-  }
-}
-ENDJSON
+  # jq builds the JSON: the path and the scanner output are untrusted text (#2783).
+  jq -n --arg path "$FILE_PATH" --arg out "$(head -20 <<<"$SCAN_OUTPUT")" \
+    '{hookSpecificOutput: {hookEventName: "PreToolUse",
+      additionalContext: "SECURITY WARNING: Skill file \($path) contains potential threats. Scanner output: \($out)"}}'
   exit 0
 }
 

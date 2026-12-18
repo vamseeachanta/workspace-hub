@@ -137,6 +137,23 @@ test_abs_paths_baseline_flags_new() {
   rm -rf "$td"
 }
 
+test_abs_paths_sparse_checkout() {
+  run_test "tracked files missing from the checkout are skipped, present ones still scanned"
+  local td out rc=0; td="$(mktemp -d)"
+  mkdir -p "$td/scripts/enforcement"
+  cp "$SCRIPT_UNDER_TEST" "$td/scripts/enforcement/check-no-abs-paths.sh"
+  echo 'echo ok' > "$td/absent.sh"
+  cp "$FIX/violating/bad-home.sh" "$td/present.sh"
+  git -C "$td" init -q && git -C "$td" add -A && rm "$td/absent.sh"
+  out="$(cd "$td" && bash scripts/enforcement/check-no-abs-paths.sh 2>&1)" || rc=$?
+  if [[ $rc -eq 1 && "$out" == *"present.sh:"* && "$out" != *"No such file"* ]]; then
+    pass "absent file skipped, present violation reported"
+  else
+    fail "expected exit 1 with only present.sh reported" "rc=$rc $out"
+  fi
+  rm -rf "$td"
+}
+
 test_abs_paths_fail_on_home
 test_abs_paths_fail_on_mnt
 test_abs_paths_fail_on_python
@@ -146,6 +163,7 @@ test_abs_paths_bypass_env
 test_abs_paths_message_cites_file_and_line
 test_abs_paths_baseline_allows_known
 test_abs_paths_baseline_flags_new
+test_abs_paths_sparse_checkout
 
 echo ""
 echo "=================================="

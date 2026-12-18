@@ -73,6 +73,11 @@ jobs:
           uv run --no-project --with ruff==0.8.6 python -I
           scripts/ci/lint_changed.py --base "$BASE" --head HEAD
 
+      # Same check as the nightly currency job, so a new or removed test file
+      # cannot leave main's nightly run red.
+      - name: Hub test inventory is current
+        run: python -I scripts/ci/hub_test_inventory.py --check
+
       - name: Install project environment
         run: uv sync --frozen --group dev
 
@@ -82,4 +87,4 @@ jobs:
         run: >-
           uv run python -I scripts/ci/hub_family_run.py
           --select-base "$BASE" --head HEAD
-          --scratch "$RUNNER_TEMP/fast-gate"
+          --scratch "$RUNNER_TEMP/fast-gate" --jobs 4

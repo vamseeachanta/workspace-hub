@@ -18,16 +18,17 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
-SWEPT = [
-    ".claude/state/corrections/session_20260131.jsonl",
-    ".claude/state/corrections/session_20260208.jsonl",
-    ".claude/state/corrections/session_20260223.jsonl",
-    ".claude/state/corrections/session_20260224.jsonl",
-    ".claude/state/corrections/session_20260424.jsonl",
-    ".claude/state/corrections/session_20260501.jsonl",
-    ".claude/state/corrections/session_20260512.jsonl",
-    ".claude/state/corrections/session_20260518.jsonl",
+# The nine files PR #3899 changed were agent logs. They left the public tree on
+# 11 December 2026 (docs/governance/agent-learnings.md), so none is listed here.
+SWEPT: list[str] = []
+
+MOVED_AGENT_LOGS = [
+    ".claude/state/corrections/",
+    ".claude/state/patterns/",
+    ".claude/state/reflect-history/",
+    ".claude/state/session-signals/",
     "config/agents/codex/state-snapshots/history.jsonl",
+    "config/agents/codex/state-snapshots/session_index.jsonl",
 ]
 
 _BASES = ["origin/fix/c19-private-config-behaviour", "fix/c19-private-config-behaviour",
@@ -85,7 +86,8 @@ def test_changed_json_file_parses(rel):
     assert not errors, f"{rel}: invalid JSON at {', '.join(errors[:10])}"
 
 
-def test_swept_list_is_non_empty():
-    # Four historical session logs were removed from the public tree.
-    assert len(SWEPT) == 9
-    assert all((REPO_ROOT / p).exists() for p in SWEPT)
+def test_agent_logs_are_not_tracked():
+    # Raw agent logs stay on the machine that wrote them; none is tracked here.
+    out = _git("ls-files", "--", *MOVED_AGENT_LOGS)
+    assert out.returncode == 0
+    assert out.stdout.strip() == ""

@@ -40,18 +40,27 @@ esac
 if [[ "${EQ_TEST_ENABLE_OS_OVERRIDE:-}" == "1" ]]; then
   case "${EQ_OS_OVERRIDE:-}" in linux|macos|windows|unknown) OS="$EQ_OS_OVERRIDE";; esac
 fi
+# shellcheck source=scripts/readiness/lib/machine-identity.sh
+. "$SCRIPT_DIR/lib/machine-identity.sh"
 if [[ -z "$MACHINE" ]]; then
   case "$HOST" in
     ace-linux-1*) MACHINE="dev-primary";; ace-linux-2*) MACHINE="dev-secondary";;
     *macbook*) MACHINE="macbook-portable";;
-    ace-win-1*|licensed-win-1*|acma-ansys05*) MACHINE="ace-win-1";;
-    ace-win-2*|licensed-win-2*|acma-ws014*) MACHINE="ace-win-2";;
+    ace-win-1*|licensed-win-1*) MACHINE="ace-win-1";;
+    ace-win-2*|licensed-win-2*) MACHINE="ace-win-2";;
     *)
-      if [[ "$OS" == "windows" ]]; then
+      # Hostnames that must stay out of this public map resolve through the off-repo identity file.
+      if _identity="$(resolve_identity_file "$HOST")"; then
+        MACHINE="${_identity%% *}"
+        EQ_PUBLIC_HOST="${EQ_PUBLIC_HOST:-${_identity##* }}"
+      elif [[ $? -eq 1 ]]; then
+        exit 1
+      elif [[ "$OS" == "windows" ]]; then
         echo "collect-equality.sh: unknown Windows host '$HOST'; pass --machine ace-win-1 or ace-win-2" >&2
         exit 1
-      fi
-      MACHINE="$HOST";;
+      else
+        MACHINE="$HOST"
+      fi;;
   esac
 fi
 # A machine may have a private or policy-sensitive OS hostname while using a public

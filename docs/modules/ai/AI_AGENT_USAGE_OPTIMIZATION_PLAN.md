@@ -788,10 +788,10 @@ Located in: `templates/ai-prompts/`
 
 ### D. Related Documentation
 
-- [AI Agent Guidelines](modules/ai/AI_AGENT_GUIDELINES.md)
-- [AI Usage Guidelines](modules/ai/AI_USAGE_GUIDELINES.md)
-- [Development Workflow](modules/workflow/DEVELOPMENT_WORKFLOW.md)
-- [Compliance Enforcement](modules/standards/COMPLIANCE_ENFORCEMENT.md)
+- [AI Agent Guidelines](../ai/AI_AGENT_GUIDELINES.md)
+- [AI Usage Guidelines](../ai/AI_USAGE_GUIDELINES.md)
+- [Development Workflow](../workflow/DEVELOPMENT_WORKFLOW.md)
+- [Compliance Enforcement](../standards/COMPLIANCE_ENFORCEMENT.md)
 
 ---
 

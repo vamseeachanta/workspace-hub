@@ -51,7 +51,7 @@ A comprehensive framework to evolve workspace-hub repositories from **reactive m
 
 ### 🎯 Mission & Vision
 
-5. **[Mission v2.0 - Self-Improving Edition](../.agent-os/product/mission-v2-self-improving.md)**
+5. **Mission v2.0 - Self-Improving Edition** (retired; see the [repository mission portfolio](../../REPO_MISSION_PORTFOLIO.md))
    - Enhanced mission statement
    - Self-improvement vision
    - Updated differentiators

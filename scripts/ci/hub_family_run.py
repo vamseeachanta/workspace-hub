@@ -15,6 +15,11 @@ example a family whose only module skips at import) counts as a pass. Tests
 listed in ``tests/quarantine.txt`` are marked xfail(strict=False) by the root
 ``conftest.py``; they still run and are reported, but they cannot fail the run.
 The inventory is regenerated in memory so new test files are always covered.
+
+``--jobs N`` runs up to N pytest processes at a time. Families named under
+``shards`` in ``config/ci/fast-gate.json`` are split by file into that many
+processes, so one slow family does not set the length of the whole run. Every
+test still runs exactly once; only the grouping changes.
 """
 
 from __future__ import annotations
@@ -23,9 +28,11 @@ import argparse
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -62,13 +69,28 @@ def plan(root: Path, base: str | None, head: str) -> tuple[dict[str, list[str]],
     return chosen, f"{len(chosen)} of {len(families)} families selected by changed paths{note}"
 
 
-def run(root: Path, families: dict[str, list[str]], scratch: Path, junit_dir: Path | None,
-        extra: list[str]) -> list[dict]:
-    scratch.mkdir(parents=True, exist_ok=True)
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
-    rows = []
+def split(families: dict[str, list[str]], shards: dict[str, int]) -> list[tuple[str, list[str]]]:
+    """Return ``(name, files)`` units, dealing a sharded family's files out in turn."""
+    units = []
     for family, paths in families.items():
-        slug = family.replace("/", "_")
+        count = min(max(int(shards.get(family, 1)), 1), len(paths))
+        if count == 1:
+            units.append((family, paths))
+            continue
+        units += [(f"{family} [{index + 1}/{count}]", paths[index::count]) for index in range(count)]
+    return units
+
+
+def run(root: Path, families: dict[str, list[str]], scratch: Path, junit_dir: Path | None,
+        extra: list[str], jobs: int = 1, shards: dict[str, int] | None = None) -> list[dict]:
+    scratch.mkdir(parents=True, exist_ok=True)
+    if junit_dir is not None:
+        junit_dir.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+
+    def run_unit(unit: tuple[str, list[str]]) -> tuple[dict, str]:
+        family, paths = unit
+        slug = re.sub(r"[^A-Za-z0-9-]+", "_", family).strip("_")
         # -c/--rootdir pin the hub configuration, so a nested project file (for
         # example coordination/pyproject.toml) cannot move rootdir away from the
         # root conftest.py that applies the quarantine, and node ids stay repo-relative.
@@ -76,19 +98,28 @@ def run(root: Path, families: dict[str, list[str]], scratch: Path, junit_dir: Pa
                "-c", str(root / "pyproject.toml"), "--rootdir", str(root),
                "--basetemp", str(scratch / slug), *extra]
         if junit_dir is not None:
-            junit_dir.mkdir(parents=True, exist_ok=True)
             cmd += ["--junitxml", str(junit_dir / f"{slug}.xml")]
         cmd += ["--", *paths]
-        print(f"::group::{family} ({len(paths)} files)", flush=True)
         started = time.monotonic()
-        code = subprocess.run(cmd, cwd=root, env=env, check=False).returncode
-        seconds = time.monotonic() - started
-        print("::endgroup::", flush=True)
-        ok = code in (0, NO_TESTS_COLLECTED)
-        if not ok:
-            print(f"::error::Family {family} failed (pytest exit {code})", flush=True)
-        rows.append({"family": family, "files": len(paths), "exit": code, "ok": ok,
-                     "seconds": round(seconds, 1)})
+        result = subprocess.run(cmd, cwd=root, env=env, check=False, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, text=True, encoding="utf-8",
+                                errors="replace")
+        code = result.returncode
+        row = {"family": family, "files": len(paths), "exit": code,
+               "ok": code in (0, NO_TESTS_COLLECTED),
+               "seconds": round(time.monotonic() - started, 1)}
+        return row, result.stdout
+
+    rows = []
+    with ThreadPoolExecutor(max_workers=max(jobs, 1)) as pool:
+        # map() yields in submission order, so the log reads the same at any --jobs.
+        for row, output in pool.map(run_unit, split(families, shards or {})):
+            print(f"::group::{row['family']} ({row['files']} files)", flush=True)
+            print(output, end="", flush=True)
+            print("::endgroup::", flush=True)
+            if not row["ok"]:
+                print(f"::error::Family {row['family']} failed (pytest exit {row['exit']})", flush=True)
+            rows.append(row)
     return rows
 
 
@@ -115,8 +146,12 @@ def main() -> int:
     parser.add_argument("--plan-only", action="store_true", help="Print the selection and exit")
     parser.add_argument("--only", action="append", default=[], metavar="FAMILY",
                         help="Restrict the run to these families (repeatable); for local reruns")
+    parser.add_argument("--jobs", type=int, default=1, help="Pytest processes to run at a time")
     parser.add_argument("pytest_args", nargs="*", help="Extra pytest arguments (after --)")
     args = parser.parse_args()
+    # Captured test output can hold characters a non-UTF-8 console cannot print.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")
     root = args.root.resolve()
     scratch = args.scratch.resolve()
     if scratch.is_relative_to(root):
@@ -129,7 +164,9 @@ def main() -> int:
     if args.plan_only:
         print(json.dumps(sorted(families), indent=1))
         return 0
-    rows = run(root, families, scratch, args.junit_dir, args.pytest_args)
+    config = root / "config/ci/fast-gate.json"
+    shards = json.loads(config.read_text(encoding="utf-8")).get("shards", {}) if config.is_file() else {}
+    rows = run(root, families, scratch, args.junit_dir, args.pytest_args, args.jobs, shards)
     text = summary(reason, rows)
     print(text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

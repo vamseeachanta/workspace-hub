@@ -299,7 +299,9 @@ def test_memory_and_state_paths_are_never_staged_in_public_repo(tmp_path):
     assert not any(path in public_names for path in forbidden)
     host_root = private_repo / "hosts/ace-linux-1"
     assert (host_root / "config/agents/hermes/memories/MEMORY.md.snapshot").exists()
-    assert (host_root / "config/agents/codex/state-snapshots/history.jsonl").exists()
+    # Raw prompt history is a log: it stays on the host and is not copied centrally.
+    assert not (host_root / "config/agents/codex/state-snapshots/history.jsonl").exists()
+    assert not (host_root / "config/agents/codex/state-snapshots/session_index.jsonl").exists()
     assert (host_root / "config/agents/gemini/state-snapshots/state.json").exists()
     assert (host_root / ".claude/state/cross-agent-memory.yaml").exists()
 
