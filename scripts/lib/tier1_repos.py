@@ -65,6 +65,17 @@ def _has_repo_marker(path: Path) -> bool:
     return (path / "pyproject.toml").is_file()
 
 
+def _main_checkout(root: Path) -> Path | None:
+    """Main checkout of a linked worktree, read from its ``.git`` file."""
+    marker = root / ".git"
+    if not marker.is_file():
+        return None
+    gitdir = root / marker.read_text(encoding="utf-8").removeprefix("gitdir:").strip()
+    if gitdir.parent.name != "worktrees" or gitdir.parents[1].name != ".git":
+        return None
+    return gitdir.parents[2].resolve()
+
+
 def resolve_tier1_repo_path(
     slug: str,
     repo_root: str | os.PathLike[str] | None = None,
@@ -76,7 +87,9 @@ def resolve_tier1_repo_path(
     explicit base / ``$TIER1_REPOS_BASE``, then ``repo_root/slug``, then the
     sibling ``dirname(repo_root)/slug``. A path counts only if it is a
     valid Git working-tree root or, when Git metadata is absent, a
-    ``pyproject.toml`` source-export marker. Missing repos fail closed.
+    ``pyproject.toml`` source-export marker. From a linked worktree, when none of
+    those exist, the main checkout and its siblings are probed too (#3436).
+    Missing repos fail closed.
     """
     if not slug:
         raise FileNotFoundError("empty tier-1 repo slug")
@@ -89,6 +102,9 @@ def resolve_tier1_repo_path(
     if base_value:
         candidates.append(Path(base_value).expanduser() / slug)
     candidates.extend([root / slug, root.parent / slug])
+    main = _main_checkout(root)
+    if main and not any(_has_repo_marker(c) for c in candidates):
+        candidates = [main / slug, main.parent / slug]
 
     seen: set[str] = set()
     found: list[Path] = []
