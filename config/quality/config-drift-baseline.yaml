@@ -16,6 +16,3 @@ violations:
   - repo: assethold
     file: CLAUDE.md
     rule: line_limit
-  - repo: OGManufacturing
-    file: CLAUDE.md
-    rule: line_limit

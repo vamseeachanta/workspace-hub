@@ -6,3 +6,19 @@ last_seen_version:
 last_scan_at: "2026-03-12T00:00:00Z"
 last_scan_by: manual
 notes: "First scan done manually this session — CC 2.1.72–2.1.74 → WRK-1139"
+# Model releases noted by hand (not CLI versions).
+model_releases:
+  - date: "2026-12-04"
+    provider: gemini
+    announced_by: "reported Google AI Studio release notice; source not retained"
+    verification_status: unverified
+    evidence_checked_on: "2026-12-04"
+    models:
+      gemini-4-neon: "reported for software engineering, knowledge work and science; unverified"
+      gemini-4-carbon: "hardest architecture, debugging, science and security problems"
+      gemini-4-hydrogen: "default for everyday coding and agentic workflows"
+      gemini-3.5-flash-lite: "high-volume, low-latency"
+    sdk_call_shape: 'unverified: client.interactions.create(model="gemini-4-neon", input=...) then .output_text'
+    team_use: "maintainer subscription through agy; model availability requires confirmation"
+    pricing_ref: "config/ai-tools/pricing.yaml (paid API tier, reference only)"
+    usage_status: "gemini-maintainer in ai-accounts.yaml; historical counts unverified in gemini-agy-runs.json"

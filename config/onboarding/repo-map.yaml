@@ -48,13 +48,3 @@ repos:
   depends_on:
   - assetutilities
   maturity: beta
-- name: OGManufacturing
-  path: OGManufacturing
-  purpose: "Oil and gas manufacturing analysis \u2014 drilling operations and production\
-    \ surveillance"
-  test_command: uv run python -m pytest tests/
-  primary_modules:
-  - src/ogmanufacturing/drilling/
-  - src/ogmanufacturing/surveillance/
-  depends_on: []
-  maturity: alpha

@@ -1,0 +1,8 @@
+{
+  "note": "Historical seed only: no reproducible source snapshot is retained. The counts are unverified and establish no daily or weekly coverage. Complete retrieval through scripts/fleet/gemini_agy_runs.py is required before reporting current counts.",
+  "seed_status": "unverified",
+  "per_day": {
+    "2026-12-04": 11
+  },
+  "source": "reported usage ledger RESULT comments; source snapshot unavailable"
+}
