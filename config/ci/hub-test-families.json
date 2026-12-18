@@ -913,6 +913,7 @@
       "tests/quality/test_ecosystem_ci_audit.py",
       "tests/quality/test_git_worktree_detection.py",
       "tests/quality/test_gitleaks_config.py",
+      "tests/quality/test_gitleaks_detects.py",
       "tests/quality/test_test_health_dashboard.py",
       "tests/quality/test_tier1_repo_path_resolver_py.py"
     ],
@@ -1236,7 +1237,7 @@
       "tests/worktree_guard/test_worktree_guard_cli.py"
     ]
   },
-  "file_count": 1027,
+  "file_count": 1028,
   "pattern": "test_*.py",
   "schema_version": 1
 }
