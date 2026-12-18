@@ -170,10 +170,14 @@ def odd_tree(tmp_path):
 
 def gnu_archive_or_skip(archive):
     """Skip only when a tool runs but is not GNU (an environment fact, e.g. uutils sort on
-    Ubuntu 26.04 runners). A missing binary or a failing --version propagates and fails."""
+    Ubuntu 26.04 runners). A missing binary or a failing --version propagates and fails.
+    The PR gate provides the GNU tools and sets REQUIRE_GNU_ARCHIVE_TESTS=1, so there a
+    non-GNU tool fails instead of skipping (#4534)."""
     try:
         archive.require_gnu()
     except ValueError as exc:
+        if os.environ.get("REQUIRE_GNU_ARCHIVE_TESTS") == "1":
+            raise
         pytest.skip(f"GNU archive toolchain unavailable: {exc}")
     return archive
 
