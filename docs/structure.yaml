@@ -66,8 +66,6 @@ entries:
     purpose: "Registered Gemini commands for planning and repository reconciliation"
   - path: .gemini/get-shit-done/
     purpose: "Bundled planning commands, templates and runtime utilities"
-  - path: .gemini/gsd-local-patches/
-    purpose: "Local planning-runtime patch backups and metadata"
   - path: .gemini/hooks/
     purpose: "Provider session hooks and workflow checks"
   - path: .gemini/prompts/

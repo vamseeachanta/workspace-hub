@@ -280,11 +280,11 @@ show_linux_connection_menu() {
 
         case "$choice" in
             1)
-                bash "$SCRIPTS_DIR/connection/connect-workspace-linux.sh"
+                bash "$SCRIPTS_DIR/operations/connection/connect-workspace-linux.sh"
                 pause
                 ;;
             2)
-                bash "$SCRIPTS_DIR/connection/sync-tabby-linux.sh"
+                bash "$SCRIPTS_DIR/operations/connection/sync-tabby-linux.sh"
                 pause
                 ;;
             0) return ;;
@@ -311,12 +311,12 @@ show_windows_connection_menu() {
         case "$choice" in
             1)
                 echo -e "${YELLOW}Run the following PowerShell script on Windows:${NC}"
-                echo "$SCRIPTS_DIR/connection/connect-workspace-windows.ps1"
+                echo "$SCRIPTS_DIR/operations/connection/connect-workspace-windows.ps1"
                 pause
                 ;;
             2)
                 echo -e "${YELLOW}Run the following PowerShell script on Windows:${NC}"
-                echo "$SCRIPTS_DIR/connection/sync-tabby-windows.ps1"
+                echo "$SCRIPTS_DIR/operations/connection/sync-tabby-windows.ps1"
                 pause
                 ;;
             0) return ;;
@@ -342,12 +342,12 @@ show_tailscale_connection_menu() {
 
         case "$choice" in
             1)
-                bash "$SCRIPTS_DIR/connection/connect-workspace-tailscale.sh"
+                bash "$SCRIPTS_DIR/operations/connection/connect-workspace-tailscale.sh"
                 pause
                 ;;
             2)
                 echo -e "${YELLOW}Run the following PowerShell script on Windows:${NC}"
-                echo "$SCRIPTS_DIR/connection/connect-workspace-tailscale.ps1"
+                echo "$SCRIPTS_DIR/operations/connection/connect-workspace-tailscale.ps1"
                 pause
                 ;;
             0) return ;;

@@ -84,10 +84,18 @@ commit_is_published_or_merged() {
 }
 
 # Prints "SAFE" or a reason it is not safe.
+# Rollback clones stay until the owner names them for removal (#4528).
+kept_backup() {
+  case "$(basename "$1")" in *.pre-rollout-*) return 0 ;; esac
+  case "$(git -C "$1" config --get remote.origin.pushurl 2>/dev/null)" in no-push-guard://*) return 0 ;; esac
+  return 1
+}
+
 assess() {
   local d="$1" mode="${2:-head}" dirty head branch ref_branch ref_commit
   protected_codex_job_path "$d" && { echo "PROTECTED: codex job path is report-only"; return; }
   in_use "$d" && { echo "IN USE: a running process has its cwd here"; return; }
+  kept_backup "$d" && { echo "KEPT (dated backup): remove only by explicit path"; return; }
   dirty=$(git -C "$d" status --porcelain 2>/dev/null | grep -Ev "$CACHE_STATUS_IGNORE_RE" | head -3)
   [ -n "$dirty" ] && { echo "DIRTY: $(echo "$dirty" | tr '\n' ' ')"; return; }
   git -C "$d" fetch -q --prune origin || { echo "UNVERIFIED: fetch failed"; return; }

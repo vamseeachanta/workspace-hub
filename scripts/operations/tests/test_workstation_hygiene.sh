@@ -139,6 +139,22 @@ test_codex_job_paths_are_report_only_even_when_safe() {
   [[ -d "$root/_codex-jobs/job-safe/.git" ]] && pass "apply preserves safe codex job root path" || fail "apply preserves safe codex job root path"
 }
 
+test_dated_backup_clones_are_kept() {
+  run_test "dated rollback clones and push-guarded clones survive --apply"
+  local root out kept
+  root="$(make_workspace)"
+  git clone -q "$root/demo.git" "$root/demo.pre-rollout-2026-11-24"
+  git clone -q "$root/demo.git" "$root/demo-guarded"
+  git -C "$root/demo-guarded" config remote.origin.pushurl "no-push-guard://kept"
+
+  out="$(run_hygiene_apply "$root")"
+  assert_contains "$out" "KEPT (dated backup)" "reports the dated backup as kept"
+  for kept in demo.pre-rollout-2026-11-24 demo-guarded; do
+    [[ -d "$root/$kept/.git" ]] && pass "apply preserves $kept" || fail "apply preserves $kept"
+  done
+  [[ -d "$root/demo-copy/.git" ]] && fail "apply still removes a SAFE duplicate clone" || pass "apply still removes a SAFE duplicate clone"
+}
+
 if [[ ! -f "$SCRIPT_UNDER_TEST" ]]; then
   echo "ERROR: workstation-hygiene.sh not found at $SCRIPT_UNDER_TEST" >&2
   exit 1
@@ -151,6 +167,7 @@ test_failed_fetch_is_unverified
 test_cache_like_filename_is_dirty
 test_detached_unpushed_head_blocks_clone_safe
 test_codex_job_paths_are_report_only_even_when_safe
+test_dated_backup_clones_are_kept
 
 echo ""
 echo "=================================="

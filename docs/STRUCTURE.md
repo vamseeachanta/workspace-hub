@@ -34,7 +34,6 @@
 | .gemini/agents/ | Agent role definitions for the provider runtime |  |  |
 | .gemini/commands/ | Registered Gemini commands for planning and repository reconciliation |  |  |
 | .gemini/get-shit-done/ | Bundled planning commands, templates and runtime utilities |  |  |
-| .gemini/gsd-local-patches/ | Local planning-runtime patch backups and metadata |  |  |
 | .gemini/hooks/ | Provider session hooks and workflow checks |  |  |
 | .gemini/prompts/ | Repository guidance for provider prompts |  |  |
 | .github/ | Repository ownership, issue intake and continuous integration configuration |  |  |
