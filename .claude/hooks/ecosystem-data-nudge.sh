@@ -34,21 +34,21 @@ CFG="$(printf '%s' "$INPUT" | jq -r --slurpfile m "$MAP" '
       | join("\u001f"))
   ' 2>/dev/null)" || true
 [[ -n "$CFG" ]] || exit 0
-mapfile -t LINES_OUT <<< "${CFG//$'\r'/}"
-SID="${LINES_OUT[0]:-nosession}"
-PROMPT_LC="${LINES_OUT[1]:-}"
+# read loops, not mapfile: macOS still ships bash 3.2.
+{
+IFS= read -r SID; IFS= read -r PROMPT_LC
 [[ -n "$PROMPT_LC" ]] || exit 0
 
 # State dir is injectable for test isolation; production defaults to /tmp
 # (session_id is globally unique per session, so the once-per-session key is safe).
 STATE="${ECOSYSTEM_NUDGE_STATE_DIR:-/tmp}/claude-${SID}-ecodomains"
-FIRED=()
-[[ -f "$STATE" ]] && mapfile -t FIRED < "$STATE" 2>/dev/null
-SEEN="${US}$(IFS="$US"; printf '%s' "${FIRED[*]-}")${US}"
+SEEN="$US"
+if [[ -f "$STATE" ]]; then
+    while IFS= read -r domain; do SEEN+="${domain}${US}"; done < "$STATE"
+fi 2>/dev/null
 
 # First domain with a keyword hit that has not fired this session: emit + record.
-for line in "${LINES_OUT[@]:2}"; do
-    IFS="$US" read -r domain repo prec keywords <<< "$line"
+while IFS="$US" read -r domain repo prec keywords; do
     [[ -n "$domain" && -n "$keywords" ]] || continue
     [[ "$SEEN" == *"${US}${domain}${US}"* ]] && continue
     RE="(^|[^a-z0-9])(${keywords})([^a-z0-9]|$)"
@@ -59,5 +59,6 @@ for line in "${LINES_OUT[@]:2}"; do
     { printf '%s\n' "$domain" >> "$STATE"; } 2>/dev/null || true
     exit 0
 done
+} <<< "${CFG//$'\r'/}"
 
 exit 0
