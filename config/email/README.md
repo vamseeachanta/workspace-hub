@@ -8,7 +8,6 @@ Per-account style profiles that agents use when drafting email replies and outre
 |---|---|---|
 | `ace-style.yaml` | owner@example.com | Professional-technical, concise |
 | `personal-style.yaml` | owner.personal@example.com | Casual-terse, abbreviated |
-| `skestates-style.yaml` | skestates@example.com | Business-formal-warm |
 
 ## How Agents Should Use These Profiles
 
@@ -25,9 +24,6 @@ Per-account style profiles that agents use when drafting email replies and outre
 |---|---|---|
 | Engineering clients, colleagues, recruiters | ace | `ace-style.yaml` |
 | Family, friends, personal business | personal | `personal-style.yaml` |
-| Tenants (Family Dollar, Dollar Tree) | skestates | `skestates-style.yaml` |
-| Vendors (property maintenance, pest, HVAC) | skestates | `skestates-style.yaml` |
-| Insurance, HOA, tax/CPA (property) | skestates | `skestates-style.yaml` |
 | Banks, personal finance, taxes (personal) | personal | `personal-style.yaml` |
 
 ## Integration Points

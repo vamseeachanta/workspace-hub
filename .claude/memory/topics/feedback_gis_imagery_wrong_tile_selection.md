@@ -10,7 +10,7 @@ metadata:
   originSessionId: 418eae65-b0b5-4afd-ba31-d1663bc3b6ab
 ---
 
-`digitalmodel.gis.imagery` (PR #621, branch `feat/gis-imagery-timelapse-2538`) NAIP timelapse renderer has two gaps found while running it for FD30150 (15645 Westpark Dr, Houston):
+`digitalmodel.gis.imagery` (PR #621, branch `feat/gis-imagery-timelapse-2538`) NAIP timelapse renderer has two gaps found while running it for one property:
 
 1. **Wrong-tile selection**: it picks a NAIP STAC item that *intersects* the search bbox but does **not contain the property point** (grabbed the `_nw` quarter-quad when the store sits in `_ne`). Result: out-of-the-box frames are centered off-property (showed fields/bayou, not the building).
 2. **Neighborhood-scale only**: `frames/property/` is empty by design — only the 1.5 mi neighborhood preview renders, too zoomed to resolve a building.

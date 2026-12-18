@@ -172,12 +172,16 @@ def test_all_generated_manifest_destinations_in_this_checkout_are_local(rc):
     rc.validate_local_destinations(root, rc.load_manifest_entries(root))
 
 
-def test_real_index_rejects_tracked_destination(rc):
-    """Use a current authored file, without staging or changing any Git metadata."""
-    root = ROOT / ".claude/memory/kanban"
-    entry = rc.BoardEntry(
-        "synthetic", "repo", "sample/repo", None, root / "boards/ecosystem.yaml"
-    )
+def test_real_index_rejects_tracked_destination(rc, tmp_path):
+    """Use a real Git index in a scratch checkout: no board is tracked here any more."""
+    root = tmp_path / "checkout"
+    board = root / "boards/repo-sample.yaml"
+    board.parent.mkdir(parents=True)
+    board.write_text("cards: []\n", encoding="utf-8")
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    for args in (["init", "-q"], ["add", "--", "boards/repo-sample.yaml"]):
+        subprocess.run(["git", *args], cwd=root, env=env, check=True)
+    entry = rc.BoardEntry("synthetic", "repo", "sample/repo", None, board)
     with pytest.raises(RuntimeError, match="is tracked"):
         rc.validate_local_destinations(root, [entry])
 

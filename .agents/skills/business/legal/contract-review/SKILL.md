@@ -55,4 +55,3 @@ When the user asks whether a tenant/landlord can bill or recover a charge under 
 5. Return a send-ready counterparty note with document name, section number, quoted text, and payment/invoice evidence to attach.
 6. If the source is a PDF and visual proof matters, export only the relevant pages (not the whole document) to images or clipped PDFs so the user can quickly verify the section visually before sending.
 
-See `references/lease-reimbursement-evidence.md` for a compact example pattern from a Family Dollar HOA reimbursement review, including a PDF-page proof workflow.

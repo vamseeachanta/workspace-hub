@@ -3,14 +3,6 @@ CAD-DEVELOPMENTS	.planning/	2026-06-14T10:58:55-05:00
 aceengineer-admin	.planning/	2026-06-14T10:58:55-05:00
 aceengineer-website	.benchmarks/	2026-06-14T10:58:55-05:00
 aceengineer-website	assets/img/case-studies/	2026-06-14T10:58:55-05:00
-achantas-data	.agent-os/	2026-06-14T10:58:55-05:00
-achantas-data	.benchmarks/	2026-06-14T10:58:55-05:00
-achantas-data	.claude/checkpoints/	2026-06-14T10:58:55-05:00
-achantas-data	.planning/	2026-06-14T10:58:55-05:00
-achantas-data	docs/email/attachments/	2026-06-14T10:58:55-05:00
-achantas-data	docs/email/review/	2026-06-14T10:58:55-05:00
-achantas-data	docs/email/spreadsheets/	2026-06-14T10:58:55-05:00
-achantas-data	modules/reporting/examples/	2026-06-14T10:58:55-05:00
 assethold	.claude/agent-memory/	2026-06-14T10:58:55-05:00
 assethold	business/	2026-06-14T10:58:55-05:00
 assethold	src\assethold\tests\test_data\analysis\Portfolio\results\Data/	2026-06-14T10:58:55-05:00
@@ -31,8 +23,6 @@ llm-wiki-fdas	.agents/	2026-06-14T10:58:55-05:00
 llm-wiki-fdas	.codex/	2026-06-14T10:58:55-05:00
 llm-wiki-fdas	.planning/	2026-06-14T10:58:55-05:00
 raw-to-knowledge-playbook	.planning/	2026-06-14T10:58:55-05:00
-sabithaandkrishnaestates	investments/cre/fd_15645_westpark/.planning/	2026-06-14T10:58:55-05:00
-sabithaandkrishnaestates	investments/cre/fd_15645_westpark/maintenance/2026/2026-05-27-gis-timelapse/logs/	2026-06-14T10:58:55-05:00
 teamresumes	.agent-os/context/decisions/	2026-06-14T10:58:55-05:00
 teamresumes	.benchmarks/	2026-06-14T10:58:55-05:00
 teamresumes	.claude/checkpoints/	2026-06-14T10:58:55-05:00

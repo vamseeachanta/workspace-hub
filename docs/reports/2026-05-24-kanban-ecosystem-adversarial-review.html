@@ -81,7 +81,7 @@
 <h2>Structural findings (the board review you asked for)</h2>
 
 <h3><span class="tag t-high">High</span> 1 — Source-of-truth inversion: 528 durable tasks exist only in per-machine SQLite</h3>
-<p>The gateway <code>auto-decomposer</code> minted real child tasks never written back to YAML. Nine boards diverged (+528 total): travel 58→175, aceengineer-strategy 20→114, ecosystem 20→105, devakrishna 17→84, aceengineer-admin 16→80, household 12→44, finance 10→37, family-planning 7→34, aceengineer-website 5→20. These children carry <code>idempotency_key=NULL</code> → git-invisible, absent on every other machine, and <b>duplicate on reload</b>. This directly contradicts the tier-0 #1 theme (<em>consolidate memory into Hermes as canonical store</em>) and the repo's "memory is in the repo" principle.</p>
+<p>The gateway <code>auto-decomposer</code> minted real child tasks never written back to YAML. Nine boards diverged (+528 total): travel 58→175, aceengineer-strategy 20→114, ecosystem 20→105, family 17→84, aceengineer-admin 16→80, household 12→44, finance 10→37, family-planning 7→34, aceengineer-website 5→20. These children carry <code>idempotency_key=NULL</code> → git-invisible, absent on every other machine, and <b>duplicate on reload</b>. This directly contradicts the tier-0 #1 theme (<em>consolidate memory into Hermes as canonical store</em>) and the repo's "memory is in the repo" principle.</p>
 
 <h3><span class="tag t-high">High</span> 2 — Mission-inverted backlog: the tooling repo owns 57% of all cards</h3>
 <table>
@@ -95,7 +95,7 @@
 <p>The <code>harness</code> board alone (300) outweighs the entire engineering product (265). The 9 boards that actually spawned workers were all <b>personal/family + consulting-admin</b> — because only the decomposer-assigned children had an assignee; the product/meta cards sit inert in <code>ready</code> with <b>no assignee</b> (gateway/run.py:5421). That's a latent trap (anything that assigns them re-triggers fan-out), not a deliberate prioritization.</p>
 
 <h3><span class="tag t-med">Medium</span> 3 — Tier-0 strategic links are dead; two incompatible taxonomies</h3>
-<p>Seven <code>spans_boards</code> slugs exist in neither YAML nor live Hermes: <code>repo-workspace-hub-{hermes,governance,intel,cron}</code> (the real domains are <code>-ai-orchestration/-business/-data/-engineering/-harness/-ops</code>), <code>repo-digitalmodel-mooring</code>, <code>repo-achantas-data-krishna</code>, <code>repo-readiness</code>. workspace-hub was decomposed under two irreconcilable taxonomies; every workspace-hub strategic theme links to a board that was never created.</p>
+<p>Seven <code>spans_boards</code> slugs exist in neither YAML nor live Hermes: <code>repo-workspace-hub-{hermes,governance,intel,cron}</code> (the real domains are <code>-ai-orchestration/-business/-data/-engineering/-harness/-ops</code>), <code>repo-digitalmodel-mooring</code>, <code>repo-family-domain</code>, <code>repo-readiness</code>. workspace-hub was decomposed under two irreconcilable taxonomies; every workspace-hub strategic theme links to a board that was never created.</p>
 
 <h3><span class="tag t-med">Medium</span> 4 — Empty tier-1 parents; no product roll-up</h3>
 <p>Seven repo boards hold 0 cards (achantas-data, assethold, hobbies, llm-wiki, llm-wiki-mkt-a, sabithaandkrishnaestates, worldenergydata). <b>worldenergydata is "GTM-ready" with zero strategic roll-up cards.</b> <code>hobbies</code> and <code>llm-wiki-mkt-a</code> are empty shells — seed or delete.</p>

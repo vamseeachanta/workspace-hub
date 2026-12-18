@@ -110,7 +110,7 @@ VIP domains requiring immediate attention: `ril.com`, `lng-agroup.com`, `install
 
 | Category | Handling | Extraction Target |
 |---|---|---|
-| Tenant (Family Dollar, Dollar Tree) | Read/assist, extract issue/resolution/dates, star important threads, notify Telegram `Family - Finance` | sabithaandkrishnaestates/data/tenant/ |
+| Tenant (retail) | Read/assist, extract issue/resolution/dates, star important threads, notify Telegram `Family - Finance` | sabithaandkrishnaestates/data/tenant/ |
 | Insurance (Marsh, Crown Insurance, Insureon) | Read/assist, extract policy/claim/premium data, star important threads, notify Telegram `Family - Finance` | sabithaandkrishnaestates/data/insurance/ |
 | HOA (FS Residential) | Read/assist, extract dues/violations/dates, star important threads, notify Telegram `Family - Finance` | sabithaandkrishnaestates/data/hoa/ |
 | Vendors (PHFM, CLH, GDS, Partner ESI) | Read/assist, extract invoices/work orders, star important threads, notify Telegram `Family - Finance` | sabithaandkrishnaestates/data/vendor/ |
@@ -478,7 +478,7 @@ The daily digest (gmail-digest.py) should include a "Learning Backlog" section:
   Extraction failures:
     - sandsig.com: 2 messages failed CRE template (missing cap_rate)
   Reactivated threads (consider longer grace):
-    - Thread "Family Dollar HVAC" reactivated 3 times
+    - Thread "tenant HVAC" reactivated 3 times
 ```
 
 ### 9.3 Template Improvement Cycle

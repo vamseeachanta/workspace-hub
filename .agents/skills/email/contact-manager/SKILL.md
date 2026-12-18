@@ -169,7 +169,7 @@ Output: `aceengineer_normalized.csv` (1,281 contacts) + `achantav_normalized.csv
 ### SKEstates contact builder
 Built from two markdown files:
 - `key_contacts.md` (3 PCA vendor contacts)
-- `fd_corporate_contact_maintenance.md` (22 Family Dollar/Dollar Tree staff)
+- `fd_corporate_contact_maintenance.md` (22 tenant staff)
 
 Output: `sabithaandkrishnaestates/admin/contacts/skestates_contacts.csv` (25 contacts).
 # Count unknown domains to discover missing mappings

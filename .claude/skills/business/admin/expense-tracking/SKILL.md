@@ -7,7 +7,6 @@ description: "Track, categorize, and analyze business expenses including credit 
 type: reference
 tags: [finance, expenses, credit-card, reporting, bookkeeping]
 related_skills:
-- tax-preparation
 - invoice-automation
 scripts_exempt: true
 ---
@@ -140,7 +139,7 @@ Use this when the user asks for the latest workbook and mentions network machine
 ### Recommended retrieval order
 
 1. Check the local repo copy first:
-   - `aceengineer-admin/Sabitha/<year>/EXPENSES Jan <year>-Dec<year> ...`
+   - `aceengineer-admin/<year>/EXPENSES Jan <year>-Dec<year> ...`
    - Search both `*.xlsx` and `*.ods`
 2. Compare mtimes before assuming the newest year/file:
    - local repo can already contain the newest workbook even if remote access fails

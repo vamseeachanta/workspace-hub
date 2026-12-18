@@ -13,12 +13,12 @@ Adversarial review delivered; a live 260-worker kanban runaway was found and **c
 ## What the review found (structural — boards still need rework)
 - **Source-of-truth inversion:** `auto-decomposer` minted **528 child tasks** that live only in per-machine SQLite (`idempotency_key=NULL`), git-invisible, **duplicate on reload**. Contradicts the tier-0 #1 theme (consolidate memory to Hermes canonical) and "memory is in the repo."
 - **Mission-inverted backlog:** workspace-hub (meta/tooling) holds **870/1536 cards (57%)** vs digitalmodel 265 / worldenergydata 68. `harness` board (300) alone > whole engineering product.
-- **7 dead tier-0 `spans_boards` links:** `repo-workspace-hub-{hermes,governance,intel,cron}`, `repo-digitalmodel-mooring`, `repo-achantas-data-krishna`, `repo-readiness` — workspace-hub decomposed under two incompatible taxonomies.
+- **7 dead tier-0 `spans_boards` links:** `repo-workspace-hub-{hermes,governance,intel,cron}`, `repo-digitalmodel-mooring`, `repo-family-domain`, `repo-readiness` — workspace-hub decomposed under two incompatible taxonomies.
 - **7 empty tier-1 parents** (incl. GTM-ready worldenergydata with no roll-up). Staleness clean (0 closed mirrored).
 - Recommendations R1–R6 in the report.
 
 ## Runaway: root cause (traced) — skill-name COLLISION
-- Bulk-load → config default `kanban.auto_decompose: true` auto-decomposed triage every tick → spawned workers on 9 boards (the ones whose children got an assignee: travel, aceengineer-*, ecosystem, devakrishna, household/family/finance).
+- Bulk-load → config default `kanban.auto_decompose: true` auto-decomposed triage every tick → spawned workers on 9 boards (the ones whose children got an assignee: travel, aceengineer-*, ecosystem, family, household/family/finance).
 - Every worker aborted with `Error: Unknown skill(s): kanban-worker` → crash→respawn thrash: **138,929 `task_runs`**, cgroup peak **~10 cores / 18.7 GB / load 30**. 7-day output: 1613/1621 runs crashed, **0 done, 0 commits** from the swarm. No model-quota cost (workers die before any API call).
 - **Mechanism (refined this session):** `skill_view('kanban-worker')` returned `success=False` ("Refusing to guess") because **2 candidates** existed — canonical `~/.hermes/skills/devops/kanban-worker/SKILL.md` AND a stray duplicate `/mnt/local-analysis/workspace-hub/.claude/skills/devops/kanban-worker/SKILL.md` (from backfill `b00a04fc8`, 2026-05-19). The preloader maps `success=False` → "missing" → abort. The dispatcher guard (`kanban_db.py:5590`) injected the flag anyway because it only checks raw file existence.
 - **Broader issue:** **60 skills collide** root-home ↔ workspace-hub `.claude/skills` (30 identical, 30 DIVERGENT). workspace-hub `.claude/skills` is the PRIMARY library (~3118 unique skills) — do NOT deregister it; fix per-skill by removing the non-canonical copy.

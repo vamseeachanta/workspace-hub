@@ -4,7 +4,7 @@ This directory holds the Hermes kanban boards across the repo ecosystem.
 Since owner decision S01 (2026-09-27) the generated boards under `boards/` are
 local files, git-ignored and never published: run
 `uv run python scripts/kanban/reconcile.py` on the machine to build them from
-GitHub issues and `manifest.yaml`. Only `boards/ecosystem.yaml` (authored) is
+GitHub issues and `manifest.yaml`. No board file is
 tracked. The Hermes runtime (`~/.hermes/kanban.db`)
 is per-machine local; this directory replays into it deterministically.
 
@@ -16,21 +16,17 @@ is per-machine local; this directory replays into it deterministically.
 ├── README.md            this file
 ├── manifest.yaml        top-level index of all boards (slug → file)
 ├── boards/              one YAML per board (tier-0 + tier-1 + tier-2)
-│   ├── ecosystem.yaml                       tier-0 master
 │   ├── repo-digitalmodel.yaml               tier-1 repo board
 │   ├── repo-digitalmodel-solver.yaml        tier-2 domain board
 │   └── ...
-├── gaps/                detected-gap cards awaiting GH-issue promotion
-│   └── <repo>.yaml
 └── scripts/
     └── load.py          idempotent loader: YAML → `hermes kanban` CLI
 ```
 
-## Three-tier model
+## Two-tier model
 
 | Tier | Slug pattern             | Example                          | Purpose                                  |
 |------|--------------------------|----------------------------------|------------------------------------------|
-| 0    | `ecosystem`              | `ecosystem`                      | Cross-repo strategic themes              |
 | 1    | `repo-<reponame>`        | `repo-digitalmodel`              | Per-repo board (one per active repo)     |
 | 2    | `repo-<reponame>-<dom>`  | `repo-digitalmodel-solver`       | Domain sub-board inside a big repo       |
 
@@ -98,7 +94,7 @@ gh:vamseeachanta/digitalmodel#2289
 ```
 
 Detected gaps that don't yet have GH issues use `gap:<board-slug>:<n>` and live
-**in YAML only** until promoted to real GH issues — they are skipped by the loader.
+**outside this repository** until promoted to real GH issues — they are skipped by the loader.
 
 ## Running the loader
 
@@ -144,12 +140,5 @@ structured state is YAML; runtime queues are SQLite.
 
 ## Augmented "gap" cards
 
-Subagents that scanned each repo also surfaced un-issued work — TODOs in code,
-stale PRs without tracking issues, README gaps, etc. These land in `gaps/<repo>.yaml`
-**not** in `boards/`. Review and either:
-
-- Promote: open a GH issue, move card into the relevant board YAML with the new
-  `gh:` idempotency key.
-- Reject: delete the entry.
-
-Loader **never** touches `gaps/` — it's a holding pen.
+Gap cards are no longer stored here: they quoted text from private repositories
+(#3768, #3770). Open a GitHub issue in the repository that owns the work instead.

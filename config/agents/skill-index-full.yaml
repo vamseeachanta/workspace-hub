@@ -74,23 +74,11 @@ skills:
   name: quantification-metrics
   when_to_use: 'Use this skill when: - Adding quantifiable metrics to product documentation - Calculating ROI for features or initiatives - Converting qualitative benefits to quantitative measures - Creating business cases with financial impact - Measuring efficiency gains from automation - Tracking adoption success metrics'
   when_to_use_source: section
-- description: Prepare corporate tax documents for AceEngineer Inc (C-Corp) including federal Form 1120, Texas franchise tax, R&D credit analysis, and strategic funding planning.
-  family: business
-  id: business/admin/tax-preparation
-  name: tax-preparation
-  when_to_use: 'Activate when the user mentions: - Tax preparation or tax documents - Corporate tax forms (1120) - R&D budget or R&D credit - Texas franchise tax - Officer compensation or payroll tax - Tax-year financial analysis'
-  when_to_use_source: trigger
 - description: Systematically modernize technology stacks by updating dependencies, replacing deprecated packages, and ensuring workspace-hub standards compliance.
   family: business
   id: business/admin/technology-stack-modernization
   name: technology-stack-modernization
   when_to_use: 'Use this skill when: - Updating dependencies to current stable versions - Replacing deprecated packages with modern alternatives - Migrating from legacy tools (Conda → UV, PyPDF2 → pypdf, Matplotlib → Plotly) - Adopting modern Python features (3.11+ type hints, performance improvements) - Ensuring workspace-hub standards compliance (UV, Plotly, file organization) - Modernizing development tools (Ruff instead of Black+isort+flake8) - Documenting technology choices and rationale'
-  when_to_use_source: section
-- description: Tax optimization and filing guide for C-Corp commercial real estate entities. Covers Form 1120, cost segregation, NOL management, depreciation strategies, 1099 reconciliation, and legitimate tax minimization for NNN lease properties. Includes TX franchise tax filing procedures and direct e-filing research.
-  family: business
-  id: business/c-corp-tax-consultant
-  name: c-corp-tax-consultant
-  when_to_use: '- Preparing Form 1120 for a C-Corp that owns rental real estate - Evaluating cost segregation vs standard depreciation - Managing NOL carryforwards - Reconciling 1099-MISC reported income vs actual deposits - Optimizing tax deductions for NNN properties - Filing Texas Franchise Tax - Researching direct e-filing options ---'
   when_to_use_source: section
 - description: GTM demo execution for engineering AI chatbot presentations — system prompt authoring, demo scripting, ROI capture
   family: business
@@ -218,12 +206,6 @@ skills:
   name: draft-outreach
   when_to_use: draft-outreach Create personalized outreach messages by researching prospects and tailoring content before drafting business
   when_to_use_source: backfill
-- description: Guide to directly e-filing federal Form 1120 and state franchise tax returns. Covers service comparison, cost analysis, step-by-step filing procedures, and paper filing alternatives for C-Corp entities.
-  family: business
-  id: business/tax-e-filing-research
-  name: tax-e-filing-research
-  when_to_use: '- Preparing to e-file Form 1120 independently - Comparing e-filing service options for cost and features - Need step-by-step filing instructions - Paper filing backup plan ---'
-  when_to_use_source: section
 - description: Assemble and execute a packet-first TaxAct Business filing workflow for C-Corp Form 1120 returns using existing repo artifacts, with strict pre-submit gates and human approval.
   family: business_admin
   id: business_admin/taxact-business-c-corp-filing-packet
@@ -1792,18 +1774,6 @@ skills:
   name: field-dev-code-recon
   when_to_use: User asks to review field development content from external sources (LinkedIn posts, articles, documentation) and extract actionable intelligence with codebase mapping.
   when_to_use_source: trigger
-- description: Tax optimization for C-Corp engineering consulting firms investing in AI/R&D. Covers §174 amortization, §41 R&D credits, loan-to-equity conversion, NOL planning, and AI growth funding models.
-  family: finance
-  id: finance/c-corp-rd-tax-strategy
-  name: c-corp-rd-tax-strategy
-  when_to_use: When a shareholder loan to the C-Corp is being used to fund R&D, and the ongoing imputed interest or repayment obligation is a problem.
-  when_to_use_source: section
-- description: Comprehensive tax consultant for C-Corp owners of NNN (triple-net) commercial properties. Covers Form 1120 preparation, cost segregation, depreciation schedules, NOL management, 1099 reconciliation, tenant reimbursement tracking, and IRS compliance.
-  family: finance
-  id: finance/tax-consultant-nnn-property
-  name: tax-consultant-nnn-property
-  when_to_use: tax-consultant-nnn-property Comprehensive tax consultant for C-Corp owners of NNN (triple-net) commercial properties. Covers Form 1120 preparation, cost segregation, depreciation schedules, NOL management, 1099 reconciliation, tenant reimbursement tracking, and IRS compliance. finance
-  when_to_use_source: backfill
 - description: Class-level tax filing strategy and packet assembly for C-Corp/personal/TaxAct workflows, including R&D strategy and strategic planning.
   family: finance
   id: finance/tax-filing-strategy-and-packets

@@ -101,7 +101,7 @@ Enable unified multi-account Gmail management from the CLI/agent layer. Three ac
 - Filter: separate personal from professional spillover
 
 ### owner.realestate@example.com
-- Priority: tenant communications (Family Dollar), tax/legal
+- Priority: tenant communications (tenant), tax/legal
 - Auto-label: tenant, insurance, tax, maintenance
 - Touchbase: property management contacts, tax advisors
 - Link to: `sabithaandkrishnaestates/` deal files

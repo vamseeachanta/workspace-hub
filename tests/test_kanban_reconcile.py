@@ -617,6 +617,8 @@ def test_fetch_repo_issues_emits_graphql_command_with_pagination():
 GENERATED_SAMPLES = [
     ".claude/memory/kanban/boards/repo-workspace-hub.yaml",
     ".claude/memory/kanban/boards/repo-digitalmodel-solver.yaml",
+    ".claude/memory/kanban/boards/ecosystem.yaml",
+    ".claude/memory/kanban/gaps/example.yaml",
     "config/ai-tools/provider-work-queue.json",
     "config/ai-tools/provider-kanban.json",
     "docs/reports/provider-work-queue.md",
@@ -656,7 +658,6 @@ def test_generated_board_files_are_ignored_and_untracked(rel):
 
 
 @pytest.mark.parametrize("rel", [
-    ".claude/memory/kanban/boards/ecosystem.yaml",
     ".claude/memory/kanban/manifest.yaml",
     "docs/reports/2026-05-06-tier1-kanban-portfolio-review.md",
     "docs/reports/kanban/2026-05-10-w0-reconciliation-closeout.md",

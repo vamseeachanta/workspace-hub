@@ -22,11 +22,6 @@ Use when assembling tax filing packets, modeling C-Corp tax strategy, preparing 
 The `references/` directory contains archived narrow skills absorbed during the 2026-04-29 umbrella consolidation pass. Use the subsections below as the class-level index, then open the named reference when a case-specific recipe is needed.
 ## Absorbed Narrow Skills (2026-04-29)
 
-### `c-corp-rd-tax-strategy`
-
-- Former skill demoted to `references/c-corp-rd-tax-strategy.md`.
-- Preserved insight: Tax optimization for C-Corp engineering consulting firms investing in AI/R&D. Covers §174 amortization, §41 R&D credits, loan-to-equity conversion, NOL planning, and AI growth funding models.
-
 ### `corporate-tax-strategic-planning`
 
 - Former skill demoted to `references/corporate-tax-strategic-planning.md`.

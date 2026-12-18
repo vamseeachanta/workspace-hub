@@ -103,7 +103,6 @@ When drafting suggested responses in the digest, load the per-account style prof
 ```
 config/email/ace-style.yaml       — professional-technical, concise (2-5 sentences)
 config/email/personal-style.yaml  — casual-terse, ultra-short (1-2 sentences)
-config/email/skestates-style.yaml — business-formal-warm, medium (3-6 sentences)
 ```
 
 Each profile defines greeting, closing, signature, tone, and formality rules.

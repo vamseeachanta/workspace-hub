@@ -89,7 +89,6 @@ Load the full style profile for the sending account before drafting any message:
 ```
 config/email/ace-style.yaml       — professional-technical, concise (2-5 sentences)
 config/email/personal-style.yaml  — casual-terse, ultra-short (1-2 sentences)
-config/email/skestates-style.yaml — business-formal-warm, medium (3-6 sentences)
 ```
 
 Each profile defines greeting, closing, signature, tone, formality rules, and

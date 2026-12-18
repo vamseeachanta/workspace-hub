@@ -1637,7 +1637,6 @@
 | `docs/runbooks/telegram-hermes-gateway-vscode-commands.md` | 68 | 2026-05-18 | git |
 | `docs/runbooks/telegram-hermes-mobile.md` | 68 | 2026-05-18 | git |
 | `docs/session-handoffs/2026-05-18-data-execution-report-layer-exit.md` | 68 | 2026-05-18 | git |
-| `docs/session-handoffs/2026-05-18-devakrishna-tennis-track-exit.md` | 68 | 2026-05-18 | git |
 | `docs/session-handoffs/2026-05-18-final-exit-closeout.md` | 68 | 2026-05-18 | git |
 | `docs/session-handoffs/2026-05-18-hermes-workspace-cleanup-exit.md` | 68 | 2026-05-18 | git |
 | `docs/session-handoffs/2026-05-18-llm-wiki-40-close-waves-3-4-exit.md` | 68 | 2026-05-18 | git |

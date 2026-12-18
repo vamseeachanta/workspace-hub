@@ -589,19 +589,6 @@ nodes:
       - "Automatic calculation of totals and tax"
     python_packages: [python-docx, pyyaml]
 
-  - id: "aceengineer-admin/tax-preparation"
-    repo: aceengineer-admin
-    category: business
-    domain: business
-    sub_domains: [tax]
-    input_types: [financial_records, prior_year_returns]
-    output_types: [tax_documents, cpa_package]
-    capabilities:
-      - "Prepare Form 1120 and Texas franchise tax documents"
-      - "Assemble CPA review packages"
-      - "Reconcile income and expense categories"
-    python_packages: [pandas, openpyxl]
-
   - id: "aceengineer-admin/expense-tracking"
     repo: aceengineer-admin
     category: business
@@ -841,16 +828,6 @@ edges:
 
   # ── Business flows ────────────────────────
   - from: "aceengineer-admin/expense-tracking"
-    to: "aceengineer-admin/tax-preparation"
-    type: feeds
-    note: "Categorized expenses feed tax document preparation"
-
-  - from: "aceengineer-admin/invoice-automation"
-    to: "aceengineer-admin/tax-preparation"
-    type: feeds
-    note: "Invoice records contribute to revenue reporting for taxes"
-
-  - from: "aceengineer-admin/expense-tracking"
     to: "workspace-hub/xlsx"
     type: composition
     note: "Expense reports commonly exported as Excel spreadsheets"
@@ -964,7 +941,6 @@ coverage:
   business:
     skills:
       - "aceengineer-admin/invoice-automation"
-      - "aceengineer-admin/tax-preparation"
       - "aceengineer-admin/expense-tracking"
     gaps:
       - "Time tracking and billable hours management"

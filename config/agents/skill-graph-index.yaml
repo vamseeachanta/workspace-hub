@@ -9,7 +9,6 @@ by_domain:
   business:
     - aceengineer-admin/expense-tracking
     - aceengineer-admin/invoice-automation
-    - aceengineer-admin/tax-preparation
   data_processing:
     - assetutilities/data-management
     - assetutilities/plotly-visualization
@@ -131,8 +130,6 @@ by_input_type:
     - worldenergydata/fdas-economics
   file_list:
     - workspace-hub/parallel-file-processor
-  financial_records:
-    - aceengineer-admin/tax-preparation
   hours_log:
     - aceengineer-admin/invoice-automation
   html_content:
@@ -163,8 +160,6 @@ by_input_type:
   price_scenarios:
     - worldenergydata/fdas-economics
     - worldenergydata/npv-analyzer
-  prior_year_returns:
-    - aceengineer-admin/tax-preparation
   processing_config:
     - workspace-hub/parallel-file-processor
   production_csv:
@@ -290,8 +285,6 @@ by_output_type:
     - workspace-hub/frontend-design
   conflict_report:
     - workspace-hub/repo-sync
-  cpa_package:
-    - aceengineer-admin/tax-preparation
   cp_design:
     - engineering/marine-offshore/cathodic-protection
   css_file:
@@ -423,8 +416,6 @@ by_output_type:
     - workspace-hub/theme-factory
   sync_status:
     - workspace-hub/repo-sync
-  tax_documents:
-    - aceengineer-admin/tax-preparation
   test_results:
     - workspace-hub/webapp-testing
   theme_config:
@@ -462,5 +453,3 @@ feed_chains:
   - [workspace-hub/xlsx, workspace-hub/engineering-report-generator]
   - [workspace-hub/brand-guidelines, workspace-hub/theme-factory]
   - [assetutilities/plotly-visualization, workspace-hub/engineering-report-generator]
-  - [aceengineer-admin/expense-tracking, aceengineer-admin/tax-preparation]
-  - [aceengineer-admin/invoice-automation, aceengineer-admin/tax-preparation]

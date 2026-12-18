@@ -1,22 +1,12 @@
 manifest:
   generated_at: '2026-05-22'
   source_machine: ace-linux-1
-  total_boards: 88
-  total_cards: 1270
-  total_gaps: 75
+  total_boards: 87
+  total_cards: 1250
   tier_counts:
     domain: 79
-    ecosystem: 1
     repo: 8
   boards:
-  - slug: ecosystem
-    tier: ecosystem
-    repo: null
-    domain: null
-    parent_slug: null
-    workspace_path: /mnt/local-analysis/workspace-hub
-    file: boards/ecosystem.yaml
-    card_count: 20
   - slug: repo-aceengineer-website
     tier: repo
     repo: vamseeachanta/aceengineer-website
@@ -796,46 +786,3 @@ manifest:
     workspace_path: /mnt/local-analysis/worldenergydata
     file: boards/repo-worldenergydata-hse.yaml
     card_count: 0
-  gap_files:
-  - file: gaps/aceengineer-admin.yaml
-    repo_stem: aceengineer-admin
-    gap_count: 3
-  - file: gaps/aceengineer-strategy.yaml
-    repo_stem: aceengineer-strategy
-    gap_count: 3
-  - file: gaps/aceengineer-website.yaml
-    repo_stem: aceengineer-website
-    gap_count: 2
-  - file: gaps/achantas-data.yaml
-    repo_stem: achantas-data
-    gap_count: 7
-  - file: gaps/assethold.yaml
-    repo_stem: assethold
-    gap_count: 5
-  - file: gaps/assetutilities.yaml
-    repo_stem: assetutilities
-    gap_count: 4
-  - file: gaps/digitalmodel.yaml
-    repo_stem: digitalmodel
-    gap_count: 10
-  - file: gaps/hobbies.yaml
-    repo_stem: hobbies
-    gap_count: 7
-  - file: gaps/kaggle-rogii-2026.yaml
-    repo_stem: kaggle-rogii-2026
-    gap_count: 3
-  - file: gaps/llm-wiki-mkt-a.yaml
-    repo_stem: llm-wiki-mkt-a
-    gap_count: 3
-  - file: gaps/llm-wiki.yaml
-    repo_stem: llm-wiki
-    gap_count: 7
-  - file: gaps/sabithaandkrishnaestates.yaml
-    repo_stem: sabithaandkrishnaestates
-    gap_count: 5
-  - file: gaps/workspace-hub.yaml
-    repo_stem: workspace-hub
-    gap_count: 10
-  - file: gaps/worldenergydata.yaml
-    repo_stem: worldenergydata
-    gap_count: 6

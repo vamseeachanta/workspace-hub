@@ -386,7 +386,7 @@ threads:
 
   - thread_id: "18f3a2c..."
     account: "skestates"
-    subject: "Family Dollar Store #30150 Maintenance"
+    subject: "retail tenant Maintenance"
     sender: "familydollar.com"
     state: "completed"
     extracted_to: "sabithaandkrishnaestates/data/tenant/"
