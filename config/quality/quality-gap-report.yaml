@@ -145,36 +145,6 @@ repos:
     - windows_path_guard
     - api_audit
     - ratchet_gates
-  ogmanufacturing:
-    dir_gaps:
-      scripts/:
-        coverage: uncovered
-        recommended_tool: ruff
-        effort: low
-      docs/:
-        coverage: uncovered
-        recommended_tool: markdownlint
-        effort: low
-      config/:
-        coverage: uncovered
-        recommended_tool: yamllint
-        effort: medium
-      data/:
-        coverage: uncovered
-        recommended_tool: schema-validation
-        effort: high
-    dir_covered:
-      src/:
-        tools: *id001
-      tests/:
-        tools: *id002
-    cross_cutting_gaps:
-    - pydocstyle
-    - radon_complexity
-    - vulture_dead_code
-    - commitizen
-    - api_audit
-    - ratchet_gates
 summary:
   total_gaps: 25
   repos_scanned: 5
