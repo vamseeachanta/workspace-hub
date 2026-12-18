@@ -401,7 +401,7 @@ resolved_dispositions:
     # hostname alias. No task, schedule, cron line or mutation surface changes,
     # so the #3475 disposition still holds. Digest computed on Linux.
     # Re-affirmation proposed 2026-12-18 (#4107); effective only on owner merge.
-    # schedule-tasks.yaml drops two retired tasks whose scripts no longer exist
-    # (licensed-run-alarm, deckhand-api-presence-sync) and registry.yaml drops a
-    # stale comment. No task, cron line or mutation surface is added or changed.
-    source_digest: 171197f84b62521046d33247cfbda0e2d648237ecd4c72f145f181248f1638ca
+    # schedule-tasks.yaml drops one retired task whose script was archived in
+    # #4019 (deckhand-api-presence-sync) and registry.yaml drops a stale
+    # comment. No task, cron line or mutation surface is added or changed.
+    source_digest: 3b5181a1857c33944a75fee1c7cb8be1ea5e01aacb9f397497a6d9cad7342774

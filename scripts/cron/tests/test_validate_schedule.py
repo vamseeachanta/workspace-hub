@@ -291,7 +291,18 @@ def test_hermes_bridge_uses_canonical_rendered_identity(tasks):
 
 
 def test_every_scheduled_repo_script_exists(tasks):
-    """A catalog entry whose script was removed can only fail when it runs (#4107)."""
+    """A catalog entry whose script was removed can only fail when it runs (#4107).
+
+    A task that changes into another checkout runs that checkout's scripts, so
+    their absence here says nothing about it.
+    """
+    def runs_elsewhere(command):
+        targets = re.findall(r"\bcd\s+(?:/d\s+)?(\S+)", command)
+        return any("workspace_hub" not in target.lower().replace("-", "_") for target in targets)
+
+    elsewhere = {task["id"] for task in tasks if runs_elsewhere(task.get("command") or "")}
+    assert elsewhere == {"licensed-run-alarm"}
+    tasks = [task for task in tasks if task["id"] not in elsewhere]
     missing = sorted(
         f"{task['id']}: {script}"
         for task in tasks
