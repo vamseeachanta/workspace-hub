@@ -104,6 +104,25 @@ jobs:
       - name: Install project environment
         run: uv sync --frozen --group dev
 
+      # Ubuntu 26.04 ships a non-GNU sort; the clean-up archive code needs GNU
+      # find, sort and tar and refuses others (#4534). Put the packaged GNU
+      # build first on PATH, then make its tests fail rather than skip.
+      - name: Provide GNU find, sort and tar
+        run: |
+          mkdir -p "$RUNNER_TEMP/gnu-bin"
+          for tool in find sort tar; do
+            banner="$("$tool" --version | sed -n '/./{p;q;}')"
+            echo "$tool: $banner"
+            case "$banner" in *GNU*) continue ;; esac
+            if ! command -v "gnu$tool" >/dev/null; then
+              sudo apt-get update -q && sudo apt-get install -yq gnu-coreutils
+            fi
+            ln -sf "$(command -v "gnu$tool")" "$RUNNER_TEMP/gnu-bin/$tool"
+            "$RUNNER_TEMP/gnu-bin/$tool" --version | sed -n '1p'
+          done
+          echo "$RUNNER_TEMP/gnu-bin" >> "$GITHUB_PATH"
+          echo "REQUIRE_GNU_ARCHIVE_TESTS=1" >> "$GITHUB_ENV"
+
       - name: Test touched families
         env:
           BASE: ${{ steps.base.outputs.sha }}
