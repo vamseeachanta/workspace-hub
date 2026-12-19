@@ -7,6 +7,10 @@ are independently stipulated local-only and upstream-only commit sets, with
 cardinalities recorded in each fixture. No expectation imports the example.
 Porcelain layout and revision ordering follow git-status(1), 'Porcelain Format
 Version 1', and git-rev-list(1), '--left-right' and '--count'.
+
+The per-row checks share one module-scoped run of the program (the program
+and its input are the same for every row); tests that read the query log or
+alter the sandbox get their own run (#4636).
 """
 
 import json
