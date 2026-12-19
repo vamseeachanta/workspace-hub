@@ -142,7 +142,7 @@ assume failure.** Once `/is-valid` reports valid and `/rows` returns data, the v
   workspace-hub#3433's contract-managed **algorithm-run ledger** (run-identity + replay).
   Analysis-result projections are a different artifact and get their **own** dataset. Do **not**
   dump projections into `-runs`.
-- **License / public-vs-private routing** (cite `.claude/rules/codes-standards-data-routing.md`):
+- **License / public-vs-private routing** (cite `docs/rules/codes-standards-data-routing.md`):
   - Public-domain **federal** data (BSEE / NOAA / USGS) → **public**, `license: cc-by-4.0`.
   - **Vendor-licensed / private / client** data → must **NOT** be published to a public HF
     dataset. A **private** repo is OK only with **explicit owner** sign-off.

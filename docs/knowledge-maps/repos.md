@@ -50,7 +50,7 @@ index; "inferred" means no road map names a team.
 
 ## The standard: one canonical clone per repository per machine
 
-Rules: `.claude/rules/workstation-hygiene.md`, `.claude/rules/merge-cleanup.md`
+Rules: `docs/rules/workstation-hygiene.md`, `docs/rules/merge-cleanup.md`
 and the fleet rule "after a lean reset, never work or pull from an old clone"
 (fleet-ops issue #691, private). A machine meets the standard for a repository
 when all of these hold:

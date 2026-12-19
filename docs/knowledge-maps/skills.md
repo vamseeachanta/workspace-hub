@@ -10,7 +10,7 @@ link types, drift and local-only skills are held in the private detail map
 The map lists every agent skill, slash command, rule file, role agent and provider
 instruction file in workspace-hub, states how each provider discovers them, and
 records how the provider runtime files are built, deployed and checked on a
-machine. The governing rule is `.claude/rules/soul-deployment-drift.md`: a machine
+machine. The governing rule is `docs/rules/soul-deployment-drift.md`: a machine
 loads what `origin/main` holds, compared by SHA-256, and a link into a stale
 checkout is drift.
 
@@ -88,7 +88,7 @@ retired as a repository file.
   junction on Windows). `scripts/skills/resync-skill-links.sh` reports link health
   and re-propagates only with `--apply`.
 - Before any restore or delete on a skill link path, its link type is probed
-  (`.claude/rules/windows-junction-restore-safety.md`). A `git restore` through a
+  (`docs/rules/windows-junction-restore-safety.md`). A `git restore` through a
   junction emptied the canonical tree on 2026-07-16.
 
 ## Clean-up workflow

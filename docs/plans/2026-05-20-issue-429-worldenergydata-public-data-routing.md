@@ -29,7 +29,7 @@
 | MMS (US federal, predecessor to BSEE/BOEM/ONRR) | public-domain (17 USC §105) | folded into BSEE module |
 
 ### LLM Wiki pages consulted
-- Source: `/mnt/local-analysis/workspace-hub/.claude/rules/codes-standards-data-routing.md` §6 — *"genuinely public-domain or open-license ... may stay in a public sibling wiki if desired"* — the explicit open decision this plan resolves.
+- Source: `/mnt/local-analysis/workspace-hub/docs/rules/codes-standards-data-routing.md` §6 — *"genuinely public-domain or open-license ... may stay in a public sibling wiki if desired"* — the explicit open decision this plan resolves.
 - Wiki ecosystem inventory: `vamseeachanta/llm-wiki` (PRIVATE, 2026-05-20 flip), `vamseeachanta/llm-wiki-mkt-a` (PRIVATE, client-scoped). No public sibling wiki exists.
 
 ### Documents consulted
@@ -55,7 +55,7 @@
 - EXISTS: `/mnt/local-analysis/worldenergydata/data/catalog.yaml` (49 datasets, 2.85 GB)
 - EXISTS: `/mnt/local-analysis/worldenergydata/data/modules/bsee/README.md`
 - EXISTS: `/mnt/local-analysis/worldenergydata/reports/gtm/` (6 ready-to-send GTM reports)
-- EXISTS: `/mnt/local-analysis/workspace-hub/.claude/rules/codes-standards-data-routing.md` (§6 routing carve-out)
+- EXISTS: `/mnt/local-analysis/workspace-hub/docs/rules/codes-standards-data-routing.md` (§6 routing carve-out)
 - MISSING (decision-pending): public sibling wiki repo (`worldenergydata-wiki` / `llm-wiki-public-data` / equivalent)
 
 **Repo inventory** (`gh repo list vamseeachanta --limit 100 --json name,visibility` 2026-05-20):
@@ -102,7 +102,7 @@ Source count: 7 distinct sources (issue body + routing rule + service-provider d
 |---|---|
 | This plan | `docs/plans/2026-05-20-issue-429-worldenergydata-public-data-routing.md` |
 | Decision documentation (new) | `docs/governance/2026-05-20-public-data-corpus-routing-decision.md` |
-| Routing-rule §6 update (new content) | `.claude/rules/codes-standards-data-routing.md` (§6 expansion) |
+| Routing-rule §6 update (new content) | `docs/rules/codes-standards-data-routing.md` (§6 expansion) |
 | New public sibling wiki repo (scaffold spec) | `vamseeachanta/worldenergydata-wiki` (PUBLIC, CC-BY-4.0 + MIT for code) |
 | Scraper config update | `worldenergydata/src/worldenergydata/*/api*.py` (target-aware emit) |
 | Migration manifest (new) | `worldenergydata-wiki/MIGRATION_MANIFEST.md` |
@@ -112,7 +112,7 @@ Source count: 7 distinct sources (issue body + routing rule + service-provider d
 
 ## Deliverable
 
-A documented routing decision in `.claude/rules/codes-standards-data-routing.md` §6 selecting **Option A (public sibling wiki)** — scaffolded at `vamseeachanta/worldenergydata-wiki` — for BSEE/NOAA/USGS/MMS public-domain content, plus a migration manifest covering existing captures and a scraper-emit config change so new ingests land at the chosen target by default.
+A documented routing decision in `docs/rules/codes-standards-data-routing.md` §6 selecting **Option A (public sibling wiki)** — scaffolded at `vamseeachanta/worldenergydata-wiki` — for BSEE/NOAA/USGS/MMS public-domain content, plus a migration manifest covering existing captures and a scraper-emit config change so new ingests land at the chosen target by default.
 
 ---
 
@@ -178,7 +178,7 @@ for capture in existing_captures:
 | Create | `worldenergydata-wiki/wiki/mms/index.md` | MMS legacy landing |
 | Create | `worldenergydata-wiki/MIGRATION_MANIFEST.md` | What moves where; what stays |
 | Create | `docs/governance/2026-05-20-public-data-corpus-routing-decision.md` | Decision rationale + cross-link discipline |
-| Modify | `.claude/rules/codes-standards-data-routing.md` | Expand §6: change "may stay in a public sibling wiki *if desired*" to "routes to `worldenergydata-wiki` per [decision doc]"; add `visibility: public-federal-data` frontmatter convention |
+| Modify | `docs/rules/codes-standards-data-routing.md` | Expand §6: change "may stay in a public sibling wiki *if desired*" to "routes to `worldenergydata-wiki` per [decision doc]"; add `visibility: public-federal-data` frontmatter convention |
 | Modify | `worldenergydata/src/worldenergydata/bsee/api.py` | Add optional `wiki_emit_target` config (default: `worldenergydata-wiki`) |
 | Modify | `worldenergydata/src/worldenergydata/metocean/cli_fetch.py` | Same — wiki_emit_target config |
 | Modify | `worldenergydata/README.md` | Add "Derived knowledge wiki: worldenergydata-wiki" section |
@@ -197,13 +197,13 @@ for capture in existing_captures:
 | test_frontmatter_public_federal | Federal-data frontmatter has expected keys | route to public sibling | `visibility: public-federal-data`, `license: public-domain`, `source_authority: <agency>` |
 | test_migration_manifest_completeness | Every BSEE/NOAA capture in catalog.yaml appears in manifest | catalog.yaml v2.1.0 | manifest covers all 12 modules' public-domain entries |
 | test_scraper_default_target_worldenergydata_wiki | New scraper invocations default to public sibling | no override config | target == "worldenergydata-wiki" |
-| test_rule_text_round_trip | Routing-rule §6 text contains the chosen target repo name | parse `.claude/rules/codes-standards-data-routing.md` | substring "worldenergydata-wiki" present in §6 |
+| test_rule_text_round_trip | Routing-rule §6 text contains the chosen target repo name | parse `docs/rules/codes-standards-data-routing.md` | substring "worldenergydata-wiki" present in §6 |
 
 ---
 
 ## Acceptance Criteria
 
-- [ ] Decision documented in `.claude/rules/codes-standards-data-routing.md` §6 (chosen target named explicitly, frontmatter convention specified).
+- [ ] Decision documented in `docs/rules/codes-standards-data-routing.md` §6 (chosen target named explicitly, frontmatter convention specified).
 - [ ] `docs/governance/2026-05-20-public-data-corpus-routing-decision.md` written with A/B/C rationale, cross-wiki linking rules, and decision-revision triggers.
 - [ ] `vamseeachanta/worldenergydata-wiki` repo scaffolded (PUBLIC, CC-BY-4.0 + MIT, 4 domain index pages, frontmatter spec).
 - [ ] `MIGRATION_MANIFEST.md` enumerates: which existing captures move (none of `/mnt/ace/` raw data moves; only the derived wiki pages that didn't exist yet); which stay (all GTM reports stay at `worldenergydata/reports/`).
@@ -268,7 +268,7 @@ Considered. Rejected because: (i) `worldenergydata` is a Python library; mixing 
 
 ## Out of Scope
 
-- Vendor-licensed standards routing — settled in `.claude/rules/codes-standards-data-routing.md` §1-5 (private llm-wiki).
+- Vendor-licensed standards routing — settled in `docs/rules/codes-standards-data-routing.md` §1-5 (private llm-wiki).
 - Client-project content (proj-a, proj-a, mkt-a) — separate epic under client-engagement issues.
 - Re-scraping data already captured — existing `/mnt/ace/` snapshots remain canonical raw source.
 - Pipeline rate-limit / scraper-reliability work — separate issue class.
@@ -280,10 +280,10 @@ Considered. Rejected because: (i) `worldenergydata` is a Python library; mixing 
 ## Related
 
 - Umbrella: [workspace-hub#2774](https://github.com/vamseeachanta/workspace-hub/issues/2774) — explicitly defers public-data routing to this plan
-- Routing rule: [`.claude/rules/codes-standards-data-routing.md`](../../.claude/rules/codes-standards-data-routing.md) §6 (the section this plan amends)
+- Routing rule: [`docs/rules/codes-standards-data-routing.md`](../../docs/rules/codes-standards-data-routing.md) §6 (the section this plan amends)
 - Service-provider data routing design: `docs/governance/2026-05-14-service-provider-data-routing-and-bsee-ingest-design.md` (stale post-privacy-flip; this plan supersedes its public-data row)
 - Memory: `project_worldenergydata_gtm_state` (consumer-side context), `project_gtm_artifact_layout_inconsistency` (workspace-hub#2662 — caution against multiplying layout roots)
-- Calc-citation contract: [`.claude/rules/calc-citation-contract.md`](../../.claude/rules/calc-citation-contract.md) — public sibling wiki pages must also support `Citation` slugs for downstream `digitalmodel` binding
+- Calc-citation contract: [`docs/rules/calc-citation-contract.md`](../../docs/rules/calc-citation-contract.md) — public sibling wiki pages must also support `Citation` slugs for downstream `digitalmodel` binding
 
 ---
 

@@ -175,7 +175,7 @@ Out of scope: any code change to digitalmodel; the issue body explicitly defers 
 - `docs/plans/2026-04-26-issue-2378-marine-wiki-chunked-index.md` — plan.
 - `scripts/review/results/2026-04-27-plan-2378-claude.md` (and codex / gemini siblings) — the r0 review trio.
 - `knowledge/wikis/marine-engineering/wiki/index.md` — the 21,616-line file the plan chunks.
-- `.claude/rules/calc-citation-contract.md` (and `#2482` deny-list governance referenced therein) — legal sanity surface.
+- `docs/rules/calc-citation-contract.md` (and `#2482` deny-list governance referenced therein) — legal sanity surface.
 **Acceptance criteria for next-lane:**
 - [ ] Triage table written at `docs/plans/overnight-prompts/2026-04-29-next-wave-autofeed/results/2378-review-triage.md` with rows `{reviewer, severity, finding, accept/reject/defer, patch-location}`.
 - [ ] Chunking-key decision documented in the plan with explicit rationale (not "alphabetical because easier").

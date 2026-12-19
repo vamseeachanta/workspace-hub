@@ -49,7 +49,7 @@ No relevant wiki pages. The invariant used here is a property of cycle counting,
 - Issue #3839 body and its two correcting comments.
 - `digitalmodel/tests/structural/fatigue/test_rainflow.py:123` — asserts `max_range == 100.0`, showing the suite does test the right property but only on a signal that does not expose the defect.
 - `digitalmodel/src/digitalmodel/solvers/orcaflex/opp.py:29` — imports `opp_time_series`, version 1, establishing the live route.
-- `.claude/rules/mechanism-before-publication.md` — the blast-radius claim in the first issue comment was published from imports without tracing reachability and was corrected; that correction is recorded here as the reason the plan leads with the gate rather than with consolidation.
+- `docs/rules/mechanism-before-publication.md` — the blast-radius claim in the first issue comment was published from imports without tracing reachability and was corrected; that correction is recorded here as the reason the plan leads with the gate rather than with consolidation.
 
 ### Gaps identified
 
@@ -114,7 +114,7 @@ Each path was called through its public entry point; `_rainflow_algorithm` was *
 - Reproduced at: 2026-09-11
 - Failure mode observed matches issue claim: **YES for the invariant failures; NO for the blast radius as originally filed.** The engine route is unaffected; the consumers are standalone fatigue scripts, documentation examples and `time_trace_processor.py`. The issue body was corrected by comment and this plan is scoped to the corrected finding.
 
-Distinct sources consulted: 4 — the issue body, the repository source (read, with the mechanism located at `core/rainflow.py:162-164`), the test-suite run above, and `.claude/rules/mechanism-before-publication.md`. The invariant derivation is reasoning rather than a source and is **not** counted. Minimum 3 met.
+Distinct sources consulted: 4 — the issue body, the repository source (read, with the mechanism located at `core/rainflow.py:162-164`), the test-suite run above, and `docs/rules/mechanism-before-publication.md`. The invariant derivation is reasoning rather than a source and is **not** counted. Minimum 3 met.
 
 **Standards-evidence limitation.** The contract is scoped to the project's declared convention, not to a standard. ASTM E1049-85(2023) is paywalled and was not read, so no clause here is presented as a standards requirement. Should the contract later be asserted as ASTM conformance, that assertion requires reading the standard first.
 

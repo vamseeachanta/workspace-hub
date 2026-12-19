@@ -14,7 +14,7 @@
 - Found: `knowledge/wikis/engineering/wiki/` — 102 files across 5 subdirs (concepts=42, entities=23, sources=23, standards=9, workflows=5) plus 4 root files (total 106).
 - Found: `knowledge/wikis/engineering/raw/papers/` — single flat directory holding 520 files (no nested subdirs at depth 2+); a heterogeneous mix of feedback notes, project notes, agent/process docs, and a small slice of engineering content.
 - Gap: no coverage-gap detector script will exist until #2392 ships (`scripts/knowledge/detect_wiki_gaps.py`); this audit is a one-time manual precursor that the future detector will subsume.
-- Partial-wiring state: ONE engineering wiki path (`knowledge/wikis/engineering/wiki/standards/dnv-os-e301.md`) IS already wired into the citation contract via `digitalmodel/src/digitalmodel/citations/registry.py` (referenced from `digitalmodel/tests/citations/test_schema.py`); all other 105 wiki files are unreferenced from `digitalmodel/` Python code. The existing wired path serves as the prioritization anchor — entries falling within the same calc-adjacent surface (mooring/riser/fatigue standards consumed by `orcaflex/mooring_design.py` and siblings) are higher priority than orphan domains. (See citation contract `.claude/rules/calc-citation-contract.md`.)
+- Partial-wiring state: ONE engineering wiki path (`knowledge/wikis/engineering/wiki/standards/dnv-os-e301.md`) IS already wired into the citation contract via `digitalmodel/src/digitalmodel/citations/registry.py` (referenced from `digitalmodel/tests/citations/test_schema.py`); all other 105 wiki files are unreferenced from `digitalmodel/` Python code. The existing wired path serves as the prioritization anchor — entries falling within the same calc-adjacent surface (mooring/riser/fatigue standards consumed by `orcaflex/mooring_design.py` and siblings) are higher priority than orphan domains. (See citation contract `docs/rules/calc-citation-contract.md`.)
 
 ### Standards
 | Standard | Status | Source |
@@ -26,7 +26,7 @@
 - `knowledge/wikis/engineering/wiki/standards/` (9 files including `TEMPLATE.md`) — DNV: `dnv-os-e301`, `dnv-rp-c203`, `dnv-rp-c205`, `dnv-rp-f101`, `dnv-rp-f105`; API: `api-579-ffs`; OCIMF: `ocimf-meg4`, `ocimf-tandem-mooring`. NO ABS, BV, ISO 19900-series, NORSOK, IACS, BSEE, or full DNV-OS catalog yet.
 - `knowledge/wikis/engineering/wiki/entities/` (23 files) — solver/tool entities (`aqwa-solver`, `orcaflex-solver`, `orcawave-solver`, `bemrosetta-tool`, `openfoam-cfd`), failure-incident entities (`elba-island-mooring-incident`, `prelude-flng-mooring`, `nws-lng-mooring-investigation`, `hmpe-mooring-failures`), and process entities (`gsd-framework`, `hermes`, `claude-code`, `codex-cli`, `gemini-cli`).
 - `knowledge/wikis/engineering/wiki/workflows/` (5 files) — `orcawave-orcaflex-fixture-expansion-cookbook`, `orcawave-to-orcaflex-pipeline`, `parametric-engineering-reports`, `qgis-flowline-dem-preprocessing`, `solver-debugging-protocol`.
-- `knowledge/wikis/engineering/wiki/sources/` (23 files) — predominantly seed/extraction provenance (lng-a University modules, Elements ingest dossiers, mooring-failures-seed). Per `.claude/rules/calc-citation-contract.md`, vendor-derivative sources pages are deny-list for citation; calcs must point at `standards/` or `concepts/`.
+- `knowledge/wikis/engineering/wiki/sources/` (23 files) — predominantly seed/extraction provenance (lng-a University modules, Elements ingest dossiers, mooring-failures-seed). Per `docs/rules/calc-citation-contract.md`, vendor-derivative sources pages are deny-list for citation; calcs must point at `standards/` or `concepts/`.
 
 ### Documents consulted
 - `docs/plans/2026-04-26-issue-2378-marine-wiki-chunked-index.md` — sibling chunked-index plan for marine-engineering wiki (different domain; informs paginated-index pattern but not engineering-wiki content gaps).
@@ -36,12 +36,12 @@
 - Issue #2368 — `feat(knowledge): generate faceted portal pages for large LLM-wiki domains`, OPEN; this audit's prioritized backfill list will feed #2368 portal-page selection downstream.
 - Issue #2373 — `feat(knowledge): execute Batch Pack 4 for non-mkt-a standards summary promotion`, OPEN; some priority entries from this audit (DNV-OS-F101, API RP 17-series, ISO 19900) may align with Batch Pack 4 scope.
 - Issue #2392 — `feat(knowledge): wiki coverage-gap detector`, OPEN; produces `scripts/knowledge/detect_wiki_gaps.py` and per-domain `docs/reports/wiki-coverage-gaps/<domain>.yaml`. This audit is the manual precursor that proves the detector's eventual output shape.
-- `.claude/rules/calc-citation-contract.md` — defines fail-closed citation contract; informs prioritization (subdirs that calcs would cite first = higher priority).
+- `docs/rules/calc-citation-contract.md` — defines fail-closed citation contract; informs prioritization (subdirs that calcs would cite first = higher priority).
 - ISO 19900-series offshore-structures standards taxonomy (ISO 19900 general / 19901 specific provisions / 19902 fixed steel / 19903 fixed concrete / 19904 floating / 19905-1 site-specific assessment of jack-ups) — used as the verifiable external taxonomy anchor for priority rationale. Each ISO part defines a discipline scope (structural integrity, environmental loading, materials, fatigue, etc.); priority entries cite a specific part number rather than a generic English noun.
 
 ### Gaps identified
 - The directory structure of `knowledge/wikis/engineering/raw/` does NOT mirror `wiki/` (concepts/entities/sources/standards/workflows). Raw is a flat `papers/` dump of 520 files. A naive subdir-vs-subdir diff is impossible; the audit must classify each raw file by *destination wiki section* (or `out-of-scope` if the file is process/agent content that does not belong in the engineering wiki at all).
-- Of 520 raw files, only 12 (~2.3%) are domain-engineering by filename heuristic; ~56 are `feedback_*` files that are user-memory shards (NOT engineering-wiki source material per `.claude/rules/calc-citation-contract.md` deny-list rationale); ~88 are ALL_CAPS dev/process docs; ~9 are JSON workflow specs (e.g., `sd15_txt2img.json` — image-generation, out of engineering scope); ~16 are YAMLs of mixed nature.
+- Of 520 raw files, only 12 (~2.3%) are domain-engineering by filename heuristic; ~56 are `feedback_*` files that are user-memory shards (NOT engineering-wiki source material per `docs/rules/calc-citation-contract.md` deny-list rationale); ~88 are ALL_CAPS dev/process docs; ~9 are JSON workflow specs (e.g., `sd15_txt2img.json` — image-generation, out of engineering scope); ~16 are YAMLs of mixed nature.
 - The 4–5x raw-vs-wiki mismatch is therefore largely a **misclassification artifact** (raw includes content that belongs in `agents/.claude/memory`, `data/document-index/`, or other wikis), not a backfill deficit in the engineering domain.
 - True engineering-content gaps DO exist within the actual wiki output — e.g., `standards/` has only 9 codes; the ISO 19900-series taxonomy and citation contract imply the standards count for a complete engineering practice surface is closer to 40–60.
 
@@ -107,7 +107,7 @@ dnv-rp-f101.md  dnv-rp-f105.md  ocimf-meg4.md   ocimf-tandem-mooring.md  TEMPLAT
 - `find knowledge/wikis/engineering/raw -maxdepth 4 -type d` returned only `raw` and `raw/papers` → confirms no nested subdir taxonomy on raw side.
 - `grep -rl "knowledge/wikis/engineering" /mnt/local-analysis/workspace-hub/digitalmodel/ 2>/dev/null` returned `digitalmodel/src/digitalmodel/citations/registry.py` and `digitalmodel/tests/citations/test_schema.py` → confirms ONE wiki path (`dnv-os-e301.md`) is wired into the citation contract; remaining 105 wiki files are unreferenced.
 
-<!-- Source count: (1) issue body / wave prompt, (2) prior plan #2392 wiki-gap-detector, (3) prior plan #2378 marine-wiki-chunked-index, (4) prior plan #2363 wiki-refs-reverse-lookup, (5) `.claude/rules/calc-citation-contract.md`, (6) ISO 19900-series offshore-structures TOC. Total = 6 distinct sources (≥3 required). -->
+<!-- Source count: (1) issue body / wave prompt, (2) prior plan #2392 wiki-gap-detector, (3) prior plan #2378 marine-wiki-chunked-index, (4) prior plan #2363 wiki-refs-reverse-lookup, (5) `docs/rules/calc-citation-contract.md`, (6) ISO 19900-series offshore-structures TOC. Total = 6 distinct sources (≥3 required). -->
 
 ---
 

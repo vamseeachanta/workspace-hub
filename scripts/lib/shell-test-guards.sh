@@ -4,7 +4,7 @@
 # targeted run skipped the definition, the later `before="$(snapshot ...)"`
 # failed inside a command substitution whose status nobody checked, and two
 # empty snapshots compared equal. The harness reported PASS without checking
-# a single identity. Rule: .claude/rules/shell-test-helper-guards.md.
+# a single identity. Rule: docs/rules/shell-test-helper-guards.md.
 # Static companion: scripts/enforcement/check-shell-conditional-helpers.py.
 #
 # Every function returns non-zero and explains on stderr; the harness decides

@@ -96,7 +96,7 @@ the actual file is tracked. A path, extraction, reproducible pipeline, archive
 format or regenerated download does not replace the original received evidence.
 
 Vendor-licensed codes and standards follow the maintainer ruling of 28 Oct 2026 in
-[`codes-standards-data-routing.md`](../../.claude/rules/codes-standards-data-routing.md):
+[`codes-standards-data-routing.md`](../../docs/rules/codes-standards-data-routing.md):
 agents read, quote, extract and use them without rights checks or a metadata-only
 limit; originals and extracted tables may be kept in private Git or in
 private storage outside Git (storage residency `private_git`, `licensed_location`
@@ -134,7 +134,7 @@ require nonempty lineage in both `resource.derived_from` and
 `public_git`; both licensed source classes reject `unavailable` storage residency
 in every readiness state.
 
-Codes and standards follow the owner's ruling of 28 Oct 2026 (`.claude/rules/codes-standards-data-routing.md`): no internal gates; outward work quotes with citations and reconstructs charts; only original PDFs and whole sections stay off public surfaces.
+Codes and standards follow the owner's ruling of 28 Oct 2026 (`docs/rules/codes-standards-data-routing.md`): no internal gates; outward work quotes with citations and reconstructs charts; only original PDFs and whole sections stay off public surfaces.
 
 For client and other third-party material, storage, ownership, transformation
 rights and publication authorization are separate decisions. Public destinations

@@ -109,7 +109,7 @@ This thesis is *partially executed* in our digitalmodel codebase already (HostTy
 
 ## 5. Coverage Map — knowledge/wikis (standards pages)
 
-Wiki target: `knowledge/wikis/engineering-standards/wiki/standards/`. Citation contract (`.claude/rules/calc-citation-contract.md`) requires a wiki standards page with #2471 frontmatter for any module emitting `Citation` instances.
+Wiki target: `knowledge/wikis/engineering-standards/wiki/standards/`. Citation contract (`docs/rules/calc-citation-contract.md`) requires a wiki standards page with #2471 frontmatter for any module emitting `Citation` instances.
 
 | Standard | Title | Wiki page | Status |
 |---|---|---|---|
@@ -129,7 +129,7 @@ Wiki target: `knowledge/wikis/engineering-standards/wiki/standards/`. Citation c
 | **API RP 2SIM** | Structural integrity management | (none) | **GAP** *(referenced in code without provenance)* |
 | **NORSOK Z-013** | Risk and emergency-preparedness analysis | (none) | **GAP** |
 
-The two GAP rows annotated *referenced in code without provenance* are immediate citation-contract violations under `.claude/rules/calc-citation-contract.md` D2 — `structural_health.py` cites DNV-ST-0126 + API-RP-2SIM in its docstring without a resolvable wiki page.
+The two GAP rows annotated *referenced in code without provenance* are immediate citation-contract violations under `docs/rules/calc-citation-contract.md` D2 — `structural_health.py` cites DNV-ST-0126 + API-RP-2SIM in its docstring without a resolvable wiki page.
 
 ---
 
@@ -209,4 +209,4 @@ Filed 2026-05-04 against `vamseeachanta/digitalmodel`.
   - `docs/domains/articles/ENG_FloatingWindPower.md` — domain article
   - `docs/domains/orcaflex/examples/modular/K01/K01 5MW spar FOWT/` — OrcaFlex spar FOWT example
   - `knowledge/wikis/marine-engineering/wiki/comparisons/offshore-wind-oil-gas-cross-section-assessment.md` — directly on-thesis crossover note
-- Citation contract: `.claude/rules/calc-citation-contract.md`
+- Citation contract: `docs/rules/calc-citation-contract.md`

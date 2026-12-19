@@ -59,10 +59,10 @@ Then provide:
 | DNV-ST-N001 (Marine Operations & Marine Warranty) | referenced (Demos 3/5 inputs) | `digitalmodel/examples/demos/gtm/data/csv_hlv_vessels.json:6` |
 | API RP 1111 (Offshore Hydrocarbon Pipelines) | referenced (Demo 4 inputs) | `digitalmodel/examples/demos/gtm/data/pipelay_vessels.json:7` |
 
-Standards are already cited in the upstream data files. This plan does not introduce new standards work; it inherits the existing chain. Citation contract `.claude/rules/calc-citation-contract.md` remains binding for any *new* numeric constants used by future brochure annotations.
+Standards are already cited in the upstream data files. This plan does not introduce new standards work; it inherits the existing chain. Citation contract `docs/rules/calc-citation-contract.md` remains binding for any *new* numeric constants used by future brochure annotations.
 
 ### LLM Wiki pages consulted
-- No relevant wiki pages — capability charts are GTM artifacts, not domain knowledge promotion. Wiki promotion is explicitly out-of-scope per `.claude/rules/calc-citation-contract.md` and the deny-list policy on vendor-derivative content.
+- No relevant wiki pages — capability charts are GTM artifacts, not domain knowledge promotion. Wiki promotion is explicitly out-of-scope per `docs/rules/calc-citation-contract.md` and the deny-list policy on vendor-derivative content.
 
 ### Documents consulted
 - `docs/BUSINESS_BRAIN.md:106-112` — confirms the April-1 weekly target is "produce vessel capability charts and send a good brochure to all researched vessel contractors." Sets the scope boundary: charts feed the brochure/send issue (#2556), do not stand alone.
@@ -179,7 +179,7 @@ For each chart concept C in {C1..Cn}:
     # Standards-citation completeness gate: every inherited standard from upstream JSON
     # `_references` arrays must appear in caption.standards OR be recorded in
     # C.omission_rationale (e.g., "API RP 1111 omitted: chart C3 covers crane-lift only,
-    # no shallow-pipelay scope"). Defensibility-of-claims rule per .claude/rules/calc-citation-contract.md spirit.
+    # no shallow-pipelay scope"). Defensibility-of-claims rule per docs/rules/calc-citation-contract.md spirit.
     assert set(C.inherited_standards) <= set(caption.standards) | set(C.omission_rationale.keys())
     legal_scan(figure, caption, C.scope_disclosure)     # scripts/legal/legal-sanity-scan.sh
     # Asset-directory creation gate: brochure asset home must exist before export.

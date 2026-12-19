@@ -62,7 +62,7 @@ create_link() {
     # Native symlink unavailable (no Developer Mode / not elevated). Remove only a
     # plain regular file we just created at the staging path. Existing instructions
     # remain untouched. NEVER touch a directory or reparse point: per
-    # .claude/rules/windows-junction-restore-safety.md, recursive removal through a
+    # docs/rules/windows-junction-restore-safety.md, recursive removal through a
     # junction follows the link and empties the target (#3571, 4,215 files lost).
     if [[ -f "${runtime_path}" && ! -L "${runtime_path}" && ! -d "${runtime_path}" ]]; then
         rm -f "${runtime_path}"

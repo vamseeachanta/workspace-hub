@@ -15,7 +15,7 @@
 
 | Component | Module Path | Standards / References (docstring) | Citation Emission | Tests | Status |
 |---|---|---|---|---|---|
-| Preliminary mooring design (citation pilot) — catenary, line sizing, spread + turret layout, MBL utilisation, material library (R3/R4/R4S/R5 chain, wire, polyester, HMPE, nylon) | `digitalmodel/src/digitalmodel/orcaflex/mooring_design.py` | API RP 2SK; DNV-OS-E301; DNV-OS-E302 Table B1; Faltinsen (1990) ch. 6 | **NONE** — module does not import `digitalmodel.citations.*` despite being named as the pilot in `.claude/rules/calc-citation-contract.md`. Safety factors (1.67 intact, 1.25 damaged) are hard-coded as Pydantic field defaults, not emitted as `CitedValue`. | `digitalmodel/tests/orcaflex/test_mooring_design.py` | PRELIMINARY — pending R1/R2 validation. **DEFECT vs. citation contract** (see §4). |
+| Preliminary mooring design (citation pilot) — catenary, line sizing, spread + turret layout, MBL utilisation, material library (R3/R4/R4S/R5 chain, wire, polyester, HMPE, nylon) | `digitalmodel/src/digitalmodel/orcaflex/mooring_design.py` | API RP 2SK; DNV-OS-E301; DNV-OS-E302 Table B1; Faltinsen (1990) ch. 6 | **NONE** — module does not import `digitalmodel.citations.*` despite being named as the pilot in `docs/rules/calc-citation-contract.md`. Safety factors (1.67 intact, 1.25 damaged) are hard-coded as Pydantic field defaults, not emitted as `CitedValue`. | `digitalmodel/tests/orcaflex/test_mooring_design.py` | PRELIMINARY — pending R1/R2 validation. **DEFECT vs. citation contract** (see §4). |
 | Citation schema — `Citation`, `CitedValue`, `CitationResolutionError`, `validate_citation` | `digitalmodel/src/digitalmodel/citations/schema.py` | Contract: `docs/standards/calc-output-citation.md`; #2481 D2/D3 | n/a (it IS the schema) | `digitalmodel/tests/citations/test_schema.py` | PRELIMINARY — fail-closed validator present; direct-file-read v1 path. |
 | Citation registry — `get_mooring_safety_factor(condition, *, repo_root)` returning DNV-OS-E301 §2.2.3 factors | `digitalmodel/src/digitalmodel/citations/registry.py` | DNV-OS-E301 (2021-07) §2.2.3 | Emits `CitedValue(value, citation, units)` with wiki-path validation | `digitalmodel/tests/citations/test_registry.py` | PRELIMINARY — getter exists but **has zero callers** in `src/` (see §4 surprise #2). |
 | Subsea mooring-system designer (FoS verification, intact/damaged condition analysis) | `digitalmodel/src/digitalmodel/subsea/mooring_analysis/designer.py` | DNV-OS-E301 | NONE | `digitalmodel/tests/subsea/mooring_analysis/test_mooring_analysis_unit.py` | PRELIMINARY — duplicates safety-factor logic vs. citation pilot. |
@@ -44,7 +44,7 @@
 
 ## 2. Citation Contract Compliance Check
 
-Per `.claude/rules/calc-citation-contract.md` the "Pilot reference" is `digitalmodel/src/digitalmodel/orcaflex/mooring_design.py`.
+Per `docs/rules/calc-citation-contract.md` the "Pilot reference" is `digitalmodel/src/digitalmodel/orcaflex/mooring_design.py`.
 
 **Findings:**
 
@@ -110,7 +110,7 @@ Per `.claude/rules/calc-citation-contract.md` the "Pilot reference" is `digitalm
 
 ## 5. Top 3 Surprises (defect-hunt stance per "always adversarial review" memory)
 
-1. **Citation pilot is a paper tiger.** `.claude/rules/calc-citation-contract.md` cites `orcaflex/mooring_design.py` as the **pilot reference that demonstrates citation emission**. The module does not import `digitalmodel.citations` at all. The registry getter exists, is tested, and has zero callers in `src/`. Any agent that reads the rule and looks at the named module will conclude the contract is unenforced — and they would be correct.
+1. **Citation pilot is a paper tiger.** `docs/rules/calc-citation-contract.md` cites `orcaflex/mooring_design.py` as the **pilot reference that demonstrates citation emission**. The module does not import `digitalmodel.citations` at all. The registry getter exists, is tested, and has zero callers in `src/`. Any agent that reads the rule and looks at the named module will conclude the contract is unenforced — and they would be correct.
 2. **Five catenary-solver variants on disk.** `marine_ops/marine_engineering/mooring_analysis/` ships `catenary_solver.py`, `_backup.py`, `_v2.py`, `_fixed.py`, `_final.py`. The naming pattern is the classic "lost ground truth" smell. Subsea has yet another `catenary.py` (in `subsea/mooring_analysis/`), and `orcaflex/mooring_design.py` carries `solve_catenary()` directly. That is **three independent catenary implementations + four shadow copies of one of them**. R6 should pick a canonical solver and depreciate the rest; today there is no way for a reviewer to know which is authoritative.
 3. **Two parallel chain-property libraries.** `orcaflex/mooring_design.MOORING_MATERIAL_LIBRARY` ships 8 discrete chain/wire/polyester entries; `solvers/orcaflex/modular_generator/routers/mooring_router.py` ships a coefficient-based library (`mbl_coeff * d^2`, etc.) keyed on `ChainGrade`. The numeric properties are independently editable. Standards updates (e.g., DNV-OS-E302 revisions, API RP 2SK 2024 4th edition flagged in `MOORING-api-rp-2sk`) would need to land in **both** places, and there is no test enforcing consistency.
 
@@ -124,4 +124,4 @@ Per `.claude/rules/calc-citation-contract.md` the "Pilot reference" is `digitalm
 - File issue: "HMPE / polyester creep model — gap surfaced by 6 seed incidents (Zarga, BW, Prelude, Asterix, Veracruz, industry HMPE)." Severity MEDIUM. Depends on R2 academic input for creep model selection.
 - File issue: "Drift-force / long-period-swell coupling into mooring tension — cross-domain gap with #2668 Offshore Hydrodynamics." Severity MEDIUM.
 - Update project memory entry "Mooring knowledge — 40 entries at knowledge/seeds/" to point at `llm-wiki/seeds/mooring-failures-lng-terminals.yaml` (post-spinout path correction).
-- Update `.claude/rules/calc-citation-contract.md` "Pilot reference" prose to match reality (either complete the pilot or downgrade the claim).
+- Update `docs/rules/calc-citation-contract.md` "Pilot reference" prose to match reality (either complete the pilot or downgrade the claim).

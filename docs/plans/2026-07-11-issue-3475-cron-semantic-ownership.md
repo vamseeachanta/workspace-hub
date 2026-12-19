@@ -26,8 +26,8 @@
 |---|---|---|
 | Destructive identity | Migration required: three substring authority branches remain | `config/scheduled-tasks/mutation-surfaces.yaml`, operation `reconcile-current-user-crontab` |
 | Transaction | Migration required: `post_write_exact_state_verify: false` | `config/scheduled-tasks/mutation-surfaces.yaml` |
-| Scheduler mutation rule | Parsed/exact destructive identity and exact post-write verification are mandatory | `.claude/rules/scheduler-mutation-safety.md` |
-| Completeness closeout | Evidence score, HTML artifact, owner verification, and server gate will precede closure | `.claude/rules/completeness-before-close.md` |
+| Scheduler mutation rule | Parsed/exact destructive identity and exact post-write verification are mandatory | `docs/rules/scheduler-mutation-safety.md` |
+| Completeness closeout | Evidence score, HTML artifact, owner verification, and server gate will precede closure | `docs/rules/completeness-before-close.md` |
 
 No engineering standard or LLM-wiki source applies to this infrastructure-only change.
 

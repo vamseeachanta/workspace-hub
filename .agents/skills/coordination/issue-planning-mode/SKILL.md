@@ -26,7 +26,7 @@ Issue → Resource Intel → Draft Plan → Adversarial Review → Post to GH
   → Implement (TDD) → Cross-review → Completeness gate (#2798) → Close
 ```
 
-> **Completeness gate before close (#2798):** compute a test-/evidence-based completeness score (`scripts/workflow/completeness_score.py`), persist it (kanban `--metadata` + issue-body ```completeness {json}``` stamp), render `docs/reports/<date>-<issue>-completeness.html`, and require the `status:completeness-verified` label from a reviewer who did not write the work (≥ class threshold) before `gh issue close`. The server-side gate (`.github/workflows/completeness-gate.yml`) reopens issues closed without it. See the rule `.claude/rules/completeness-before-close.md`.
+> **Completeness gate before close (#2798):** compute a test-/evidence-based completeness score (`scripts/workflow/completeness_score.py`), persist it (kanban `--metadata` + issue-body ```completeness {json}``` stamp), render `docs/reports/<date>-<issue>-completeness.html`, and require the `status:completeness-verified` label from a reviewer who did not write the work (≥ class threshold) before `gh issue close`. The server-side gate (`.github/workflows/completeness-gate.yml`) reopens issues closed without it. See the rule `docs/rules/completeness-before-close.md`.
 
 Canonical execution method: non-trivial work must be classified up front as `single-lane`, `parallel-readonly`, or `parallel-worktree` per `docs/standards/PARALLEL_FIRST_EXECUTION.md`. Resource intelligence, plan review, and validation may run in parallel; write-capable lanes require independently established authorization for their exact risk/scope and TDD.
 
@@ -79,7 +79,7 @@ docs/plans/_template-issue-plan.md  -->  docs/plans/YYYY-MM-DD-issue-NNN-slug.md
 
 Required sections: Resource Intelligence Summary, Artifact Map, Deliverable, Pseudocode (T2/T3), Files to Change, TDD Test List, Acceptance Criteria, Risks.
 
-**Required header fields** (per [`.claude/rules/wiki-sibling-routing.md`](../../rules/wiki-sibling-routing.md) Layer 3, [#2778](https://github.com/vamseeachanta/workspace-hub/issues/2778)):
+**Required header fields** (per [`docs/rules/wiki-sibling-routing.md`](../../../../docs/rules/wiki-sibling-routing.md) Layer 3, [#2778](https://github.com/vamseeachanta/workspace-hub/issues/2778)):
 - `Client:` — required for any plan touching wiki content (`llm-wiki` or `llm-wiki-<client>` repos). Use `N/A` for plans that don't touch wiki content (most operational, infra, or pure-workspace-hub work).
 - `Project:` — optional. Populate when the plan scopes to a single project under a client (e.g., `Project: proj-a` for proj-a work under client `mkt-a`). Consumed by `check-wiki-sibling-frontmatter.py` Rule E to validate `project:` frontmatter on staged content.
 - `Lane:` — required. Set the plan-time AI provider lane (`lane:codex` for heavy compute — engineering calcs, long-running analysis, large data crunching, bulk sweeps; `lane:claude` for orchestration, review, planning, light edits) per the "Compute lane assignment" rule in `.claude/memory/agents.md`, and verify the issue carries exactly one matching `lane:` label ([#3029](https://github.com/vamseeachanta/workspace-hub/issues/3029)). If planning changed the scope class, relabel the issue. Note: a human/dispatch-set `ai:` label outranks lane in routing — if one is present and now wrong, reconcile it explicitly.

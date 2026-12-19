@@ -23,7 +23,7 @@
       "sha256": "518e249f43e47a8bfbdfc8e45dbf7a66cd9ad434f9889b096a4779fc20cb7d45"
     },
     {
-      "path": ".claude/rules/codes-standards-data-routing.md",
+      "path": "docs/rules/codes-standards-data-routing.md",
       "exists": true,
       "sha256": "f508597c857299e241041ae7ee96004c8a07a835282317ec5f9c8225fc543996"
     },

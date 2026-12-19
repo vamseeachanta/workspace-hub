@@ -23,7 +23,7 @@
 |---|---|---|
 | `data/document-index/standards-transfer-ledger.yaml` | exists | `grep -iE 'openroad\|openlane\|sky130\|gf180\|JEDEC\|IPC'` returns no matches; no semiconductor EDA standards are locally ingested. |
 | `data/document-index/online-resource-registry.yaml` | exists | `grep -iE 'openroad\|openlane\|sky130\|gf180\|RTL'` returns no matches; this plan's report will cite open-tool URLs directly and note them as taxonomy follow-ups, not as registered resources. |
-| `data/design-codes/code-registry.yaml` | exists | Canonical design-code registry (per `docs/document-intelligence/data-intelligence-map.md`); contains no semiconductor / EDA entries. No standards-derived numeric constants are introduced by this plan, so the calc-citation contract (`.claude/rules/calc-citation-contract.md`) does not require Citation emission. |
+| `data/design-codes/code-registry.yaml` | exists | Canonical design-code registry (per `docs/document-intelligence/data-intelligence-map.md`); contains no semiconductor / EDA entries. No standards-derived numeric constants are introduced by this plan, so the calc-citation contract (`docs/rules/calc-citation-contract.md`) does not require Citation emission. |
 | JEDEC / IPC | restricted; not locally ingested | #2508 KB §"JEDEC/IPC access limitations" forbids compliance claims. This plan references neither. |
 | Open PDK design-rule decks (Sky130, GF180MCU) | external; consumed via OpenLane container artifacts only | This plan does not redistribute PDK files; it documents which PDK the demo targets and references upstream URLs. |
 
@@ -123,7 +123,7 @@ Each load-bearing claim in this plan and how it was verified during planning. It
 | No existing semiconductor scripts directory | `ls scripts/semiconductor/` | "No such file or directory" |
 | Online-resource-registry has no OpenROAD/OpenLane entries yet | `grep -nE "openroad\|openlane\|sky130\|gf180\|RTL" data/document-index/online-resource-registry.yaml` | empty |
 | Standards-transfer-ledger has no JEDEC/IPC/EDA entries | `grep -nE "openroad\|openlane\|sky130\|gf180\|JEDEC\|IPC" data/document-index/standards-transfer-ledger.yaml` | empty |
-| Calc-citation contract not triggered (no standards-derived numeric constants introduced) | Read `.claude/rules/calc-citation-contract.md` | Demo replays vendor logs and reports them; no calc module emits a standards-derived constant. Contract's "Do NOT apply when" clause covers this case. |
+| Calc-citation contract not triggered (no standards-derived numeric constants introduced) | Read `docs/rules/calc-citation-contract.md` | Demo replays vendor logs and reports them; no calc module emits a standards-derived constant. Contract's "Do NOT apply when" clause covers this case. |
 | Plan-review fanout script exists | `ls scripts/review/plan-review-fanout.sh` | EXISTS |
 | Plan-approved marker for #2509 does not yet exist | `ls .planning/plan-approved/2509.md` | "No such file or directory" (correct — plan is draft) |
 | No prior 2509 review artifacts | `ls scripts/review/results/ \| grep 2509` | empty |

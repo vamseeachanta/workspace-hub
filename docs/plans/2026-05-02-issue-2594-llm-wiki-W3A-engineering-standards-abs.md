@@ -8,8 +8,8 @@
 > **Sibling precedent (W1-A, API):** [#2586](https://github.com/vamseeachanta/workspace-hub/issues/2586) (OPEN) — the bounded-promotion pattern this plan inherits. **INHERITANCE BLOCKER (flagged here, not silently inherited):** the W1-A plan header still reads `Path sanction: #2471 — wiki/standards/<code-id>.md routing` and the W1-A test list cites `#2471` as the source of `code_id` (lines 9 and 225 in `docs/plans/2026-05-02-issue-2586-llm-wiki-W1A-engineering-standards-api.md`). Per memory `project_wiki_standards_path_decision.md`, [#2471](https://github.com/vamseeachanta/workspace-hub/issues/2471) is **CSA-Z276-only** (verified 2026-04-25 from the issue body — see Evidence). The W1-A over-cite is preserved here as a defect to flag in W3-A's adversarial review and to track via a follow-up correction issue against W1-A; this W3-A plan does NOT inherit the over-cite.
 > **Sibling precedent (W2-A, DNV):** [#2590](https://github.com/vamseeachanta/workspace-hub/issues/2590) (OPEN) — the **revised** W2-A plan adopts the corrected #2471 framing (local sanction = `engineering-standards/CLAUDE.md` directory schema; #2471 cited only as historical origin of the frontmatter triple). This W3-A plan adopts the W2-A revised framing verbatim.
 > **Sibling precedent (OCIMF Tandem):** [#2227](https://github.com/vamseeachanta/workspace-hub/issues/2227) (CLOSED) — bounded preview test pattern (`tests/knowledge/test_ocimf_tandem_no_raw_pdf_text.py`) which both W1-A and this plan extend.
-> **Path sanction (ABS):** Local sanctioning authority is `knowledge/wikis/engineering-standards/CLAUDE.md` directory schema (defines `wiki/standards/<code-id>.md` routing for engineering-standards domain — see Evidence excerpt). Frontmatter contract per `.claude/rules/calc-citation-contract.md` rule 2 (`code_id`/`publisher`/`revision`). In-progress organizational precedent: W2-A plan [#2590](https://github.com/vamseeachanta/workspace-hub/issues/2590) (DNV, revised). **Note:** [#2471](https://github.com/vamseeachanta/workspace-hub/issues/2471) (CLOSED) codified the path-routing decision **for CSA-Z276 specifically** (verified per memory `project_wiki_standards_path_decision.md` and from the issue body itself); it is NOT a general-standards path sanction and is cited here only as the historical origin of the frontmatter triple, not as ABS path authority.
-> **Citation contract:** `.claude/rules/calc-citation-contract.md` rule 2 — every standards-derived constant in a calc module must resolve to a wiki page with `code_id`/`publisher`/`revision` frontmatter
+> **Path sanction (ABS):** Local sanctioning authority is `knowledge/wikis/engineering-standards/CLAUDE.md` directory schema (defines `wiki/standards/<code-id>.md` routing for engineering-standards domain — see Evidence excerpt). Frontmatter contract per `docs/rules/calc-citation-contract.md` rule 2 (`code_id`/`publisher`/`revision`). In-progress organizational precedent: W2-A plan [#2590](https://github.com/vamseeachanta/workspace-hub/issues/2590) (DNV, revised). **Note:** [#2471](https://github.com/vamseeachanta/workspace-hub/issues/2471) (CLOSED) codified the path-routing decision **for CSA-Z276 specifically** (verified per memory `project_wiki_standards_path_decision.md` and from the issue body itself); it is NOT a general-standards path sanction and is cited here only as the historical origin of the frontmatter triple, not as ABS path authority.
+> **Citation contract:** `docs/rules/calc-citation-contract.md` rule 2 — every standards-derived constant in a calc module must resolve to a wiki page with `code_id`/`publisher`/`revision` frontmatter
 > **Governance reference:** [#2482](https://github.com/vamseeachanta/workspace-hub/issues/2482) — vendor-derivative deny-list (raw text MUST stay in `/mnt/ace`)
 > **Calc-citation pilot (epic-level):** [#2481](https://github.com/vamseeachanta/workspace-hub/issues/2481) (CLOSED) — DNV-OS-E301 mooring safety factors prose-level pilot (this plan does NOT extend the pilot to ABS code; that is a downstream consumer concern)
 > **Review artifact:** `scripts/review/results/2026-05-02-plan-W3A-claude-internal.md` (single-author Claude r1, to be produced as part of plan-review per `feedback_permission_gate_blocks_cross_review.md`). Codex/Gemini UNAVAILABLE per memory (codex-cli 0.124.0 stdin-hang #2479; Gemini sandbox cwd=/tmp). Single-author acceptable per same memory.
@@ -60,7 +60,7 @@ This is **10** entries — all have a verifiable raw source under `/mnt/ace/O&G-
 - `docs/plans/2026-05-02-issue-2559-ocimf-tandem-wiki-source-promotion.md` — bounded preview pattern (#2227 closure).
 - `data/document-index/standards-transfer-ledger.yaml` — contains 2 ABS rows: `ABS-GUI-00` (Thrusters/DP, 1994) and `ABS-GUI-002` (FPSO building/classing, 1994). The other 8 priority ABS documents introduced by this plan require new ledger rows.
 - `/mnt/ace/O&G-Standards/ABS/INDEX.md` — internal corpus catalog; identifies document numbers (GUI-115, GN-239, etc.), edition years, and source provenance ("eagle.org downloaded 2026-02-20" for the cathodic-protection items, "Migrated from raw archive" for the rest). This INDEX.md is the canonical mapping from ABS document-number to raw filename for this plan.
-- `.claude/rules/calc-citation-contract.md` — the citation contract this plan exists to satisfy.
+- `docs/rules/calc-citation-contract.md` — the citation contract this plan exists to satisfy.
 - `.claude/rules/coding-style.md` and `.claude/rules/patterns.md` — universal rules; no specific ABS implication, but the test file lives at the workspace-hub repo root (not inside `digitalmodel/`) so universal coding-style rules apply.
 
 ### Project memory consulted
@@ -237,7 +237,7 @@ abs_part_section: <"Part 3" | "Pt. 3 / Sec. 4">     # ONLY on the three abs-rule
 
 ## Why this page exists
 Resolver target for digitalmodel `Citation` instances per
-.claude/rules/calc-citation-contract.md. Contains no clause text.
+docs/rules/calc-citation-contract.md. Contains no clause text.
 
 ## Where to find the full text
 - Raw PDF: <absolute /mnt/ace/... path> (read-only, vendor-derivative; do not copy into git per #2482)
@@ -246,7 +246,7 @@ Resolver target for digitalmodel `Citation` instances per
 
 ## Cross-references
 - [[abs-gui-115-fatigue-offshore]] (when applicable for fatigue cross-cite)
-- [Calc citation contract](../../../../../.claude/rules/calc-citation-contract.md)
+- [Calc citation contract](../../../../../docs/rules/calc-citation-contract.md)
 ```
 
 The test file will use a parametrized fixture iterating over the 10 page paths.
@@ -281,7 +281,7 @@ All tests in a single file `tests/knowledge/test_engineering_standards_abs.py`. 
 | Test name | What it verifies | Expected input | Expected output |
 |---|---|---|---|
 | `test_page_exists` | each of the 10 standards files is present | filename in `EXPECTED_PAGES` | file resolves under `wiki/standards/` |
-| `test_frontmatter_has_code_id` | required key per `.claude/rules/calc-citation-contract.md` rule 2 | YAML frontmatter | `code_id` non-empty, **lowercase-kebab** (matches engineering-standards CLAUDE.md schema, `api-17e.md`, W1-A, W2-A); filename stem equals `code_id` verbatim (e.g., `abs-gui-115-fatigue-offshore.md` ↔ `abs-gui-115-fatigue-offshore`) |
+| `test_frontmatter_has_code_id` | required key per `docs/rules/calc-citation-contract.md` rule 2 | YAML frontmatter | `code_id` non-empty, **lowercase-kebab** (matches engineering-standards CLAUDE.md schema, `api-17e.md`, W1-A, W2-A); filename stem equals `code_id` verbatim (e.g., `abs-gui-115-fatigue-offshore.md` ↔ `abs-gui-115-fatigue-offshore`) |
 | `test_frontmatter_has_publisher_abs` | publisher discipline | YAML frontmatter | `publisher == "ABS"`; if present, `publisher_full == "American Bureau of Shipping"` |
 | `test_frontmatter_has_revision` | revision presence per calc-citation-contract rule 2 | YAML frontmatter | `revision` non-empty string; matches ABS regex `^(\d{4}\|public-metadata-required-before-citation-use)$` (year-based; ABS does not use month suffixes like DNV) |
 | `test_frontmatter_has_extraction_policy_metadata_only` | bounds enforcement | YAML frontmatter | `extraction_policy == "metadata-only"` and `raw_copy_allowed is False` |

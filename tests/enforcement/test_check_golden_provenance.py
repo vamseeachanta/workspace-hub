@@ -3,7 +3,7 @@
 Independent truth table: a missing/unknown class is an error; archived-run and
 none warn; closed-form, measured, cross-solver and conservation pass. These are
 policy cases, not numerical engineering acceptance limits. Source (2026):
-.claude/rules/reproducibility-is-not-correctness.md, How to apply, comparator table.
+docs/rules/reproducibility-is-not-correctness.md, How to apply, comparator table.
 """
 
 from __future__ import annotations

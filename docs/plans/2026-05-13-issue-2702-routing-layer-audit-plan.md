@@ -28,7 +28,7 @@ No relevant wiki pages — this is harness/orchestration scope, not domain-knowl
 - #2695 body — defines the D7 three-layer brain/hands model whose layers 3a/3b this plan probes; quote: *"Layers 1, 3a, and 3b consume separate quota pools."*
 - Memory `project_hermes_installation.md` (v0.13.0 state, 2026-05-13) — confirms Anthropic API key not set in Hermes; OpenAI Codex OAuth present; `delegate_task` primitive available per #2695 design "empirical test pending in #2696" (now in #2702).
 - Memory `feedback_hermes_active_preflight_check.md` — operational gotcha; preflight + worktree pattern if Hermes is mid-cleanup.
-- `.claude/rules/goal-invocation.md` — confirms D7 brain/hands model is the load-bearing assumption being probed.
+- `docs/rules/goal-invocation.md` — confirms D7 brain/hands model is the load-bearing assumption being probed.
 
 ### Gaps identified
 - **`delegate_task` invocation surface is undocumented in the issue.** The issue says "send a tiny `delegate_task`" without specifying whether that is a CLI subcommand, a tool-call inside a chat session, or a cron-job prompt. Step 1.5 below resolves this gap before the plan freezes the wrong assumption.
@@ -121,7 +121,7 @@ no active git loops
 - Reproduced at: 2026-05-13T~22:30Z (local Hermes baseline + Step 1.5 invocation-surface verification)
 - Failure mode observed matches issue claim: **PARTIAL** — the issue assumes `delegate_task` can be "sent" without specifying the surface; the audit's procedure step 3-4 is refined below to use `hermes chat -z` with the `delegation` toolset. The two empirical questions (does it round-trip; which budget moves) are unchanged.
 
-(Distinct sources consulted: issue body #2702, parent #2696 close comment, #2695 body, project_hermes_installation memory, feedback_hermes_active_preflight_check memory, `.claude/rules/goal-invocation.md`, Hermes source `tools/delegate_tool.py`, live `hermes --help`/`status`/`tools list`/`config show`/`cron list` output = 9 sources, well above the 3-source minimum.)
+(Distinct sources consulted: issue body #2702, parent #2696 close comment, #2695 body, project_hermes_installation memory, feedback_hermes_active_preflight_check memory, `docs/rules/goal-invocation.md`, Hermes source `tools/delegate_tool.py`, live `hermes --help`/`status`/`tools list`/`config show`/`cron list` output = 9 sources, well above the 3-source minimum.)
 
 ---
 

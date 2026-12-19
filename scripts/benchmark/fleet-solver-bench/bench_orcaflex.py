@@ -1,6 +1,6 @@
 """W2 statics, W3 dynamics, W4 batch throughput for OrcaFlex. Takes the Orcina seat.
 
-RUN ONLY THROUGH THE SCHEDULED-TASK PATH (.claude/rules/licensed-solver-dispatch.md):
+RUN ONLY THROUGH THE SCHEDULED-TASK PATH (docs/rules/licensed-solver-dispatch.md):
 a direct-SSH session cannot complete the FlexNet checkout.
 
     powershell -NoProfile -ExecutionPolicy Bypass -File scripts/windows/dispatch-run.ps1 \

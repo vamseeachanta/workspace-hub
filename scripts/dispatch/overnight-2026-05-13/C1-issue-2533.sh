@@ -13,7 +13,7 @@ LOG="$LOG_DIR/${SESSION}-issue-${ISSUE}.log"
 
 PROMPT='Run /goal on issue #2533 (repo-portfolio mission/objective statement review across active repos).
 
-FIRST: fetch the /goal catalog and rule per .claude/rules/goal-invocation.md:
+FIRST: fetch the /goal catalog and rule per docs/rules/goal-invocation.md:
   gh issue view 2695 --repo vamseeachanta/workspace-hub --json body
   gh issue view 2695 --repo vamseeachanta/workspace-hub --comments | tail -200
 

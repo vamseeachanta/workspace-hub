@@ -33,7 +33,7 @@ Internal page, client deliverable, and hosted artifact are three different docum
 The same fact is redacted on one and required on another, and **the discriminator is
 the surface, not the sensitivity of the fact**.
 
-Full table and the reasoning: `.claude/rules/report-audience-and-surface.md`.
+Full table and the reasoning: `docs/rules/report-audience-and-surface.md`.
 Do not proceed until you can name the row.
 
 Before final issue/publication, review the actual report bundle and record evidence
@@ -117,7 +117,7 @@ field is an injection vector and no legitimate reference needs one. The typed re
 already enforces this (`_ref_body` in `calc_report.py`); any other renderer must too.
 
 For standards-derived *constants*, the citation sidecar contract is separate and
-mandatory: `.claude/rules/calc-citation-contract.md`.
+mandatory: `docs/rules/calc-citation-contract.md`.
 
 ## 6. Say when a quantity was derived
 
@@ -147,7 +147,7 @@ noise that implies a lost history.
 
 The SVG authoring side of this — no `<pattern>`, `clipPath`, `<filter>`, `<mask>` in
 PDF-bound SVG — is already covered and is not restated here:
-`.claude/rules/svg-pdf-portability.md`.
+`docs/rules/svg-pdf-portability.md`.
 
 ## Which report system?
 

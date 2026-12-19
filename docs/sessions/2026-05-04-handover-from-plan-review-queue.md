@@ -44,7 +44,7 @@ Author needs to:
 - Commit inline-prompt patches into canonical plan file at `docs/plans/2026-04-28-issue-2541-elements-sesa-curated-extraction-plan.md` (currently has stale unsafe `.txt` staging pseudocode)
 - Re-run cross-review against patched canonical plan
 
-**Do NOT approve without legal clearance** — vendor copyright risk per `.claude/rules/calc-citation-contract.md`.
+**Do NOT approve without legal clearance** — vendor copyright risk per `docs/rules/calc-citation-contract.md`.
 
 Defer comment: https://github.com/vamseeachanta/workspace-hub/issues/2541#issuecomment-4367932929
 

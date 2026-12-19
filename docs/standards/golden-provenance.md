@@ -125,7 +125,7 @@ outputs and plausible trends do not independently establish correctness.
 
 ## Sources and verification scope
 
-- `.claude/rules/reproducibility-is-not-correctness.md` (2026), comparator table
+- `docs/rules/reproducibility-is-not-correctness.md` (2026), comparator table
   and application guidance: taxonomy and separation of regression from correctness.
 - Issue #3844 (2026), proposed scope, acceptance criteria and instances of
   structural-read failures: declaration enforcement and behavioral probes.

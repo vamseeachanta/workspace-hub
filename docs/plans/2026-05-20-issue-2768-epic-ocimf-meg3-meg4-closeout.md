@@ -16,27 +16,27 @@
 - **EXISTS** `/mnt/local-analysis/digitalmodel/src/digitalmodel/marine_ops/marine_engineering/environmental_loading/ocimf.py` (826 LOC) — current `OCIMFDatabase` implementation; uses RBF interpolation on synthetic sample CSV.
 - **EXISTS** `/mnt/local-analysis/digitalmodel/src/digitalmodel/marine_ops/marine_analysis/environmental_loading/ocimf.py` (825 LOC) — duplicate twin module differing by single `import seaborn as sns`. Hygiene gap (epic body §Medium-priority).
 - **EXISTS** `/mnt/local-analysis/digitalmodel/src/digitalmodel/hydrodynamics/ocimf_loading.py:79-85` — hardcoded `Cx = 0.85 * np.abs(np.cos(theta))` constants; refactor target once registry lands.
-- **EXISTS** `/mnt/local-analysis/digitalmodel/src/digitalmodel/citations/registry.py` — DNV-OS-E301 precedent template (per `.claude/rules/calc-citation-contract.md` pilot at workspace-hub#2685).
+- **EXISTS** `/mnt/local-analysis/digitalmodel/src/digitalmodel/citations/registry.py` — DNV-OS-E301 precedent template (per `docs/rules/calc-citation-contract.md` pilot at workspace-hub#2685).
 - **EXISTS** `/mnt/local-analysis/digitalmodel/scripts/python/digitalmodel/ocimf/build_coefficient_explorer.py` — parser prototype for the `OCIMFExcelAdapter`; handles four sub-header grammars in the workbook.
 
 ### Standards
 
 | Standard | Status | Source |
 |---|---|---|
-| OCIMF MEG3 (2008) | wiki page exists at `/mnt/local-analysis/llm-wiki/wikis/marine-engineering/wiki/standards/ocimf-meg3.md` (committed llm-wiki `9b3481c9`); **not yet mirrored** into workspace-hub `knowledge/wikis/engineering/wiki/standards/` | `.claude/rules/calc-citation-contract.md`; workspace-hub#2284 |
+| OCIMF MEG3 (2008) | wiki page exists at `/mnt/local-analysis/llm-wiki/wikis/marine-engineering/wiki/standards/ocimf-meg3.md` (committed llm-wiki `9b3481c9`); **not yet mirrored** into workspace-hub `knowledge/wikis/engineering/wiki/standards/` | `docs/rules/calc-citation-contract.md`; workspace-hub#2284 |
 | OCIMF MEG4 (2018) | wiki page exists at `/mnt/local-analysis/llm-wiki/wikis/marine-engineering/wiki/standards/ocimf-meg4.md` (committed llm-wiki `9b3481c9`); **not yet mirrored** | same |
 | OCIMF 1994 "Prediction of Wind and Current Loads on VLCCs" | not in corpus — separate digitization or licensed acquisition needed (epic body §Coverage extensions) | epic body |
-| DNV-OS-E301 (mooring) | done — pilot at workspace-hub#2685 (CLOSED); `knowledge/wikis/engineering/wiki/standards/dnv-os-e301.md` is the precedent file shape | `.claude/rules/calc-citation-contract.md` |
+| DNV-OS-E301 (mooring) | done — pilot at workspace-hub#2685 (CLOSED); `knowledge/wikis/engineering/wiki/standards/dnv-os-e301.md` is the precedent file shape | `docs/rules/calc-citation-contract.md` |
 
 ### LLM Wiki pages consulted
 
 - `/mnt/local-analysis/llm-wiki/wikis/marine-engineering/wiki/standards/ocimf-meg3.md` — MEG3 (2008) citation-resolver target; metadata-only.
 - `/mnt/local-analysis/llm-wiki/wikis/marine-engineering/wiki/standards/ocimf-meg4.md` — MEG4 (2018) citation-resolver target; metadata-only.
-- `/mnt/local-analysis/workspace-hub/knowledge/wikis/engineering/wiki/standards/dnv-os-e301.md` — citation pilot precedent (workspace-hub#2685); demonstrates the `code_id`/`publisher`/`revision` frontmatter shape that MEG3/MEG4 mirror pages must adopt fail-closed per `.claude/rules/calc-citation-contract.md`.
+- `/mnt/local-analysis/workspace-hub/knowledge/wikis/engineering/wiki/standards/dnv-os-e301.md` — citation pilot precedent (workspace-hub#2685); demonstrates the `code_id`/`publisher`/`revision` frontmatter shape that MEG3/MEG4 mirror pages must adopt fail-closed per `docs/rules/calc-citation-contract.md`.
 
 ### Documents consulted
 
-- `/mnt/local-analysis/workspace-hub/.claude/rules/calc-citation-contract.md` — citation emission contract; fail-closed at calc time; resolver is direct file read for v1 (workspace-hub#2481 D3 decision).
+- `/mnt/local-analysis/workspace-hub/docs/rules/calc-citation-contract.md` — citation emission contract; fail-closed at calc time; resolver is direct file read for v1 (workspace-hub#2481 D3 decision).
 - `/mnt/local-analysis/digitalmodel/docs/data/OCIMF_CORPUS_README.md` — full data-routing map; canonical sources, schema-mismatch table, coverage gaps (committed digitalmodel `9796effa`).
 - `/mnt/local-analysis/digitalmodel/docs/plans/2026-05-05-issue-556-ocimf-coefficients-interpolation.md` (2335 B), `…-issue-557-…boundary-warnings.md` (2181 B), `…-issue-561-…mooring-combined-environmental.md` (2425 B), `…-issue-564-…mooring-environmental-forces-total.md` (2194 B) — **pre-existing child plans** in digitalmodel from 2026-05-05; they predate this epic by 15 days and must be reconciled (epic body §Medium-priority bullet 3 explicitly names "Add References sections" to these four files).
 - Related issue `workspace-hub#2284` — wiki promotion of MEG3/MEG4 (OPEN); umbrella for the workspace-hub `knowledge/wikis/` mirror decision.
@@ -160,7 +160,7 @@ PHASE C — closeout (workspace-hub):
   C2. Reconcile #2278 state (epic body claims closed, gh says OPEN).
 ```
 
-Critical dependency: **B4 and B6 are blocked by Phase A** because the citation contract resolver (per `.claude/rules/calc-citation-contract.md`) is fail-closed and needs workspace-hub-side wiki pages to resolve `OCIMF-MEG3`/`OCIMF-MEG4` codes. Don't start B4 until A2 lands.
+Critical dependency: **B4 and B6 are blocked by Phase A** because the citation contract resolver (per `docs/rules/calc-citation-contract.md`) is fail-closed and needs workspace-hub-side wiki pages to resolve `OCIMF-MEG3`/`OCIMF-MEG4` codes. Don't start B4 until A2 lands.
 
 ---
 
@@ -235,10 +235,10 @@ Epic plans do not introduce new test code. Their "tests" are **acceptance gates 
 - **Risk (cross-repo authorization confusion):** because the epic body lists work items that live in 3 different repos (workspace-hub, digitalmodel, llm-wiki), there is risk an implementing agent reads the epic and starts writing code in digitalmodel without that repo's own plan + approval. This plan's §Files-to-Change "Not in this plan's scope" table is the explicit guardrail.
 - **Risk (resolver coupling):** the calc-citation-contract resolver path is fail-closed AND v1 is direct file read. Until the workspace-hub `knowledge/wikis/` mirror lands (Phase A), digitalmodel registrations for `OCIMF-MEG3`/`OCIMF-MEG4` will fail at runtime in workspace-hub context. Strict B4-after-A2 ordering is required.
 - **Risk (pre-dated child plans):** `digitalmodel/docs/plans/2026-05-05-issue-{556,557,561,564}-*.md` were drafted 15 days before this epic; they may carry assumptions that conflict with the empirical-bounds table the epic body adds (e.g., they may not yet reference the schema-mismatch table). Each child plan must be re-examined as part of Phase B1.
-- **Risk (mirror-vs-symlink ambiguity):** workspace-hub#2284 has not yet decided whether `knowledge/wikis/engineering/wiki/standards/ocimf-meg{3,4}.md` should be a content-copy mirror, a symlink to the sibling llm-wiki repo, or a resolver-extension that reads from the llm-wiki tree. This is a meaningful design choice (affects standalone-package mode behavior — see `.claude/rules/calc-citation-contract.md` "standalone-package mode degrades gracefully" pilot note). The Phase A child plan must surface this as a domain decision for user approval, not pick silently.
+- **Risk (mirror-vs-symlink ambiguity):** workspace-hub#2284 has not yet decided whether `knowledge/wikis/engineering/wiki/standards/ocimf-meg{3,4}.md` should be a content-copy mirror, a symlink to the sibling llm-wiki repo, or a resolver-extension that reads from the llm-wiki tree. This is a meaningful design choice (affects standalone-package mode behavior — see `docs/rules/calc-citation-contract.md` "standalone-package mode degrades gracefully" pilot note). The Phase A child plan must surface this as a domain decision for user approval, not pick silently.
 - **Open:** Should #2625 (marine-engineering domain regressions umbrella, ~60 failures) be cross-linked back to this epic? Overlaps with #556/#557/#561 but is a broader cluster.
 - **Open:** Should Figure A15's absence be tracked as a separate sub-issue or accepted as a permanent data gap?
-- **Open:** Does the legal/source classification of `OCIMF Coef.xlsx` (vendor-licensed under `/mnt/ace/mkt-a-codes/`) permit mirroring its derived metadata into a workspace-hub `knowledge/wikis/` mirror? Per `.claude/rules/calc-citation-contract.md`, vendor-derivative content under `knowledge/wikis/*/wiki/sources/` is deny-list; the standards-page (under `standards/`) is allowed, but the mirror decision must respect this boundary.
+- **Open:** Does the legal/source classification of `OCIMF Coef.xlsx` (vendor-licensed under `/mnt/ace/mkt-a-codes/`) permit mirroring its derived metadata into a workspace-hub `knowledge/wikis/` mirror? Per `docs/rules/calc-citation-contract.md`, vendor-derivative content under `knowledge/wikis/*/wiki/sources/` is deny-list; the standards-page (under `standards/`) is allowed, but the mirror decision must respect this boundary.
 
 ---
 

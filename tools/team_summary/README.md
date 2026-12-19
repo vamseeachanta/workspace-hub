@@ -21,7 +21,7 @@ uv run --group dev python tools/team_summary/build.py \
 - Sections are fixed: learn or solve, top 3 priorities, outstanding issues, decisions and blockers,
   by area (empty areas omitted), current deliverables, sources. This is an operational summary, so
   the ten-section formal report standard (#3925) does not apply.
-- The PDF is a client deliverable surface: follow `.claude/rules/report-audience-and-surface.md`
+- The PDF is a client deliverable surface: follow `docs/rules/report-audience-and-surface.md`
   and `docs/standards/FINAL_REPORT_VERIFICATION.md` before the first publication to a new audience.
 - Renderer: headless Chrome (Linux, Windows) or Edge (Windows). Override with `TEAM_SUMMARY_BROWSER`.
 

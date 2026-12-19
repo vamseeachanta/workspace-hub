@@ -23,9 +23,9 @@ loaded into your system prompt at session start. One path per line. No commentar
 /home/vamsee/.claude/CLAUDE.md
 /mnt/local-analysis/workspace-hub/CLAUDE.md
 /mnt/local-analysis/workspace-hub/config/agents/claude/SOUL.runtime.md
-/mnt/local-analysis/workspace-hub/.claude/rules/calc-citation-contract.md
+/mnt/local-analysis/workspace-hub/docs/rules/calc-citation-contract.md
 /mnt/local-analysis/workspace-hub/.claude/rules/coding-style.md
-/mnt/local-analysis/workspace-hub/.claude/rules/goal-invocation.md
+/mnt/local-analysis/workspace-hub/docs/rules/goal-invocation.md
 /mnt/local-analysis/workspace-hub/.claude/rules/patterns.md
 /mnt/local-analysis/workspace-hub/.claude/rules/README.md
 /home/vamsee/.claude/projects/-mnt-local-analysis-workspace-hub/memory/MEMORY.md

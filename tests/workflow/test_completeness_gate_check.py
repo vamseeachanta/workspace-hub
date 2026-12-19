@@ -133,7 +133,7 @@ def test_gate_does_not_apply_to_unlabeled_issue():
 
 def test_closure_guidance_preserves_approval_independent_enrollment():
     from pathlib import Path
-    text = (Path(__file__).resolve().parents[2] / ".claude/rules/completeness-before-close.md").read_text(encoding="utf-8")
+    text = (Path(__file__).resolve().parents[2] / "docs/rules/completeness-before-close.md").read_text(encoding="utf-8")
     assert "gate:completeness-v2" in text
     assert "historical" in text
     assert "owner-only `status:completeness-verified`" not in text

@@ -62,9 +62,9 @@ Per `feedback_gemini_sandbox_overlay_blindness`: Gemini's `/tmp/wh-h4/` sandbox 
 |---|---|---|
 | Global | `/home/vamsee/.claude/CLAUDE.md` | YES |
 | Workspace | `/mnt/local-analysis/workspace-hub/CLAUDE.md` | YES |
-| Rules | `.claude/rules/calc-citation-contract.md` | YES |
+| Rules | `docs/rules/calc-citation-contract.md` | YES |
 | Rules | `.claude/rules/coding-style.md` | YES |
-| Rules | `.claude/rules/goal-invocation.md` | YES |
+| Rules | `docs/rules/goal-invocation.md` | YES |
 | Rules | `.claude/rules/patterns.md` | YES |
 | Rules | `.claude/rules/README.md` | YES |
 | Memory | `~/.claude/projects/<this-project>/memory/MEMORY.md` | YES |

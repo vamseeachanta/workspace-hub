@@ -23,7 +23,7 @@
   - material-specs: 2 artifacts (L-HDS-10016 baseline + lng-a markup)
   - subsea-valves-TBE: 3 artifacts (PIETRO trunnion brochure, RMT VM catalogue, ASTM compliance matrix .pptx)
   - logistics/deliverables: 3 artifacts (San Antonio Este logistics base description, Q-PRO-10066 deliverable, KOM presentation)
-- **Standards explicitly excluded:** DNV-ST-F101, API 6DSS, ASME B16.5, ASTM A351/A182/A276 — they belong in `wiki/standards/` per `.claude/rules/calc-citation-contract.md`.
+- **Standards explicitly excluded:** DNV-ST-F101, API 6DSS, ASME B16.5, ASTM A351/A182/A276 — they belong in `wiki/standards/` per `docs/rules/calc-citation-contract.md`.
 - **CAD (.dwg, 18 files), email (.msg, 4 files), .db (6 files) deferred** to follow-up tranches.
 - **Canonical-path heuristics documented:** Old/ and JWhipple/ shadow copies excluded; latest dated transmittal folder wins; .pdf preferred over .doc/.docx for content; Rev JRA preferred when present.
 

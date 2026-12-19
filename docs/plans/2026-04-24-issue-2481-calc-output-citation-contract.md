@@ -16,7 +16,7 @@
 - Found: `digitalmodel/` submodule — hosts engineering calc pipelines (pilot candidate lives here)
 - Gap: no schema file exists at `docs/standards/calc-output-citation.md`
 - Gap: no calc pipeline currently emits citations in its output
-- Gap: no `.claude/rules/calc-citation-contract.md` rule file
+- Gap: no `docs/rules/calc-citation-contract.md` rule file
 
 ### Standards
 | Standard | Status | Source |
@@ -55,7 +55,7 @@
 - EXISTS: knowledge/wikis/marine-engineering/wiki/
 - EXISTS: scripts/data/llm-wiki/search-wiki.py
 - MISSING (this plan creates): docs/standards/calc-output-citation.md
-- MISSING (this plan creates): .claude/rules/calc-citation-contract.md
+- MISSING (this plan creates): docs/rules/calc-citation-contract.md
 - MISSING (this plan creates): digitalmodel pilot calc citation emission
 
 ---
@@ -66,7 +66,7 @@
 |---|---|
 | This plan | docs/plans/2026-04-24-issue-2481-calc-output-citation-contract.md |
 | Schema doc | docs/standards/calc-output-citation.md |
-| Rule file | .claude/rules/calc-citation-contract.md |
+| Rule file | docs/rules/calc-citation-contract.md |
 | Pilot implementation | digitalmodel/src/digitalmodel/... (exact path chosen during impl) |
 | Pilot tests | digitalmodel/tests/... |
 | Sample output | docs/reports/2026-04-24-calc-citation-sample.md |
@@ -106,7 +106,7 @@ pilot calc emits:
     validate every citation.wiki_path exists before returning
     if any missing: raise CitationResolutionError(wiki_path, code_id)
 
-rule file (.claude/rules/calc-citation-contract.md):
+rule file (docs/rules/calc-citation-contract.md):
     when a calc module uses a standards-derived constant or formula:
         emit a citation matching the schema
         wiki_path MUST point to a page whose frontmatter code_id/publisher/revision match
@@ -126,7 +126,7 @@ tests:
 | Action | Path | Reason |
 |---|---|---|
 | Create | docs/standards/calc-output-citation.md | schema + examples |
-| Create | .claude/rules/calc-citation-contract.md | adoption rule for agents |
+| Create | docs/rules/calc-citation-contract.md | adoption rule for agents |
 | Create | digitalmodel/src/... (pilot file chosen during impl) | pilot emission |
 | Create | digitalmodel/tests/... | pilot TDD tests |
 | Create | docs/reports/2026-04-24-calc-citation-sample.md | worked example |

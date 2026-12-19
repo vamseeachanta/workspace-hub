@@ -290,7 +290,7 @@ and similarly `run-to-sim` → `[sys.executable, '-m', 'digitalmodel.solvers.orc
 
 ## Calc-citation-contract check
 
-Per `.claude/rules/calc-citation-contract.md`, citations are required when calc modules emit numeric outputs derived from external standards. **None of the 42 failing tests in this triage assert against external-standards-derived constants:**
+Per `docs/rules/calc-citation-contract.md`, citations are required when calc modules emit numeric outputs derived from external standards. **None of the 42 failing tests in this triage assert against external-standards-derived constants:**
 
 - S1 (23) — CLI help/version/option-parsing assertions; no standards involved.
 - S2 (4) — registry membership, include order, deprecation warning, schema-bound water-depth (likely a code-internal bound; verify in implementation).

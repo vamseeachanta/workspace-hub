@@ -37,7 +37,7 @@ When a `/goal`, closure-first batch, or nightly-poll agent reports the **same ro
 **Related:**
 - `feedback_check_parallel_work` — the parallel-work scan should also detect this serial-blocker pattern (same issue, multiple prior agents, same root cause)
 - `feedback_no_shortcuts_knowledge` — the temptation under N-night-blocker is to shortcut (fake numbers, pick a default). Resist.
-- `.claude/rules/goal-invocation.md` — `/goal` preflight rule that should probably gain an explicit N-night-blocker check in a future revision
+- `docs/rules/goal-invocation.md` — `/goal` preflight rule that should probably gain an explicit N-night-blocker check in a future revision
 - `feedback_never_offer_to_self_label_plan_approved` — related principle: don't escalate decisions to yourself when the human-in-loop gate is the load-bearing surface. N-night-blocker decisions belong to the user, not to the polling agent.
 
 **Pilot reference:** [#2403](https://github.com/vamseeachanta/workspace-hub/issues/2403) — embeddings model-selection spike, 6 nightly attempts (2026-04-28 → 2026-05-13). 6th invocation (this session) halted at preflight rather than spawning #7-blocked comment.

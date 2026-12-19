@@ -45,7 +45,7 @@ $ grep -E "^[[:space:]]*revision:" data/document-index/online-resource-registry.
 | `superseded_by` | MISSING — zero entries set it | RECOMMEND-ONLY in this audit; do NOT add to patch (no consumer reads it today; would replicate the M1 split-brain pattern). Defer to a follow-up issue. |
 | `last_verified` | INTENTIONALLY NOT ADDED | Per W2-D MAJOR-1 fix: reuse the existing `last_checked` field; do NOT introduce a parallel timestamp field. |
 
-**Schema-gap impact:** entries pointing at the publisher's *current* revision look identical to entries pointing at a *retired* revision. The first-class consequence is that calc-citation-contract resolution (`.claude/rules/calc-citation-contract.md`) cannot reliably tie a registry entry to a wiki page revision string.
+**Schema-gap impact:** entries pointing at the publisher's *current* revision look identical to entries pointing at a *retired* revision. The first-class consequence is that calc-citation-contract resolution (`docs/rules/calc-citation-contract.md`) cannot reliably tie a registry entry to a wiki page revision string.
 
 ---
 
@@ -123,7 +123,7 @@ The W2-D plan's §Resource Intel enumerated 4 high-value 2025-2026 revisions tha
 | # | Standard / resource | Why it's high-value | Source |
 |---|---|---|---|
 | 5 | DNV-RP-C203 (Fatigue Design of Offshore Steel Structures) — current Edition 2021-09 | Cited by `digitalmodel/src/digitalmodel/orcaflex/` fatigue modules; no registry entry | dnv.com/energy/standards-guidelines/dnv-rp-c203 |
-| 6 | DNV-OS-E301 (Position Mooring) — current Edition 2024-07 | The pilot-cited standard in `.claude/rules/calc-citation-contract.md`; the wiki page at `knowledge/wikis/engineering/wiki/standards/dnv-os-e301.md` exists but the registry has no per-document entry pointing at the publisher revision | dnv.com/energy/standards-guidelines/dnv-os-e301 |
+| 6 | DNV-OS-E301 (Position Mooring) — current Edition 2024-07 | The pilot-cited standard in `docs/rules/calc-citation-contract.md`; the wiki page at `knowledge/wikis/engineering/wiki/standards/dnv-os-e301.md` exists but the registry has no per-document entry pointing at the publisher revision | dnv.com/energy/standards-guidelines/dnv-os-e301 |
 | 7 | OCIMF MEG4 (Mooring Equipment Guidelines, 4th Edition, 2018) — superseded by OCIMF MEG5 in 2025-2026 transition | OCIMF Tandem Mooring wiki page added per #2559 chain (`knowledge/wikis/engineering/wiki/standards/ocimf-tandem-mooring.md`); registry has no OCIMF entry | ocimf.org/document-libraries |
 | 8 | API RP 2T (Recommended Practice for Planning, Designing, and Constructing Tension Leg Platforms — 4th Edition, 2025 announced) | TLP design reference; cited in digitalmodel TLP modules | api.org/products-and-services/standards |
 | 9 | IMO MEPC.391(81) — Guidelines on Lifecycle GHG Intensity of Marine Fuels (LCA Guidelines), adopted 2025-03 | Required for IMO Net-Zero Framework compliance taking effect 2027; registry has no IMO/MEPC entries beyond GISIS | imo.org/en/OurWork/Environment |

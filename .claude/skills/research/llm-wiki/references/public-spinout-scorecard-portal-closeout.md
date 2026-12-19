@@ -4,7 +4,7 @@ Use when maximizing a public `llm-wiki` repository that was spun out of a privat
 
 ## Problem shape
 
-- The public repo should be improved without copying private raw files, original vendor PDFs or whole sections of standards, credentials, or private mount paths. Cited quotes, values and reconstructed charts from codes and standards are fine (owner ruling 28 Oct 2026, `.claude/rules/codes-standards-data-routing.md`).
+- The public repo should be improved without copying private raw files, original vendor PDFs or whole sections of standards, credentials, or private mount paths. Cited quotes, values and reconstructed charts from codes and standards are fine (owner ruling 28 Oct 2026, `docs/rules/codes-standards-data-routing.md`).
 - Some issues may be approval-gated (`status:plan-review`); do not execute them without explicit user approval.
 - The public repo is the artifact/content storehouse; pipeline/orchestration usually remains in `workspace-hub` or another control-plane repo.
 

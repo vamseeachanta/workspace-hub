@@ -28,7 +28,7 @@
 
 ## Recommended Actions
 
-- [x] **Promote to PROJECT.md** — Add "AI Tooling Foundation" section documenting Q2/Q3 2026 shifts: (1) Anthropic Agent SDK multi-agent orchestration now GA, validates workspace-hub subagent dispatch strategy; (2) Claude Code 3-level agent nesting enables deeper task decomposition; (3) MCP 2026-07-28 RC stateless core + Tasks extension targets Q3 release for async workflows; (4) GSD v1.40 minimal profile available for token-constrained subagent chains. Reference `.claude/rules/model-routing.md` (Fable 5 = orchestration layer beneficiary).
+- [x] **Promote to PROJECT.md** — Add "AI Tooling Foundation" section documenting Q2/Q3 2026 shifts: (1) Anthropic Agent SDK multi-agent orchestration now GA, validates workspace-hub subagent dispatch strategy; (2) Claude Code 3-level agent nesting enables deeper task decomposition; (3) MCP 2026-07-28 RC stateless core + Tasks extension targets Q3 release for async workflows; (4) GSD v1.40 minimal profile available for token-constrained subagent chains. Reference `docs/rules/model-routing.md` (Fable 5 = orchestration layer beneficiary).
 
 - [ ] **Create GitHub issue** — `workspace-hub#TBD`: "MCP Tasks extension readiness audit — plan migration of nightly research automation (`scripts/nightly/`) from detached-run pattern to MCP Tasks when 2026-07-28 ships. Timeline: monitor July 28 RC stability, Q3 backlog if proven." Tag `lane:infrastructure`, `status:backlog`.
 

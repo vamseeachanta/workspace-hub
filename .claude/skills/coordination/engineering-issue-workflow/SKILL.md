@@ -47,7 +47,7 @@ claims and serialize shared integration through the shared lifecycle.
   contract to source-qualified inputs and standards-derived constants. Read the
   clause from our copy of the code or standard and implement the formula with the
   standard, edition and clause cited (owner ruling 28 Oct 2026,
-  `.claude/rules/codes-standards-data-routing.md`). Preserve raw-evidence retention
+  `docs/rules/codes-standards-data-routing.md`). Preserve raw-evidence retention
   and the source rights of client and other third-party material.
 - If the user requests raw context preservation before coding, establish the
   authorized owner and retention route first. Preserve verified source references,

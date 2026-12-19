@@ -54,7 +54,7 @@ Issue #2710 carries label `cat:harness`. The repo planning workflow requires con
 - `.claude/rules/coding-style.md:1-14` — Constraint: "In scripts: use relative paths or `$(git rev-parse --show-toplevel)` / `${REPO_ROOT}` — never hardcode absolute paths (enforced: `scripts/enforcement/check-no-abs-paths.sh`)." **Relevance — APPLIES:** The wrapper computes `REPO_ROOT` via `git rev-parse --show-toplevel` and resolves `SUBMIT_SCRIPT` via `${SCRIPT_DIR}` (derived from `$0`); no absolute path is hardcoded. The `check-no-abs-paths.sh` enforcement script will pass for the new file.
 - `.claude/rules/coding-style.md:13` — "CLAUDE.md, MEMORY.md, AGENTS.md, GEMINI.md must not exceed 20 lines." **Relevance:** None — this plan creates a `SKILL.md` (not a top-tier harness file) which has no 20-line limit.
 - `.claude/rules/patterns.md:1-16` — Enforcement gradient: prose → micro-skill → script → hook. **Relevance:** This plan operates at level 0/1 (prose skill + script wrapper). No promotion is required by the issue.
-- `.claude/rules/calc-citation-contract.md` and `.claude/rules/goal-invocation.md` — **Not applicable:** no standards-derived constants are emitted (it's a job-submission UX), and `/goal` is not being invoked.
+- `docs/rules/calc-citation-contract.md` and `docs/rules/goal-invocation.md` — **Not applicable:** no standards-derived constants are emitted (it's a job-submission UX), and `/goal` is not being invoked.
 
 ### LLM Wiki pages consulted
 

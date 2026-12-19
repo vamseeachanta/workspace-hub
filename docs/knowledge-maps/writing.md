@@ -31,7 +31,7 @@ list items are excluded by design.
 
 ## 3 Surface and claims
 
-The surface is named before the first line is written (`.claude/rules/report-audience-and-surface.md`).
+The surface is named before the first line is written (`docs/rules/report-audience-and-surface.md`).
 
 | Surface | Client identifiers | Cost models, host names | Defects in own tooling |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Claim vocabulary (`report-claim-discipline` skill):
 
 - Standards-derived constants emit a `Citation` sidecar with `code_id`, `publisher`,
   `revision`, `section`, `source_sibling` and `source_project`; resolution fails closed with
-  `CitationResolutionError` (`.claude/rules/calc-citation-contract.md`,
+  `CitationResolutionError` (`docs/rules/calc-citation-contract.md`,
   `docs/standards/calc-output-citation.md`).
 - References are grouped as model and data, solver and programs (with versions), and standards
   and methods (with clause). A missing revision or URL is written `TBA`, never invented.
@@ -70,7 +70,7 @@ Claim vocabulary (`report-claim-discipline` skill):
 ## 5 PDF and SVG
 
 - PDF-bound and logo SVG carries no `<pattern>`, `clip-path`, `<filter>`, `<mask>` or
-  `<foreignObject>` (`.claude/rules/svg-pdf-portability.md`).
+  `<foreignObject>` (`docs/rules/svg-pdf-portability.md`).
 - Verification: `pdftocairo -png -r 200 out.pdf check` and `pdftoppm -png -r 200 out.pdf check`;
   the two rasters must agree.
 - Headless Chrome drops `file://` images (embed as base64 data URIs) and hangs without

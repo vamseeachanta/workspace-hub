@@ -25,8 +25,8 @@
 | Standard | Status | Source |
 |---|---|---|
 | Scheduler identity contract | done (basis) | `docs/plans/2026-07-11-issue-3475-cron-semantic-ownership.md` |
-| Scheduler mutation safety | done | `.claude/rules/scheduler-mutation-safety.md` |
-| Merge-authorization rule 7 | done | `.claude/rules/merge-authorization.md` (bars UNSTABLE merges) |
+| Scheduler mutation safety | done | `docs/rules/scheduler-mutation-safety.md` |
+| Merge-authorization rule 7 | done | `docs/rules/merge-authorization.md` (bars UNSTABLE merges) |
 
 ### Documents consulted
 
@@ -37,7 +37,7 @@
 ### Gaps identified
 
 - The +6/−4 identity delta is unknown until `build-cron-identity-inventory.py` is run on a current checkout of `origin/main` — the executor must run this and audit before committing.
-- `.claude/rules/scheduler-mutation-safety.md` content not yet read; executor must verify the audit procedure it specifies before regenerating.
+- `docs/rules/scheduler-mutation-safety.md` content not yet read; executor must verify the audit procedure it specifies before regenerating.
 - Coordination with #3711 (status:plan-review) is unresolved: if #3711 lands before this issue, the newly committed digest will be stale again. The plan specifies a sequencing rule in Acceptance Criteria.
 
 ### Evidence (embedded verification)

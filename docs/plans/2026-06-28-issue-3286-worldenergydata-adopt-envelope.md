@@ -42,7 +42,7 @@ This plan **consumes** the epic-#3281 envelope contract exactly as defined by it
 - **Registry — `docs/registry/workflows.yaml`**: already `schema_version: 2`, `invocation: "uv run python -m worldenergydata {input}"`, with `bsee-*`/`fdas`/etc. rows carrying `outputs:`/`test:`/`data_source:`. **The #3295 v2 reconcile is already satisfied here** — this plan only ADDS optional per-row `result:` descriptors (for the rows it demos), no schema bump.
 
 ### Standards
-Not applicable — harness/contract code, not an engineering calculation. No standards-derived constants are introduced, so no `Citation` sidecar per `.claude/rules/calc-citation-contract.md`. (`provenance.standard_revisions` stays `[]` for these workflows.)
+Not applicable — harness/contract code, not an engineering calculation. No standards-derived constants are introduced, so no `Citation` sidecar per `docs/rules/calc-citation-contract.md`. (`provenance.standard_revisions` stays `[]` for these workflows.)
 
 ### LLM Wiki pages consulted
 None — contract/infra/query-surface work, no domain knowledge authored. `Client: N/A`.

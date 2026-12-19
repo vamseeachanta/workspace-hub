@@ -30,7 +30,7 @@ For each issue:
 6. Move to next
 
 Rules (CRITICAL — do not violate):
-- Conform to citation contract at .claude/rules/calc-citation-contract.md
+- Conform to citation contract at docs/rules/calc-citation-contract.md
 - LinkedIn content FORBIDDEN as primary technical source (memory rule feedback_llm_wiki_concept_pages_need_public_references)
 - Prefer free-access PDFs and DOIs where available
 - Each standard entry needs: code_id, publisher, revision, title, scope

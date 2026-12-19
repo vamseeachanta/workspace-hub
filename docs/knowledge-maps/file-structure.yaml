@@ -25,7 +25,7 @@ sources:
     used_for: public repository registry and per-repository root baselines
   - file: workspace-hub scripts/operations/check-structure-guide.py (origin/main, PR 4540 merged)
     used_for: structure-guide checker
-  - file: workspace-hub .claude/rules/workstation-hygiene.md
+  - file: workspace-hub docs/rules/workstation-hygiene.md
   - file: workspace-hub docs/standards/DATA_PLACEMENT.md
   - command: gh repo list vamseeachanta; gh api repos/<owner>/<repo>/contents/docs/structure.yaml
     used_for: which repositories carry a structure guide on their default branch
@@ -48,7 +48,7 @@ standard:
   rule_files:
     - fleet-ops intake/cleanup/MACHINE-CLEANUP-PROMPT.md (Phase 1 item 4, "Canonical Cross-Machine <work root alias> Standard")
     - fleet-ops machine-manager/WORK-ARCHITECTURE.md (section 2, principles 2 and 3; section 7, habit 1)
-    - workspace-hub .claude/rules/workstation-hygiene.md (items 1 to 3)
+    - workspace-hub docs/rules/workstation-hygiene.md (items 1 to 3)
     - workspace-hub docs/standards/DATA_PLACEMENT.md (bulk data leaves Git by manifest)
   equal_across_machines_means:
     - Each machine has exactly one work root W on a local filesystem. W is a real folder, not a FUSE

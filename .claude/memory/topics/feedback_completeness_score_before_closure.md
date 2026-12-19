@@ -41,7 +41,7 @@ durable + scannable (HTML).
 **SHIPPED 2026-05-26:** implemented + merged via PR #2800 (`scripts/workflow/completeness_score.py`,
 `completeness_gate_check.py`, `completeness_gate_runner.py`, `.github/workflows/completeness-gate.yml`,
 `scripts/enforcement/check-completeness-before-close.sh`, `render_completeness_html.py`, rule
-`.claude/rules/completeness-before-close.md`). Both gates passed adversarial review (plan + code,
+`docs/rules/completeness-before-close.md`). Both gates passed adversarial review (plan + code,
 Claude+Codex MAJOR each → fixed inline).
 
 **ROLLOUT LESSON (generalizable — applies to ANY fail-closed enforcement gate):** PR #2800 merged a

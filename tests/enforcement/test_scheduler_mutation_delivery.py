@@ -16,8 +16,8 @@ REGISTRY = ROOT / "config/scheduled-tasks/mutation-surfaces.yaml"
 REPORT = ROOT / "docs/reports/2026-07-11-issue-3470-scheduler-mutation-safety.html"
 WORKFLOW = ROOT / ".github/workflows/enforcement-gate.yml"
 MAIN_WORKFLOW = ROOT / ".github/workflows/scheduler-mutation-main.yml"
-RULE = ROOT / ".claude/rules/scheduler-mutation-safety.md"
-MERGE_RULE = ROOT / ".claude/rules/merge-authorization.md"
+RULE = ROOT / "docs/rules/scheduler-mutation-safety.md"
+MERGE_RULE = ROOT / "docs/rules/merge-authorization.md"
 OPS = ROOT / "docs/ops/scheduled-tasks.md"
 
 

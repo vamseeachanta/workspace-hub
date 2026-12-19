@@ -57,7 +57,7 @@ The verified label is no longer owner-only. Any authorized applier (`COMPLETENES
 3. HTML — `render_completeness_html.py` → `docs/reports/<date>-<issue>-completeness.html`; data-contract tested (not CSS); html-escaped.
 4. Server-side gate — `.github/workflows/completeness-gate.yml` on `issues.closed` (scoped `completed`); `completeness_gate_check.py` (pure decision) + `completeness_gate_runner.py` (gh I/O); reopen+comment on deny.
 5. Advisory pre-flight — `scripts/enforcement/check-completeness-before-close.sh` (`COMPLETENESS_ALLOW=1`).
-6. Wiring — issue-planning-mode close step + `.claude/rules/completeness-before-close.md` + rules README.
+6. Wiring — issue-planning-mode close step + `docs/rules/completeness-before-close.md` + rules README.
 
 ## Test plan (as-built: 34 tests green)
 - Unit: classifier + prefix-boundary, both scoring paths, thresholds, snapshot SHA/staleness fail-closed, coverage/weight validation, empty-checklist penalty.

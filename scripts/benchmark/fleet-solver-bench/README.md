@@ -29,7 +29,7 @@ uv run python scripts/benchmark/fleet-solver-bench/bench_cpu.py --label <label>
 ```
 
 OrcaFlex workloads run **only through the scheduled-task path**; a direct-SSH session
-cannot complete the FlexNet checkout (`.claude/rules/licensed-solver-dispatch.md`).
+cannot complete the FlexNet checkout (`docs/rules/licensed-solver-dispatch.md`).
 There is one `Flex` seat fleet-wide, so hosts run one at a time.
 
 ```bash

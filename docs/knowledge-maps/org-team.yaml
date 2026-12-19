@@ -23,15 +23,15 @@ sources:
     note: host role types (coordinator, lane-runner, tool-runner, overflow, portable, inactive)
   - path: .claude/agents/
     note: scout, builder, gap-checker, explorer, reporter, verifier, orcaflex-specialist, cfd-lane-operator
-  - path: .claude/rules/human-decision-boards.md
+  - path: docs/rules/human-decision-boards.md
     note: owner decisions on local HTML boards; save beside the page
-  - path: .claude/rules/merge-authorization.md
+  - path: docs/rules/merge-authorization.md
     note: team merges on green required checks; pinned squash; holds apply
-  - path: .claude/rules/model-routing.md
+  - path: docs/rules/model-routing.md
     note: provider lanes (Codex implements, Claude reviews and decides, Agy plain-English and review)
-  - path: .claude/rules/completeness-before-close.md
+  - path: docs/rules/completeness-before-close.md
     note: closure verified by a reviewer who did not write the work
-  - path: .claude/rules/goal-invocation.md
+  - path: docs/rules/goal-invocation.md
     note: /goal catalog issue workspace-hub#2695 consulted before invocation
   - path: fleet-ops (private) ECOSYSTEM.md, intake desk prompts, machine-manager prompts, ledger
     note: desk definitions; read for the private detail file; not reproduced here
@@ -46,8 +46,8 @@ refresh:
 standard:
   rule: .claude/rules/engineering-register.md
   also:
-    - .claude/rules/report-audience-and-surface.md (hosted/public surface; client identifiers redacted)
-    - .claude/rules/wiki-sibling-routing.md (client-wiki routing; generic never links to client)
+    - docs/rules/report-audience-and-surface.md (hosted/public surface; client identifiers redacted)
+    - docs/rules/wiki-sibling-routing.md (client-wiki routing; generic never links to client)
 entries:
   - id: owner
     kind: person (role only)

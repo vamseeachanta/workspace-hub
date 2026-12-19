@@ -8,8 +8,8 @@
 > **Sibling precedent (W1-A, API):** [#2586](https://github.com/vamseeachanta/workspace-hub/issues/2586) (OPEN) — original bounded-promotion pattern. NOTE: W1-A header still over-cites `#2471` as path-sanction at lines 9 and 225; the W3-C erratum [#2596](https://github.com/vamseeachanta/workspace-hub/issues/2596) (OPEN) tracks the forward-amendment. W4-A does NOT inherit that over-cite.
 > **Sibling precedent (W2-A, DNV) and (W3-A, ABS):** [#2590](https://github.com/vamseeachanta/workspace-hub/issues/2590) (OPEN) and [#2594](https://github.com/vamseeachanta/workspace-hub/issues/2594) (OPEN) — adopt the corrected #2471 framing (local sanction = `engineering-standards/CLAUDE.md` directory schema; #2471 cited only as historical origin of the frontmatter triple). W4-A inherits this corrected framing verbatim.
 > **Sibling precedent (W3-C erratum):** [#2596](https://github.com/vamseeachanta/workspace-hub/issues/2596) (OPEN) — retro-fixed the #2471 sanction-scope defect across W1-A/W1-B/W2-C/W3-D and added the allowlist-polarity guardrail at `tests/governance/test_2471_citation_scope.py`. **Glob-scope caveat (per r1 review MAJOR-1):** the guardrail's `PLANS_GLOB` is hard-pinned to `docs/plans/2026-05-02-*.md` and therefore does NOT scan this 2026-05-03 plan. Generalizing the glob (e.g. to `docs/plans/2026-*.md`) is filed as a one-line precondition follow-up against #2596 and is NOT a blocker for W4-A. As prose-only verification meanwhile: the r1 reviewer (Claude, single-author) manually confirmed every `#2471` mention in this plan satisfies the W3-C allowlist (each occurrence is within proximity of a CSA-Z276 / historical-origin / `code_id` / `CLAUDE.md` / sanction-scope / Erratum allowlist token). See review file `scripts/review/results/2026-05-03-plan-2599-claude-internal.md` Verified-Compliance section.
-> **Path sanction (NACE/AMPP):** Local sanctioning authority is `knowledge/wikis/engineering-standards/CLAUDE.md` directory schema (defines `wiki/standards/<code-id>.md` routing for the engineering-standards domain — see Evidence excerpt). Frontmatter contract per `.claude/rules/calc-citation-contract.md` rule 2 (`code_id`/`publisher`/`revision`). In-progress organizational precedent: W2-A plan [#2590](https://github.com/vamseeachanta/workspace-hub/issues/2590) (DNV, revised) and W3-A [#2594](https://github.com/vamseeachanta/workspace-hub/issues/2594) (ABS, revised). **Note:** [#2471](https://github.com/vamseeachanta/workspace-hub/issues/2471) (CLOSED) codified the path-routing decision for CSA-Z276 specifically (verified per memory `project_wiki_standards_path_decision.md`); it is NOT a general-standards path sanction and is referenced here only as the historical origin of the frontmatter triple, not as NACE/AMPP path authority.
-> **Citation contract:** `.claude/rules/calc-citation-contract.md` rule 2 — every standards-derived constant in a calc module must resolve to a wiki page with `code_id`/`publisher`/`revision` frontmatter.
+> **Path sanction (NACE/AMPP):** Local sanctioning authority is `knowledge/wikis/engineering-standards/CLAUDE.md` directory schema (defines `wiki/standards/<code-id>.md` routing for the engineering-standards domain — see Evidence excerpt). Frontmatter contract per `docs/rules/calc-citation-contract.md` rule 2 (`code_id`/`publisher`/`revision`). In-progress organizational precedent: W2-A plan [#2590](https://github.com/vamseeachanta/workspace-hub/issues/2590) (DNV, revised) and W3-A [#2594](https://github.com/vamseeachanta/workspace-hub/issues/2594) (ABS, revised). **Note:** [#2471](https://github.com/vamseeachanta/workspace-hub/issues/2471) (CLOSED) codified the path-routing decision for CSA-Z276 specifically (verified per memory `project_wiki_standards_path_decision.md`); it is NOT a general-standards path sanction and is referenced here only as the historical origin of the frontmatter triple, not as NACE/AMPP path authority.
+> **Citation contract:** `docs/rules/calc-citation-contract.md` rule 2 — every standards-derived constant in a calc module must resolve to a wiki page with `code_id`/`publisher`/`revision` frontmatter.
 > **Governance reference:** [#2482](https://github.com/vamseeachanta/workspace-hub/issues/2482) — vendor-derivative deny-list (raw text MUST stay in `/mnt/ace`).
 > **Calc-citation pilot (epic-level):** [#2481](https://github.com/vamseeachanta/workspace-hub/issues/2481) (CLOSED) — DNV-OS-E301 mooring safety factors pilot. W4-A does NOT extend the pilot to NACE/AMPP code; that is a downstream consumer concern.
 > **Review artifact:** `scripts/review/results/2026-05-03-plan-W4A-claude-internal.md` (single-author Claude r1, to be produced as part of plan-review per `feedback_permission_gate_blocks_cross_review.md`). Codex/Gemini UNAVAILABLE per memory (codex-cli 0.124.0 stdin-hang #2479; Gemini sandbox cwd=/tmp blocks workspace-hub overlay reads).
@@ -62,7 +62,7 @@ The most-internally-cited NACE codes (`SP0169`, `SP0176`, `TM0497`) are NOT prom
 - `docs/plans/2026-05-02-issue-2596-llm-wiki-W3C-2471-erratum.md` — W3-C erratum. Defines the allowlist-polarity guardrail (`tests/governance/test_2471_citation_scope.py`) that W4-A must pass.
 - `data/document-index/standards-transfer-ledger.yaml` — searched for `NACE` / `AMPP`: **zero rows**. All 4 priority NACE pages introduced by this plan require new ledger rows.
 - `data/document-index/online-resource-registry.yaml` — entry `ampp_knowledge_hub` exists (URL `https://www.ampp.org/technical-research/impact/corrosion-basics`) with the note: "AMPP Knowledge Hub (2025) unifies NACE and AMPP content. Non-members access Corrosion Basics and some open articles. CORROSION journal has selective OA. Standards (SP0169 pipeline CP, SP0176 offshore CP) require purchase. Relevant to cathodic protection and corrosion modules." This is the load-bearing entry for both the NACE → AMPP rebrand evidence AND the Open-Question stub.
-- `.claude/rules/calc-citation-contract.md` — citation contract this plan exists to satisfy.
+- `docs/rules/calc-citation-contract.md` — citation contract this plan exists to satisfy.
 - `.claude/rules/coding-style.md` and `.claude/rules/patterns.md` — universal rules.
 
 ### Project memory consulted
@@ -246,7 +246,7 @@ cross_links:                             # cross-wiki references, currently empt
 
 ## Why this page exists
 Resolver target for digitalmodel `Citation` instances per
-.claude/rules/calc-citation-contract.md. Contains no clause text.
+docs/rules/calc-citation-contract.md. Contains no clause text.
 
 ## Where to find the full text
 - Raw PDF: <absolute /mnt/ace/... path> (read-only, vendor-derivative; do not copy into git per #2482)
@@ -255,7 +255,7 @@ Resolver target for digitalmodel `Citation` instances per
 
 ## Cross-references
 - [[nace-tm-0177]] (test method companion to MR 0175 sulfide stress cracking acceptance)
-- [Calc citation contract](../../../../../.claude/rules/calc-citation-contract.md)
+- [Calc citation contract](../../../../../docs/rules/calc-citation-contract.md)
 ```
 
 The test file uses a parametrized fixture iterating over the 3-4 page paths.
@@ -284,7 +284,7 @@ All tests in a single file `tests/knowledge/test_engineering_standards_nace.py`.
 | Test name | What it verifies | Expected input | Expected output |
 |---|---|---|---|
 | `test_page_exists` | each of the 3-4 standards files is present | filename in `EXPECTED_PAGES` | file resolves under `wiki/standards/` |
-| `test_frontmatter_has_code_id` | required key per `.claude/rules/calc-citation-contract.md` rule 2 | YAML frontmatter | `code_id` non-empty, lowercase-kebab; filename stem equals `code_id` verbatim (e.g., `nace-mr-0175.md` ↔ `nace-mr-0175`) |
+| `test_frontmatter_has_code_id` | required key per `docs/rules/calc-citation-contract.md` rule 2 | YAML frontmatter | `code_id` non-empty, lowercase-kebab; filename stem equals `code_id` verbatim (e.g., `nace-mr-0175.md` ↔ `nace-mr-0175`) |
 | `test_frontmatter_has_publisher_ampp` | publisher discipline (current rebrand) | YAML frontmatter | `publisher == "AMPP"`; if present, `publisher_full == "Association for Materials Protection and Performance"` |
 | `test_frontmatter_has_legacy_publisher_nace` | rebrand backward-compat discipline | YAML frontmatter | `legacy_publisher == "NACE International"` on every NACE-prefixed page; OMITTED on the OPTIONAL `ampp-knowledge-hub.md` (which has no NACE legacy form) |
 | `test_frontmatter_has_revision` | revision presence per calc-citation-contract rule 2 | YAML frontmatter | `revision` non-empty string; matches NACE/AMPP regex `^(\d{4}(-\d+(st\|nd\|rd\|th)?-Ed)?\|public-metadata-required-before-citation-use)$` |

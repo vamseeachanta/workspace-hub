@@ -29,7 +29,7 @@ Issue class: **Documentation / Governance** (universal minimum + governance bund
 Not applicable — this is a workspace-hub governance/policy issue, not an engineering-calculation issue. No entry in `standards-transfer-ledger.yaml` is implicated.
 
 ### LLM Wiki pages consulted
-No relevant wiki pages — the work is workspace-hub-internal governance and touches no `llm-wiki`/`llm-wiki-<client>` content. Per `.claude/rules/wiki-sibling-routing.md` "Do not apply when … the content is a workspace-hub-internal artifact (rule, skill, doc, hook script)," `Client: N/A` is correct.
+No relevant wiki pages — the work is workspace-hub-internal governance and touches no `llm-wiki`/`llm-wiki-<client>` content. Per `docs/rules/wiki-sibling-routing.md` "Do not apply when … the content is a workspace-hub-internal artifact (rule, skill, doc, hook script)," `Client: N/A` is correct.
 
 ### Documents consulted
 - `.claude/memory/agents.md:57` — the **"Autonomous gate evolution"** rule this issue implements: *"hard gates remain in force until metrics prove agent rigor is consistently safe; over time, shift routine plan/review/execution/verification cycles from user-managed approval to evidence-threshold approval so the owner focuses on ideas, GTM throughput, and customer/prospect artifacts."* This plan converts that one-line intent into a concrete metric+threshold+eligibility policy.

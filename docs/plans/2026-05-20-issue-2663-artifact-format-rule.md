@@ -47,8 +47,8 @@ Not applicable.
 - EXISTS: `.claude/rules/README.md`
 - EXISTS: `.claude/rules/coding-style.md`
 - EXISTS: `.claude/rules/patterns.md`
-- EXISTS: `.claude/rules/calc-citation-contract.md`
-- EXISTS: `.claude/rules/goal-invocation.md`
+- EXISTS: `docs/rules/calc-citation-contract.md`
+- EXISTS: `docs/rules/goal-invocation.md`
 - MISSING (this plan creates): `.claude/rules/artifact-format.md`
 
 **Line excerpts** — SOUL.runtime.md line 64:

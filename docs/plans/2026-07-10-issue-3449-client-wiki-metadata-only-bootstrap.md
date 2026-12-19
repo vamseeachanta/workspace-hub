@@ -45,7 +45,7 @@ Coding constraints are maximum 400 lines per file and 50 lines per function. Pyt
 - `scripts/review/results/2026-07-11-issue-3449-code-review-r1.md` — concrete MAJOR defects in the prior candidate.
 - `docs/plans/_template-issue-plan.md`, `docs/plans/README.md`, and `.claude/skills/coordination/issue-planning-mode/SKILL.md` — lifecycle and evidence contract; the skill was read from the canonical full checkout because this sparse worktree omits it.
 - `docs/standards/HARD-STOP-POLICY.md` and `docs/standards/PARALLEL_FIRST_EXECUTION.md` — approval, TDD, review, and execution-mode requirements.
-- `.claude/rules/wiki-sibling-routing.md` — `Client: N/A` is correct because this issue changes workspace-hub infrastructure, not wiki content.
+- `docs/rules/wiki-sibling-routing.md` — `Client: N/A` is correct because this issue changes workspace-hub infrastructure, not wiki content.
 - `config/client-wikis.yml` — public relocation stub; it will not become client authority.
 - Two de-identified drive-index searches (`generic client wiki bootstrap`; `git descriptor bound finalizer residue`) found no relevant precedent. Results were unrelated token collisions. Three indexes were stale and three current, so live repo/design evidence remains authoritative.
 

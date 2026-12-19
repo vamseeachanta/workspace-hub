@@ -53,7 +53,7 @@ eight `.claude/state/*` files).
 
 | Standard | Status | Source |
 |---|---|---|
-| Scheduler Mutation Safety | applicable | `.claude/rules/scheduler-mutation-safety.md:3-10` will continue to require registered mutators, exact/parsed destructive identity, fail-closed unknowns, exact post-write verification, rollback CAS under the declared lock, and a green enforcement checker before merge. |
+| Scheduler Mutation Safety | applicable | `docs/rules/scheduler-mutation-safety.md:3-10` will continue to require registered mutators, exact/parsed destructive identity, fail-closed unknowns, exact post-write verification, rollback CAS under the declared lock, and a green enforcement checker before merge. |
 | Issue Planning Mode | applicable | `.claude/skills/coordination/issue-planning-mode/SKILL.md` will continue to require reproduction before planning, TDD-first implementation after approval, independent adversarial review, and no implementation before user approval. |
 | Coding style — edit safety | applicable | `.claude/rules/coding-style.md` — multi-file refactor; one file at a time, tests between files. |
 
@@ -476,7 +476,7 @@ exactly 400 lines. `attestations.py` will grow from 317 within the 400 ceiling, 
 
 - **Lock continuity** (`cron_apply.py:352-361`): `_finish_exact` runs after the `with _flock(LOCKFILE)`
   block closes, so post-write verification is outside the declared lock, against
-  `.claude/rules/scheduler-mutation-safety.md:7`. Deferred from #3709 — but it will be recorded as a
+  `docs/rules/scheduler-mutation-safety.md:7`. Deferred from #3709 — but it will be recorded as a
   **hard blocker on any issue that re-enables `setup-cron.sh --replace`**, not a soft follow-on.
 - **Python-layer OS guard** (`cron_apply.py:366-394`): `main()` has the physical-host equality guard
   but no Windows/OS guard. Deferred.

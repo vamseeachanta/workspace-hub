@@ -26,7 +26,7 @@ The result will be one authoritative reporting convention, a traceable source-pr
 | Approved standard after adoption | docs/standards/engineering-reporting-conventions.html |
 | Shared pointer | config/agents/SHARED_SOUL.md, engineering-register section |
 | Existing skill reconciliation | .claude/skills/development/report-claim-discipline/SKILL.md; .claude/skills/data/calculation-report/SKILL.md; .claude/skills/development/engineering-report-generator/SKILL.md; .claude/skills/development/workflows/reporting-workflow/SKILL.md |
-| Conflicting rule reconciliation | .claude/rules/report-audience-and-surface.md: material limitations will remain disclosed; plausibility verdicts will be distinguished from named software-test or engineering-criterion outcomes |
+| Conflicting rule reconciliation | docs/rules/report-audience-and-surface.md: material limitations will remain disclosed; plausibility verdicts will be distinguished from named software-test or engineering-criterion outcomes |
 | Private precedent reconciliation | llm-wiki:wikis/engineering/wiki/concepts/engineering-report-house-style.md and engineering-document-structure.md, narrow supersession notice |
 | Provider runtime outputs | config/agents/{hermes,claude,codex,gemini,agy}/SOUL.runtime.md and config/agents/codex/AGENTS.runtime.md; the existing generator will produce these six outputs |
 | Evidence and delivery receipts | Private task evidence; public summary will use neutral machine aliases and counts only |

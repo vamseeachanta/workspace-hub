@@ -60,7 +60,7 @@
 | Durable architecture ownership | binding | `docs/document-intelligence/durable-vs-transient-knowledge-boundary.md` |
 | Control-plane discovery | applicable | `docs/standards/CONTROL_PLANE_CONTRACT.md` |
 | Legal/public-egress scan | binding | `scripts/legal/legal-sanity-scan.sh`, `.legal-deny-list.yaml` |
-| Completeness before closure | binding because the parent carries `gate:completeness` | `.claude/rules/completeness-before-close.md` |
+| Completeness before closure | binding because the parent carries `gate:completeness` | `docs/rules/completeness-before-close.md` |
 | Hugging Face dataset repository history and formats | applicable external platform contract | <https://huggingface.co/docs/hub/datasets-adding> |
 | Hugging Face dataset card metadata | applicable external platform contract | <https://huggingface.co/docs/hub/datasets-cards> |
 | Hugging Face commit and preupload behavior | applicable external platform contract | <https://huggingface.co/docs/huggingface_hub/guides/upload> |

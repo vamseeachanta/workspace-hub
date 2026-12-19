@@ -8,7 +8,7 @@
 > **Sibling precedent (W1-A):** [#2586](https://github.com/vamseeachanta/workspace-hub/issues/2586) — bounded API code-body summary promotion (this plan inherits the same shape; in-progress organizational precedent for `wiki/standards/<code-id>.md` routing under engineering-standards wiki)
 > **Path sanction (re-anchored after r1 review):**
 >   - **Local sanctioning authority:** `knowledge/wikis/engineering-standards/CLAUDE.md` directory schema, which already allocates `wiki/standards/` with required `code_id`, `publisher`, `revision` frontmatter fields.
->   - **Frontmatter schema authority:** `.claude/rules/calc-citation-contract.md` rule 2 (`code_id`, `publisher`, `revision` triple).
+>   - **Frontmatter schema authority:** `docs/rules/calc-citation-contract.md` rule 2 (`code_id`, `publisher`, `revision` triple).
 >   - **Organizational precedent:** W1-A plan [#2586](https://github.com/vamseeachanta/workspace-hub/issues/2586) (in progress) establishing the bounded-summary shape under the same target wiki.
 >   - **Note on #2471:** [#2471](https://github.com/vamseeachanta/workspace-hub/issues/2471) (CLOSED) is **CSA-Z276-specific**; its path-routing decision does NOT generalize to arbitrary publishers. The rule's #2471 reference applies only to the frontmatter schema, not path-routing. See memory `project_wiki_standards_path_decision.md`.
 > **Governance reference:** [#2482](https://github.com/vamseeachanta/workspace-hub/issues/2482) — vendor-derivative deny-list (raw text MUST stay in `/mnt/ace`)
@@ -60,7 +60,7 @@
 - `/mnt/local-analysis/workspace-hub/docs/plans/2026-05-02-issue-2559-ocimf-tandem-wiki-source-promotion.md` — bounded preview pattern this plan ultimately inherits via W1-A.
 - `/mnt/local-analysis/workspace-hub/data/document-index/standards-transfer-ledger.yaml` — confirmed empty for ASME (no rows).
 - `/mnt/local-analysis/workspace-hub/data/document-index/online-resource-registry.yaml` — contains only `asme_jomae_omae` (journal/proceedings entry); no per-ASME-code entries; out of scope for W2-B.
-- `.claude/rules/calc-citation-contract.md` — the citation contract this plan satisfies for the ten priority ASME codes.
+- `docs/rules/calc-citation-contract.md` — the citation contract this plan satisfies for the ten priority ASME codes.
 
 ### Project memory consulted
 
@@ -149,7 +149,7 @@
 
 ## Deliverable
 
-Ten new bounded-summary wiki pages under `knowledge/wikis/engineering-standards/wiki/standards/` (one per priority ASME code), each carrying frontmatter that complies with the engineering-standards wiki `CLAUDE.md` directory schema and `.claude/rules/calc-citation-contract.md` rule 2 (`code_id`/`publisher`/`revision` triple), and a links-only pointer to the raw source under `/mnt/ace/O&G-Standards/ASME/`, plus a single test file enforcing the no-raw-text-bleed and frontmatter-validity contracts — so downstream calc modules can resolve `Citation` instances for the ten most-referenced ASME codes (pressure piping, BPVC, bolted joints, flanges) without any verbatim source text entering git.
+Ten new bounded-summary wiki pages under `knowledge/wikis/engineering-standards/wiki/standards/` (one per priority ASME code), each carrying frontmatter that complies with the engineering-standards wiki `CLAUDE.md` directory schema and `docs/rules/calc-citation-contract.md` rule 2 (`code_id`/`publisher`/`revision` triple), and a links-only pointer to the raw source under `/mnt/ace/O&G-Standards/ASME/`, plus a single test file enforcing the no-raw-text-bleed and frontmatter-validity contracts — so downstream calc modules can resolve `Citation` instances for the ten most-referenced ASME codes (pressure piping, BPVC, bolted joints, flanges) without any verbatim source text entering git.
 
 ---
 
@@ -185,7 +185,7 @@ raw_copy_allowed: false
 
 ## Why this page exists
 Resolver target for digitalmodel `Citation` instances per
-.claude/rules/calc-citation-contract.md. Contains no clause text.
+docs/rules/calc-citation-contract.md. Contains no clause text.
 
 ## Where to find the full text
 - Raw PDF: <absolute /mnt/ace/... path> (read-only, vendor-derivative; do not copy into git per #2482)
@@ -194,7 +194,7 @@ Resolver target for digitalmodel `Citation` instances per
 
 ## Cross-references
 - [[asme-b31-3]] (when applicable — e.g. BPVC II-D ↔ B31.x for allowable stresses)
-- [Calc citation contract](../../../../../.claude/rules/calc-citation-contract.md)
+- [Calc citation contract](../../../../../docs/rules/calc-citation-contract.md)
 ```
 
 The test file will use a parametrized fixture iterating over the 10 page paths.

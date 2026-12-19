@@ -23,7 +23,7 @@
 ## Cross-Domain Connections
 
 - **Competitor-market ↔ v1.1 OrcaWave Automation milestone (ROADMAP.md Phase 7):** The SACS cloud-parallelization and OpenFAST findings both bear directly on the in-flight OrcaWave automation milestone (Phase 7, solver verification gate, 0/3 plans complete). The batch report generation and OrcaFlex integration target features in PROJECT.md's v1.1 milestone are exactly the capabilities that would let AceEngineer credibly claim "cloud-agnostic, standards-traceable" positioning against SACS — the research and the active roadmap phase are validating the same bet from different directions.
-- **Competitor-market ↔ calc-citation-contract rule:** The report's recommended differentiator ("standards-to-calc traceback") is not aspirational — it's already a live, enforced rule (`.claude/rules/calc-citation-contract.md`, DNV-OS-E301 pilot at [#2685](https://github.com/vamseeachanta/workspace-hub/issues/2685)). This is a case where existing engineering governance work has accidentally produced the market differentiator the research recommends — worth naming explicitly in any external-facing positioning material.
+- **Competitor-market ↔ calc-citation-contract rule:** The report's recommended differentiator ("standards-to-calc traceback") is not aspirational — it's already a live, enforced rule (`docs/rules/calc-citation-contract.md`, DNV-OS-E301 pilot at [#2685](https://github.com/vamseeachanta/workspace-hub/issues/2685)). This is a case where existing engineering governance work has accidentally produced the market differentiator the research recommends — worth naming explicitly in any external-facing positioning material.
 
 ## Detailed Action Items
 

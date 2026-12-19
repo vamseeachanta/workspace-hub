@@ -402,8 +402,8 @@ Query method: scripts/canonical-store/query.sh | manual grep | wiki-search MCP
 | `.claude/skills/coordination/engineering-issue-workflow/SKILL.md` | Update Step 6 (sidecar emission), Step 7 (promotion) |
 | `docs/plans/_template-issue-plan.md` | Insert three new required sections |
 | `docs/plans/README.md` | Document disposition decision tree |
-| `.claude/rules/calc-citation-contract.md` | Note that #2685 pilot is a special case of canonical-store contract |
-| `.claude/rules/codes-standards-data-routing.md` | Cross-ref to canonical-store contract for results |
+| `docs/rules/calc-citation-contract.md` | Note that #2685 pilot is a special case of canonical-store contract |
+| `docs/rules/codes-standards-data-routing.md` | Cross-ref to canonical-store contract for results |
 | `config/agents/SHARED_SOUL.md` | Add must-fire rule (one bullet, per D11) |
 | `.claude/rules/canonical-store-contract.md` | NEW — the full contract |
 
@@ -433,8 +433,8 @@ workspace-hub/config/canonical-store/
 version: 1
 last_updated: 2026-05-22
 ref_documents:
-  - .claude/rules/codes-standards-data-routing.md
-  - .claude/rules/wiki-sibling-routing.md      # produced by #2778
+  - docs/rules/codes-standards-data-routing.md
+  - docs/rules/wiki-sibling-routing.md      # produced by #2778
   - issues: [2778, 2744, 2731]
 
 tier_1_rules:
@@ -835,8 +835,8 @@ AFTER this design (consumes it):
   - `docs/plans/_template-issue-plan.md` (current template)
   - `.claude/skills/coordination/issue-planning-mode/SKILL.md`
   - `.claude/skills/coordination/engineering-issue-workflow/SKILL.md`
-  - `.claude/rules/calc-citation-contract.md`
-  - `.claude/rules/codes-standards-data-routing.md`
+  - `docs/rules/calc-citation-contract.md`
+  - `docs/rules/codes-standards-data-routing.md`
   - `.claude/rules/patterns.md` (enforcement gradient)
   - `.claude/rules/coding-style.md` (20-line cap on AGENTS.md/CLAUDE.md)
   - `config/agents/SHARED_SOUL.md` (must-fire rules surface)

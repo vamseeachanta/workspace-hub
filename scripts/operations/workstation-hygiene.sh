@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # workstation-hygiene.sh — report (default) or remove disk residue that agents leave behind.
-# Rule: .claude/rules/workstation-hygiene.md
+# Rule: docs/rules/workstation-hygiene.md
 #
 # Usage:
 #   workstation-hygiene.sh [--root DIR] [--sizes] [--apply] [--caches]

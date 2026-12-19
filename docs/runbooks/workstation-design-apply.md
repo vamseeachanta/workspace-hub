@@ -4,11 +4,11 @@ The design was set on 2026-10-07/08 after one workstation's system drive filled.
 
 | Part | Where it lives |
 |---|---|
-| Worktrees not clones; cleanup once work is on origin; bulk output to `/mnt/ace` with manifest and second copy; session coordination; blocked actions to the owner | [`.claude/rules/workstation-hygiene.md`](../../.claude/rules/workstation-hygiene.md) |
+| Worktrees not clones; cleanup once work is on origin; bulk output to `/mnt/ace` with manifest and second copy; session coordination; blocked actions to the owner | [`docs/rules/workstation-hygiene.md`](../../docs/rules/workstation-hygiene.md) |
 | Report-first cleanup script | [`scripts/operations/workstation-hygiene.sh`](../../scripts/operations/workstation-hygiene.sh) |
 | Codex follows the same rule | `config/agents/codex/SOUL.delta.md` item 5 (built into the Codex runtime) |
-| Owner decisions on local HTML boards | [`.claude/rules/human-decision-boards.md`](../../.claude/rules/human-decision-boards.md) |
-| Merge authority and cleanup after merge | [`merge-authorization.md`](../../.claude/rules/merge-authorization.md), [`merge-cleanup.md`](../../.claude/rules/merge-cleanup.md) |
+| Owner decisions on local HTML boards | [`docs/rules/human-decision-boards.md`](../../docs/rules/human-decision-boards.md) |
+| Merge authority and cleanup after merge | [`merge-authorization.md`](../../docs/rules/merge-authorization.md), [`merge-cleanup.md`](../../docs/rules/merge-cleanup.md) |
 
 ## Prompt
 
@@ -20,7 +20,7 @@ Apply the workstation design from workspace-hub to this machine. Report first; c
 the design marks as owner-only.
 
 1. In workspace-hub: `git fetch --prune` and fast-forward main (ff-only; if the checkout is dirty
-   or diverged, stop and report). Read .claude/rules/workstation-hygiene.md,
+   or diverged, stop and report). Read docs/rules/workstation-hygiene.md,
    human-decision-boards.md, merge-authorization.md and merge-cleanup.md, and
    docs/runbooks/workstation-design-apply.md.
 2. Check the agent runtimes this machine loads match origin:

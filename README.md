@@ -45,7 +45,7 @@ The full suite runs every night on `main`. Families and their health are describ
 
 ## Working rules
 
-- Every change goes branch, PR, merge. PRs merge on green checks ([.claude/rules/merge-authorization.md](.claude/rules/merge-authorization.md)).
+- Every change goes branch, PR, merge. PRs merge on green checks ([docs/rules/merge-authorization.md](docs/rules/merge-authorization.md)).
 - The repository is public. No client names, host names, private paths or secrets go into it. The public-surface guard checks every PR for IP addresses, host names and secrets.
 - Bulky data and solver output stay out of Git ([docs/standards/DATA_PLACEMENT.md](docs/standards/DATA_PLACEMENT.md)).
 

@@ -1,21 +1,20 @@
 # Rules
-Universal constraints only; each file states when it applies. Stage-specific rules live in micro-skills (`.claude/skills/workspace-hub/stages/`). The standing instruction set is the 10 rules in fleet-ops `harness/AGENTS.md`; these files add detail for one kind of work.
+The standing instruction set is the 10 rules in fleet-ops `harness/AGENTS.md`; where any file here or in `docs/rules/` disagrees, the 10 rules win.
+Loaded in every session: this index, `coding-style.md`, `engineering-register.md`, `patterns.md`.
+Read a `docs/rules/` file only when its line applies:
 
-| File | Applies when |
+| docs/rules/ | Read when |
 |---|---|
-| `calc-citation-contract.md` | a calc uses a standards-derived constant: emit a citation sidecar |
-| `codes-standards-data-routing.md` | reading, quoting or storing codes and standards (no internal gates; public limits) |
-| `coding-style.md` | editing code or harness files (edit safety, paths, AGENTS.md size cap) |
+| `calc-citation-contract.md` | a calc uses a standards-derived constant |
+| `codes-standards-data-routing.md` | reading, quoting or storing codes and standards |
 | `completeness-before-close.md` | closing an issue enrolled in the completeness gate |
-| `engineering-register.md` | writing anything: one register for all output |
 | `goal-invocation.md` | invoking `/goal` |
-| `human-decision-boards.md` | an owner decision needs more than one card of context |
+| `human-decision-boards.md` | an owner decision under rule 4 or 9 needs a board |
 | `licensed-solver-dispatch.md` | dispatching OrcaFlex, OrcaWave, AQWA or ANSYS to a Windows host |
 | `mechanism-before-publication.md` | publishing why a tool misbehaved |
-| `merge-authorization.md` | merging: the team merges on green required checks, pinned squash, no branch delete |
+| `merge-authorization.md` | merging: green required checks, pinned squash, no branch delete |
 | `merge-cleanup.md` | after a merge: remove the worktree, keep the branch |
 | `model-routing.md` | choosing the model or provider for a session or lane |
-| `patterns.md` | promoting a rule from prose to script to hook |
 | `report-audience-and-surface.md` | writing or publishing a report |
 | `reproducibility-is-not-correctness.md` | testing a generated artifact that encodes a calculation |
 | `scheduler-mutation-safety.md` | changing cron, systemd or Task Scheduler state |

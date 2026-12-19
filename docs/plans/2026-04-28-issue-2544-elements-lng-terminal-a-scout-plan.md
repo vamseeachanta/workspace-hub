@@ -34,7 +34,7 @@
 - `docs/plans/2026-04-28-issue-2543-elements-lng-a-codes-standards-plan.md` — sibling overnight-wave plan; this plan adopts the same artifact-map and approval-boundary conventions.
 - `.planning/intel/elements-overnight-wave/lng-terminal-a-corpus-scout.md` — companion scout produced by this terminal (depth-2 structure, extension histogram, content-kind histogram, document-control register decode, risk assessment, uncertainties).
 - `.planning/intel/elements-overnight-wave/lng-terminal-a-first-tranche.tsv` — 15-row candidate matrix with `priority`, `family`, `content_kind`, `bytes`, `absolute_path`, `rationale`, `extraction_method`, `target_wiki_page`, `confidentiality_risk`.
-- `.claude/rules/calc-citation-contract.md` — confirms `wiki/sources/*` are deny-list for calc citations; this plan does not route any calc citations into LNG terminal A source pages.
+- `docs/rules/calc-citation-contract.md` — confirms `wiki/sources/*` are deny-list for calc citations; this plan does not route any calc citations into LNG terminal A source pages.
 - Issue body #2544 + parents #2540 (umbrella), #2526 (parent ingest), #2534 (retention), #2535 (metadata indexing), #2536 (first-pass extraction).
 
 ### Gaps identified
@@ -120,7 +120,7 @@ DEMOLITION (CAPRICORN+TAURUS)            162 files  (record drawings; very large
 **Cross-corpus** (companion bucket also in `lng-projects`):
 - `lng-a-62092-sesa` — 418 files / 1,465,267,463 bytes — scouted by Terminal 1 in this overnight wave.
 
-<!-- Distinct source count: issue #2544 body (1) + #2540 (2) + #2535 (3) + intel JSONL (4) + intel domain summary (5) + lng-projects/CLAUDE.md (6) + master-plan.md (7) + sibling #2543 plan (8) + .claude/rules/calc-citation-contract.md (9). 9 ≥ 3. -->
+<!-- Distinct source count: issue #2544 body (1) + #2540 (2) + #2535 (3) + intel JSONL (4) + intel domain summary (5) + lng-projects/CLAUDE.md (6) + master-plan.md (7) + sibling #2543 plan (8) + docs/rules/calc-citation-contract.md (9). 9 ≥ 3. -->
 
 ---
 

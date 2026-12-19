@@ -13,6 +13,6 @@
 
 **Do NOT apply when:** the path probes as a plain directory or a flattened symlink-text *file* (`LinkType` empty) — those are the ordinary core.symlinks=false artifacts and the documented rm+checkout repair is fine.
 
-**Enforcement gradient** (per [`patterns.md`](patterns.md)): Level 2 already — `scripts/lib/reparse_guard.sh` guards the tooling's recursive deletes (tests: `tests/skills/test_reparse_guard.py`); this rule covers the human/agent-driven raw-git surface the script cannot intercept.
+**Enforcement gradient** (per [`patterns.md`](../../.claude/rules/patterns.md)): Level 2 already — `scripts/lib/reparse_guard.sh` guards the tooling's recursive deletes (tests: `tests/skills/test_reparse_guard.py`); this rule covers the human/agent-driven raw-git surface the script cannot intercept.
 
-**Related:** [#3571](https://github.com/vamseeachanta/workspace-hub/issues/3571) (incident + fixes), [`coding-style.md`](coding-style.md) (edit safety). Memory: `project-junction-skills-link-restore-hazard`.
+**Related:** [#3571](https://github.com/vamseeachanta/workspace-hub/issues/3571) (incident + fixes), [`coding-style.md`](../../.claude/rules/coding-style.md) (edit safety). Memory: `project-junction-skills-link-restore-hazard`.

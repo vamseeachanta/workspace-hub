@@ -14,7 +14,7 @@
 | `752222f11` | D7 brain/hands revision (Hermes Agent + Claude MCP video grounding) |
 | `f50c6f039` | Formal plan filed |
 | `a4e93df65` | T1 r3 review (verdict MINOR — fix applied inline) |
-| `d57d8bf20` | `.claude/rules/goal-invocation.md` created (35 lines) |
+| `d57d8bf20` | `docs/rules/goal-invocation.md` created (35 lines) |
 | `eacecf0c2` | `.claude/rules/README.md` repaired (8 lines, all 4 rules listed; was stale) |
 | `a19821465` | Plan flipped to STATUS: COMPLETE |
 
@@ -39,7 +39,7 @@
 - **D1:** Single GH issue as cross-runtime canonical surface (Claude reads via `.claude/rules/`; Codex/Hermes via `gh issue view`)
 - **D2:** Tier 1 generic (verbatim from source) + Tier 2 ecosystem-tuned (7 categories, looks-like + anti-pattern format)
 - **D3:** Weekly picklist as fresh comments (not body edits) — preserves chronological intent-vs-execution history; `SKIPPED` section surfaces aspirational-but-never-run drift
-- **D4:** Thin rule at `.claude/rules/goal-invocation.md` (~30 lines, calc-citation-contract pattern); explicit user-override + unreachable escape valves to prevent `--no-verify` bypass culture
+- **D4:** Thin rule at `docs/rules/goal-invocation.md` (~30 lines, calc-citation-contract pattern); explicit user-override + unreachable escape valves to prevent `--no-verify` bypass culture
 - **D5:** Weekly cadence aligned to Anthropic/OpenAI/Gemini token-quota reset windows
 - **D6:** Full planning-workflow rigor (Steps A-H) for self-consistency — applying our own discipline to filing the discipline
 - **D7:** Brain/hands three-layer model — planning brain (Claude main, Max base quota) → routing brain (Hermes) → execution hands (Claude Code via overage credits OR Codex via OpenAI quota); three quota pools consumed *additively*; every entry tagged `[planning-heavy]` / `[execution-heavy]` / `[bidirectional]`
@@ -50,7 +50,7 @@
 - The half-approval marker pattern is systemic, not isolated to #2695 — see [#2701](https://github.com/vamseeachanta/workspace-hub/issues/2701). Without local markers, the GH label is the only approval signal, which breaks the user-in-loop gate's session-spanning contract per `feedback_never_offer_to_self_label_plan_approved`.
 
 ## Next session — first actions
-1. **Verify rule auto-loads:** start a fresh Claude session and confirm `.claude/rules/goal-invocation.md` appears in context. If not, debug `.claude/rules/*.md` glob behavior in CLAUDE.md.
+1. **Verify rule auto-loads:** start a fresh Claude session and confirm `docs/rules/goal-invocation.md` appears in context. If not, debug `.claude/rules/*.md` glob behavior in CLAUDE.md.
 2. **Monday picklist refresh:** post the second weekly comment on #2695 with actual quota-window data (which the bootstrap comment marked UNKNOWN). Will need to read each provider's quota dashboard manually until automation lands.
 3. **Optional pickup:**
    - [#2696](https://github.com/vamseeachanta/workspace-hub/issues/2696) Hermes upgrade — if D7's assumptions are blocking real work

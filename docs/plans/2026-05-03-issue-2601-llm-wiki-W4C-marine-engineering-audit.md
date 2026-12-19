@@ -53,7 +53,7 @@
 - Issue #2372 — OPEN — canonical source-title aliasing (acts on the 19,164 source stubs to resolve PDF-filename → human title).
 - Issue #2010 — OPEN — career-learnings seed migration (pipeline integrity, OrcaFlex VIV, FEA, CFD, energy-economics).
 - Issue #2044 — OPEN — engineering wiki cross-link discovery with domain wikis.
-- `.claude/rules/calc-citation-contract.md` — citations must point at `wiki/standards/<code-id>.md` with #2471 frontmatter. Marine-engineering currently cannot satisfy this rule for any code (no standards subdir exists); creating the directory is a prerequisite for any marine-domain calc citation.
+- `docs/rules/calc-citation-contract.md` — citations must point at `wiki/standards/<code-id>.md` with #2471 frontmatter. Marine-engineering currently cannot satisfy this rule for any code (no standards subdir exists); creating the directory is a prerequisite for any marine-domain calc citation.
 - ITTC Recommended Procedures index (`https://ittc.info/downloads/quality-systems-manual/recommended-procedures-and-guidelines/`) — used as the verifiable external practitioner taxonomy. ITTC Specialist Committees define marine-hydrodynamics sub-disciplines: Ocean Engineering, Stability in Waves, Manoeuvring, Seakeeping, Resistance, Propulsion, CFD/Numerical, Cavitation, Ice (each is a falsifiable English-named anchor with an ITTC procedure number, e.g., 7.5-02-07-03.x). The recommended-procedures index URL — not the homepage — is the surface that exposes the 7.5-XX-XX-XX tree to downstream agents fetching the anchor.
 - SNAME Offshore Symposium practitioner reference — second taxonomy anchor; the literal-string `SNAME Offshore Section` is locally falsifiable from the source-stub histogram (1,632 Offshore Symposium TPC files in `wiki/sources/` as `14tp`/`13tp`/`11tp` prefix buckets) and from the conference-proceedings file `sname` prefix (68 files). NOTE: `https://www.sname.org/SNAME/Sections/` reaches a member-login wall for public WebFetch; the audit relies on the locally-observable file-count signal plus the literal-string TDD assertion rather than that URL.
 
@@ -189,7 +189,7 @@ Actual on-disk count: 19,193 wiki pages (~960× understatement). Overview must b
 - `test -f digitalmodel/src/digitalmodel/citations/registry.py` must be checked before any registry grep. In this worktree the file is missing, so the audit must record `citation-registry unavailable` instead of using `grep ... 2>/dev/null → 0` as proof of zero marine-engineering wiki citations.
 - `ls /mnt/local-analysis/workspace-hub/docs/audits/ 2>&1 | head -1` → `No such file or directory` → confirms `docs/audits/` directory will be co-created by W1-C plan #2588 and reused here.
 
-<!-- Source count verification: (1) overnight-wave prompt (this task), (2) W1-C precedent plan #2588, (3) W4 chunked-index sibling plan #2378, (4) marine-engineering CLAUDE.md schema, (5) `.claude/rules/calc-citation-contract.md`, (6) ITTC Recommended Procedures taxonomy, (7) SNAME Offshore Section practitioner reference. Total = 7 distinct sources (≥3 required). -->
+<!-- Source count verification: (1) overnight-wave prompt (this task), (2) W1-C precedent plan #2588, (3) W4 chunked-index sibling plan #2378, (4) marine-engineering CLAUDE.md schema, (5) `docs/rules/calc-citation-contract.md`, (6) ITTC Recommended Procedures taxonomy, (7) SNAME Offshore Section practitioner reference. Total = 7 distinct sources (≥3 required). -->
 
 ---
 

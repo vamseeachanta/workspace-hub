@@ -50,7 +50,7 @@
 
 ### Documents consulted
 
-- `.claude/rules/calc-citation-contract.md` — already amended (B1) to mark pilot PENDING; this plan delivers the A side of #2685's Option C.
+- `docs/rules/calc-citation-contract.md` — already amended (B1) to mark pilot PENDING; this plan delivers the A side of #2685's Option C.
 - Issue #2481 — original D1/D2/D3 decisions: mooring SFs are the pilot calc target, fail-closed at calc time, direct file read for v1.
 - Issue #2685 (body) — Acceptance Criteria list copied into the AC section below.
 - Issue #2400 (referenced by `calc-citation-contract.md`) — future MCP `wiki_search` migration; the schema is forward-compatible.
@@ -135,7 +135,7 @@ Distinct sources consulted: issue body (1) + `calc-citation-contract.md` rule (2
 | Implementation (possibly extended) | digitalmodel/src/digitalmodel/citations/registry.py |
 | New tests | digitalmodel/tests/orcaflex/test_mooring_design_citations.py |
 | New wiki page (option A only — see Risks) | knowledge/wikis/engineering/wiki/standards/dnv-os-e301.md |
-| Rule update | .claude/rules/calc-citation-contract.md (flip "PENDING" → live pilot reference) |
+| Rule update | docs/rules/calc-citation-contract.md (flip "PENDING" → live pilot reference) |
 | Plan review — Claude | scripts/review/results/2026-05-13-plan-2685-claude.md |
 | Plan review — Codex | scripts/review/results/2026-05-13-plan-2685-codex.md |
 | Plan review — Gemini | scripts/review/results/2026-05-13-plan-2685-gemini.md |
@@ -374,7 +374,7 @@ class MooringLineDesign(BaseModel):
 | (Out of scope) | `digitalmodel/src/digitalmodel/citations/registry.py` | r1 hedged with "Only if `MooringCondition` needs a third member (TBD)". r2 fixes the scope: **NO registry change**. The two existing enum members + the dict mapping cover both SFs that `MooringLineDesign` consumes. Removed from rollback surface. |
 | Create | `digitalmodel/tests/orcaflex/test_mooring_design_citations.py` | Integration tests: (1) `MooringLineDesign(...).get_intact_safety_factor(repo_root=fixtures)` returns `CitedValue` with value=1.67; (2) `check_mbl_with_safety_factor()` returns `safety_factor` + ≥1 `Citation` whose `code_id == "DNV-OS-E301"`; (3) **parent-walk sentinel test**: from a tmp path far from any `knowledge/wikis/`, helper returns `None` not infinite-loop; (4) **user-override-wins test**: `MooringLineDesign(safety_factor_intact=2.5).check_mbl_with_safety_factor(...)` uses 2.5 not 1.67, citation note records the override; (5) **standalone graceful-no-op test**: monkeypatch `_default_repo_root` to return None, assert `RuntimeWarning` issued and `citations == []`. |
 | **REQUIRED (r2)** | `knowledge/wikis/engineering/wiki/standards/dnv-os-e301.md` | Production wiki page with frontmatter `code_id: DNV-OS-E301`, `publisher: DNV`, `revision: 2021-07` matching `_DNV_OS_E301_CITATION_TEMPLATE` byte-for-byte. **Stub body acceptable for pilot**; expand via #2676 (Domain Knowledge Sweep). **AC6 now requires this file unconditionally** — escape clause removed (fix #4). |
-| Modify | `.claude/rules/calc-citation-contract.md` | Flip "PENDING" pilot reference to live; cite the actual file + function `mooring_design.py:check_mbl_with_safety_factor` with date `2026-05-13`. |
+| Modify | `docs/rules/calc-citation-contract.md` | Flip "PENDING" pilot reference to live; cite the actual file + function `mooring_design.py:check_mbl_with_safety_factor` with date `2026-05-13`. |
 | **Modify (r2 — was missing in r1)** | `docs/standards/calc-output-citation.md` | Append CHANGELOG-style entry: "2026-05-13: DNV-OS-E301 mooring pilot live via `orcaflex.mooring_design.MooringLineDesign.check_mbl_with_safety_factor`. Sidecar return shape: `{results, safety_factor, condition, citations}`." Required for AC7 (codex finding: AC7 listed the file but Files-to-Change didn't). |
 | Update | `docs/plans/README.md` | Add this plan to the index. |
 
@@ -410,7 +410,7 @@ Mirrors #2685 AC list with explicit verification commands. **r2 changes:** AC1 r
 - [ ] **AC2:** `uv run pytest digitalmodel/tests/orcaflex/test_mooring_design_citations.py -v` — all new tests pass (≥ 11 cases including user-override-wins, standalone-graceful, bounded-walk-sentinel)
 - [ ] **AC3:** `uv run pytest digitalmodel/tests/orcaflex/test_mooring_design.py -v` — no regression
 - [ ] **AC4:** `uv run pytest digitalmodel/tests/citations/ -v` — existing citation infra tests still green
-- [ ] **AC5 (strengthened):** Rule claims the pilot is live — `.claude/rules/calc-citation-contract.md` (a) MUST NOT contain the string `PENDING` in relation to this pilot, AND (b) MUST contain a positive reference of the form `mooring_design.py:check_mbl_with_safety_factor` with a date stamp `2026-05-13` (verify by `grep -E 'check_mbl_with_safety_factor.*2026-05-13' .claude/rules/calc-citation-contract.md` returns ≥ 1)
+- [ ] **AC5 (strengthened):** Rule claims the pilot is live — `docs/rules/calc-citation-contract.md` (a) MUST NOT contain the string `PENDING` in relation to this pilot, AND (b) MUST contain a positive reference of the form `mooring_design.py:check_mbl_with_safety_factor` with a date stamp `2026-05-13` (verify by `grep -E 'check_mbl_with_safety_factor.*2026-05-13' docs/rules/calc-citation-contract.md` returns ≥ 1)
 - [ ] **AC6 (fix #4 — escape clause REMOVED):** `knowledge/wikis/engineering/wiki/standards/dnv-os-e301.md` MUST exist with frontmatter `code_id: DNV-OS-E301`, `publisher: DNV`, `revision: 2021-07` (verified by running `validate_citation(template, repo_root=<workspace-hub root>)` and observing **no** `CitationResolutionError`). The r1 "OR Risk row" escape contradicted the Deliverable ("green integration tests") and is removed. Note: the escape clause was load-bearing for AC2/AC3 — removing it makes the wiki page a hard dependency, not optional. If the wiki page cannot be created at PR time (e.g., domain-knowledge review pending), the **plan blocks** until it can.
 - [ ] **AC7:** CHANGELOG-style entry exists in `docs/standards/calc-output-citation.md` noting the pilot went live 2026-05-13 — verified by `grep -q '2026-05-13.*pilot' docs/standards/calc-output-citation.md`. **r2 note:** Files-to-Change must also list this file as Modify; r1 omitted it (codex finding). Now added below.
 - [ ] **AC8:** Cross-provider plan review artifacts posted to `scripts/review/results/` per `feedback_always_adversarial_review_scale_depth`. T2 scope → Codex + Gemini minimum; Claude review optional unless complexity is upgraded. r1 mis-asserted "three-provider" for T2; r2 reads: Codex + Gemini required (T2 baseline), Claude added for r1→r2 transparency.

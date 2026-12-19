@@ -26,7 +26,7 @@
 - Found: 5+ live production consumers inside digitalmodel: `seismic/response_spectrum/render.py`, `floating_wind/economics_report.py`, `floating_wind/report.py`, `fatigue/fatigue_reporting.py`, `hydrodynamics/diffraction/report_generator.py`.
 - Found: `digitalmodel/tests/reporting/test_calc_report.py` (491 lines) + 3 sibling test files (`test_provenance.py`, `test_reporting_library.py`, `test_skeleton.py`) — active TDD coverage.
 - Gap: No `report-claim-discipline` skill exists in `.claude/skills/` — the issue names this as the second routing destination.
-- Gap: `.claude/rules/report-audience-and-surface.md` is referenced in the issue body as a new rule being written; not found in `.claude/rules/` as of 2026-09-09.
+- Gap: `docs/rules/report-audience-and-surface.md` is referenced in the issue body as a new rule being written; not found in `.claude/rules/` as of 2026-09-09.
 
 ### Standards
 Not applicable — internal governance/routing decision.

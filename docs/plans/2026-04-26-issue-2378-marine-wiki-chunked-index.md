@@ -21,7 +21,7 @@
 - Gap: no chunk-page filename convention, no `next`/`prev`/jump-link pattern, no chunk frontmatter schema in any of the five domain wikis.
 
 ### Standards
-Not applicable — `cat:documentation, domain:knowledge-management` issue. No engineering standards exercised. Adheres to `.claude/rules/coding-style.md` (relative paths via `REPO_ROOT`) and `.claude/rules/calc-citation-contract.md` non-applicability (no standards-derived constants emitted).
+Not applicable — `cat:documentation, domain:knowledge-management` issue. No engineering standards exercised. Adheres to `.claude/rules/coding-style.md` (relative paths via `REPO_ROOT`) and `docs/rules/calc-citation-contract.md` non-applicability (no standards-derived constants emitted).
 
 ### LLM Wiki pages consulted
 - `knowledge/wikis/marine-engineering/wiki/index.md` — verified 21,616 lines (`wc -l`), 21,568 page-row lines (`grep -c '^| \[\['`), section headers at lines 13/33/50/62/68 (`grep -nE '^## '`). Sources section dominates: rows 50→62 contain the bulk; Sources alone is ~21,500 rows.

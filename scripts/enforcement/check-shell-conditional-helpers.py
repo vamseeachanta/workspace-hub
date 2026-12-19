@@ -31,7 +31,7 @@ With no PATH, scans every tracked shell test harness in this repository
 (``*.sh`` under a ``test``/``tests`` directory, or named ``test_*``/``test-*``).
 Exit 0 = clean, 1 = findings, 2 = usage or I/O error.
 
-Rule: .claude/rules/shell-test-helper-guards.md
+Rule: docs/rules/shell-test-helper-guards.md
 Runtime guards: scripts/lib/shell-test-guards.sh
 """
 

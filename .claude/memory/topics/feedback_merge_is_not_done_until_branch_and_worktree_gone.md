@@ -19,7 +19,7 @@ The cost is not disk. A stale branch is **indistinguishable from an in-flight on
 
 **How to apply:**
 
-1. Merge with the pinned squash of `.claude/rules/merge-authorization.md`, without `--delete-branch` (owner rule, 22 Nov 2026).
+1. Merge with the pinned squash of `docs/rules/merge-authorization.md`, without `--delete-branch` (owner rule, 22 Nov 2026).
 2. `git worktree remove <path>` once the worktree is inspected (step 5).
 3. Deleting a branch is an irreversible step: log it on fleet-ops #577 and keep a bundle first. Sweep for candidates periodically: `git fetch --prune`, `git branch -r --merged origin/main`, `git worktree list`.
 4. **`--merged` UNDER-reports.** It tests ancestry; squash-merge rewrites SHAs, so squash-merged branches never appear. What it lists is safe to delete — **its silence proves nothing**. Verify omissions by content. See [[reference_squash_merge_reachability_false_orphan]].
@@ -35,4 +35,4 @@ The cost is not disk. A stale branch is **indistinguishable from an in-flight on
    restricted clones ask the server with `git ls-remote --heads origin <branch>` instead.
 10. **Scope the sweep away from live refs.** Before a fleet-wide pass, list what a parallel session is pushing (`gh pr list --json updatedAt`, worktree mtimes) and put those branches/worktrees on an explicit protected list. Deleting under a running session is the one failure mode this rule can cause that it cannot undo.
 
-Codified as `.claude/rules/merge-cleanup.md` (workspace-hub PR #3719). Governs what follows a merge; `.claude/rules/merge-authorization.md` governs the merge itself.
+Codified as `docs/rules/merge-cleanup.md` (workspace-hub PR #3719). Governs what follows a merge; `docs/rules/merge-authorization.md` governs the merge itself.

@@ -29,7 +29,7 @@ implausible for the domain (absurd min/max, wrong sign, impossible ratio), do NO
 drop/withhold that source column, **file a `cat:data`/bug issue in `<repo>`**, and note the
 withholding. Never silently omit — a withheld column must be visible in the card.
 
-**3. License / public-vs-private** (`.claude/rules/codes-standards-data-routing.md`):
+**3. License / public-vs-private** (`docs/rules/codes-standards-data-routing.md`):
 - Public-domain **federal** (BSEE/NOAA/USGS) → add `--public --license cc-by-4.0`.
 - **Vendor-licensed / private / client** → keep PRIVATE (omit `--public`); public only with explicit
   owner sign-off.

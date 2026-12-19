@@ -13,7 +13,7 @@ LOG="$LOG_DIR/${SESSION}-issue-${ISSUE}.log"
 
 PROMPT='Run /goal on issue #2152 (reporting golden fixture corpus + validator coverage).
 
-FIRST: fetch the /goal catalog and rule per .claude/rules/goal-invocation.md.
+FIRST: fetch the /goal catalog and rule per docs/rules/goal-invocation.md.
 
 Catalog match: Tier 1 #10 test suite hardening [execution-heavy] — fixture corpus IS test hardening.
 

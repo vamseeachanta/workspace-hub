@@ -161,7 +161,7 @@ A reproducible, stdlib-first semiconductor package FEM benchmark generator that 
 - Deterministic post-processing from generated input/summary artifacts; if real FRD parsing is too brittle for first wave, include a bounded parser for a small committed fixture plus analytical no-solver summary path.
 - Markdown report with tables plus temperature profile and stress/warpage-style SVG result plots generated without non-stdlib plotting dependencies.
 - Clear statement: portfolio benchmark only; not production-certified; no JEDEC/IPC compliance claim.
-- Material values are representative educational handbook-style values with `source`/`source_note` provenance; the strict design-code citation schema in `.claude/rules/calc-citation-contract.md` is out of scope because this benchmark does not derive constants from controlled design codes or standards requirements.
+- Material values are representative educational handbook-style values with `source`/`source_note` provenance; the strict design-code citation schema in `docs/rules/calc-citation-contract.md` is out of scope because this benchmark does not derive constants from controlled design codes or standards requirements.
 
 ### Out of scope now
 - Full semiconductor package certification, JEDEC/IPC compliance, fatigue life prediction, nonlinear/contact solder fatigue, and production signoff.

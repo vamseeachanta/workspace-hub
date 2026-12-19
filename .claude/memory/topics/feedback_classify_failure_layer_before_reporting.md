@@ -48,7 +48,7 @@ read of a peer's `~/.ssh/config`.
 - **The same layering applies to an identifier leak.** A leaked client identifier
   or host name sits in several layers at once: the tree, commit messages, PR text
   and issue text. Remediation is reported per layer, and a tree-only fix is not a
-  closed leak. See item 6 of `.claude/rules/report-audience-and-surface.md`.
+  closed leak. See item 6 of `docs/rules/report-audience-and-surface.md`.
 
 **Related:** `feedback_absence_of_signal_reads_as_success` (a missing signal reads
 greener than a failing one — this is its reachability sibling); the "Verify coverage

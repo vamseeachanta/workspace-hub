@@ -10,7 +10,7 @@
       "docs/architecture/agent-data-handling-contract.md": null,
       "docs/DATA_RESIDENCE_POLICY.md": "4bb87950ce3c71452f5ccd5b21d02f36faedf2de26cc4ab4d4514b6ec99c4547",
       "docs/architecture/data-layer-contract.md": "79cb9a6a9f1b302aca5753fc8f175004632fedc6392aa9c69b573af4a85892b7",
-      ".claude/rules/codes-standards-data-routing.md": "f508597c857299e241041ae7ee96004c8a07a835282317ec5f9c8225fc543996",
+      "docs/rules/codes-standards-data-routing.md": "f508597c857299e241041ae7ee96004c8a07a835282317ec5f9c8225fc543996",
       "config/schemas/resource-descriptor-v1.schema.json": null,
       "tests/architecture/test_resource_authority_contract.py": null
     },
@@ -41,7 +41,7 @@
         "targeted_legal_hits": 0
       },
       {
-        "path": ".claude/rules/codes-standards-data-routing.md",
+        "path": "docs/rules/codes-standards-data-routing.md",
         "before_sha256": "f508597c857299e241041ae7ee96004c8a07a835282317ec5f9c8225fc543996",
         "after_sha256": "f35b0e68fb8c5c3b9bcbf09795e57719a69eadae7adc0ae742d2655fb7ab4b49",
         "lines": 58,
@@ -71,7 +71,7 @@
       "docs/architecture/agent-data-handling-contract.md": true,
       "docs/DATA_RESIDENCE_POLICY.md": true,
       "docs/architecture/data-layer-contract.md": true,
-      ".claude/rules/codes-standards-data-routing.md": true,
+      "docs/rules/codes-standards-data-routing.md": true,
       "config/schemas/resource-descriptor-v1.schema.json": true,
       "tests/architecture/test_resource_authority_contract.py": true
     }
@@ -150,7 +150,7 @@
     "m11": "Rejected factual premise: exact prohibited phrases exist in the pre-change rule; git baseline supports removal canaries."
   },
   "generalized_findings_promoted": {
-    "path": ".claude/rules/codes-standards-data-routing.md",
+    "path": "docs/rules/codes-standards-data-routing.md",
     "rules": [
       "Preserve owner-issued IDs",
       "Enable date/time format validation explicitly",
@@ -165,7 +165,7 @@
   ],
   "cleanup": {
     "worktree_changed_paths": [
-      ".claude/rules/codes-standards-data-routing.md",
+      "docs/rules/codes-standards-data-routing.md",
       "config/schemas/resource-descriptor-v1.schema.json",
       "docs/DATA_RESIDENCE_POLICY.md",
       "docs/architecture/agent-data-handling-contract.md",

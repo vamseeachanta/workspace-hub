@@ -65,7 +65,7 @@ Addresses Claude r2 MAJOR (10 items, P2/P3) and Gemini r2 MINOR (3 items). Codex
 - Issue #2365 — design-code registry promotion sources from `data/design-codes/code-registry.yaml` (separate from ledger); overlap avoided.
 - Issue #2207 — provenance/reuse contract; outputs cite ledger entries and shard summaries by stable key (ledger `id` + shard record path).
 - #2471 v3 (codification plan landing 2026-04-23) — `wiki/standards/` sanctioned subtree + frontmatter contract; this plan forward-adopts.
-- `.claude/rules/calc-citation-contract.md` — extend-only verdicts that touch standards pages must, when emitted to `wiki/standards/<code-id>.md`, carry `code_id`/`publisher`/`revision` frontmatter. v2/v3 wiki-ready stubs include these fields.
+- `docs/rules/calc-citation-contract.md` — extend-only verdicts that touch standards pages must, when emitted to `wiki/standards/<code-id>.md`, carry `code_id`/`publisher`/`revision` frontmatter. v2/v3 wiki-ready stubs include these fields.
 
 ### Gaps identified
 - No extend-vs-create mapping exists from ledger entries to `knowledge/wikis/engineering/wiki/standards/*.md` or `concepts/*.md`.

@@ -61,7 +61,7 @@
 
 ### R3 — DNV-RP-F103 calibration drift (BLOCKED)
 
-> **BLOCKED:** wiki citation surface gap — fix cannot land until F103 wiki page exists, per `.claude/rules/calc-citation-contract.md`.
+> **BLOCKED:** wiki citation surface gap — fix cannot land until F103 wiki page exists, per `docs/rules/calc-citation-contract.md`.
 
 - **Nodeids (16):** all under `tests/marine_ops/marine_engineering/test_cathodic_protection_dnv.py` (count revised from r1's 13 via re-grep of `/tmp/qg-repro-60d59565.log`).
 - **Top error:** AssertionError on `assert <result> == pytest.approx(<published value>, ...)` — calculated CP values drift from DNV-RP-F103 (2010) published constants.
@@ -71,7 +71,7 @@
   1. Test docstring line 2 explicitly cites F103.
   2. 14 calls in the test file invoke `cp_calculator.DNV_RP_F103_2010(...)`.
   3. A separate, **passing** B401 test suite exists at `tests/cathodic_protection/test_dnv_rp_b401_doc_verified.py`, proving the codebase distinguishes the two standards.
-- **Wiki citation surface gap:** `knowledge/wikis/engineering-standards/wiki/standards/dnv-rp-f103.md` does not exist on disk. Per `.claude/rules/calc-citation-contract.md` (item 2): "Citation target: a wiki page with #2471 frontmatter (`code_id`, `publisher`, `revision`)." No wiki page → no citation target → fix is contract-blocked.
+- **Wiki citation surface gap:** `knowledge/wikis/engineering-standards/wiki/standards/dnv-rp-f103.md` does not exist on disk. Per `docs/rules/calc-citation-contract.md` (item 2): "Citation target: a wiki page with #2471 frontmatter (`code_id`, `publisher`, `revision`)." No wiki page → no citation target → fix is contract-blocked.
 - **Sub-issue:** NOT YET FILED. Will be filed after F103 wiki page lands.
 - **Fix shape (proposed, post-unblock):** Will (a) author `dnv-rp-f103.md` with #2471-style frontmatter (`code_id: DNV-RP-F103`, `publisher: DNV`, `revision: 2010`), (b) re-derive constants in `cathodic_protection.py:67` from the published PDF and emit a `Citation` per the contract pilot, (c) re-baseline test expectations against the cited values.
 
@@ -138,7 +138,7 @@
 
 ## Calc-citation-contract gap
 
-`knowledge/wikis/engineering-standards/wiki/standards/dnv-rp-f103.md` does not exist. Per `.claude/rules/calc-citation-contract.md`:
+`knowledge/wikis/engineering-standards/wiki/standards/dnv-rp-f103.md` does not exist. Per `docs/rules/calc-citation-contract.md`:
 
 > "Citation target: a wiki page with #2471 frontmatter (`code_id`, `publisher`, `revision`). Forward-adopt these fields if the specific page you need doesn't yet carry them."
 > "Validation is **fail-closed at calc time** per #2481 D2: a missing wiki page or frontmatter mismatch raises `CitationResolutionError` with the `code_id` in the message so operators can retarget."

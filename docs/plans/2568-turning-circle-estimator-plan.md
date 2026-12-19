@@ -34,7 +34,7 @@ Issue-class bundle: **engineering-calculation**. Sources consulted: 8 distinct (
 | USCG NVIC 6-95 Maneuvering Standards | `/mnt/ace/mkt-a-codes/USCG/NVIC's/1995 NVIC 6-95 Maneuvering Standards.pdf` | Wiki-promoted source page exists | Reproduces IMO trial criteria; same caveat-only role. |
 | ABS Vessel Maneuverability Guide (2017) | `/mnt/ace/mkt-a-codes/ABS Rules/Vessel Maneuverability/Vessel_Maneuverability_Guide_e-Feb17.pdf` | Wiki source page exists | Defines ABS rating structure `Rt = 0.25 * (Rtd + Rt_alpha + Rti + Rts)`. Caveat-only. |
 
-**Standards-derived numeric constants introduced by this plan: zero.** All numerics (K, T, geometry, speeds, rudder angles) are user inputs from YAML. No `Citation` schema obligation per `.claude/rules/calc-citation-contract.md` (constants from user input or derived from code, not a standard).
+**Standards-derived numeric constants introduced by this plan: zero.** All numerics (K, T, geometry, speeds, rudder angles) are user inputs from YAML. No `Citation` schema obligation per `docs/rules/calc-citation-contract.md` (constants from user input or derived from code, not a standard).
 
 ### LLM Wiki pages consulted
 
@@ -109,7 +109,7 @@ Three viable preliminary models. **Recommendation = Option A (first-order Nomoto
 | Inputs needed | `length_m`, `beam_m`, `draft_m`, `block_coefficient`, `rudder_area_m2`, `rudder_angle_deg`. **No K/T required.** |
 | Outputs supported | tactical diameter only. Advance/transfer would need a second regression (Inoue or Clarke 1983). No turn-rate time history. |
 | Fidelity | Statistical for "typical merchant ship"; degraded outside training envelope. |
-| Scope risk | Medium. Requires sourcing and validating the regression coefficients — that means a new wiki promotion of Lyster & Knoll, and a `Citation` schema obligation per `.claude/rules/calc-citation-contract.md`. |
+| Scope risk | Medium. Requires sourcing and validating the regression coefficients — that means a new wiki promotion of Lyster & Knoll, and a `Citation` schema obligation per `docs/rules/calc-citation-contract.md`. |
 | Validation pathway | Reproduce a published worked example from Lyster & Knoll within ±5%. |
 | Data the user is likely to have | Hull-form principal dimensions are easier to obtain than K/T. |
 

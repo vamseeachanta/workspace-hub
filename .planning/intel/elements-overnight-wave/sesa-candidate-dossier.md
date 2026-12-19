@@ -108,7 +108,7 @@ The first-tranche TSV applies these rules; the implementation phase will need a 
 
 ## 5. Out-of-scope / risk notes
 
-1. **Standards** sitting at the project root (`DNV-ST-F101.pdf`) and in CTR-04 (`asme-b16-5-2013-flanged-fittings.pdf`) and CTR-01 (`API 6DSS.pdf`) must NOT be extracted as SESA-specific content. They belong in `knowledge/wikis/<engineering-standards|marine-engineering>/wiki/standards/` per the calc-citation contract (`.claude/rules/calc-citation-contract.md`). The first tranche excludes them; a separate cross-reference task should record the SESA-side reference link.
+1. **Standards** sitting at the project root (`DNV-ST-F101.pdf`) and in CTR-04 (`asme-b16-5-2013-flanged-fittings.pdf`) and CTR-01 (`API 6DSS.pdf`) must NOT be extracted as SESA-specific content. They belong in `knowledge/wikis/<engineering-standards|marine-engineering>/wiki/standards/` per the calc-citation contract (`docs/rules/calc-citation-contract.md`). The first tranche excludes them; a separate cross-reference task should record the SESA-side reference link.
 2. **CAD (.dwg) — 18 files** are not in the first tranche. CAD extraction needs a different toolchain (e.g. `dwg2dxf` + DXF entity summary, as already prototyped under `.planning/intel/elements-deep-extraction/gis/dxf-entity-summary.json`). Defer to a follow-up tranche.
 3. **Email archives (.msg) and .db** files (4 + 6 files) are not in the first tranche; they likely need a separate retention/PII review before any extraction.
 4. **OCR fallback**: at least one large reference study is suspected to contain scanned plates. First-pass extraction is `pdftotext -layout` only; OCR (`tesseract`) is deferred and explicitly out-of-scope for the first tranche.

@@ -24,7 +24,7 @@
 
 | Standard | Status | Source |
 |---|---|---|
-| Scheduler Mutation Safety | applicable | `.claude/rules/scheduler-mutation-safety.md:3-10` will require registered mutators, exact/parsed destructive identity, fail-closed unknowns, exact post-write verification, rollback CAS under the declared lock, and enforcement checker runs before merge. |
+| Scheduler Mutation Safety | applicable | `docs/rules/scheduler-mutation-safety.md:3-10` will require registered mutators, exact/parsed destructive identity, fail-closed unknowns, exact post-write verification, rollback CAS under the declared lock, and enforcement checker runs before merge. |
 | Issue Planning Mode | applicable | `.claude/skills/coordination/issue-planning-mode/SKILL.md` will require reproduction before planning, TDD-first implementation after approval, adversarial review, and no implementation before user approval. |
 
 ### LLM Wiki pages consulted
@@ -67,7 +67,7 @@
 - EXISTS: `scripts/enforcement/scheduler_mutation_contract.py`
 - EXISTS: `config/scheduled-tasks/mutation-surfaces.yaml`
 - EXISTS: `config/workstations/harness-state-classes.yaml`
-- EXISTS: `.claude/rules/scheduler-mutation-safety.md`
+- EXISTS: `docs/rules/scheduler-mutation-safety.md`
 - EXISTS: captured ace1 crontab plus audit JSON at `/private/tmp/claude-501/-Users-krishna-Developer-ws/37e3e642-de6b-4825-b67e-872f62f6b3b9/scratchpad/ace1-cron.txt`
 
 **Line excerpts**:

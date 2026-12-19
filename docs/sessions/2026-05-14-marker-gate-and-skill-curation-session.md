@@ -8,7 +8,7 @@ Multi-arc session covering: domain kanban build, Hermes-dispatched skill mining 
 
 Built a self-contained two-board kanban for the marine domain after a `/goal` request to "map all gh issues (closed and future) and get the honest completion status; identify way forward".
 
-**Catalog match per `.claude/rules/goal-invocation.md`:** Tier 1 #22 (onboarding/architecture map creation) `[planning-heavy]`. User-overrode this week's bootstrap picklist (#2694/#2685/#1962/#2665).
+**Catalog match per `docs/rules/goal-invocation.md`:** Tier 1 #22 (onboarding/architecture map creation) `[planning-heavy]`. User-overrode this week's bootstrap picklist (#2694/#2685/#1962/#2665).
 
 **Artifacts (commit `49b954b69`):**
 - `scripts/ai/build-orca-kanban.py` — regenerator (live `gh issue list` → classify → spot-check → render)

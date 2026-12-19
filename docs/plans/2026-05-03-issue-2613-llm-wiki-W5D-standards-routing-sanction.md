@@ -41,7 +41,7 @@ Not applicable — no wiki content is touched by this plan (wiki edits will be s
 - `docs/plans/2026-05-03-issue-2601-llm-wiki-W4C-marine-engineering-audit.md` — surfaces the structural gap that marine-engineering CLAUDE.md declares `wiki/standards/` but disk is missing; one of three structural items this plan would address only by reference (the actual fix lands via #2601, NOT this plan).
 - `docs/plans/2026-04-25-aces-4-flywheel-standards-canonical-home.md` — cross-repo plan in aceengineer-strategy issue #4; per memory, "general offshore/marine standards substrate now scoped to aces-#4". Decisions in aces-#4 Phase 1 may supersede this plan's recommendations for the marine-engineering wiki specifically.
 - `docs/plans/2026-04-26-aces-5-flywheel-mooring-quick-screen-calculator.md` L46-52 — confirms `wiki/standards/<code-id>.md` is the routing pattern aces-#4 Phase 2 will populate.
-- `.claude/rules/calc-citation-contract.md` rule 2 — frontmatter triple (`code_id`/`publisher`/`revision`) sanction; orthogonal to path-routing but referenced by every standards-page sanction.
+- `docs/rules/calc-citation-contract.md` rule 2 — frontmatter triple (`code_id`/`publisher`/`revision`) sanction; orthogonal to path-routing but referenced by every standards-page sanction.
 - `docs/plans/_template-issue-plan.md` — followed for plan structure.
 - W3-C plan (#2596) — used as a META-shape template for this proactive variant.
 

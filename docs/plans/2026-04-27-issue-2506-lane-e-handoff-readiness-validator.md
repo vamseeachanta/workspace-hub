@@ -34,7 +34,7 @@
 |---|---|---|
 | Planning workflow / Lane E definition | applicable | `docs/plans/2026-04-26-issue-2489-continuous-planning-pipeline.md` lines 104-108 |
 | HARD-STOP-POLICY | contextual only | `docs/standards/HARD-STOP-POLICY.md` — applies to engineering-critical surfaces; #2506 is workflow validation, so the implementation-review field name must align but the policy itself is not modified |
-| Calc citation contract | not applicable | `.claude/rules/calc-citation-contract.md` — no engineering-derived constants in this plan |
+| Calc citation contract | not applicable | `docs/rules/calc-citation-contract.md` — no engineering-derived constants in this plan |
 
 ### LLM Wiki pages consulted
 - No relevant wiki pages — this is workflow harness work.

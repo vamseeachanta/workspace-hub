@@ -32,10 +32,10 @@
 | DNV-OS-H101 (Marine Operations, General, 2011) | referenced (Demos 3/5 inputs) — covers general marine-operations governing-load envelope alongside DNV-ST-N001 | `digitalmodel/examples/demos/gtm/data/csv_hlv_vessels.json:7` |
 | API RP 1111 (Offshore Hydrocarbon Pipelines, 2015) | referenced (Demo 4 inputs) | `digitalmodel/examples/demos/gtm/data/pipelay_vessels.json:7` |
 
-Standards are already cited in the upstream data files. This plan does not introduce new standards work; it inherits the existing chain. Six distinct standards span the two source JSONs; five are cited in chart captions and DNV-OS-F101 is intentionally omitted with the rationale recorded in the table row above and at storyboard C1 caption (line 82). Citation contract `.claude/rules/calc-citation-contract.md` remains binding for any *new* numeric constants used by future brochure annotations.
+Standards are already cited in the upstream data files. This plan does not introduce new standards work; it inherits the existing chain. Six distinct standards span the two source JSONs; five are cited in chart captions and DNV-OS-F101 is intentionally omitted with the rationale recorded in the table row above and at storyboard C1 caption (line 82). Citation contract `docs/rules/calc-citation-contract.md` remains binding for any *new* numeric constants used by future brochure annotations.
 
 ### LLM Wiki pages consulted
-- No relevant wiki pages — capability charts are GTM artifacts, not domain knowledge promotion. Wiki promotion is explicitly out-of-scope per `.claude/rules/calc-citation-contract.md` and the deny-list policy on vendor-derivative content.
+- No relevant wiki pages — capability charts are GTM artifacts, not domain knowledge promotion. Wiki promotion is explicitly out-of-scope per `docs/rules/calc-citation-contract.md` and the deny-list policy on vendor-derivative content.
 
 ### Documents consulted
 - `docs/BUSINESS_BRAIN.md:106-112` — confirms the April-1 weekly target is "produce vessel capability charts and send a good brochure to all researched vessel contractors." Sets the scope boundary: charts feed the brochure/send issue (#2556), do not stand alone.

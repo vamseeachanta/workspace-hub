@@ -54,7 +54,7 @@ Then provide:
 
 ### Standards
 
-Not applicable. `cat:business`, `cat:strategy`, `domain:gtm`, `priority:high` — no engineering standards exercised, no calc constants emitted; `.claude/rules/calc-citation-contract.md` does not apply. `.claude/rules/coding-style.md` (relative paths, no hardcoded absolute paths in artifacts) and `docs/BUSINESS_BRAIN.md` §"Legal Sanity Gates for Public Artifacts" do apply.
+Not applicable. `cat:business`, `cat:strategy`, `domain:gtm`, `priority:high` — no engineering standards exercised, no calc constants emitted; `docs/rules/calc-citation-contract.md` does not apply. `.claude/rules/coding-style.md` (relative paths, no hardcoded absolute paths in artifacts) and `docs/BUSINESS_BRAIN.md` §"Legal Sanity Gates for Public Artifacts" do apply.
 
 ### LLM Wiki pages consulted
 
@@ -388,7 +388,7 @@ Each target carries the eight-field contract used by `docs/gtm/outreach-candidat
 - **corporate_root_evidence.** https://allseas.com/ (corporate root)
 - **deep_link_evidence.** PENDING — verify official fleet/project/vessel subpage before send; scaffold v1 intentionally stops at the corporate root.
 - **pain_point_evidence.** `inferred-from-demo-coverage` for scaffold v1; replace with public fleet/project/source proof before send.
-- **can_say_now.** "Every numeric in the screening report cites the code clause it came from." Methodology proof: `.claude/rules/calc-citation-contract.md` + `digitalmodel/src/digitalmodel/citations/schema.py`.
+- **can_say_now.** "Every numeric in the screening report cites the code clause it came from." Methodology proof: `docs/rules/calc-citation-contract.md` + `digitalmodel/src/digitalmodel/citations/schema.py`.
 - **cannot_claim_yet.** Pioneering-Spirit-class single-lift dynamics; vessel-specific motion analysis.
 - **outreach_priority.** **High**.
 - **private_route.** external.

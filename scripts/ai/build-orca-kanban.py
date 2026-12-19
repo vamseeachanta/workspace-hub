@@ -306,7 +306,7 @@ Code-audit reference: <code>{digitalmodel_root}</code>. Lane vocabulary mirrors
   <strong>Governance gap:</strong> {triage_total} OPEN issues across both boards have NO <code>status:*</code> label
   ({triage_pct}% of open). They land in "Triage Needed" but represent unmanaged work — they cannot
   be picked up by Hermes <code>/goal</code> dispatch (which gates on <code>status:plan-approved</code> per
-  <code>.claude/rules/goal-invocation.md</code>).
+  <code>docs/rules/goal-invocation.md</code>).
 </div>
 
 <div class="way"><h3>Way Forward — OrcaWave (a/)</h3>{way_ow}</div>

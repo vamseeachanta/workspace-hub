@@ -47,7 +47,7 @@ This issue (#3252, child of epic [#3248](https://github.com/vamseeachanta/worksp
 Not applicable — harness/self-improvement tooling; no engineering standard involved.
 
 ### LLM Wiki pages consulted
-None — workspace-hub-internal artifact; `.claude/rules/wiki-sibling-routing.md` "Do not apply when … workspace-hub-internal artifact."
+None — workspace-hub-internal artifact; `docs/rules/wiki-sibling-routing.md` "Do not apply when … workspace-hub-internal artifact."
 
 ### Documents consulted
 - Epic [#3248](https://github.com/vamseeachanta/workspace-hub/issues/3248) body — gap #1 (this child) + "integrate, do not rebuild"; lists `claude-reflect`, `capture-corrections.sh`, `comprehensive-learning-nightly.sh` as the existing machinery to hook into.

@@ -110,7 +110,7 @@ Marker materialized this session (`.planning/plan-approved/2694.md`, commit `a4a
 
 Scope: ONLY the cathodic sub-piece (6 modules per plan §Files to Change). The other 5 sub-pieces (catenary, PipeCapacity, natural-period, hydro-matrix, on-bottom stability) require separate markers.
 
-Preflight: read `.claude/rules/calc-citation-contract.md` — DNV-RP-B401 2017 AND 2021 editions will both need `Citation` sidecar emission per the pilot at [#2685](https://github.com/vamseeachanta/workspace-hub/issues/2685). Cross-repo commit dance per plan §Cross-Repo Strategy (digitalmodel is separate git repo).
+Preflight: read `docs/rules/calc-citation-contract.md` — DNV-RP-B401 2017 AND 2021 editions will both need `Citation` sidecar emission per the pilot at [#2685](https://github.com/vamseeachanta/workspace-hub/issues/2685). Cross-repo commit dance per plan §Cross-Repo Strategy (digitalmodel is separate git repo).
 
 ### 4. Implement [#2510](https://github.com/vamseeachanta/workspace-hub/issues/2510) python layout/CAD demo (~2-4 hr, T2)
 

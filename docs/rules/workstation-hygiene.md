@@ -66,7 +66,7 @@ baseline (#4532).
    private repository, never this public one. `--apply` runs only the `regenerable` and
    `safe-checkout` tiers, with a log; every `review` item goes to the owner of the data or to a
    decision card. Deletions beyond those tiers are logged on fleet-ops #577 and archived (commit bundle
-   plus change archive, two verified copies on two machines) before they run.
+   plus change archive, two verified copies on two machines) before they run. Rule 7 of the 10 rules governs local copies: anything already on GitHub may be deleted locally without this procedure; push unpushed work to a branch first.
 10. **Shared hosts.** On a host with other tenants, anything outside the team's own roots
     (`--own-roots`) is reported and never touched.
 11. **After a history rewrite, check the archive before calling work unpushed.** Following
@@ -89,7 +89,7 @@ baseline (#4532).
 reviewed; the bulk files are raw data as received, which stay in the owning private
 repository per [`codes-standards-data-routing.md`](codes-standards-data-routing.md).
 
-**Enforcement gradient** (per [`patterns.md`](patterns.md)): Level 2 scripts
+**Enforcement gradient** (per [`patterns.md`](../../.claude/rules/patterns.md)): Level 2 scripts
 `scripts/operations/workstation-hygiene.sh` (checkouts on one host),
 `scripts/workstations/ws_hygiene_audit.py` (workspace-root layout & `_wt/` purity against
 `ws-root-policy.yaml`), and `scripts/hygiene/fleet_baseline.py` + `cleanup_plan.py` (storage

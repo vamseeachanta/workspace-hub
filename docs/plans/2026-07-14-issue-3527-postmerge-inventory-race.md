@@ -128,14 +128,14 @@ The named tests will be written before these commands run. RED will require asse
 - `scripts/cron/build-cron-identity-inventory.py` deterministically derives the inventory from the catalog, workstation registry, harness state classes, and cron implementation modules.
 - `scripts/enforcement/scheduler_mutation_contract.py` defines the scheduler report digest union. The new post-merge workflow will need to join that union or its drift could evade the report.
 - `tests/enforcement/test_scheduler_mutation_delivery.py` already owns workflow, digest-union, and deterministic-report delivery contracts; new RED coverage will stay there.
-- `scripts/operations/merge-when-clean.sh` already waits through `UNKNOWN`, `BLOCKED`, and `BEHIND` until `CLEAN`, and refuses `DIRTY`; `.claude/rules/merge-authorization.md` does not yet require that helper or landed-tree domain revalidation. Without strict required checks, observing `CLEAN` is a best available landing discipline rather than atomic latest-base protection.
+- `scripts/operations/merge-when-clean.sh` already waits through `UNKNOWN`, `BLOCKED`, and `BEHIND` until `CLEAN`, and refuses `DIRTY`; `docs/rules/merge-authorization.md` does not yet require that helper or landed-tree domain revalidation. Without strict required checks, observing `CLEAN` is a best available landing discipline rather than atomic latest-base protection.
 
 ### Standards
 
 | Standard | Status | Source |
 |---|---|---|
-| Scheduler mutation safety | applicable; fail-closed validation required | `.claude/rules/scheduler-mutation-safety.md` |
-| Merge authorization | gap; CLEAN/helper/landed-tree requirements are incomplete | `.claude/rules/merge-authorization.md` |
+| Scheduler mutation safety | applicable; fail-closed validation required | `docs/rules/scheduler-mutation-safety.md` |
+| Merge authorization | gap; CLEAN/helper/landed-tree requirements are incomplete | `docs/rules/merge-authorization.md` |
 | TDD and user approval | mandatory | `AGENTS.md`, `.claude/skills/coordination/issue-planning-mode/SKILL.md` |
 
 ### LLM Wiki pages consulted
@@ -208,7 +208,7 @@ Failure mode observed matches issue claim: **YES**.
 | Inventory equivalence/index tests | `tests/cron/test_cron_identity_inventory.py` |
 | Captured-tree/bootstrap security tests | `tests/cron/test_git_index_snapshot.py` |
 | Cross-target renderer tests | `tests/cron/test_cron_render.py` |
-| Merge rule | `.claude/rules/merge-authorization.md` |
+| Merge rule | `docs/rules/merge-authorization.md` |
 | Generated inventory | `docs/reports/issue-3475-command-identity-inventory.json` |
 | Registry source binding | `config/scheduled-tasks/mutation-surfaces.yaml` |
 | Generated audit | `docs/reports/2026-07-11-issue-3470-scheduler-mutation-safety.html` |
@@ -285,7 +285,7 @@ when merging an authorized PR:
 
 ### Task 2: Implement the post-merge detector and durable rule
 
-**Files:** create `.github/workflows/scheduler-mutation-main.yml`; modify `scripts/enforcement/scheduler_mutation_contract.py` and `.claude/rules/merge-authorization.md`.
+**Files:** create `.github/workflows/scheduler-mutation-main.yml`; modify `scripts/enforcement/scheduler_mutation_contract.py` and `docs/rules/merge-authorization.md`.
 
 - [ ] Add the `push: branches: [main]` workflow with the exact captured-helper `all` check and no event fields that require a PR payload.
 - [ ] Add the workflow to `digest_record_union()` so audit regeneration is mandatory after detector changes.
@@ -325,7 +325,7 @@ when merging an authorized PR:
 | Modify | `tests/cron/test_cron_identity_inventory.py` | Add cross-machine digest, identity, and staged-snapshot RED contracts |
 | Create | `tests/cron/test_git_index_snapshot.py` | Keep captured-tree/bootstrap security tests below the 400-line file guardrail |
 | Modify | `tests/cron/test_cron_render.py` | Bind POSIX shell-log rendering on Windows and native workspace spelling |
-| Modify | `.claude/rules/merge-authorization.md` | Require CLEAN helper-based merge and landed-tree checks |
+| Modify | `docs/rules/merge-authorization.md` | Require CLEAN helper-based merge and landed-tree checks |
 | Regenerate | `docs/reports/issue-3475-command-identity-inventory.json` | Reconcile current declared input digest |
 | Modify | `config/scheduled-tasks/mutation-surfaces.yaml` | Rebind resolved #3475 provenance to the regenerated inventory |
 | Regenerate | `docs/reports/2026-07-11-issue-3470-scheduler-mutation-safety.html` | Reconcile the final digest union |

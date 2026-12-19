@@ -13,7 +13,7 @@ LOG="$LOG_DIR/${SESSION}-issue-${ISSUE}.log"
 
 PROMPT='Run /goal on issue #2403 (doc-intel embeddings model-selection spike — BGE-M3 / Voyage / text-embedding-3-large).
 
-FIRST: fetch the /goal catalog and rule per .claude/rules/goal-invocation.md.
+FIRST: fetch the /goal catalog and rule per docs/rules/goal-invocation.md.
 
 Catalog match: Tier 1 #15 performance optimization pass [bidirectional] — spike has measurable criteria (latency, quality, cost).
 

@@ -13,7 +13,7 @@ LOG="$LOG_DIR/${SESSION}-issue-${ISSUE}.log"
 
 PROMPT='Run /goal on issue #2402 (doc-intel embeddings index build L2+L3 + query CLI).
 
-FIRST: fetch the /goal catalog and rule per .claude/rules/goal-invocation.md.
+FIRST: fetch the /goal catalog and rule per docs/rules/goal-invocation.md.
 
 CRITICAL DEPENDENCY: this issue depends on the model selected by C3 (#2403 — embeddings model-selection spike). BEFORE starting any index build, read the most-recent comment on #2403:
   gh issue view 2403 --repo vamseeachanta/workspace-hub --comments | tail -50

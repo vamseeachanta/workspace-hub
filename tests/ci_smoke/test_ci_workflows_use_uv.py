@@ -64,7 +64,7 @@ def _pip_cache_offenders(text: str) -> list[str]:
     That is the worst shape a CI failure can take: a red job whose test steps
     are all green. It reads as a real regression, and because this repo
     declares no required checks, one red non-required check puts every PR at
-    ``mergeStateStatus == UNSTABLE`` -- which `.claude/rules/merge-authorization.md`
+    ``mergeStateStatus == UNSTABLE`` -- which `docs/rules/merge-authorization.md`
     rule 7 forbids an agent merging from. A caching hint that saves nothing can
     deadlock the merge queue repo-wide.
 

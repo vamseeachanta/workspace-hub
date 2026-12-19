@@ -48,7 +48,7 @@ rights or readiness. Use `drive-file-search` for a bounded specific-file lookup.
 ## Source rights and authority
 
 Codes and standards we hold may be read, copied and kept in any private repository
-or the ACE data store, per `.claude/rules/codes-standards-data-routing.md` (owner
+or the ACE data store, per `docs/rules/codes-standards-data-routing.md` (owner
 ruling 28 Oct 2026); only original PDFs and whole sections stay off public
 repositories and pages. The rights wording below applies to client and other
 third-party material only.

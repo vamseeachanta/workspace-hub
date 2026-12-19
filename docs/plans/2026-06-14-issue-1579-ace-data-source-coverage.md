@@ -34,10 +34,10 @@
 |---|---|---|
 | Issue planning workflow | active; this issue is still `status:needs-plan` and must stop before implementation approval | `.claude/skills/coordination/issue-planning-mode/SKILL.md`, `docs/plans/README.md` |
 | Repo/data location planning | active; raw/source placement and repo placement must stay separate and moves must be future reviewable transactions | `.claude/skills/coordination/issue-planning-mode/references/repo-location-contract-planning.md` |
-| Wiki sibling routing | active for any `llm-wiki` or `llm-wiki-<client>` mapping, even if this issue only reads wiki repos | `.claude/rules/wiki-sibling-routing.md` |
-| Codes and standards routing | active for standards-derived material; raw vendor PDFs stay off-repo at `/mnt/ace` and wiki holds derived knowledge only | `.claude/rules/codes-standards-data-routing.md` |
+| Wiki sibling routing | active for any `llm-wiki` or `llm-wiki-<client>` mapping, even if this issue only reads wiki repos | `docs/rules/wiki-sibling-routing.md` |
+| Codes and standards routing | active for standards-derived material; raw vendor PDFs stay off-repo at `/mnt/ace` and wiki holds derived knowledge only | `docs/rules/codes-standards-data-routing.md` |
 | Legal/security scan | required before code closeout | `scripts/legal/legal-sanity-scan.sh` |
-| Completeness before close | active because [#1579](https://github.com/vamseeachanta/workspace-hub/issues/1579) has `gate:completeness`; implementation closeout will build and save a deterministic package map, call `classify(changed_files, path_package_map)`, require `evidence`, then compute the stamped record with `score_evidence()` for owner verification | `.claude/rules/completeness-before-close.md`, `scripts/workflow/completeness_score.py`, `scripts/workflow/render_completeness_html.py`, `scripts/workflow/completeness_gate_runner.py` |
+| Completeness before close | active because [#1579](https://github.com/vamseeachanta/workspace-hub/issues/1579) has `gate:completeness`; implementation closeout will build and save a deterministic package map, call `classify(changed_files, path_package_map)`, require `evidence`, then compute the stamped record with `score_evidence()` for owner verification | `docs/rules/completeness-before-close.md`, `scripts/workflow/completeness_score.py`, `scripts/workflow/render_completeness_html.py`, `scripts/workflow/completeness_gate_runner.py` |
 
 ### LLM Wiki pages and repos consulted
 
@@ -85,9 +85,9 @@
 - EXISTS: `data/document-index/cross-drive-dedup-report.json`
 - EXISTS: `data/document-index/mounted-source-registry.yaml`
 - EXISTS: `config/client-wikis.yml`
-- EXISTS: `.claude/rules/wiki-sibling-routing.md`
-- EXISTS: `.claude/rules/codes-standards-data-routing.md`
-- EXISTS: `.claude/rules/completeness-before-close.md`
+- EXISTS: `docs/rules/wiki-sibling-routing.md`
+- EXISTS: `docs/rules/codes-standards-data-routing.md`
+- EXISTS: `docs/rules/completeness-before-close.md`
 - MISSING (new, this plan will create): `scripts/data/ace_data_source_coverage.py`
 - MISSING (new, this plan will create): `scripts/data/ace_data_source_coverage_lib.py`
 - MISSING (new, this plan will create): `tests/data/test_ace_data_source_coverage.py`
@@ -152,9 +152,9 @@ GH issue: #1579
   status: bootstrapped
 ```
 
-`.claude/rules/wiki-sibling-routing.md:9-32` establishes suffix-form client siblings, `LLM_WIKI_TARGET`, visibility fields, and generic/client linking discipline.
+`docs/rules/wiki-sibling-routing.md:9-32` establishes suffix-form client siblings, `LLM_WIKI_TARGET`, visibility fields, and generic/client linking discipline.
 
-`.claude/rules/codes-standards-data-routing.md:9-21` requires keeping raw vendor PDFs off-repo at `/mnt/ace` while derived content may live in private `llm-wiki`.
+`docs/rules/codes-standards-data-routing.md:9-21` requires keeping raw vendor PDFs off-repo at `/mnt/ace` while derived content may live in private `llm-wiki`.
 
 **Live filesystem proofs** (verified 2026-06-14T10:31:36Z):
 

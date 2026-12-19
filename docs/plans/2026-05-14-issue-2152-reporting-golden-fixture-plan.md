@@ -10,7 +10,7 @@ Target branch/worktree: `dispatch/h4-2152` in `/tmp/wh-h4`
 ### Sources checked
 
 1. `/goal` invocation contract
-   - Source: `.claude/rules/goal-invocation.md`
+   - Source: `docs/rules/goal-invocation.md`
    - Finding: `/goal` work must fetch the catalog issue and latest comments before use.
    - Applied decision: catalog issue #2695 and latest comments were checked before this plan; current issue maps to Tier 1 #10 because fixture corpus and validator tests are test-suite hardening.
 

@@ -66,7 +66,7 @@ v2 spec on COUNTEREXAMPLE        : {'order': True, 'all_locations': True, 'reten
 ```
 
 Every ordering predicate present; none of the behaviour. That violates
-`.claude/rules/scheduler-mutation-safety.md`'s "failed source attestations must fail closed" — the
+`docs/rules/scheduler-mutation-safety.md`'s "failed source attestations must fail closed" — the
 attestation can certify unsafe code. **Sequence assertions are insufficient.**
 
 ### The counter-example, written out

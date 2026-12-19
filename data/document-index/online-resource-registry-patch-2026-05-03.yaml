@@ -157,7 +157,7 @@ entries:
   code_id: DNV-OS-E301
   last_checked: '2026-05-03'
   relevance_score: 5
-  notes: 'NEW high-value entry (W2-D audit Section 5.2 row 6). Pilot-cited standard in .claude/rules/calc-citation-contract.md; wiki page knowledge/wikis/engineering/wiki/standards/dnv-os-e301.md exists; this registry entry closes the citation chain.'
+  notes: 'NEW high-value entry (W2-D audit Section 5.2 row 6). Pilot-cited standard in docs/rules/calc-citation-contract.md; wiki page knowledge/wikis/engineering/wiki/standards/dnv-os-e301.md exists; this registry entry closes the citation chain.'
   patch_action: add
 
 - id: ocimf_meg4_meg5

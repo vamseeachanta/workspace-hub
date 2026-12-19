@@ -82,7 +82,7 @@ Rather than delete or migrate, Phase 3's deliverable is:
    - Use **`solve_catenary` (mooring_design)** for preliminary mooring design when you have line length and want to derive anchor radius.
    - Use **`CatenarySolver` (marine_analysis)** for tension/shape analysis when anchor position is known.
 3. **Phase 4 prerequisite (units).** When Phase 4 (unit-discipline review) lands, it should treat `CatenaryResult.horizontal_tension` (kN) and `CatenaryResults.horizontal_tension` (N) as a **typed boundary** — explicit `kN_force` and `N_force` types at the seams between the two solvers, not silent conversion. The footgun is real because `MooringLineDesign.target_pretension` is `kN` (mooring_design.py:266) but `MOORING_MATERIAL_LIBRARY.*.mbl` is also `kN` (line 61) — consistent inside mooring_design, but `CatenarySolver`'s outputs would need conversion if ever wired in.
-4. **Calc-citation contract (Phase 4 cross-link).** Per `.claude/rules/calc-citation-contract.md` and predecessor doc item 6, the inline solver currently cites standards in *prose only* (docstring strings). It does **not** emit `Citation` instances from `digitalmodel.citations.schema`. This is the same pattern flagged at #2685 (mooring_design.py is the *intended* citation pilot, currently aspirational). Phase 4 should align "which solver carries the citations" with the #2685 pilot decision.
+4. **Calc-citation contract (Phase 4 cross-link).** Per `docs/rules/calc-citation-contract.md` and predecessor doc item 6, the inline solver currently cites standards in *prose only* (docstring strings). It does **not** emit `Citation` instances from `digitalmodel.citations.schema`. This is the same pattern flagged at #2685 (mooring_design.py is the *intended* citation pilot, currently aspirational). Phase 4 should align "which solver carries the citations" with the #2685 pilot decision.
 
 ## Risk Analysis (for the KEEP recommendation)
 
@@ -123,7 +123,7 @@ If a future maintainer overrules this audit and migrates anyway:
 
 1. **The two solvers don't take symmetric inputs.** The inline's *output* `anchor_radius` is the canonical's *input* `horizontal_span`. This isn't two implementations of the same equation — it's two ends of the same engineering workflow. The predecessor doc captured the "different API" intuition; this audit confirms the algorithmic asymmetry behind it.
 2. **`SpreadMooringConfig.generate_layout()` depends on `anchor_radius` being a free output**, not an input (line 360). Deleting the inline would silently break the spread-mooring layout generator — exactly the kind of "we deleted the duplicate, why is everything red?" failure mode that motivates this kind of audit.
-3. **Inline has standards citations; canonical does not.** The predecessor doc's recommendation item 6 ("add wiki citation to canonical") is more load-bearing than it sounded — currently the *better-documented* solver is the inline one. Deleting it would leave the project's catenary calc with zero standards provenance in the code, contradicting `.claude/rules/calc-citation-contract.md`. The right move is to forward-port citations from inline to canonical *before* (or instead of) any consolidation.
+3. **Inline has standards citations; canonical does not.** The predecessor doc's recommendation item 6 ("add wiki citation to canonical") is more load-bearing than it sounded — currently the *better-documented* solver is the inline one. Deleting it would leave the project's catenary calc with zero standards provenance in the code, contradicting `docs/rules/calc-citation-contract.md`. The right move is to forward-port citations from inline to canonical *before* (or instead of) any consolidation.
 
 ## Files referenced (absolute paths)
 
@@ -132,4 +132,4 @@ If a future maintainer overrules this audit and migrates anyway:
 - `/mnt/local-analysis/workspace-hub/digitalmodel/src/digitalmodel/marine_ops/marine_analysis/catenary/solver.py` (canonical)
 - `/mnt/local-analysis/workspace-hub/digitalmodel/tests/orcaflex/test_mooring_design.py` (5 test functions covering inline)
 - `/mnt/local-analysis/workspace-hub/docs/field-development/catenary-canonicalization-investigation.md` (predecessor)
-- `/mnt/local-analysis/workspace-hub/.claude/rules/calc-citation-contract.md` (Phase 4 cross-link)
+- `/mnt/local-analysis/workspace-hub/docs/rules/calc-citation-contract.md` (Phase 4 cross-link)

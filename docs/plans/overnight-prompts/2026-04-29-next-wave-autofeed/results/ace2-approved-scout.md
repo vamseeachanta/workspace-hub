@@ -131,7 +131,7 @@ Steps:
    - docs/plans/2026-04-29-issue-2541-elements-sesa-curated-extraction-plan.md (approval-ready plan; status:plan-review on first commit, NOT plan-approved)
 6. After writing artifacts, post a comment summary on issue #2541 with `gh issue comment 2541 --body-file <summary.md>` referencing both deliverable paths. Comment OK; label change forbidden.
 
-Forbidden: copying files from /mnt/ace into git or wiki raw folders, running text extraction, modifying /mnt/ace contents, applying status:plan-approved to the new plan (user must approve), citing wiki sources/ pages (use standards/ or concepts/ per .claude/rules/calc-citation-contract.md).
+Forbidden: copying files from /mnt/ace into git or wiki raw folders, running text extraction, modifying /mnt/ace contents, applying status:plan-approved to the new plan (user must approve), citing wiki sources/ pages (use standards/ or concepts/ per docs/rules/calc-citation-contract.md).
 
 Output budget: 1 dossier + 1 plan + 1 comment. Cap dossier at 200 lines; cap plan at 150 lines.
 ```

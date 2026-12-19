@@ -126,7 +126,7 @@ Each target carries the eight-field contract used by `docs/gtm/outreach-candidat
 - **corporate_root_evidence.** https://www.allseas.com/ (corporate root)
 - **deep_link_evidence.** https://www.allseas.com/en/who-we-are/our-fleet/pioneering-spirit — official Pioneering Spirit vessel page; https://www.allseas.com/en/what-we-do/offshore-pipelay — official offshore pipelay page; https://www.allseas.com/en/who-we-are/news-and-media/allseas-fit-vessels-hybrid-power-solutions-drive-efficiency — official hybrid-power efficiency news.
 - **pain_point_evidence.** Allseas official pages describe Pioneering Spirit as a largest/versatile construction vessel, over 30,000 km of subsea pipelines installed, and vessel hybridisation to optimize efficiency/reduce emissions; supports capacity, audit-trail, and efficiency/decarbonization hooks.
-- **can_say_now.** "Every numeric in the screening report cites the code clause it came from." Methodology proof: `.claude/rules/calc-citation-contract.md` + `digitalmodel/src/digitalmodel/citations/schema.py`.
+- **can_say_now.** "Every numeric in the screening report cites the code clause it came from." Methodology proof: `docs/rules/calc-citation-contract.md` + `digitalmodel/src/digitalmodel/citations/schema.py`.
 - **cannot_claim_yet.** Pioneering-Spirit-class single-lift dynamics; vessel-specific motion analysis.
 - **outreach_priority.** **High**.
 - **private_route.** omitted-public-artifact.

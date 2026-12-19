@@ -13,7 +13,7 @@ metadata:
     - vamseeachanta/workspace-hub#2746
     - vamseeachanta/workspace-hub#2374
   related_rules:
-    - .claude/rules/codes-standards-data-routing.md
+    - docs/rules/codes-standards-data-routing.md
     - .legal-deny-list.yaml
   references:
     - references/abstraction-decision-tree.md
@@ -29,12 +29,12 @@ checkout, not an installed adapter directory.
 
 Read `docs/architecture/agent-data-handling-contract.md` for ownership, original
 retention, source-specific rights and publication boundaries. The residence/layer
-policies and `.claude/rules/codes-standards-data-routing.md` complement that contract.
+policies and `docs/rules/codes-standards-data-routing.md` complement that contract.
 Do not infer destination visibility from a repository name or older public-wiki text.
 Check the actual destination for the proposed operation.
 
 Codes and standards need no rights check, per the owner's ruling of 28 Oct 2026
-(`.claude/rules/codes-standards-data-routing.md`): licensed originals may sit in
+(`docs/rules/codes-standards-data-routing.md`): licensed originals may sit in
 private Git or the ACE data store, and only original PDFs and whole sections stay off
 public surfaces. The rights checks below apply to client and other third-party material.
 

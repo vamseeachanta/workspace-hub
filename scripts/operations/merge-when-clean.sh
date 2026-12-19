@@ -7,11 +7,11 @@
 # to wait for GitHub's own mergeStateStatus==CLEAN — never hand-count checks
 # (a MISSING required check reads as "not pending" = false green) and never
 # update-branch in a loop (cancels queued CI -> livelock). See
-# .claude/rules/model-routing.md corollary 5 and MEMORY
+# docs/rules/model-routing.md corollary 5 and MEMORY
 # feedback_dependabot_merge_no_rebase_trust_clean.
 #
 # DEFAULT IS WATCH-ONLY: it prints the merge command when the PR goes CLEAN.
-# --merge actually merges, and per .claude/rules/merge-authorization.md that
+# --merge actually merges, and per docs/rules/merge-authorization.md that
 # flag may only be passed with an explicit, per-PR human authorization
 # (non-sticky: one authorized run never covers the next PR).
 #

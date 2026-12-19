@@ -81,7 +81,7 @@ The user dispatches R1-R4 in parallel across accounts. Account 1 handles R5 (aft
 
 ## Rules to honor
 
-1. **Citations:** All gap subissues must conform to `.claude/rules/calc-citation-contract.md`
+1. **Citations:** All gap subissues must conform to `docs/rules/calc-citation-contract.md`
 2. **LinkedIn = marketing surface only:** Per `feedback_llm_wiki_concept_pages_need_public_references`, never import LinkedIn content as primary technical source. R4 is for outreach tracking, NOT technical extraction.
 3. **Sequential issue creation:** Per `feedback_parallel_gh_issue_create_reverses_numbers`, don't bake cross-refs at create-time when parallelizing.
 4. **Inline issue refs:** Per `feedback_inline_gh_issue_url`, render `#NNNN` as Markdown hyperlink in chat output.

@@ -49,7 +49,7 @@
 
 ### LLM Wiki pages consulted
 
-- No relevant wiki pages — this is harness infrastructure, not domain knowledge content. (Contract per `.claude/rules/calc-citation-contract.md`: do not cite when constants/formulas are not standards-derived.)
+- No relevant wiki pages — this is harness infrastructure, not domain knowledge content. (Contract per `docs/rules/calc-citation-contract.md`: do not cite when constants/formulas are not standards-derived.)
 
 ### Documents consulted
 

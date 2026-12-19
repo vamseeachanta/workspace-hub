@@ -26,7 +26,7 @@
 
 ### Standards
 
-Not applicable. This issue concerns solver-interface correctness, not a standards-derived constant. No `Citation` sidecar is required under `.claude/rules/calc-citation-contract.md`, since no standards-derived numeric constant is introduced.
+Not applicable. This issue concerns solver-interface correctness, not a standards-derived constant. No `Citation` sidecar is required under `docs/rules/calc-citation-contract.md`, since no standards-derived numeric constant is introduced.
 
 ### LLM Wiki pages consulted
 

@@ -119,7 +119,7 @@ The W4-C plan reported a **99.83% empty-body source-stub** rate (a `tags: []` Me
 - [#2590](https://github.com/vamseeachanta/workspace-hub/issues/2590) — bounded DNV standards summary promotion (W2-A) — same blocker.
 - [#2595](https://github.com/vamseeachanta/workspace-hub/issues/2595) — bounded ISO 19900-series offshore standards summary (W3-B) — same blocker.
 
-Per `.claude/rules/calc-citation-contract.md`, citations target `wiki/standards/<code-id>.md` with #2471 frontmatter. Until `wiki/standards/` exists, marine-engineering cannot satisfy the calc-citation contract for *any* standard. Creating the directory + seeding `TEMPLATE.md` is the **single highest-leverage structural action** in this audit (Priority 1, Table G).
+Per `docs/rules/calc-citation-contract.md`, citations target `wiki/standards/<code-id>.md` with #2471 frontmatter. Until `wiki/standards/` exists, marine-engineering cannot satisfy the calc-citation contract for *any* standard. Creating the directory + seeding `TEMPLATE.md` is the **single highest-leverage structural action** in this audit (Priority 1, Table G).
 
 ---
 
@@ -209,7 +209,7 @@ Adjacent open work (not blocking but contextual):
 - **Single largest structural gap:** `wiki/standards/` does not exist on disk despite being a CLAUDE.md-schema-required path. Four downstream standards-promotion lanes (#2522, #2586, #2590, #2595) target this missing directory and cannot complete until P1 in Table G lands.
 - **ITTC sub-discipline coverage:** 5 of 9 mainline ITTC sub-disciplines (Seakeeping, Manoeuvring, Stability, Resistance, Propulsion) have **zero** curated pages. Curated coverage is dominated by corrosion (4) + LNG-terminal (4) — reflecting the 5-PDF seed bias, not ITTC-balanced practitioner coverage.
 - **Sources-volume routing:** #2372 (aliasing) is the highest-leverage action on the 19,166 stubs; #2378 (chunking) is orthogonal and already approved; future deduplication should wait on aliasing.
-- **Calc-citation contract:** marine-engineering currently cannot satisfy `.claude/rules/calc-citation-contract.md` for any standard. The audit cannot verify zero-or-nonzero registry wiring (registry path missing in this checkout).
+- **Calc-citation contract:** marine-engineering currently cannot satisfy `docs/rules/calc-citation-contract.md` for any standard. The audit cannot verify zero-or-nonzero registry wiring (registry path missing in this checkout).
 
 ---
 

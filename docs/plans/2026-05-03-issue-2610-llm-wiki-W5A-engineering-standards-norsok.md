@@ -10,8 +10,8 @@
 > **Sibling precedent (W2-A, DNV) and (W3-A, ABS):** [#2590](https://github.com/vamseeachanta/workspace-hub/issues/2590) (OPEN) and [#2594](https://github.com/vamseeachanta/workspace-hub/issues/2594) (OPEN) — adopt the corrected #2471 framing.
 > **Sibling precedent (W3-C erratum):** [#2596](https://github.com/vamseeachanta/workspace-hub/issues/2596) (OPEN) — retro-fixed the #2471 sanction-scope defect across W1-A/W1-B/W2-C/W3-D and added the allowlist-polarity guardrail at `tests/governance/test_2471_citation_scope.py`. **Glob-scope caveat:** the guardrail's `PLANS_GLOB` is hard-pinned to `docs/plans/2026-05-02-*.md` and therefore does NOT scan this 2026-05-03 plan. As prose-only verification meanwhile: this plan deliberately keeps every `#2471` mention adjacent to a CSA-Z276 / historical-origin / `code_id` / `CLAUDE.md` / sanction-scope / Erratum allowlist token. A glob-extension follow-up is filed against #2596 and is NOT a W5-A blocker.
 > **Sibling precedent (W4-A, NACE) and (W4-B, BSI):** [#2599](https://github.com/vamseeachanta/workspace-hub/issues/2599) (OPEN) and W4-B (issue not yet filed; plan at `docs/plans/2026-05-03-issue-2600-llm-wiki-W4B-engineering-standards-bsi.md`) — most-recent revised same-shape precedents. W5-A inherits verbatim the post-erratum framing, the body-only no-raw-text scan rule, the deterministic-regex denylist rule, the `<500` strict word-count, the positive-shape structural test, and the `superseded_by` frontmatter pattern (introduced in W4-B for BS-EN-ISO adoptions; W5-A applies it to the ISO-supersession status of most NORSOK standards).
-> **Path sanction (NORSOK):** Local sanctioning authority is `knowledge/wikis/engineering-standards/CLAUDE.md` directory schema (defines `wiki/standards/<code-id>.md` routing for the engineering-standards domain — see Evidence excerpt). Frontmatter contract per `.claude/rules/calc-citation-contract.md` rule 2 (`code_id`/`publisher`/`revision`). **Note:** [#2471](https://github.com/vamseeachanta/workspace-hub/issues/2471) (CLOSED) codified the path-routing decision for CSA-Z276 specifically (verified per memory `project_wiki_standards_path_decision.md`); it is NOT a general-standards path sanction and is referenced here only as the historical origin of the frontmatter triple, not as NORSOK path authority.
-> **Citation contract:** `.claude/rules/calc-citation-contract.md` rule 2 — every standards-derived constant in a calc module must resolve to a wiki page with `code_id`/`publisher`/`revision` frontmatter.
+> **Path sanction (NORSOK):** Local sanctioning authority is `knowledge/wikis/engineering-standards/CLAUDE.md` directory schema (defines `wiki/standards/<code-id>.md` routing for the engineering-standards domain — see Evidence excerpt). Frontmatter contract per `docs/rules/calc-citation-contract.md` rule 2 (`code_id`/`publisher`/`revision`). **Note:** [#2471](https://github.com/vamseeachanta/workspace-hub/issues/2471) (CLOSED) codified the path-routing decision for CSA-Z276 specifically (verified per memory `project_wiki_standards_path_decision.md`); it is NOT a general-standards path sanction and is referenced here only as the historical origin of the frontmatter triple, not as NORSOK path authority.
+> **Citation contract:** `docs/rules/calc-citation-contract.md` rule 2 — every standards-derived constant in a calc module must resolve to a wiki page with `code_id`/`publisher`/`revision` frontmatter.
 > **Governance reference:** [#2482](https://github.com/vamseeachanta/workspace-hub/issues/2482) (CLOSED) — vendor-derivative deny-list (raw text MUST stay in `/mnt/ace`). [#2540](https://github.com/vamseeachanta/workspace-hub/issues/2540) — bulk-extraction prohibition.
 > **Calc-citation pilot (epic-level):** [#2481](https://github.com/vamseeachanta/workspace-hub/issues/2481) (CLOSED) — DNV-OS-E301 mooring safety factors pilot. W5-A does NOT extend the pilot to NORSOK code; that is a downstream consumer concern.
 > **Review artifact (planned):** `scripts/review/results/2026-05-03-plan-2610-claude-internal.md` (single-author Claude r1 to be produced as part of plan-review per `feedback_permission_gate_blocks_cross_review.md`). Codex/Gemini UNAVAILABLE per memory (codex-cli 0.124.0 stdin-hang #2479; Gemini sandbox cwd=/tmp blocks workspace-hub overlay reads).
@@ -59,7 +59,7 @@ The most-internally-cited NORSOK code (`M-506`, 5×) is NOT promoted by W5-A —
 - `docs/plans/2026-05-02-issue-2587-llm-wiki-W1B-asset-management-audit.md` — W1-B target list (flagged NORSOK Z-008). W5-A delivers neighboring on-disk codes; Z-008 itself deferred to W5-B.
 - `data/document-index/standards-transfer-ledger.yaml` — searched for `NORSOK` / `NS`: **zero rows** for NORSOK. One prose mention of NORSOK in an API RP 2FPS row (comparative appraisal note, not a NORSOK row). All 6 priority NORSOK pages introduced by this plan require new ledger rows.
 - `data/document-index/online-resource-registry.yaml` — searched for `NORSOK`: zero entries. The Standards Norway publisher portal `https://standard.no/en/sectors/petroleum/norsok-standards/` is the canonical pointer.
-- `.claude/rules/calc-citation-contract.md` — citation contract this plan exists to satisfy.
+- `docs/rules/calc-citation-contract.md` — citation contract this plan exists to satisfy.
 - `.claude/rules/coding-style.md` and `.claude/rules/patterns.md` — universal rules.
 
 ### Project memory consulted
@@ -243,7 +243,7 @@ cross_links:
 
 ## Why this page exists
 Resolver target for digitalmodel `Citation` instances per
-.claude/rules/calc-citation-contract.md. Contains no clause text.
+docs/rules/calc-citation-contract.md. Contains no clause text.
 
 ## Where to find the full text
 - Raw PDF: <absolute /mnt/ace/... path> (read-only, vendor-derivative; do not copy into git per #2482)
@@ -253,7 +253,7 @@ Resolver target for digitalmodel `Citation` instances per
 
 ## Cross-references
 - [[norsok-m-001]] (materials selection companion)
-- [Calc citation contract](../../../../../.claude/rules/calc-citation-contract.md)
+- [Calc citation contract](../../../../../docs/rules/calc-citation-contract.md)
 ```
 
 The test file uses a parametrized fixture iterating over the 6 page paths.
@@ -284,7 +284,7 @@ All tests in a single file `tests/knowledge/test_engineering_standards_norsok.py
 | Test name | What it verifies | Expected input | Expected output |
 |---|---|---|---|
 | `test_page_exists` | each of the 6 standards files is present | filename in `EXPECTED_PAGES` | file resolves under `wiki/standards/` |
-| `test_frontmatter_has_code_id` | required key per `.claude/rules/calc-citation-contract.md` rule 2 | YAML frontmatter | `code_id` non-empty, lowercase-kebab; filename stem equals `code_id` verbatim (e.g., `norsok-n-004.md` ↔ `norsok-n-004`) |
+| `test_frontmatter_has_code_id` | required key per `docs/rules/calc-citation-contract.md` rule 2 | YAML frontmatter | `code_id` non-empty, lowercase-kebab; filename stem equals `code_id` verbatim (e.g., `norsok-n-004.md` ↔ `norsok-n-004`) |
 | `test_frontmatter_has_publisher_standards_norway` | publisher discipline | YAML frontmatter | `publisher == "Standards Norway"`; if present, `publisher_full == "Standards Norway (NORSOK)"` |
 | `test_frontmatter_has_revision` | revision presence per calc-citation-contract rule 2 | YAML frontmatter | `revision` non-empty string; matches NORSOK regex (see fenced-block below the table — pipes are pipe-alternation, not table syntax) |
 | `test_frontmatter_has_extraction_policy_metadata_only` | bounds enforcement | YAML frontmatter | `extraction_policy == "metadata-only"` and `raw_copy_allowed is False` |

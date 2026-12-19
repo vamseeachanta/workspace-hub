@@ -30,7 +30,7 @@ No relevant wiki pages (harness/infrastructure issue). External source of truth 
 
 ### Prior art / constraints
 - PR #3279 (closed): adding this box's hostname to the public map was rejected — the token collides with a private client codename; `legal-client-pii-gate` is authoritative. **This plan must not introduce any physical hostname into workspace-hub.**
-- `.claude/rules/scheduler-mutation-safety.md`: no scheduler mutation is proposed here (scripts touched are collectors/publishers, not scheduler mutators) — registry untouched.
+- `docs/rules/scheduler-mutation-safety.md`: no scheduler mutation is proposed here (scripts touched are collectors/publishers, not scheduler mutators) — registry untouched.
 - 2026-07-14 ace-win-1 scheduler exit handoff: scheduled tasks pass `-Machine ace-win-1` explicitly, so D1 must not regress that path.
 
 ## Problem statement
@@ -71,7 +71,7 @@ A gitignored, off-repo identity file will be introduced as a new resolution laye
 - New helper `scripts/lib/reparse_guard.sh` — `is_reparse_point <path>` (Windows: `fsutil reparsepoint query` via cmd, or cygpath+PowerShell `LinkType` probe; POSIX symlink via `test -L`; plain dir → false).
 - `resync-skill-links.sh --apply` and `propagate-ecosystem.sh --skills-only` will apply a concrete, fail-closed predicate (r1 finding 3): a reparse-point node may only be removed with link-node-only primitives (`rmdir`/`rm` of the junction itself — which never touch target contents); any recursive or child-enumerating deletion on a path that probes as a reparse point is refused with a named reason. Re-linking (remove link node, create new link) remains allowed.
 - **Every destructive site in `propagate-ecosystem.sh` will be audited and routed through the guard, not just the primary link path** (r2 finding 4): this explicitly includes the backup-handling sites (`rm -rf "$backup"` and the `${link_path}.bak-*` moves), since a leftover `.bak-*` entry can itself be a junction whose recursive deletion follows into the canonical tree. The wave-3 work list will enumerate each `rm -rf`/child-enumerating call in `propagate-ecosystem.sh` and `resync-skill-links.sh` with its guard disposition.
-- New rule `.claude/rules/windows-junction-restore-safety.md` (Level 0 prose now, per the enforcement gradient): never `git restore`/`checkout --`/recursively delete `.codex/skills`, `.gemini/skills`, or any shared-skill link path without checking `LinkType`/reparse status first; ` D` residue on these paths is intentional tooling state. The rule will cite the 2026-07-16 incident and the recovery procedure.
+- New rule `docs/rules/windows-junction-restore-safety.md` (Level 0 prose now, per the enforcement gradient): never `git restore`/`checkout --`/recursively delete `.codex/skills`, `.gemini/skills`, or any shared-skill link path without checking `LinkType`/reparse status first; ` D` residue on these paths is intentional tooling state. The rule will cite the 2026-07-16 incident and the recovery procedure.
 
 ## Implementation waves (TDD — tests precede implementation in every wave)
 

@@ -39,7 +39,7 @@ metadata:
 4. Calc-citation-contract is necessary but not sufficient:
    - A `Citation` instance that says "DNV-RP-F109" is *not* enough provenance
    - Citations must include `section` (e.g., "§4.3.1") and `revision`/`edition` (e.g., "2021")
-   - Per `.claude/rules/calc-citation-contract.md` (which already has these fields in schema)
+   - Per `docs/rules/calc-citation-contract.md` (which already has these fields in schema)
 
 **Regulatory framing:** A DNV class survey would flag both surfaces as non-defensible. "We implemented the standard" is not a defense if the implementation silently picks one section/edition and the result depends on that choice.
 

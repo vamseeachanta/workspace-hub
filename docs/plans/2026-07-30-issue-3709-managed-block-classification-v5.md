@@ -18,7 +18,7 @@
 > **Executable prototype:** `scripts/review/prototypes/3709-v5/` — every number in this document is
 > produced by `run.py` and `behaviour.py` in that directory. `3709-v4/` is retained unmodified so a
 > reviewer can diff the two.
-> **Owner-approval items raised, not taken:** (1) a `.claude/rules/scheduler-mutation-safety.md`
+> **Owner-approval items raised, not taken:** (1) a `docs/rules/scheduler-mutation-safety.md`
 > amendment (FIX 2); (2) adding a `required_status_checks` rule to the `protect-main` ruleset
 > (D10 §R2). Neither is performed by this plan or by any agent.
 
@@ -210,7 +210,7 @@ surface and without touching the 400-line contract:
 
 Deleting the test, emptying it, or replacing the invariant with something vacuous therefore makes
 `check-scheduler-mutation-surfaces.py` exit non-zero, which is the command
-`.claude/rules/scheduler-mutation-safety.md` already requires before merging scheduler changes.
+`docs/rules/scheduler-mutation-safety.md` already requires before merging scheduler changes.
 
 ### R3 — Secondary control: the AST predicates, explicitly demoted
 
@@ -320,7 +320,7 @@ which the outcome invariant catches fourteen.**
 
 ### The clause, and what it does and does not say
 
-`.claude/rules/scheduler-mutation-safety.md:8`:
+`docs/rules/scheduler-mutation-safety.md:8`:
 
 > Unsupported indirection, unknown authority, incomplete operations, or **failed source attestations
 > fail closed.**

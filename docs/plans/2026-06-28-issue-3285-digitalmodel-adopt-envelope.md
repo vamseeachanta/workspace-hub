@@ -59,7 +59,7 @@ This issue is the **first real consumer** of the deterministic-workflow-API cont
 - **No existing `run_workflow`/`ResultEnvelope`/`workflow_api` in digitalmodel** (greenfield on the digitalmodel side).
 
 ### Standards
-The four workflows derive constants from DNV/API standards; provenance must record (not re-derive) them per `.claude/rules/calc-citation-contract.md`. No new standards-derived constant is introduced — this plan only *stamps* existing citations into `provenance.standard_revisions`.
+The four workflows derive constants from DNV/API standards; provenance must record (not re-derive) them per `docs/rules/calc-citation-contract.md`. No new standards-derived constant is introduced — this plan only *stamps* existing citations into `provenance.standard_revisions`.
 
 | Standard | Status | Source |
 |---|---|---|
@@ -79,7 +79,7 @@ The four workflows derive constants from DNV/API standards; provenance must reco
 - #3295 plan — registry v2 superset; reserves `result:` on digitalmodel's already-v2 registry.
 - #3283 plan — the golden harness; provides `golden_workflow_test`. #3285 OWNS-CREATES the buckling reference golden (bare in-repo id); #3283 **references** it only as an illustrative consumer example (#3283 plan §"making one callable is exactly #3285's job"; #3283 Artifact Map lists the buckling golden/test under "#3285 (NOT #3283)") and #3284-gates the cross-repo form.
 - #1066 (CLOSED — "Indexed FFS lookup + Deckhand API") — the indexed `FFSAssessmentResult.to_dict()` surface this plan exposes as `kind: in_memory`.
-- `.claude/rules/calc-citation-contract.md` — `Citation` sidecar shape reused for `provenance.standard_revisions` (`source_sibling: generic` default during digitalmodel migration).
+- `docs/rules/calc-citation-contract.md` — `Citation` sidecar shape reused for `provenance.standard_revisions` (`source_sibling: generic` default during digitalmodel migration).
 
 ### Gaps identified (G0 removed — see Wave-2 revisions)
 > **Every new row below is a FULL durable workflow** (`id`/`basename`/`title`/`input:`/`outputs:`/`test:`/`runtime: offline` + the new `result:`) with a committed `examples/workflows/<id>/input.yml` fixture — NOT a descriptor-only row. This is the Wave-3 MAJOR-1 fix: `tests/workflows/test_durable_workflows.py` parametrizes over every row and reads `workflow["input"]`/`["outputs"]`, so descriptor-only rows would `KeyError`. Full rows make the durable suite *cover* the new routes instead of breaking.

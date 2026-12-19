@@ -17,7 +17,7 @@ Fixes (each verified against live code on 2026-05-13):
 3. **(Finding 3 from Claude r1)** `COATING_BREAKDOWN_2017` table corrected to mirror `coating.py:39-49` exactly: NEOPRENE `(0.02, 0.003)`, CONCRETE_WEIGHT `(0.02, 0.001)`, all keys use the enum member names actually shipped.
 4. **(Finding 4)** P2 scope expanded from 4 to 7 material divergence dimensions. Added: bracelet resistance (item #10), utilization factor defaults (#11), zinc capacity availability (#13), Dwight stubbiness validation (#14). AC-P2.2 expanded to enforce all 7 table names; new AC rows added per divergence.
 5. **(Finding 5)** P4 router pseudocode keeps `cfg["inputs"]["calculation_type"]` as the dispatch key (matches live router + YAML); edition is mapped from `calculation_type` internally (no schema break). New AC `AC-P4.7a` asserts legacy YAML routes correctly.
-6. **(Finding 6)** P1/P4 pseudocode no longer changes `coating_breakdown_factor`'s return type to `CitedValue`. It continues returning `float`; `Citation` instances emit to a sidecar attribute `result.citations: tuple[Citation, ...]` on the dataclass results that already carry numeric payloads, per `.claude/rules/calc-citation-contract.md` step 6.
+6. **(Finding 6)** P1/P4 pseudocode no longer changes `coating_breakdown_factor`'s return type to `CitedValue`. It continues returning `float`; `Citation` instances emit to a sidecar attribute `result.citations: tuple[Citation, ...]` on the dataclass results that already carry numeric payloads, per `docs/rules/calc-citation-contract.md` step 6.
 7. **(Finding 7)** New "Cross-Repo Strategy" section spells out which commits land in workspace-hub (docs/rules/wiki/plan) vs digitalmodel (code/tests/yaml), commit ordering, per-repo rollback, PR/tag conventions, and CI ordering.
 8. **(Finding 8)** Reduced the deliverable promise to the 6 B401-edition-sensitive modules explicitly listed in §Files to Change (dnv_rp_b401, coating, marine_cp, marine_structure_cp, anode_sizing, pipeline_cp). Added an explicit non-goal: the remaining 11 functional modules (anode_depletion, corrosion_rate, iccp_design, cp_monitoring, cp_reporting, cp_survey, stray_current, fuel_system_cp, iso_15589_2, api_rp_1632, astm_g42/g80) are out-of-scope for `edition=` because they are not B401-2017-vs-2021-sensitive; documented per module.
 
@@ -86,7 +86,7 @@ would silently lose them. **Plan must preserve all 8 in the merged surface.**
 - `docs/field-development/cathodic-protection-edition-decision.md` — investigation doc (this plan's parent;
   recommends Option β, names 15 divergence dimensions, 4-phase outline, 5–7 day estimate)
 - `docs/plans/2026-05-13-issue-2685-citation-pilot-option-a-plan.md` — citation pilot plan (P4 depends on this)
-- `.claude/rules/calc-citation-contract.md` — fail-closed citation rule; `Citation` emission required at calc time
+- `docs/rules/calc-citation-contract.md` — fail-closed citation rule; `Citation` emission required at calc time
 - `docs/plans/_template-issue-plan.md` — required sections
 - Issue #2694 (epic) — cross-domain duplicate-implementation cleanup
 - Issue #2692 (Pipelines R5 Finding 3) — surfaced the edition shadow
@@ -293,7 +293,7 @@ phases (P2 especially) can run it to prove no unintended collapse occurred.
   `cp_DNV_RP_B401_2021.py:24`, McCoy citation at `dnv_rp_b401.py:290`).
 
 **Distinct sources consulted:** investigation doc (1) + issue body #2694 (2) + #2692 R5 audit (3) +
-`.claude/rules/calc-citation-contract.md` (4) + #2685 plan (5) + functional-pkg source (6) + router source
+`docs/rules/calc-citation-contract.md` (4) + #2685 plan (5) + functional-pkg source (6) + router source
 (7) + YAML config (8). **Count: 8, well above the ≥3 minimum.**
 
 ---
@@ -334,7 +334,7 @@ editions (item #14), preserves all 8 additional standards (ISO 15589-2, API RP 1
 SP0169/SP0176/SP0207, NORSOK M-506, EN 50162/15280, ISO 18086) **without `edition=` because they are not
 B401-edition-sensitive**, emits `result.edition_used` + `result.standard` fields on every result object
 from the 6 modules, emits `Citation` instances on a **sidecar** `result.citations` attribute (NOT changing
-the primary numeric return type) per `.claude/rules/calc-citation-contract.md` step 6 once the #2685 pilot
+the primary numeric return type) per `docs/rules/calc-citation-contract.md` step 6 once the #2685 pilot
 lands, with the 3 deprecation shims deleted, the YAML config corrected to advertise only dispatchable
 calc-types (preserving the `calculation_type` dispatch key for back-compat), and 206 functional-side +
 ~221 specialized + ~39 marine_ops tests migrated.
@@ -391,7 +391,7 @@ def coating_breakdown_factor(
 
     Citation emission happens at result-object boundary (anode_sizing.design_cp_system
     etc), not here. This preserves downstream-consumer compatibility per
-    .claude/rules/calc-citation-contract.md step 6.
+    docs/rules/calc-citation-contract.md step 6.
     """
     ed = normalize_edition(edition)
     a, b = _coating_constants_for(category, edition=ed)   # P2 dispatch
@@ -710,10 +710,10 @@ rm digitalmodel/src/digitalmodel/infrastructure/common/cp_sacrificial_anode_b401
 | **Modify (P4)** | digitalmodel/tests/specialized/cathodic_protection/test_*.py (11 files) | Re-import from `digitalmodel.cathodic_protection.*`; parametrize on `edition` |
 | **Modify (P4)** | digitalmodel/tests/marine_ops/marine_engineering/test_cathodic_protection_dnv.py | Same migration |
 | **Modify (P4)** | digitalmodel/src/digitalmodel/visualization/reporting/cp_html_report.py | Adapt to new result schema (`edition_used`, `standard` keys) |
-| **Modify (P4)** | digitalmodel/src/digitalmodel/cathodic_protection/dnv_rp_b401.py + anode_sizing.py | Wire `Citation` emission per `.claude/rules/calc-citation-contract.md` (depends on #2685 landing) |
+| **Modify (P4)** | digitalmodel/src/digitalmodel/cathodic_protection/dnv_rp_b401.py + anode_sizing.py | Wire `Citation` emission per `docs/rules/calc-citation-contract.md` (depends on #2685 landing) |
 | **Create (P4)** | knowledge/wikis/engineering/wiki/standards/dnv-rp-b401-2017.md, dnv-rp-b401-2021.md | Frontmatter-valid stubs so citation resolver doesn't fail-closed in prod |
 | **Update** | docs/plans/README.md | Add this plan to the index |
-| **Update** | .claude/rules/calc-citation-contract.md | Add CP pilot as a second live emission site (after #2685 lands) |
+| **Update** | docs/rules/calc-citation-contract.md | Add CP pilot as a second live emission site (after #2685 lands) |
 
 ---
 
@@ -832,7 +832,7 @@ Every AC is pytest- or grep-checkable.
 
 - [ ] **AC-X.1:** Plan reviewed by Claude + Codex + Gemini (T2 → 3-provider per `feedback_always_adversarial_review_scale_depth`); artifacts in `scripts/review/results/`
 - [ ] **AC-X.2:** `docs/plans/README.md` updated with this plan
-- [ ] **AC-X.3:** `.claude/rules/calc-citation-contract.md` updated to add CP as second live pilot site (after #2685)
+- [ ] **AC-X.3:** `docs/rules/calc-citation-contract.md` updated to add CP as second live pilot site (after #2685)
 - [ ] **AC-X.4:** No regression elsewhere: `uv run pytest digitalmodel/` — full repo green (or no NEW failures vs. pre-merge baseline captured at P1 start)
 
 ---
@@ -933,7 +933,7 @@ silent collapse, edition drift, and any path where a CP design could be undersiz
 
 This plan modifies files in **two independent git repos**:
 
-- **workspace-hub** (this repo): `docs/plans/`, `.claude/rules/calc-citation-contract.md`,
+- **workspace-hub** (this repo): `docs/plans/`, `docs/rules/calc-citation-contract.md`,
   `docs/field-development/cathodic-protection-edition-decision.md` (read-only), `knowledge/wikis/engineering/wiki/standards/dnv-rp-b401-{2017,2021}.md` (NEW)
 - **digitalmodel** (nested separate repo at `/mnt/local-analysis/workspace-hub/digitalmodel/`):
   all `src/digitalmodel/cathodic_protection/**`, `src/digitalmodel/infrastructure/**`,
@@ -957,7 +957,7 @@ This plan modifies files in **two independent git repos**:
 2. digitalmodel: branch `wip/2694-cp-edition-merge` from `main`. Phases P1 → P2 → P3 → P4 land
    sequentially as four separate squashed PRs to `digitalmodel/main`.
 3. workspace-hub: after digitalmodel P4 merges to main, update `docs/plans/README.md` index +
-   `.claude/rules/calc-citation-contract.md` to add CP as second live emission site.
+   `docs/rules/calc-citation-contract.md` to add CP as second live emission site.
 
 (c) **Per-repo rollback:**
 
@@ -1055,7 +1055,7 @@ on regulatory code surfaces. Budget extra time for verifying Codex findings agai
 - workspace-hub#1676 — Marine-structure CP TDD landing (April 2026, last meaningful functional-pkg commit)
 - Investigation doc — `docs/field-development/cathodic-protection-edition-decision.md`
 - Reference plan — `docs/plans/2026-05-13-issue-2685-citation-pilot-option-a-plan.md`
-- Citation rule — `.claude/rules/calc-citation-contract.md`
+- Citation rule — `docs/rules/calc-citation-contract.md`
 - Coding-style rules — `.claude/rules/coding-style.md` (single-site edits, no abs paths)
 - Patterns rules — `.claude/rules/patterns.md` (enforcement gradient — promote translation map to script-level check in P3)
 

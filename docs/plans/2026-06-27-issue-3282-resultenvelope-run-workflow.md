@@ -50,7 +50,7 @@ The Wave-1c review (Round-2 MAJOR) proved the prior side-effect-freeness mechani
 - **Gap** — `engine()` returns the whole mutated `cfg`; no typed result payload, no provenance, no determinism hash, no declared result location.
 
 ### Standards
-Not applicable — harness/contract code, not an engineering calculation. The provenance `standard_revisions` field reuses the *shape* of the Citation sidecar in `.claude/rules/calc-citation-contract.md`; it introduces no standards-derived constants, so no `Citation` emission is required here.
+Not applicable — harness/contract code, not an engineering calculation. The provenance `standard_revisions` field reuses the *shape* of the Citation sidecar in `docs/rules/calc-citation-contract.md`; it introduces no standards-derived constants, so no `Citation` emission is required here.
 
 ### LLM Wiki pages consulted
 None — contract/infra work, no domain knowledge. (`Client: N/A`.)

@@ -10,9 +10,9 @@ private_detail: fleet-ops docs/knowledge-maps/repos.yaml (private repository)
 sources:
 - gh repo list vamseeachanta --limit 200 --json name,visibility,isArchived,defaultBranchRef,pushedAt,description
 - GitHub commits API (root and head of each default branch)
-- .claude/rules/workstation-hygiene.md (worktrees, not clones)
-- .claude/rules/merge-cleanup.md (inspect before removal)
-- .claude/rules/wiki-sibling-routing.md and config/client-wikis.yml (client wikis by codename)
+- docs/rules/workstation-hygiene.md (worktrees, not clones)
+- docs/rules/merge-cleanup.md (inspect before removal)
+- docs/rules/wiki-sibling-routing.md and config/client-wikis.yml (client wikis by codename)
 - 'fleet-ops (private): ECOSYSTEM.md, dashboard/lean-migration.json, dashboard/ecosystem-status.json, issue #691'
 refresh:
   cadence: After every lean reset or clone rollout, and with the 6-hourly fleet consistency run
@@ -32,8 +32,8 @@ refresh:
     API.
 standard:
   rules:
-  - .claude/rules/workstation-hygiene.md
-  - .claude/rules/merge-cleanup.md
+  - docs/rules/workstation-hygiene.md
+  - docs/rules/merge-cleanup.md
   - 'fleet-ops issue #691 (private): after a lean reset, never work or pull from an old clone; slim-clone reset repos first'
   equal_across_machines_means:
   - Each machine that holds a repository holds exactly one canonical clone of it, at <W>/<repo>.

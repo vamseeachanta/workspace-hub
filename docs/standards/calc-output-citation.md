@@ -100,7 +100,7 @@ This prevents citation emission from breaking downstream consumers that expect p
 
 ## 7. Adoption
 
-This contract is authoritative for any new or migrated calc code that consumes standards-derived constants. The rule for agents to invoke this contract is at `.claude/rules/calc-citation-contract.md`.
+This contract is authoritative for any new or migrated calc code that consumes standards-derived constants. The rule for agents to invoke this contract is at `docs/rules/calc-citation-contract.md`.
 
 Pilot module (per #2481 D1 decision): `digitalmodel/src/digitalmodel/orcaflex/mooring_design.py` — safety factor constants for intact/damaged mooring conditions.
 

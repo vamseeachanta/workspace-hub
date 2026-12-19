@@ -16,6 +16,6 @@
 
 **Do NOT apply when:** the repo has no PR-gating lint/format check (nothing to match), or the change touches no files under the CI-linted paths.
 
-**Enforcement gradient** (per [`patterns.md`](patterns.md)): this Level-0 prose rule is backed by a Level-3 hook where repos adopt a **format pre-commit that uses the repo's own `uv run` toolchain** (so hook versions can't drift from CI). Reference implementation: worldenergydata#822 (`.pre-commit-config.yaml` local `uv run --extra dev black|isort|flake8` hooks). Ecosystem rollout to the remaining tier-1 Python repos (digitalmodel, assetutilities, assethold) is the follow-on for this issue.
+**Enforcement gradient** (per [`patterns.md`](../../.claude/rules/patterns.md)): this Level-0 prose rule is backed by a Level-3 hook where repos adopt a **format pre-commit that uses the repo's own `uv run` toolchain** (so hook versions can't drift from CI). Reference implementation: worldenergydata#822 (`.pre-commit-config.yaml` local `uv run --extra dev black|isort|flake8` hooks). Ecosystem rollout to the remaining tier-1 Python repos (digitalmodel, assetutilities, assethold) is the follow-on for this issue.
 
-**Related:** [`coding-style.md`](coding-style.md), [`patterns.md`](patterns.md). Memory: `feedback_verify_against_real_ci_lint_toolchain`. Incident: worldenergydata#821/#822.
+**Related:** [`coding-style.md`](../../.claude/rules/coding-style.md), [`patterns.md`](../../.claude/rules/patterns.md). Memory: `feedback_verify_against_real_ci_lint_toolchain`. Incident: worldenergydata#821/#822.

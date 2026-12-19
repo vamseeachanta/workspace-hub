@@ -24,7 +24,7 @@
 |---|---|---|
 | Control-plane contract | applicable | `docs/standards/CONTROL_PLANE_CONTRACT.md` requires root `AGENTS.md` as canonical entry point and provider-specific adapters as non-contradictory extensions. Hermes parity work must keep repo-managed Hermes config as an adapter/baseline, not a replacement for `AGENTS.md`. |
 | Scheduled-task source of truth | applicable | `config/scheduled-tasks/schedule-tasks.yaml` lines 1-5 state all cron/task-scheduler entries must be declared there; no direct crontab edits should be treated as canonical. |
-| /goal invocation rule | applicable | `.claude/rules/goal-invocation.md` requires fetching #2695 and latest comment, validating catalog entries 1-30, checking plan approval, never self-approving, and surfacing Hermes delegation for execution-heavy work. |
+| /goal invocation rule | applicable | `docs/rules/goal-invocation.md` requires fetching #2695 and latest comment, validating catalog entries 1-30, checking plan approval, never self-approving, and surfacing Hermes delegation for execution-heavy work. |
 
 ### LLM Wiki pages consulted
 - N/A — this is harness/config parity work, not domain-knowledge extraction. The issue-class-specific bundle is Harness/Infra, so the required sources are `CONTROL_PLANE_CONTRACT.md`, `config/agents/`, and `.claude/rules/`.
@@ -63,7 +63,7 @@ $ search_files target=files path=docs/plans pattern='*1583*'
 {"total_count": 0}
 ```
 
-**Goal rule excerpt** (`.claude/rules/goal-invocation.md`):
+**Goal rule excerpt** (`docs/rules/goal-invocation.md`):
 ```
 Before invoking /goal or planning-goal/planning-code-goal:
 1. Fetch canonical catalog issue #2695 body and latest weekly-picklist comment.

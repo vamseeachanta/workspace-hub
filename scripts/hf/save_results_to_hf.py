@@ -25,7 +25,7 @@ DATA-QUALITY REMINDER (printed at the end): faithful-to-source != correct. A gen
 tool cannot judge domain plausibility — it prints per-column stats so YOU can eyeball
 outliers; withhold implausible columns + file an issue before trusting a public dataset.
 See workspace-hub/.claude/skills/data/hf-dataset-publishing/ and the license routing rule
-.claude/rules/codes-standards-data-routing.md before going --public.
+docs/rules/codes-standards-data-routing.md before going --public.
 """
 import argparse, hashlib, json, math, os, sys, urllib.request
 from pathlib import Path

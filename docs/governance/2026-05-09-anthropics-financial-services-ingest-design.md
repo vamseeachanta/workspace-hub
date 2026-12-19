@@ -134,4 +134,4 @@ Single commit inside `llm-wiki/.git`:
 - Strategic-role memory: `~/.claude/projects/-mnt-local-analysis-workspace-hub/memory/project_llm_wiki_strategic_role.md`
 - Spinout governance: `~/.claude/projects/-mnt-local-analysis-workspace-hub/memory/project_llm_wiki_spunout.md`
 - Spec-location feedback: `~/.claude/projects/-mnt-local-analysis-workspace-hub/memory/feedback_superpowers_specs_gitignored.md`
-- Workspace-hub citation contract: `.claude/rules/calc-citation-contract.md` (precedent for schema/citation discipline)
+- Workspace-hub citation contract: `docs/rules/calc-citation-contract.md` (precedent for schema/citation discipline)

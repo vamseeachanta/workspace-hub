@@ -1,6 +1,6 @@
 """Contract tests for calc-citation-contract.md sidecar schema (#2778).
 
-The citation sidecar schema documented in .claude/rules/calc-citation-contract.md
+The citation sidecar schema documented in docs/rules/calc-citation-contract.md
 must declare `source_sibling:` (required) and `source_project:` (optional) fields
 per #2778 Layer 4 (Output layer routing).
 
@@ -14,7 +14,7 @@ from __future__ import annotations
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-CITATION_RULE = REPO_ROOT / ".claude" / "rules" / "calc-citation-contract.md"
+CITATION_RULE = REPO_ROOT / "docs" / "rules" / "calc-citation-contract.md"
 
 
 def _rule_text() -> str:
@@ -31,7 +31,7 @@ def test_sidecar_schema_mentions_source_sibling() -> None:
     text = _rule_text()
     assert "source_sibling" in text, (
         "calc-citation-contract.md must declare source_sibling: field in the "
-        "sidecar schema per .claude/rules/wiki-sibling-routing.md Layer 4 (#2778)"
+        "sidecar schema per docs/rules/wiki-sibling-routing.md Layer 4 (#2778)"
     )
 
 

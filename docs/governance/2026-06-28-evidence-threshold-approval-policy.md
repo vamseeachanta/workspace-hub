@@ -128,5 +128,5 @@ The evaluator is a pure module with no gate wiring. It does **not** modify `plan
 ## Related
 - `agents.md` — the "Autonomous gate evolution" rule this policy implements.
 - `config/agents/claude/SOUL.runtime.md` — the never-self-approve must-fire rule (the binding constraint; amendment is the auto-apply precondition).
-- `scripts/workflow/completeness_score.py` / `.claude/rules/completeness-before-close.md` (#2798) — the derived-class + fail-closed precedent this evolves.
+- `scripts/workflow/completeness_score.py` / `docs/rules/completeness-before-close.md` (#2798) — the derived-class + fail-closed precedent this evolves.
 - `.github/workflows/completeness-gate.yml` — the opt-in label + server-side authority shape a future auto-apply phase would reuse.

@@ -5,7 +5,7 @@ and `docs/architecture/agent-data-handling-contract.md` in the explicit
 workspace-hub checkout as the current authority. Earlier examples at this path
 must not be treated as permission to publish anonymized client data. Codes and
 standards follow the owner's ruling of 28 Oct 2026
-(`.claude/rules/codes-standards-data-routing.md`).
+(`docs/rules/codes-standards-data-routing.md`).
 
 ## Decision sequence
 

@@ -108,7 +108,7 @@ These are not implementation-time cautions; they change either the file inventor
 #### M5 — Provenance source_type `"calculation"` is self-referential without a back-link
 
 - **Section:** Pseudocode (`Provenance.source_type ... enum(wiki, standard, vendor_catalogue, project_assumption, calculation)`).
-- **Why it matters:** A layer marked `source_type=calculation` with no `derived_from` field is a black-box provenance hole — the audit trail dead-ends. The calc-citation contract at `.claude/rules/calc-citation-contract.md` requires defensible provenance; "calculation" without upstream IDs defeats that.
+- **Why it matters:** A layer marked `source_type=calculation` with no `derived_from` field is a black-box provenance hole — the audit trail dead-ends. The calc-citation contract at `docs/rules/calc-citation-contract.md` requires defensible provenance; "calculation" without upstream IDs defeats that.
 - **Required fix:** Either (a) drop `calculation` from the enum (force fixtures to cite the upstream standard/wiki page that justifies the value), or (b) require `Provenance.derived_from: list[str]` (list of upstream `source_id`s) when `source_type=calculation`, validated by a `model_validator`.
 
 #### M6 — 5th fixture (`power_optical_hybrid_umbilical`) is plan-driven scope expansion vs. issue body
@@ -153,7 +153,7 @@ These are not implementation-time cautions; they change either the file inventor
 
 #### L4 — Citation-contract overlap with `Provenance` is ambiguous
 
-- **Section:** Pseudocode (`Provenance(BaseModel)`); cross-cuts `.claude/rules/calc-citation-contract.md`.
+- **Section:** Pseudocode (`Provenance(BaseModel)`); cross-cuts `docs/rules/calc-citation-contract.md`.
 - **Why it matters:** The repo's calc-citation contract (#2481) defines a `Citation` schema at `digitalmodel/src/digitalmodel/citations/schema.py` for standards-derived constants. This plan's `Provenance` overlaps but doesn't reuse it. If a fixture's layer provenance is `source_type=standard` referencing DNV-ST-F101, that's exactly the calc-citation contract surface — duplicating models means double maintenance.
 - **Required fix:** Add a one-line decision: either (a) "Provenance is a fixture-data schema and is intentionally separate from `digitalmodel.citations.Citation` (which targets calc-output emission); fixtures may carry Provenance entries that map 1:1 to a future Citation by `source_id`," or (b) "Reuse `digitalmodel.citations.Citation` directly as the layer/component provenance type." Whichever is chosen, document it.
 

@@ -367,7 +367,7 @@ records the residue rather than claiming it resolved.
 | **`os.path.normpath()` then `.resolve()`, or `Path.resolve(strict=False)`** | Still touches the filesystem, so still host-dependent. `strict=False` is already the default and is exactly what produced the poison. |
 | **Compare `.resolve()` output against the declared value and warn** | Advisory. `--check` already *is* that comparison, and R5 shows it goes green on the poisoning host the moment the poison is committed. |
 | **An AST attestation over `cron_render.py` asserting "no `.resolve()` in the declared-root path"** | Kept as a **cheap secondary** (row 7) but rejected as the primary control. #3709's v3 documents at length that AST-shape predicates are defeated by aliasing — `os.path.realpath`, `Path.absolute()`, `os.stat`, a helper in another module. The contents check is semantic and cannot be aliased around: it compares the produced bytes. |
-| **Regenerating the inventory inside CI and diffing** | Equivalent in strength but strictly more expensive and located outside the mutation-safety contract, where `.claude/rules/scheduler-mutation-safety.md`'s fail-closed clause already lives. D4 reuses the gate that is already mandatory. |
+| **Regenerating the inventory inside CI and diffing** | Equivalent in strength but strictly more expensive and located outside the mutation-safety contract, where `docs/rules/scheduler-mutation-safety.md`'s fail-closed clause already lives. D4 reuses the gate that is already mandatory. |
 
 ### Survey: does any other `scripts/cron/` generator share this host dependence?
 

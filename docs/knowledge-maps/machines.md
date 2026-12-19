@@ -5,10 +5,10 @@ table, the readings behind it and every deviation are held in the private detail
 `docs/knowledge-maps/machines.yaml` (private repository).
 
 Verified 2026-11-27 15:45Z from read-only probes of seven machines. Governing rule:
-[`workstation-hygiene.md`](../../.claude/rules/workstation-hygiene.md), with
-[`licensed-solver-dispatch.md`](../../.claude/rules/licensed-solver-dispatch.md),
-[`soul-deployment-drift.md`](../../.claude/rules/soul-deployment-drift.md) and
-[`scheduler-mutation-safety.md`](../../.claude/rules/scheduler-mutation-safety.md).
+[`workstation-hygiene.md`](../../docs/rules/workstation-hygiene.md), with
+[`licensed-solver-dispatch.md`](../../docs/rules/licensed-solver-dispatch.md),
+[`soul-deployment-drift.md`](../../docs/rules/soul-deployment-drift.md) and
+[`scheduler-mutation-safety.md`](../../docs/rules/scheduler-mutation-safety.md).
 
 ## Machine classes
 

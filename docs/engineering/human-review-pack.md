@@ -32,12 +32,12 @@ describes browser decision exports; calculated record fields are outputs only.
 
 The existing repository rules supply the engineering contract:
 
-- [Reproducibility is not correctness](../../.claude/rules/reproducibility-is-not-correctness.md),
+- [Reproducibility is not correctness](../../docs/rules/reproducibility-is-not-correctness.md),
   clauses 1 and 4: independent comparator classes and criteria fixed before a run.
-- [Report audience and surface](../../.claude/rules/report-audience-and-surface.md),
+- [Report audience and surface](../../docs/rules/report-audience-and-surface.md),
   surface table and clause 5: explicit audience, disclosure review and the
   `implausible`, `not_implausible`, `not_evaluated` vocabulary.
-- [Mechanism before publication](../../.claude/rules/mechanism-before-publication.md),
+- [Mechanism before publication](../../docs/rules/mechanism-before-publication.md),
   opening requirement and clauses 1–4: causal claims require evidence and an
   established mechanism; observations alone do not establish a cause.
 
