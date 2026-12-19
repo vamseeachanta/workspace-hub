@@ -43,7 +43,7 @@ def test_missing_base_ref_skips_cleanly(tmp_path: Path) -> None:
 
 
 def test_strict_mode_blocks_on_detected_drift(tmp_path: Path) -> None:
-    fake = REPO_ROOT / ".tmp-stage-prompt-drift-fail.py"
+    fake = tmp_path / "stage-prompt-drift-fail.py"
     log_file = tmp_path / "drift-log.jsonl"
     fake.write_text(
         "from pathlib import Path\n"
@@ -72,7 +72,7 @@ def test_strict_mode_blocks_on_detected_drift(tmp_path: Path) -> None:
 
 
 def test_advisory_mode_warns_but_allows_push(tmp_path: Path) -> None:
-    fake = REPO_ROOT / ".tmp-stage-prompt-drift-fail.py"
+    fake = tmp_path / "stage-prompt-drift-fail.py"
     log_file = tmp_path / "drift-log.jsonl"
     fake.write_text(
         "from pathlib import Path\n"
@@ -101,7 +101,7 @@ def test_advisory_mode_warns_but_allows_push(tmp_path: Path) -> None:
 
 
 def test_script_enables_stub_generation_by_default(tmp_path: Path) -> None:
-    fake = REPO_ROOT / ".tmp-stage-prompt-drift-args.py"
+    fake = tmp_path / "stage-prompt-drift-args.py"
     log_file = tmp_path / "drift-log.jsonl"
     args_file = tmp_path / "argv.txt"
     fake.write_text(

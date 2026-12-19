@@ -125,13 +125,24 @@ def test_doctor_rejects_inconsistent_counts(field, value):
     assert doctor().normalize_repository_inventory(snapshot)["status"] == "unavailable"
 
 
-@pytest.mark.parametrize("version", [None, True, 1.0, 2])
+@pytest.mark.parametrize("version", [None, True, 1.0, 2.0, 0, 3])
 def test_doctor_rejects_unsupported_version(version):
     snapshot = healthy()
     snapshot["schema_version"] = version
     result = doctor().normalize_repository_inventory(snapshot)
     assert result["status"] == "unavailable"
     assert result["reason_code"] == "snapshot_unsupported"
+
+
+def test_doctor_accepts_inventory_version_two_summary():
+    # Producer v2 changed repository rows only; the summary tally is unchanged,
+    # so the same healthy tally gives the same result under either version.
+    snapshot = healthy()
+    snapshot["schema_version"] = 2
+    snapshot["summary"]["adapters"] = {"agents_md": 2}
+    assert doctor().normalize_repository_inventory(snapshot) == \
+        doctor().normalize_repository_inventory(healthy())
+    assert doctor().normalize_repository_inventory(snapshot)["status"] == "healthy"
 
 
 def test_doctor_empty_is_not_healthy():
