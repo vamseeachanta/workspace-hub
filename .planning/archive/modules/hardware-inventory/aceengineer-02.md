@@ -63,7 +63,7 @@ work_item: WRK-050
 
 | Interface | Driver | State | Speed | MAC | IPv4 | Notes |
 |-----------|--------|-------|-------|-----|------|-------|
-| enp4s0f0 | igb | UP | 1000 Mbps | <mac> | 10.0.0.2/24 | Primary (DHCP) |
+| enp4s0f0 | igb | UP | 1000 Mbps | <mac> | <host-address>/24 | Primary (DHCP) |
 | enp4s0f1 | igb | DOWN | — | <mac> | none | Unused |
 | tailscale0 | wireguard | UP | — | — | 10.1.0.2/32 | Tailscale VPN |
 
@@ -87,7 +87,7 @@ work_item: WRK-050
 - [x] OS changed from Windows 10 to Ubuntu 24.04.4 LTS
 - [x] SMART health check on all drives (WRK-293, via udisks2; smartmontools not yet installed — requires sudo)
 - [x] Tailscale VPN setup (10.1.0.2, matches AceEngineer-01 pattern)
-- [x] DHCP reservation at router (MAC <mac> -> 10.0.0.2) — confirmed 2026-02-22
+- [x] DHCP reservation at router (MAC <mac> -> <host-address>) — confirmed 2026-02-22
 - [x] SSHFS network mounts configured — fstab entries written for workspace-hub + dev-primary drives (WRK-287, 2026-02-22)
 - [ ] **SSHFS reboot persistence** — mounts fail after reboot (`Connection reset by peer`); root cause: `/root/.ssh/known_hosts` missing for dev-primary; fix documented in WRK-287 session log → run `sudo bash /tmp/fix-sshfs-mounts.sh` on dev-secondary (or re-create from WRK-287 if /tmp cleared)
 - [x] **KVM display loss fixed (WRK-307, 2026-02-23)** — NVIDIA T400 dropped output on KVM switch (EDID lost). Software fix applied: GDM switched to X11 (`WaylandEnable=false`), EDID captured to `/etc/X11/edid.bin`, Xorg config forces `DFP-5` with `CustomEDID` at `/etc/X11/xorg.conf.d/10-force-display.conf`. Remote desktop fallback: x11vnc on display `:1` with autostart (`~/.config/autostart/x11vnc.desktop`), accessible from dev-primary via SSH tunnel + TigerVNC. Hardware EDID dongle deferred (on hold).
