@@ -73,6 +73,9 @@ use the marker for a test that is merely slow: make that one faster.
 
 ### Longest first (revision 5)
 
+Tracking issue: #4636 (full suite to 2 minutes on 4 vCPU), which holds the
+baseline measurements.
+
 `config/ci/hub-test-durations.json` records the seconds each test file took in
 one full run (files under 0.5 s are left out and count as 0.1 s).
 `hub_family_run.py` starts the units with the most recorded seconds first and
