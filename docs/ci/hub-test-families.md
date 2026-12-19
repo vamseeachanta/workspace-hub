@@ -47,7 +47,12 @@ and the full suite runs once a day on main.
 
 ### Parallel runs and shards (revision 3)
 
-Both workflows pass `--jobs 4`, so up to four pytest processes run at a time.
+The fast gate passes `--jobs 4` and the daily run `--jobs 6`, so up to four or six
+pytest processes run at a time. The daily run uses more processes than its 4 vCPU
+because about a third of its time is spent waiting on subprocesses and real
+timeouts. Measured 2026-12-19 on 4 vCPU (wall time, CPU busy): `--jobs 4` 228 s,
+67 %; `--jobs 6` 205 s, 68 %; `--jobs 6` with units started longest first (PR
+4633) 149 s, 92 %. The same tests failed at every setting.
 `shards` in `config/ci/fast-gate.json` splits a slow family by file into that
 many processes; `tests/enforcement` took 172 s in one process and set the
 length of the whole gate. Every test still runs once. Output is printed per
