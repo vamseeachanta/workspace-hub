@@ -34,7 +34,7 @@ content:
   identity_references:
     - "the owners"
     - "SKEstates Inc"
-  subject_prefix: "FD30150 | "  # always includes store number in subject line
+  subject_prefix: "{store_number} | "  # always includes store number in subject line
   follow_up_style: "Following up on the {topic} plan and progress for the property."
   appreciation_phrases:
     - "deeply thank you"
@@ -48,7 +48,7 @@ formality_rules:
     formality: high
     tone: professional
     identity: "SKEstates Inc"  # formal entity when dealing with corporate tenants
-    subject_prefix: "FD30150 | "
+    subject_prefix: "{store_number} | "
   - context: vendor_followup
     formality: high
     tone: warm
@@ -89,7 +89,7 @@ examples:
   insurance_inquiry: |
     Ian,
 
-    We are reviewing the current policy coverage for the property at FD30150.
+    We are reviewing the current policy coverage for the property.
     Could you please provide the updated premium schedule and any changes
     to the coverage terms for the upcoming renewal?
 

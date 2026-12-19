@@ -242,7 +242,7 @@ EOF
 - TOUCHBASE: close professional network, alumni, friends
 
 ### skestates (info@example.org)
-- PRIORITY: tenant communications (Family Dollar Store #30150), tax/legal, insurance
+- PRIORITY: tenant communications, tax/legal, insurance
 - TONE: Business formal, landlord correspondence
 - CONTACTS: sabithaandkrishnaestates/admin/contacts/skestates_contacts.csv
 - KEY CONTACT: tenant-rents@example.net (tenant)

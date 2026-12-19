@@ -88,7 +88,7 @@ Reviewed/no-change or changed during this wave:
 - `client-b/.agent-os/product/mission.md` — active triage only; sanity-check and migrate useful code/data/analysis to Tier-1 repos; archive/retire if possible.
 - `sabithaandkrishnaestates/.agent-os/product/mission.md` — investment management plus admin/finance/tax/entity records.
 - `client-d/.agent-os/product/mission.md` — engineering installation contractor project repo; extract useful info and archive/retire over time.
-- `sd-work/.agent-os/product/mission.md` — Sabitha Deepthimahanti bio/pharmacy work docs only; restricted/on-demand.
+- `sd-work/.agent-os/product/mission.md` — a family member's work docs only; restricted/on-demand.
 - `client-f/.agent-os/product/mission.md` — client repo; extract useful data/information then archive.
 - `teamresumes/.agent-os/product/mission.md` — opened then skipped/no changes unless revisited.
 

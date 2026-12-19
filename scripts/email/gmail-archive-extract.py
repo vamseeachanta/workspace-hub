@@ -9,7 +9,7 @@ deletes from Gmail inbox.
 Usage:
   uv run scripts/email/gmail-archive-extract.py --account ace --query "from:sandsig.com" --max 500 --delete
   uv run scripts/email/gmail-archive-extract.py --account personal --query "in:inbox" --max 1000 --delete
-  uv run scripts/email/gmail-archive-extract.py --account skestates --query "from:familydollar.com" --dry-run
+  uv run scripts/email/gmail-archive-extract.py --account skestates --query "from:tenant.example" --dry-run
 
 Routing rules: scripts/email/email-routing.yaml
 """

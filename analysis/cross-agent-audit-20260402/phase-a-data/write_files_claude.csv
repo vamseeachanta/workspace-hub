@@ -424,7 +424,6 @@ scripts/data/document-index/phase-b-astm-validate.py,5
 .claude/work-queue/assets/WRK-1170/evidence/activation.yaml,5
 .claude/work-queue/assets/WRK-1170/evidence/future-work.yaml,5
 .claude/work-queue/pending/WRK-1246.md,5
-sabithaandkrishnaestates/taxes/2025/tax-preparation-worksheet.yaml,5
 scripts/data/doc_intelligence/tests/test_formula_to_python.py,5
 .claude/work-queue/assets/WRK-1265/evidence/user-review-publish.yaml,5
 .claude/work-queue/assets/WRK-1268/evidence/user-review-common-draft.yaml,5
@@ -1067,7 +1066,6 @@ worldenergydata/tests/test_baker_hughes_loader.py,3
 .claude/work-queue/assets/WRK-1170/evidence/execute.yaml,3
 .claude/work-queue/assets/WRK-1170/evidence/user-review-browser-open.yaml,3
 worldenergydata/src/worldenergydata/bsee/data/sources/zip/production_data.py,3
-achantas-data/_finance/tax/2025/personal/marcus-goldman-sachs-1099-int.yaml,3
 .claude/work-queue/assets/WRK-1247/evidence/resource-intelligence.yaml,3
 /mnt/workspace-hub/.claude/work-queue/assets/WRK-1251/evidence/stage-evidence.yaml,3
 /mnt/workspace-hub/digitalmodel/src/digitalmodel/solvers/calculix/result_parser.py,3
@@ -1983,7 +1981,6 @@ examples/reporting/fatigue-sn-curve-dnv-rp-c203.yaml,2
 .claude/work-queue/assets/WRK-1170/evidence/user-review-plan-draft.yaml,2
 worldenergydata/tests/reservoir/test_resource_estimation.py,2
 worldenergydata/src/worldenergydata/reservoir/resource_estimation.py,2
-achantas-data/_finance/tax/2025/personal/computershare-lonza-1099-b.yaml,2
 .claude/work-queue/assets/WRK-1247/evidence/plan-final-review.yaml,2
 .claude/work-queue/pending/WRK-1255.md,2
 /mnt/workspace-hub/.claude/work-queue/working/WRK-1251.md,2
@@ -2075,10 +2072,8 @@ scripts/work-queue/urgency_score.py,2
 .claude/hooks/context-budget-monitor.sh,2
 tests/work-queue/test_context_budget_monitor.sh,2
 .claude/work-queue/working/WRK-5084.md,2
-achantas-data/_finance/tax/2025/personal/tax-computation-2025-draft.yaml,2
 .claude/work-queue/working/WRK-5093.md,2
 .claude/work-queue/working/WRK-1318.md,2
-sabithaandkrishnaestates/docs/tax/2025-family-dollar-1099-reconciliation.md,2
 specs/modules/hazy-toasting-bee.md,2
 .claude/work-queue/pending/WRK-1320.md,2
 .claude/work-queue/assets/WRK-1316/evidence/user-review-plan-draft.yaml,2
@@ -4919,7 +4914,6 @@ tests/data/document-index/test_phase_b_checkpoint.py,1
 scripts/data/document-index/phase_b_astm_classifier.py,1
 scripts/data/document-index/phase_b_checkpoint.py,1
 scripts/data/document-index/launch-batch.sh,1
-achantas-data/_finance/tax/2025/personal/fidelity-1099-consolidated.yaml,1
 specs/modules/structured-beaming-swing.md,1
 digitalmodel/src/digitalmodel/asset_integrity/common/utilities.py,1
 digitalmodel/src/digitalmodel/hydrodynamics/hull_library/profile_schema.py,1
@@ -4971,10 +4965,8 @@ scripts/data/document-index/validate-classification.py,1
 .claude/work-queue/assets/WRK-1183/evidence/resource-intelligence-update.yaml,1
 specs/wrk/WRK-1183/plan.md,1
 .claude/work-queue/working/WRK-1183.md,1
-achantas-data/_finance/tax/2025/personal/prior-year-2024-summary.yaml,1
 .claude/work-queue/assets/WRK-1170/ac-test-matrix.md,1
 data/doc-intelligence/extraction-learnings-phase4.yaml,1
-achantas-data/_finance/tax/2025/personal/property-tax-11511.yaml,1
 .claude/work-queue/assets/WRK-1170/review.md,1
 .claude/work-queue/assets/WRK-1170/evidence/legal-scan.yaml,1
 .claude/work-queue/assets/WRK-1170/routing.yaml,1
@@ -4990,8 +4982,6 @@ worldenergydata/src/worldenergydata/reservoir/__init__.py,1
 worldenergydata/tests/reservoir/__init__.py,1
 .claude/work-queue/assets/WRK-1190/evidence/archive-tooling.yaml,1
 worldenergydata/tests/unit/bsee/test_production_zip_pipeline.py,1
-sabithaandkrishnaestates/taxes/2025/tx-franchise-tax-notice.yaml,1
-achantas-data/_finance/tax/2025/personal/computershare-lonza-1099-div.yaml,1
 .claude/work-queue/pending/WRK-1232.md,1
 scripts/data/doc_intelligence/formula_reference_parser.py,1
 scripts/data/doc_intelligence/formula_chain_builder.py,1
@@ -5345,11 +5335,8 @@ scripts/data/doc_intelligence/benchmark_pdf_tools.py,1
 .claude/work-queue/assets/WRK-1302/evidence/archive-tooling.yaml,1
 .claude/work-queue/assets/WRK-1302/evidence/legal-scan.md,1
 .claude/work-queue/archive/WRK-1302.md,1
-sabithaandkrishnaestates/docs/tax/2025-depreciation-cost-segregation.md,1
 .claude/work-queue/pending/WRK-1318.md,1
 .claude/work-queue/pending/WRK-1319.md,1
-sabithaandkrishnaestates/docs/tax/2025-tenant-reimbursement-request.md,1
-achantas-data/_finance/tax/2025/personal/freetaxusa-entry-guide.yaml,1
 .claude/work-queue/assets/WRK-1316/evidence/user-review-capture.yaml,1
 .claude/work-queue/assets/WRK-1316/evidence/resource-intelligence.yaml,1
 .claude/work-queue/assets/WRK-1316/research-online-references.yaml,1
@@ -5359,7 +5346,6 @@ scripts/data/doc_intelligence/references/docling-benchmark-2026-03-17.yaml,1
 .claude/work-queue/assets/WRK-1316/evidence/plan-final-review.yaml,1
 /home/vamsee/.config/systemd/user/x11vnc.service,1
 /home/vamsee/.claude/projects/-mnt-local-analysis-workspace-hub/memory/feedback_stage_machinery.md,1
-sabithaandkrishnaestates/docs/tax/2025-tax-strategy-decisions.md,1
 .claude/work-queue/assets/WRK-1318/checkpoint.yaml,1
 specs/modules/wiggly-fluttering-eagle.md,1
 .claude/work-queue/assets/WRK-1316/end-to-end-flow.md,1

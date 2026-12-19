@@ -530,13 +530,13 @@ repos:
     tier: tier-3
     mission: >-
       Restricted repository for bio/pharmacy work files and documents
-      belonging to Sabitha Deepthimahanti's work context. Active only when
+      belonging to a family member's work context. Active only when
       ACE/Vamsee specifically pursues a bio/pharma opportunity; not a general
       development platform.
     source_path: "legacy_source:sd-work/.agent-os/product/mission.md"
     routing_belongs_here: >-
       Work belongs here only when explicitly engaged on a bio/pharma request
-      or engagement tied to Sabitha Deepthimahanti's work context.
+      or engagement tied to a family member's work context.
     routing_route_elsewhere: >-
       Route elsewhere by default — sd-work should not become an active workstream
       unless explicit engagement criteria are met. Engineering work

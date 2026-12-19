@@ -34,7 +34,7 @@ All repositories now have:
 | energy | master | ✅ Clean | Deleted: apr_may |
 | client-a | main | ✅ Clean | |
 | hobbies | main | ✅ Clean | |
-| investments | main | ✅ Clean | Deleted: family-dollar-analysis, urban-development-dashboard |
+| investments | main | ✅ Clean | Deleted: urban-development-dashboard |
 | OGManufacturing | main | ✅ Clean | |
 | pyproject-starter | master | ✅ Clean | |
 | client-b | master | ✅ Clean | Deleted: installation |
@@ -56,7 +56,7 @@ All repositories now have:
 - `aceengineer-admin`: apr-may-jun
 - `aceengineercode`: 202501, 202505 (local & remote)
 - `energy`: apr_may
-- `investments`: family-dollar-analysis, urban-development-dashboard
+- `investments`: urban-development-dashboard
 - `client-b`: installation
 - `client-d`: 2024
 - `teamresumes`: 202412, 202501

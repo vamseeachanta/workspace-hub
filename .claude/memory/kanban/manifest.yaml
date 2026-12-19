@@ -806,9 +806,6 @@ manifest:
   - file: gaps/aceengineer-website.yaml
     repo_stem: aceengineer-website
     gap_count: 2
-  - file: gaps/achantas-data.yaml
-    repo_stem: achantas-data
-    gap_count: 7
   - file: gaps/assethold.yaml
     repo_stem: assethold
     gap_count: 5
@@ -818,9 +815,6 @@ manifest:
   - file: gaps/digitalmodel.yaml
     repo_stem: digitalmodel
     gap_count: 10
-  - file: gaps/hobbies.yaml
-    repo_stem: hobbies
-    gap_count: 7
   - file: gaps/kaggle-rogii-2026.yaml
     repo_stem: kaggle-rogii-2026
     gap_count: 3
@@ -830,9 +824,6 @@ manifest:
   - file: gaps/llm-wiki.yaml
     repo_stem: llm-wiki
     gap_count: 7
-  - file: gaps/sabithaandkrishnaestates.yaml
-    repo_stem: sabithaandkrishnaestates
-    gap_count: 5
   - file: gaps/workspace-hub.yaml
     repo_stem: workspace-hub
     gap_count: 10

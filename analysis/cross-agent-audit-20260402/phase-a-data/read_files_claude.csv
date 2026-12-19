@@ -700,7 +700,6 @@ knowledge/dark-intelligence/geotechnical/pile_capacity/dark-intelligence-api-rp-
 /mnt/workspace-hub/.claude/work-queue/pending/WRK-343.md,4
 /mnt/workspace-hub/digitalmodel/src/digitalmodel/naval_architecture/hydrostatics.py,4
 /mnt/workspace-hub/digitalmodel/src/digitalmodel/hydrodynamics/hull_library/parametric_hull.py,4
-sabithaandkrishnaestates/taxes/2025/tax-preparation-worksheet.yaml,4
 knowledge/dark-intelligence/xlsx-poc/removed-workbook-extraction-a/formulas.yaml,4
 .claude/work-queue/assets/WRK-1247/evidence/resource-intelligence-update.yaml,4
 .claude/skills/engineering/marine-offshore/aqwa/SKILL.md,4
@@ -1764,9 +1763,6 @@ worldenergydata/src/worldenergydata/bsee/data/loaders/company/company_loader.py,
 /mnt/workspace-hub/.claude/work-queue/assets/WRK-1251/constraints.md,2
 /mnt/workspace-hub/.claude/work-queue/assets/WRK-1251/domain-notes.md,2
 .claude/skills/_core/bash/parallel-batch-executor/SKILL.md,2
-sabithaandkrishnaestates/investments/cre/fd_15645_westpark/acquisition/closing/2025_tax_reimbursement_agreement.md,2
-sabithaandkrishnaestates/docs/tax/2025-family-dollar-1099-reconciliation.md,2
-sabithaandkrishnaestates/admin/formation/formation.md,2
 /mnt/workspace-hub/digitalmodel/tests/visualization/design_tools/test_freecad_hull.py,2
 knowledge/dark-intelligence/xlsx-poc/removed-workbook-extraction-a/archive.yaml,2
 .claude/work-queue/assets/WRK-1244/checkpoint.yaml,2
@@ -1841,8 +1837,6 @@ scripts/process_shard03.py,2
 scripts/work-queue/wrk-progress.sh,2
 .claude/work-queue/pending/WRK-5093.md,2
 .claude/work-queue/pending/WRK-1318.md,2
-achantas-data/_finance/tax/2025/personal/computershare-lonza-1099-b.yaml,2
-achantas-data/_finance/tax/2025/personal/marcus-goldman-sachs-1099-int.yaml,2
 /home/vamsee/Downloads/Tax_1099INT_2025_4500_1518407_153166.PDF,2
 /home/vamsee/.claude/projects/-mnt-local-analysis-workspace-hub/memory/network_machines.md,2
 .claude/work-queue/pending/WRK-1320.md,2
@@ -3679,13 +3673,11 @@ digitalmodel/tests/hydrodynamics/aqwa/conftest.py,1
 digitalmodel/tests/infrastructure/performance/test_benchmarks.py,1
 digitalmodel/tests/specialized/cathodic_protection/test_astm_g42.py,1
 digitalmodel/tests/asset_integrity/test_pyintegrity_bs7910_single_process.py,1
-achantas-data/_finance/tax/2025/fidelity_2025.pdf,1
 digitalmodel/data/hull_library/catalog/hull_panel_catalog.yaml,1
 digitalmodel/src/digitalmodel/hydrodynamics/hull_library/panel_catalog.py,1
 /tmp/claude-1000/-mnt-local-analysis-workspace-hub/1f2fa91b-6b72-4746-85a0-fa226f431c1c/tasks/bvqbwmfru.output,1
 data/document-index/checkpoints/checkpoint-phase-3a-astm-deterministic-20260314-234442.yaml,1
 data/document-index/checkpoints/checkpoint-wrk-1188-post-phase3a-20260315-001038.yaml,1
-achantas-data/_house/11511/2025_property_management_fees.jpeg,1
 digitalmodel/src/digitalmodel/hydrodynamics/diffraction/report_extractors.py,1
 digitalmodel/src/digitalmodel/hydrodynamics/diffraction/output_schemas.py,1
 /home/vamsee/.claude/projects/-mnt-local-analysis-workspace-hub/1f2fa91b-6b72-4746-85a0-fa226f431c1c/tool-results/bu63l3ur1.txt,1
@@ -3744,7 +3736,6 @@ scripts/data/document-index/subcategory-classify.py,1
 /home/vamsee/Downloads/WhatSie/Scan from 2026-03-15 05_44_20 PM.pdf,1
 /home/vamsee/Downloads/WhatSie/Scan from 2026-03-15 05_46_20 PM.pdf,1
 /home/vamsee/Downloads/WhatSie/Scan from 2026-03-15 05_48_55 PM.pdf,1
-achantas-data/_finance/tax/2024/2024_FEDERAL_RETURN_2025-04-14_054953.pdf,1
 .claude/work-queue/working/WRK-1183.md,1
 aceengineer-admin/admin/payroll/payroll.md,1
 aceengineer-admin/Tax/2023/f1120_filled.pdf,1
@@ -3857,24 +3848,6 @@ scripts/skills/run-skill-evals.sh,1
 /mnt/workspace-hub/digitalmodel/src/digitalmodel/hydrodynamics/diffraction/output_schemas.py,1
 /mnt/workspace-hub/digitalmodel/src/digitalmodel/solvers/__init__.py,1
 /mnt/workspace-hub/digitalmodel/tests/solvers/gmsh_meshing/__init__.py,1
-sabithaandkrishnaestates/taxes/2025/tx-franchise-tax-notice.yaml,1
-sabithaandkrishnaestates/investments/cre/fd_15645_westpark/acquisition/closing/hud/hud.md,1
-sabithaandkrishnaestates/investments/cre/fd_15645_westpark/acquisition/closing/closing_costs.md,1
-sabithaandkrishnaestates/investments/cre/fd_15645_westpark/acquisition/closing/family_dollar.md,1
-sabithaandkrishnaestates/investments/cre/fd_15645_westpark/ownership/insurance/2025_11_FD_insurance_paid_invoice.pdf,1
-sabithaandkrishnaestates/investments/cre/fd_15645_westpark/finance/actuals/2025/taxes/2025_harris_county_mud_tax.pdf,1
-sabithaandkrishnaestates/investments/cre/fd_15645_westpark/due_diligence/02_legal/lease_documents/lease_reimbursement_summary.md,1
-sabithaandkrishnaestates/investments/cre/fd_15645_westpark/ownership/schedule.md,1
-sabithaandkrishnaestates/investments/cre/fd_15645_westpark/finance/actuals/2025/taxes/2025_tax_tracker.md,1
-sabithaandkrishnaestates/admin/formation/ein.md,1
-sabithaandkrishnaestates/investments/cre/fd_15645_westpark/finance/actuals/2025/taxes/2025_harris_county_property_tax.pdf,1
-sabithaandkrishnaestates/investments/cre/fd_15645_westpark/finance/actuals/2025/taxes/2025_harris_county_property_tax_receipt.pdf,1
-sabithaandkrishnaestates/investments/cre/fd_15645_westpark/finance/actuals/2025/taxes/2025_alief_isd.pdf,1
-sabithaandkrishnaestates/investments/cre/fd_15645_westpark/finance/actuals/2025/taxes/2025_alief_isd_receipt.pdf,1
-sabithaandkrishnaestates/investments/cre/fd_15645_westpark/finance/actuals/2025/taxes/2025_harris_county_mud_tax_receipt.pdf,1
-sabithaandkrishnaestates/investments/cre/fd_15645_westpark/finance/actuals/2025/taxes/ACTION_ITEMS.md,1
-sabithaandkrishnaestates/investments/cre/fd_15645_westpark/finance/actuals/tax_information.md,1
-sabithaandkrishnaestates/investments/cre/fd_15645_westpark/finance/actuals/hoa.md,1
 knowledge/dark-intelligence/xlsx-poc/removed-workbook-extraction-a/tests/test_removed_workbook_extraction_a.py,1
 knowledge/dark-intelligence/xlsx-poc/removed-workbook-extraction-a/calc-report.yaml,1
 knowledge/dark-intelligence/xlsx-poc/removed-workbook-extraction-c/tests/test_removed_workbook_extraction_c.py,1
@@ -4191,10 +4164,6 @@ tests/work-queue/test_context_budget_monitor.sh,1
 tests/work-queue/test-check-gates-green.sh,1
 .claude/work-queue/assets/WRK-1302/evidence/archive-tooling.yaml,1
 .claude/work-queue/archive/WRK-1302.md,1
-achantas-data/_finance/tax/2025/personal/fidelity-1099-consolidated.yaml,1
-achantas-data/_finance/tax/2025/personal/computershare-lonza-1099-div.yaml,1
-achantas-data/_finance/tax/2025/personal/property-tax-11511.yaml,1
-achantas-data/_finance/tax/2025/personal/prior-year-2024-summary.yaml,1
 .claude/work-queue/pending/WRK-1319.md,1
 config/work-queue/transitions.yaml,1
 scripts/work-queue/run_log.py,1

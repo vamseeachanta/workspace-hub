@@ -109,37 +109,37 @@ IRS references:
 - Rev. Proc. 87-56 (asset class lives)
 - IRS Cost Segregation Audit Techniques Guide
 
-### Real-World Example: SKEstates Inc (Family Dollar, Houston TX)
+### Worked Example (illustrative figures)
 
-Building basis $1,089,534, placed in service Sept 2025 (month 9):
+Building basis $1,000,000, placed in service Sept 2025 (month 9):
 
 | Component | Allocation | Basis | Bonus 40% | Regular Y1 | Total Y1 |
 |-----------|-----------|-------|-----------|-----------|----------|
-| Structure (75%) | 39-year | $817,151 | $0 | $6,120 | $6,120 |
-| Land improvements (15%) | 15-year | $163,430 | $65,372 | $3,258 | $68,630 |
-| Personal property (10%) | 5-year | $108,953 | $43,581 | $10,901 | $54,482 |
-| **Total** | | **$1,089,534** | **$108,953** | **$20,279** | **$129,232** |
+| Structure (75%) | 39-year | $750,000 | $0 | $5,617 | $5,617 |
+| Land improvements (15%) | 15-year | $150,000 | $60,000 | $2,990 | $62,990 |
+| Personal property (10%) | 5-year | $100,000 | $40,000 | $10,005 | $50,005 |
+| **Total** | | **$1,000,000** | **$100,000** | **$18,613** | **$118,612** |
 
-vs Standard: $8,161 — additional deduction of $121,071 creating NOL of ~$119,784.
-This shields ~$96K of 2026 income and ~$42K of 2027 income.
+vs Standard: $7,490 — additional deduction of $111,122 creating NOL of ~$109,941.
+This shields ~$88K of 2026 income and ~$39K of 2027 income.
 - IRS Cost Segregation Audit Techniques Guide
 
 ### Example Calculation
 
-Given building basis $1,089,534, placed in service month 9:
+Given building basis $1,000,000, placed in service month 9:
 
 **Standard (39yr SL):**
-- Year 1: $1,089,534 × 0.749% = $8,161
+- Year 1: $1,000,000 × 0.749% = $7,490
 
 **Cost Seg with 40% Bonus (2025):**
 | Component | Basis | Bonus | Regular Y1 | Total Y1 |
 |-----------|-------|-------|------------|----------|
-| Structure (75%) | $817,151 | $0 | $6,120 | $6,120 |
-| Land improvements (15%) | $163,430 | $65,372 | $3,084 | $68,456 |
-| Personal property (10%) | $108,953 | $43,581 | $4,903 | $48,484 |
-| **Total** | | | | **$123,060** |
+| Structure (75%) | $750,000 | $0 | $5,617 | $5,617 |
+| Land improvements (15%) | $150,000 | $60,000 | $2,831 | $62,831 |
+| Personal property (10%) | $100,000 | $40,000 | $4,500 | $44,500 |
+| **Total** | | | | **$112,947** |
 
-vs $8,161 standard — **$114,899 additional deduction**
+vs $7,490 standard — **$105,457 additional deduction**
 
 ---
 
@@ -185,11 +185,11 @@ vs $8,161 standard — **$114,899 additional deduction**
 
 | Year | Rental Income | Deductions | NOL Used | NOL Remaining | Taxable | Tax (21%) |
 |------|--------------|------------|----------|--------------|---------|-----------|
-| 2025 | $50,086 | $185,000 | N/A | $105,932 | $0 | $0 |
-| 2026 | $121,700 | $35,000 | $69,080 | $36,852 | $0 | $0 |
-| 2027 | $121,700 | $35,000 | $36,852 | $0 | $49,848 | $10,468 |
+| 2025 | $45,970 | $169,797 | N/A | $97,227 | $0 | $0 |
+| 2026 | $111,699 | $32,124 | $63,403 | $33,824 | $0 | $0 |
+| 2027 | $111,699 | $32,124 | $33,824 | $0 | $45,752 | $9,608 |
 
-**Strategy:** The created NOL shields all of 2025 tax (~$4,938) plus most of 2026.
+**Strategy:** The created NOL shields all of 2025 tax (~$4,532) plus most of 2026.
 
 ---
 
@@ -316,7 +316,7 @@ Texas has no state income tax but all entities registered with the TX Secretary 
 
 1. Go to comptroller.texas.gov
 2. Navigate to Franchise Tax → File Forms → Webfile
-3. Need: EIN (39-2384131), Texas SOS file number
+3. Need: EIN, Texas SOS file number
 4. If first time filing, create a Webfile account
 5. Select "No-Tax-Due Report" (revenue below threshold)
 6. Enter total revenue from Form 1120
