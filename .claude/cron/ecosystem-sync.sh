@@ -60,6 +60,15 @@ open_sync_branch() {
     --jq "[.[] | select(.isCrossRepository | not) | .headRefName | select(startswith(\"$BRANCH_PREFIX\"))][0] // empty"
 }
 
+# The run happens in another directory, so a relative path given by the caller
+# is made absolute against the caller's repository first.
+from_repo_root() {
+  case "$1" in
+    /* | [A-Za-z]:[\\/]*) printf '%s' "$1" ;;
+    *) printf '%s' "$REPO_ROOT/$1" ;;
+  esac
+}
+
 main() {
   exec 9>"$LOCKFILE"
   if ! flock -n 9; then
@@ -81,6 +90,18 @@ main() {
     base="refs/remotes/origin/main"
   fi
 
+  local arg previous="" args=()
+  for arg in "$@"; do
+    if [[ "$previous" == "--config" ]]; then
+      args+=("$(from_repo_root "$arg")")
+    elif [[ "$arg" == --config=* ]]; then
+      args+=("--config=$(from_repo_root "${arg#--config=}")")
+    else
+      args+=("$arg")
+    fi
+    previous="$arg"
+  done
+
   trap cleanup EXIT
   WORK_PARENT="$(mktemp -d)"
   git worktree add --detach "$WORK_PARENT/tree" "$base" >> "$LOG" 2>&1 || die 3 "git worktree add failed"
@@ -88,7 +109,7 @@ main() {
 
   local start rc=0
   start=$(date +%s)
-  uv run scripts/ecosystem-sync/run.py "$@" >> "$LOG" 2>&1 || rc=$?
+  uv run scripts/ecosystem-sync/run.py ${args[@]+"${args[@]}"} >> "$LOG" 2>&1 || rc=$?
   log "rc=$rc duration=$(($(date +%s) - start))s"
   [[ "$rc" == "0" ]] || exit "$rc"
 

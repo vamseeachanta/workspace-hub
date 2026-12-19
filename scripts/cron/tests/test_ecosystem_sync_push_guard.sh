@@ -56,8 +56,18 @@ setup_fixture() {
     # Stub uv: emulates run.py appending to the state and writing a report.
     #   STUB_UV_RC=<n> exit code; STUB_REPORT_NAME=<name> report file name
     #   STUB_NO_OUTPUT=1 write nothing; STUB_ADVANCE_MAIN=1 main moves mid-run
+    #   STUB_CONFIG_SEEN=<file> append the content of the --config file to it
     cat > "$tmp/bin/uv" <<'STUB'
 #!/usr/bin/env bash
+if [[ -n "${STUB_CONFIG_SEEN:-}" ]]; then
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --config) cat "$2" >> "$STUB_CONFIG_SEEN" ;;
+            --config=*) cat "${1#--config=}" >> "$STUB_CONFIG_SEEN" ;;
+        esac
+        shift
+    done
+fi
 if [[ "${STUB_NO_OUTPUT:-0}" != "1" ]]; then
     echo "run: ${STUB_REPORT_NAME:-digest.md}" >> .claude/state/ecosystem-sync/last-sync.yaml
     mkdir -p docs/sync-reports
@@ -101,7 +111,7 @@ run_sync() {
     (
         cd "$tmp/local" || exit 99
         PATH="$tmp/bin:$PATH" ECOSYSTEM_SYNC_LOCKFILE="$tmp/sync.lock" \
-            bash .claude/cron/ecosystem-sync.sh
+            bash .claude/cron/ecosystem-sync.sh "${@:2}"
     )
 }
 
@@ -210,6 +220,16 @@ assert_eq "no branch pushed" "" "$(sync_branches "$T")"
 STUB_GH_CREATE_RC=1 run_sync "$T"; rc=$?
 assert_eq "pull request not created: exit code 8" "8" "$rc"
 assert_eq "no worktree left behind" "1" "$(git -C "$T/local" worktree list | wc -l | tr -d ' ')"
+rm -rf "$T"
+
+echo "=== a relative --config is read from the caller's repository ==="
+T="$(setup_fixture)"
+echo "host-local" > "$T/local/host.yaml"
+STUB_NO_OUTPUT=1 STUB_CONFIG_SEEN="$T/seen" run_sync "$T" --config host.yaml
+STUB_NO_OUTPUT=1 STUB_CONFIG_SEEN="$T/seen" run_sync "$T" --config=host.yaml
+STUB_NO_OUTPUT=1 STUB_CONFIG_SEEN="$T/seen" run_sync "$T" --config "$T/local/host.yaml"
+assert_eq "both forms and an absolute path are found" "host-local|host-local|host-local" \
+    "$(paste -sd '|' "$T/seen" 2>/dev/null)"
 rm -rf "$T"
 
 echo ""
