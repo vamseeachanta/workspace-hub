@@ -195,6 +195,7 @@ def gnu_timeout_available():
     return "GNU coreutils" in version.partition("\n")[0]
 
 
+@pytest.mark.nightly  # 17 s per case: waits out the real probe timeout
 @pytest.mark.parametrize("dry_run", [False, True])
 def test_stalled_remote_probe_is_bounded_and_next_entry_runs(tmp_path, monkeypatch, dry_run):
     # The stalled probe ignores SIGTERM, so only `timeout --kill-after` SIGKILL
@@ -300,6 +301,7 @@ def test_pump_bounds_cleanup_and_disables_interactive_git():
 
 
 @WINDOWS_ONLY
+@pytest.mark.nightly  # 10 min: the production bound, unshortened
 def test_pump_times_out_sleeping_cleanup_child(tmp_path):
     queue, _, _, wt, config = retain_recent(tmp_path)
     fake_bash = tmp_path / "sleeping-bash.exe"
@@ -358,7 +360,9 @@ public class SleepingBash {
     assert wt.exists() and retry_path(queue).exists()
 
 
-@pytest.mark.parametrize("probe", ["du", "status"])
+@pytest.mark.parametrize("probe", [
+    "du", pytest.param("status", marks=pytest.mark.nightly),  # 18 s: one slow git status
+])
 def test_slow_local_probe_keeps_a_durable_record(tmp_path, monkeypatch, probe):
     queue, _, _, wt, config = retain_recent(tmp_path)
     age_worktree(wt)

@@ -28,6 +28,12 @@ permissions:
 # Fork PRs use ubuntu-latest. Other repositories calling this workflow keep
 # their previous routing (self-hosted for their own PRs and non-PR events).
 
+# A newer push to a pull request replaces the run for the older one. The prefix
+# differs from any caller's own group, so a called run cannot cancel its caller.
+concurrency:
+  group: public-surface-guard-${{ github.repository }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   blocking-public-surface:
     name: Blocking IP, Hostname, and Secret Guard
@@ -72,40 +78,9 @@ jobs:
             --allowlist ../guard/config/public-surface-allowlist.yml \
             --host-denylist ../guard/config/public-surface-host-denylist.txt
 
-  warn-client-identifiers:
-    name: Warn-Only Client Identifier Guard
-    if: github.event.repository.private == false
-    runs-on: ${{ (github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || (github.repository == 'vamseeachanta/workspace-hub' && vars.WH_PR_RUNNER != 'self-hosted'))) && 'ubuntu-latest' || fromJSON('["self-hosted","Linux"]') }}
-    timeout-minutes: 10
-    continue-on-error: true
-    steps:
-      - name: Checkout target repository
-        uses: actions/checkout@v4
-        with:
-          path: target
-          fetch-depth: 0
-
-      - name: Checkout guard implementation
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ github.repository_owner }}/workspace-hub
-          ref: ${{ inputs.guard_ref || github.sha }}
-          path: guard
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v7
-        with:
-          enable-cache: true
-          # Self-hosted: keep ~/.cache/uv between jobs; no GitHub download, upload or prune.
-          restore-cache: ${{ runner.environment != 'self-hosted' }}
-          save-cache: ${{ runner.environment != 'self-hosted' }}
-
-      - name: Build warning comment
+      # Warn only: both steps below report and never fail the job.
+      - name: Warn about client identifiers
+        if: ${{ !cancelled() }}
         id: identifiers
         continue-on-error: true
         working-directory: target
@@ -130,7 +105,7 @@ jobs:
           fi
 
       - name: Post or update warning comment
-        if: steps.identifiers.outputs.has_findings == 'true' && github.event_name == 'pull_request'
+        if: ${{ !cancelled() && steps.identifiers.outputs.has_findings == 'true' && github.event_name == 'pull_request' }}
         continue-on-error: true
         uses: actions/github-script@v7
         with:

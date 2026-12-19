@@ -64,5 +64,6 @@ python_classes = ["Test*"]
 python_functions = ["test_*"]
 markers = [
     "openfoam: tests that require an OpenFOAM runtime on the execution host",
+    "nightly: waits out a real production timeout; the PR fast gate skips it unless the PR changes its file, the daily main run includes it",
     "audit: opt-in audit-time tests (live network, registry freshness); excluded from default runs",
 ]
