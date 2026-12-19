@@ -65,6 +65,7 @@ jobs:
           --scratch "$RUNNER_TEMP/full-run" --jobs 4
           --junit-dir "$RUNNER_TEMP/full-run-junit"
           --json "$RUNNER_TEMP/full-run-families.json"
+          -- --timeout=600
 
       # Former baseline-check.yml step kept verbatim in intent: these modules
       # are also exercised without the tests/conftest.py bootstrap. The step

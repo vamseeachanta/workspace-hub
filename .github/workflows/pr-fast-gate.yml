@@ -29,7 +29,8 @@ jobs:
   fast-gate:
     name: Fast Gate
     runs-on: ${{ (github.event.pull_request.head.repo.full_name == github.repository && vars.WH_PR_RUNNER == 'self-hosted') && fromJSON('["self-hosted","Linux"]') || 'ubuntu-latest' }}
-    timeout-minutes: 30
+    # Typical run 1 to 2 min; a hung test is stopped at 60 s by pytest-timeout.
+    timeout-minutes: 10
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -123,6 +124,9 @@ jobs:
           echo "$RUNNER_TEMP/gnu-bin" >> "$GITHUB_PATH"
           echo "REQUIRE_GNU_ARCHIVE_TESTS=1" >> "$GITHUB_ENV"
 
+      # Tests marked nightly or slow (over 5 s) are left to the daily run unless
+      # this PR changes their file. --timeout fails a hung test after 60 s
+      # instead of holding the job until timeout-minutes.
       - name: Test touched families
         env:
           BASE: ${{ steps.base.outputs.sha }}
@@ -130,3 +134,4 @@ jobs:
           uv run python -I scripts/ci/hub_family_run.py
           --select-base "$BASE" --head HEAD
           --scratch "$RUNNER_TEMP/fast-gate" --jobs 4
+          -- --timeout=60

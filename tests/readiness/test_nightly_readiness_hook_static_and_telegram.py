@@ -93,6 +93,7 @@ def test_hook_static_sentinel_excludes_pattern_line(tmp_path: Path) -> None:
     assert line.startswith("OK"), line
 
 
+@pytest.mark.slow  # 9.1 s on a hosted runner, 7.3 s local, 19 Dec 2026
 def test_hook_static_real_hooks_pass(tmp_path: Path) -> None:
     """The real .claude/hooks tree (with its tagged detectors) must pass."""
     out = _run(REPO_ROOT, REAL_CONFIG)

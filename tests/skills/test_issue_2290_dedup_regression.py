@@ -332,6 +332,7 @@ def test_absolute_and_symlink_references_are_scanned(reference_tree: Path) -> No
     }
 
 
+@pytest.mark.slow  # 5.5 s on a hosted runner, 5.3 s local, 19 Dec 2026
 def test_active_tracked_surfaces_have_no_deleted_path_references(record_property) -> None:
     files = _tracked_reference_files(REPO_ROOT)
     assert files, "tracked reference surfaces were not enumerated"
