@@ -24,7 +24,7 @@ Each machine has one primary role. Roles define what category of work is expecte
 
 ## dev-primary (`ace-linux-1`)
 
-**Hostname:** `ace-linux-1` | **OS:** Linux | **IP:** 192.168.1.100 | **Tailscale:** 10.1.0.1
+**Hostname:** `ace-linux-1` | **OS:** Linux | **IP:** <host-address> | **Tailscale:** 10.1.0.1
 
 ### Responsibilities
 
@@ -62,7 +62,7 @@ Each machine has one primary role. Roles define what category of work is expecte
 
 ## dev-secondary (`ace-linux-2`)
 
-**Hostname:** `ace-linux-2` | **OS:** Linux | **IP:** 192.168.1.103 | **Tailscale:** 10.1.0.2
+**Hostname:** `ace-linux-2` | **OS:** Linux | **IP:** <host-address> | **Tailscale:** 10.1.0.2
 
 ### Responsibilities
 

@@ -39,7 +39,7 @@
 | Too much surface per session | 3,132 skills (incl. gaming/leisure), 166 commands, 39 agents (33 `gsd-*`), 21 hooks, 377-line `settings.json` |
 | Work tracked in many places | GitHub issues + `.claude/work-queue/` + `.planning/` (STATE.md stuck at 2026-04-21) + 676 `docs/plans/` + loose `issue-*-impl.diff` / `draft_*` / `gmail_*` at repo root |
 | Shared lock lives in a private repo | `../llm-wiki/scripts/coordination/claim.py` must be reachable or shared work blocks |
-| ws014 drift | 115 behind, 239 dirty, unreachable 09-30/10-04/10-05; 16 GB RAM with ~2.2 GB free; path disagreement (`D:\workspace-hub` vs `C:\ws\workspace-hub`) |
+| ace-win-2 drift | 115 behind, 239 dirty, unreachable 09-30/10-04/10-05; 16 GB RAM with ~2.2 GB free; path disagreement (`D:\workspace-hub` vs `C:\ws\workspace-hub`) |
 
 ## 3. What the latest models change
 
@@ -52,7 +52,7 @@
 
 Each phase is itself written as an objective, so it can be run in the new style.
 
-### Phase 0 — Land ws014 and freeze (day 1)
+### Phase 0 — Land ace-win-2 and freeze (day 1)
 
 **Outcome:** GitHub reflects all real work; nothing new piles onto the old process during the switch.
 - On each host: run `scripts/readiness/reconcile-ecosystem.sh` (Windows: `scripts\windows\reconcile-ecosystem.ps1`) in report mode, then `--apply` for the AUTO-SAFE subset (ff-only pulls, guard-gated cleanup). Preserve dirty work on a **local** branch `wip/<host>-2026-10-08` instead of stashing. Don't discard anything.
@@ -115,7 +115,7 @@ Each phase is itself written as an objective, so it can be run in the new style.
 | Pilot | Repo | Why |
 |-------|------|-----|
 | An OrcaFlex post-processing feature (Tier A) | digitalmodel | Tests the style on your hardest engineering work |
-| Document ingestion into a client wiki (Tier B/C) | llm-wiki-* (run from ws014) | Matches ws014's current admin/document role |
+| Document ingestion into a client wiki (Tier B/C) | llm-wiki-* (run from ace-win-2) | Matches ace-win-2's current admin/document role |
 | Fleet health dashboard objective (Tier B) | workspace-hub | Explore 3 designs, build one, gap-check, draft the update |
 
 Track per pilot against a comparable old-style issue: wall-clock to close, review rounds, rework commits, tokens, and your own review time. Write a one-page result per pilot.
@@ -146,9 +146,9 @@ Track per pilot against a comparable old-style issue: wall-clock to close, revie
 - Overnight `claude -p` pipelines become an objective queue: each night's job is an objective brief; the morning output is returns to review.
 - Remove leftovers: `.hive-mind/`, `.swarm/`, `.SLASH_COMMAND_ECOSYSTEM/`, digitalmodel's `sub-agents/` and `propagation-rules.yaml`.
 
-## 5. ws014-specific actions
+## 5. ace-win-2-specific actions
 
-- Treat ws014 as an **admin/document coordinator host**, not a lane farm: 16 GB RAM (~2.2 GB free) supports at most 2 local parallel lanes. Send heavier lanes to the Linux boxes or cloud sessions.
+- Treat ace-win-2 as an **admin/document coordinator host**, not a lane farm: 16 GB RAM (~2.2 GB free) supports at most 2 local parallel lanes. Send heavier lanes to the Linux boxes or cloud sessions.
 - Finish #3545 (Claude Remote Control under a dedicated Windows profile) so you can steer the coordinator from your phone while travelling.
 - Settle one checkout path and update `registry.yaml`, `machine-inventory.md` (listed twice) and the `ssh: null` field.
 - Keep the licensed lane deterministic; agents only write the scripts it runs (current rule — unchanged).
@@ -167,11 +167,11 @@ Track per pilot against a comparable old-style issue: wall-clock to close, revie
 - Median time from objective to closed issue down ≥40% on Tier B/C.
 - Review rounds per PR ≤2 (today up to 4+).
 - Zero pinned stale model IDs outside archives.
-- ws014 never more than 10 commits behind or 20 dirty files in fleet snapshots.
+- ace-win-2 never more than 10 commits behind or 20 dirty files in fleet snapshots.
 - Your hands-on time per objective: brief + steering + final review only.
 
 ## 8. First three objectives to file today
 
-1. **Phase 0:** "GitHub reflects all ws014 work and the hub root is clean." (Tier C)
+1. **Phase 0:** "GitHub reflects all ace-win-2 work and the hub root is clean." (Tier C)
 2. **Phase 1:** "Every session in every repo loads hub rules and current models." (Tier B)
 3. **Phase 2:** "Objective template, five role agents and `/objective` exist and dry-run on a closed issue." (Tier B)

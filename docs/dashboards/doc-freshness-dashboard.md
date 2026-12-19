@@ -2287,7 +2287,6 @@
 | `docs/session-handoffs/2026-07-08-reconcile-ace-win-2-exit.md` | 17 | 2026-07-08 | git |
 | `docs/session-handoffs/2026-06-30-handoff-voice-dictation-ecosystem.md` | 16 | 2026-07-09 | git |
 | `docs/session-handoffs/2026-07-09-email-to-gh-issues-exit.md` | 16 | 2026-07-09 | git |
-| `docs/session-handoffs/2026-07-09-exmar-fdas-gmail-facilities-review-exit.md` | 16 | 2026-07-09 | git |
 | `docs/plans/2026-07-10-issue-wed-946-explorer-shell-tracer.md` | 15 | 2026-07-10 | git |
 | `docs/plans/2026-07-11-issue-wed-947-global-spine-wave1.md` | 15 | 2026-07-10 | git |
 | `docs/session-handoffs/2026-07-09-ace-win-1-ecosystem-reconcile-entry-prompt.md` | 15 | 2026-07-10 | git |
@@ -2322,7 +2321,6 @@
 | `docs/runbooks/windows-rdp-microphone.md` | 11 | 2026-07-14 | git |
 | `docs/session-handoffs/2026-07-14-ace-win-1-equivalence-scheduler-exit.md` | 11 | 2026-07-14 | git |
 | `docs/session-handoffs/2026-07-14-rdp-microphone-implementation-ready.md` | 11 | 2026-07-14 | git |
-| `docs/session-handoffs/2026-07-14-rdp-microphone-ws014-rds02-exit.md` | 11 | 2026-07-14 | git |
 | `docs/README.md` | 10 | 2026-07-15 | git |
 | `docs/ops/ace-linux-2-handoff-runbook.md` | 10 | 2026-07-15 | git |
 | `docs/ops/machine-inventory.md` | 10 | 2026-07-15 | git |

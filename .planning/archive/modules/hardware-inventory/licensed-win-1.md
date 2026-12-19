@@ -42,8 +42,8 @@ work_item: WRK-050
 
 | Interface | Driver | State | Speed | IPv4 | Notes |
 |-----------|--------|-------|-------|------|-------|
-| Ethernet 3 | Supermicro GbE | Up | 1000 Mbps | 192.168.0.184 | Primary |
-| Ethernet 2 | Supermicro GbE | Up | 1000 Mbps | 192.168.0.95 | Secondary / bonding |
+| Ethernet 3 | Supermicro GbE | Up | 1000 Mbps | <host-address> | Primary |
+| Ethernet 2 | Supermicro GbE | Up | 1000 Mbps | <host-address> | Secondary / bonding |
 | Ethernet | Remote NDIS | Up | 426 Mbps | 169.254.3.1 | Internet sharing |
 
 *Dual Supermicro GbE NICs — could be bonded for 2 Gbps aggregate or used for separate subnets.*

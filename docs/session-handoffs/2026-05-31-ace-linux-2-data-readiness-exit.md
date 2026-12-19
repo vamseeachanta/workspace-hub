@@ -1,6 +1,6 @@
 # Session exit handoff — ace-linux-2 data/storage readiness (2026-05-31)
 
-**Host:** `ace-linux-2` (192.168.1.103) — dev-secondary / CFD execution box
+**Host:** `ace-linux-2` (<host-address>) — dev-secondary / CFD execution box
 **Session scope:** verify ace-linux-1 data availability from this machine, enumerate all local disks, document as machine readiness, commit + push.
 
 ## What was done

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn extractor JSONL into reviewable text digests, split at session boundaries (#3973).
 
-    python -I build_digests.py --out DIGEST_DIR [--limit 330000] win1.jsonl ws014.jsonl
+    python -I build_digests.py --out DIGEST_DIR [--limit 330000] win1.jsonl win2.jsonl
 
 Writes <machine>-<provider>[-exec]-NN.txt, each under --limit characters, for main
 sessions only (subagent logs are counted by the extractor but carry no operator prompts).

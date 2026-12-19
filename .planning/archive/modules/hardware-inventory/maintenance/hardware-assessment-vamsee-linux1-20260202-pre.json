@@ -78,7 +78,7 @@
   "network": [
     {
       "name": "enp3s0f0",
-      "mac": "f0:79:59:39:49:7d",
+      "mac": "<mac>",
       "state": "DOWN",
       "mtu": 1500,
       "speed_mbps": null,
@@ -87,7 +87,7 @@
     },
     {
       "name": "enp3s0f1",
-      "mac": "f0:79:59:39:49:7e",
+      "mac": "<mac>",
       "state": "DOWN",
       "mtu": 1500,
       "speed_mbps": null,
@@ -96,7 +96,7 @@
     },
     {
       "name": "enp4s0f0",
-      "mac": "f0:79:59:39:49:7b",
+      "mac": "<mac>",
       "state": "UP",
       "mtu": 1500,
       "speed_mbps": 1000,
@@ -105,7 +105,7 @@
     },
     {
       "name": "enp4s0f1",
-      "mac": "f0:79:59:39:49:7c",
+      "mac": "<mac>",
       "state": "DOWN",
       "mtu": 1500,
       "speed_mbps": null,

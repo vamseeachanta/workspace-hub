@@ -13,7 +13,7 @@ GitHub state, and drove the open work to `main` with subagents.
 | digitalmodel-data | #36 (W2b models), #33 (stack-up DB r1, flange masses), #37 (W3 gap matrix: 18/35 groups unblocked) |
 | aceengineer-strategy | #273 |
 | worldenergydata | #1132 |
-| frontierdeepwater | #17 |
+| client-a | #17 |
 | llm-wiki | #925, #923 |
 
 About 25 stale or superseded PRs were closed, each with a short reason (retired legal-scan
@@ -101,7 +101,7 @@ Ownership after this session (owner decision O01): the fleet PM session ws-11 (o
 workstation) is the single coordinator. It holds the owner decision board, the PM merge gate and dispatch
 decisions, including the Linux hub inventory (F04), the digitalmodel-data #35 mirror record (patch handed
 over), digitalmodel #2280, the study PRs and the marine-equipment pages. ws-0e is the Codex execution lane:
-it launches Codex jobs on ace-linux-1 and runs no boards. The RDS02 PM loop is status-only. Nothing remains
+it launches Codex jobs on ace-linux-1 and runs no boards. The ace-win-1 PM loop is status-only. Nothing remains
 with this session.
 
 Lessons recorded in rules rather than here: worktrees not clones, bulk output to `/mnt/ace` with a

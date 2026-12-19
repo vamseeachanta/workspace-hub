@@ -384,7 +384,7 @@ def l01_owr_path():
 # scripts/remote-solver-dispatch.sh
 # Dispatch a solver task to licensed-win-1 via SSH + Claude Code headless
 
-REMOTE_HOST="user@192.168.0.184"  # licensed-win-1 primary NIC
+REMOTE_HOST="user@<host-address>"  # licensed-win-1 primary NIC
 REMOTE_REPO="D:/workspace-hub/digitalmodel"
 
 ssh "$REMOTE_HOST" "cd $REMOTE_REPO && claude -p \"$1\" --allowedTools \"Bash,Read,Edit\" --output-format json"
@@ -468,7 +468,7 @@ ssh "$REMOTE_HOST" "cd $REMOTE_REPO && claude -p \"$1\" --allowedTools \"Bash,Re
 |--------|----------|-----------|-------------------|-------------|
 | INFRA-01 | All non-solver code imports without OrcFxAPI | unit | `uv run python -c "from digitalmodel.hydrodynamics.diffraction import input_schemas, output_schemas, spec_converter, orcawave_backend, orcawave_runner"` | Wave 0 |
 | INFRA-02 | OrcFxAPI smoke test passes on licensed-win-1 | integration (solver) | `uv run python tests/solver/smoke_test.py` (on licensed-win-1) | Wave 0 |
-| D-06 | Remote CC dispatch works from dev-primary | smoke (manual + script) | `ssh user@192.168.0.184 'claude -p "echo PING" --bare'` | Wave 0 |
+| D-06 | Remote CC dispatch works from dev-primary | smoke (manual + script) | `ssh user@<host-address> 'claude -p "echo PING" --bare'` | Wave 0 |
 | D-09 | L00+L01 .owr artifacts produced | integration (solver) | `uv run pytest tests/solver/ -m solver -x` (on licensed-win-1) | Wave 0 |
 | D-12 | solver/ subpackage exists, non-solver code does not import OrcFxAPI | unit | `uv run pytest tests/hydrodynamics/diffraction/test_module_boundary.py -x` | Wave 0 |
 | D-16 | @pytest.mark.solver marker registered and functional | unit | `uv run pytest --markers \| grep solver` | Wave 0 |
