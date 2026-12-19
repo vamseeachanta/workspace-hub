@@ -16,10 +16,12 @@ Usage:
 """
 from __future__ import annotations
 
-import argparse
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lib.safe_cli import SafeArgumentParser  # noqa: E402
 
 # ── Classification rules (ordered — first match wins) ────────────────────────
 
@@ -125,7 +127,8 @@ def curate(memory_root: Path, candidates_dir: Path) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(
+    parser = SafeArgumentParser(
+        prog="curate-memory.py",
         description="Classify memory bullets and generate promotion candidates."
     )
     parser.add_argument("--memory-root", required=True)

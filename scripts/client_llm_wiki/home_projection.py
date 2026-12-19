@@ -4,7 +4,6 @@ Reuse llm-wiki:docs/governance/client-home-design.md. PDF consumes dashboard.htm
 through the existing digitalmodel.reporting.pdf renderer, outside this adapter.
 """
 from __future__ import annotations
-import argparse
 from datetime import datetime
 import hashlib
 import html
@@ -12,7 +11,11 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 from urllib.parse import quote, urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lib.safe_cli import SafeArgumentParser  # noqa: E402
 
 LIMIT = 262144
 PDF_LIMIT = 32 * 1024 * 1024
@@ -353,7 +356,7 @@ def feedback_proposal(data, feedback):
             "canonical_change_applied": False, "hold": data["hold"]}
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = SafeArgumentParser(prog="home_projection.py", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("build", "feedback"):
         command = sub.add_parser(name)

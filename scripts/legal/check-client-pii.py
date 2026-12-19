@@ -37,12 +37,14 @@ Bypass (logged): LEGAL_PII_ALLOW=1
 """
 from __future__ import annotations
 
-import argparse
 import importlib.util
 import os
 import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lib.safe_cli import SafeArgumentParser  # noqa: E402
 
 _ENGINE_PATH = Path(__file__).resolve().parent / "redact-client-pii.py"
 _spec = importlib.util.spec_from_file_location("redact_client_pii", _ENGINE_PATH)
@@ -163,7 +165,7 @@ def scan_text(text: str, rules, label: str) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = SafeArgumentParser(prog="check-client-pii.py", description=__doc__)
     ap.add_argument("--map", type=Path, default=Path(os.environ.get("LEGAL_CLIENT_MAP", DEFAULT_MAP)))
     ap.add_argument("--base-ref", help="scan files changed vs this ref (CI/PR mode)")
     ap.add_argument("--staged", action="store_true", help="scan staged files (pre-commit mode)")

@@ -20,7 +20,6 @@ Usage:
 """
 from __future__ import annotations
 
-import argparse
 import json
 import os
 import re
@@ -29,6 +28,9 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import NamedTuple
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lib.safe_cli import SafeArgumentParser  # noqa: E402
 
 # ── Constants ────────────────────────────────────────────────────────────────
 
@@ -377,7 +379,7 @@ def _write_log(memory_root: Path, lines_freed_memory: int, lines_freed_topics: i
 # ── CLI ──────────────────────────────────────────────────────────────────────
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Compact workspace-hub memory files.")
+    parser = SafeArgumentParser(prog="compact-memory.py", description="Compact workspace-hub memory files.")
     parser.add_argument("--memory-root", required=True, help="Path to memory directory")
     parser.add_argument(
         "--work-queue-root",
