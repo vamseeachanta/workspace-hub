@@ -128,3 +128,46 @@ def test_deferred_marker_is_registered_and_never_used_for_a_whole_file(marker):
     listed = subprocess.run(["git", "grep", "-lF", f"pytestmark = pytest.mark.{marker}", "--", "*.py"],
                             cwd=ROOT, capture_output=True, text=True, check=False).stdout.split()
     assert [path for path in listed if path != "tests/ci/test_hub_family_run.py"] == []
+
+
+def test_split_balances_shards_by_recorded_seconds(runner):
+    families = {"tests/a": ["a1", "a2", "a3", "a4"]}
+    seconds = {"a1": 10.0, "a4": 8.0}
+    units = runner.split(families, {"tests/a": 2}, seconds)
+    # Heaviest file first into the lightest shard; each shard keeps inventory order.
+    assert units == [("tests/a [1/2]", ["a1"]), ("tests/a [2/2]", ["a2", "a3", "a4"])]
+    assert sorted(path for _, paths in units for path in paths) == families["tests/a"]
+
+
+def test_longest_units_start_first(runner):
+    planned = [("light", ["l1", "l2", "l3"], []), ("heavy", ["h1"], []), ("new", ["n1", "n2"], [])]
+    # The heavy one-file unit starts first; unrecorded files fall back to file count.
+    assert runner.start_order(planned, {"h1": 60.0}) == [1, 0, 2]
+    assert runner.start_order(planned, {}) == [0, 2, 1]
+
+
+def test_recorded_seconds_round_trip(runner, tmp_path):
+    root = tmp_path / "repo"
+    root.mkdir()
+    (root / "pyproject.toml").write_text("[tool.pytest.ini_options]\n", encoding="utf-8")
+    (root / "sub").mkdir()
+    (root / "sub/test_slow.py").write_text(
+        "import time\n\ndef test_a():\n    time.sleep(0.6)\n\ndef test_b():\n    pass\n",
+        encoding="utf-8")
+    (root / "test_fast.py").write_text("def test_it():\n    pass\n", encoding="utf-8")
+    junit = tmp_path / "junit"
+    runner.run(root, {"fam": ["sub/test_slow.py", "test_fast.py"]}, tmp_path / "scratch",
+               junit, runner.RECORD_ARGS)
+    seconds = runner.recorded_seconds(junit)
+    assert set(seconds) == {"sub/test_slow.py", "test_fast.py"}
+    assert seconds["sub/test_slow.py"] >= 0.6
+    out = tmp_path / "durations.json"
+    runner.write_durations(out, seconds)
+    assert runner.load_durations(out) == {"sub/test_slow.py": round(seconds["sub/test_slow.py"], 1)}
+    assert runner.load_durations(tmp_path / "absent.json") == {}
+
+
+def test_committed_durations_are_positive_seconds(runner):
+    seconds = runner.load_durations(ROOT / runner.DURATIONS)
+    assert seconds, "config/ci/hub-test-durations.json is missing or empty"
+    assert all(path.endswith(".py") and value > 0 for path, value in seconds.items())

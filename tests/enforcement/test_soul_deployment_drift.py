@@ -4,9 +4,9 @@ import shutil
 import subprocess
 
 import pytest
-from test_soul_auto_load import ROOT, bash_executable, install
-
-pytest_plugins = ("test_soul_auto_load",)
+# Imported, not loaded through pytest_plugins: a plugin registration does not expose
+# the fixture when test_soul_auto_load.py is collected earlier in the same process.
+from test_soul_auto_load import ROOT, bash_executable, install, installation  # noqa: F401
 
 
 def tool(env, root, name, body):
