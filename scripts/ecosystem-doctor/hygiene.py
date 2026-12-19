@@ -111,12 +111,14 @@ def checks(root, machine, targets, memory_dir=None):
         lines = path.read_text(encoding="utf-8-sig").splitlines()
         if path in harness or path == index:
             amount = path.stat().st_size
+            line_cap = int(targets.get("agents_md_lines", targets["harness_lines"])
+                           if path.name == "AGENTS.md" else targets["harness_lines"])
             criterion = (f'warning >{targets["index_warn_kib"]} KiB, failure >={targets["index_fail_kib"]} KiB'
-                         if path == index else f'cap {targets["harness_lines"]} lines')
+                         if path == index else f'cap {line_cap} lines')
             sizes.append(f"{name}: {len(lines)} lines, {amount} bytes ({criterion})")
             if path == index and amount >= int(targets["index_fail_kib"]) * 1024:
                 size_status = "fail"
-            elif ((path in harness and len(lines) > int(targets["harness_lines"])) or
+            elif ((path in harness and len(lines) > line_cap) or
                   (path == index and amount > int(targets["index_warn_kib"]) * 1024)):
                 if size_status != "fail":
                     size_status = "warn"
