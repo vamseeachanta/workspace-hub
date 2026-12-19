@@ -1,25 +1,28 @@
 # Rules
-Universal constraints only. Stage-specific rules live in micro-skills (`.claude/skills/workspace-hub/stages/`).
+Universal constraints only; each file states when it applies. Stage-specific rules live in micro-skills (`.claude/skills/workspace-hub/stages/`). The standing instruction set is the 10 rules in fleet-ops `harness/AGENTS.md`; these files add detail for one kind of work.
 
-Files:
-- `coding-style.md` — edit safety, path handling, harness file size
-- `soul-deployment-drift.md` — a machine loads what origin holds, not merely what its checkout contains; enforced by Level-2 `scripts/enforcement/check-soul-deployment-drift.sh`, which compares content and so accepts a symlink, a copy or a hard link
-- `engineering-register.md` — one writing register across every repo: documents, chat, email, commit messages and agent-to-agent text. Derived by reading our own issued reports rather than prescribed; enforced by Level-2 `scripts/enforcement/check-engineering-register.py`
-- `patterns.md` — enforcement gradient (prose → script → hook)
-- `reproducibility-is-not-correctness.md` — a test pinning an artifact to its generator proves the generator deterministic and proves nothing about the artifact; every artifact encoding physics or a calculation needs one assertion against a comparator the producing system did not make, and the conservation check is the cheapest one (two instances on 2026-09-11: byte-match guards green while an Ansys deck over-predicted 3.8× and another had never solved; 174 tests green while four of seven cycle counters understated range)
-- `calc-citation-contract.md` — citation emission for standards-derived constants (per [#2481](https://github.com/vamseeachanta/workspace-hub/issues/2481), [#2685](https://github.com/vamseeachanta/workspace-hub/issues/2685))
-- `codes-standards-data-routing.md` — vendor-licensed codes/standards data → private `vamseeachanta/llm-wiki` (post 2026-05-20 visibility flip)
-- `wiki-sibling-routing.md` — `llm-wiki` + `llm-wiki-<client>` data/knowledge/result routing contract (suffix form, one-sibling-per-client, projects-as-folders; enforced by Level-2 `scripts/enforcement/check-wiki-sibling-frontmatter.py`; per [#2778](https://github.com/vamseeachanta/workspace-hub/issues/2778))
-- `goal-invocation.md` — `/goal` invocation contract; consult [#2695](https://github.com/vamseeachanta/workspace-hub/issues/2695) catalog before invoking
-- `completeness-before-close.md`: test-/evidence-based completeness score (0–100%) verified by a reviewer who did not write the work before `gh issue close`; Level-2 advisory script + Level-3 GH Action gate (per [#2798](https://github.com/vamseeachanta/workspace-hub/issues/2798))
-- `mechanism-before-publication.md` — before publishing WHY a tool misbehaved, read the tool's source for the path you're blaming AND grep existing output for the quantity that would settle it; a mechanism merely consistent with the symptom is a hypothesis and must be labelled one (per the 2026-09-03 hull-resistance CFD incident: the published shallow-water-celerity explanation was wrong — `setVelocity` forces `U=0` across the whole patch — while the confirming `Phase-1 volume fraction` print sat unread in every log)
-- `svg-pdf-portability.md` — no `<pattern>`/`clipPath`/`<filter>`/`<mask>` in PDF-bound or logo SVG (Cairo/Evince mis-paints them); verify with `pdftocairo`, not just Chrome/Poppler; fix at the canonical asset (per the 2026-07-03 digitalmodel-logo teal-band incident)
-- `verify-ci-lint-toolchain.md` — before pushing, run the repo's EXACT CI lint toolchain (same black/isort/flake8 version + config; verify the binary exists); `ruff` ≠ `black`; a format pre-commit must use `uv run` so hook versions can't drift from CI (per the 2026-07-04 worldenergydata #821/#822 lint-drift incident)
-- `merge-authorization.md` — what a user "merge and continue" authorizes an agent to run: per-PR, non-sticky, unambiguous-target-only; default remains verify-green + hand the human the command (per the 2026-07-03/04 elastic self-merge incident, [#3390](https://github.com/vamseeachanta/workspace-hub/issues/3390) item 4)
-- `merge-cleanup.md` — a merge is done when its content is on main and its clean worktree is gone; branches stay ([#4531](https://github.com/vamseeachanta/workspace-hub/issues/4531)); `--merged` UNDER-reports (squash rewrites SHAs) so its silence is not evidence; never remove a worktree holding unarchived uncommitted work (per the 2026-07-30 sweep: 44 merged-but-undeleted remote branches, 17 worktrees)
-- `shell-test-helper-guards.md` — shell harness helpers must be defined unconditionally or guarded before use outside their selector block; load-bearing substitutions are checked explicitly; snapshot comparisons reject empty records; each prerequisite's exit code is captured before the next command and failure receipts are kept; Level-2 `scripts/enforcement/check-shell-conditional-helpers.py`, runtime guards `scripts/lib/shell-test-guards.sh` (per [#3876](https://github.com/vamseeachanta/workspace-hub/issues/3876))
-- `windows-junction-restore-safety.md` — never git-restore/recursively delete a shared-skill link path without probing LinkType first; junction children belong to the link target (per the 2026-07-16 canonical-skills wipe, [#3571](https://github.com/vamseeachanta/workspace-hub/issues/3571))
-- `licensed-solver-dispatch.md` — never dispatch OrcaFlex/OrcaWave over direct SSH (the public-key logon token cannot complete a FlexNet checkout; a Scheduled Task gets its own batch logon and works); enumerate ALL four FlexNet ports (`SERVER host ANY` = port unpinned); ONE `Flex` seat fleet-wide licenses a *session* not a job, and OrcaWave shares it — so its resource needs are a scheduling constraint, not a licence one (measured 2026-07-31, [#3721](https://github.com/vamseeachanta/workspace-hub/issues/3721), deckhand#579)
-- `human-decision-boards.md` — every owner decision (engineering, scope, merge/publication, review rounds, session control) goes on a local HTML decision board with the recommendation marked; no decision prompts in chat or prompt tools; act only on saved board JSON or an explicit owner instruction (owner instruction 2026-10-07)
-- `workstation-hygiene.md` — agent work uses `git worktree`, never full clones; remove worktrees, clones and caches once their work is on origin (Level-2 `scripts/operations/workstation-hygiene.sh`, report-first); bulky solver output goes to `/mnt/ace` with a SHA-256 manifest and a second copy; live sessions divide work before starting; classifier-blocked actions become decision-board cards (per the 2026-10-07 disk-full incident: eight Codex clones, ~49 GB)
-- `model-routing.md` — which model/provider gets which lane (Fable 5 = orchestration/planning/forensics; Opus 4.8 = marathons + browser + automatic fallback when Fable unavailable; Codex = also marathon implementation; Sonnet/Haiku = crawl + r1 review) + quota-resilience commit cadence and start-of-task grounding (per the 2026-07-06 session audit, [#3390](https://github.com/vamseeachanta/workspace-hub/issues/3390))
+| File | Applies when |
+|---|---|
+| `calc-citation-contract.md` | a calc uses a standards-derived constant: emit a citation sidecar |
+| `codes-standards-data-routing.md` | reading, quoting or storing codes and standards (no internal gates; public limits) |
+| `coding-style.md` | editing code or harness files (edit safety, paths, AGENTS.md size cap) |
+| `completeness-before-close.md` | closing an issue enrolled in the completeness gate |
+| `engineering-register.md` | writing anything: one register for all output |
+| `goal-invocation.md` | invoking `/goal` |
+| `human-decision-boards.md` | an owner decision needs more than one card of context |
+| `licensed-solver-dispatch.md` | dispatching OrcaFlex, OrcaWave, AQWA or ANSYS to a Windows host |
+| `mechanism-before-publication.md` | publishing why a tool misbehaved |
+| `merge-authorization.md` | merging: the team merges on green required checks, pinned squash, no branch delete |
+| `merge-cleanup.md` | after a merge: remove the worktree, keep the branch |
+| `model-routing.md` | choosing the model or provider for a session or lane |
+| `patterns.md` | promoting a rule from prose to script to hook |
+| `report-audience-and-surface.md` | writing or publishing a report |
+| `reproducibility-is-not-correctness.md` | testing a generated artifact that encodes a calculation |
+| `scheduler-mutation-safety.md` | changing cron, systemd or Task Scheduler state |
+| `shell-test-helper-guards.md` | writing a shell test harness |
+| `soul-deployment-drift.md` | checking that a machine loads what origin holds |
+| `svg-pdf-portability.md` | an SVG goes into a PDF, and every logo |
+| `verify-ci-lint-toolchain.md` | pushing to a PR gated on lint |
+| `wiki-sibling-routing.md` | reading or writing `llm-wiki` or `llm-wiki-<client>` |
+| `windows-junction-restore-safety.md` | restoring or deleting a shared-skill link path on Windows |
+| `workstation-hygiene.md` | worktrees, clean-up, bulky output, parallel sessions |
