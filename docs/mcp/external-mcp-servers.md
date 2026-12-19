@@ -168,13 +168,17 @@ Installing local servers and adding connectors are owner-only actions. Nothing i
    personal access token, an OpenAlex key and an EIA key. Choose a role address for the Crossref
    `mailto`.
 3. **Local servers, pinned** (Claude Code project scope; Codex and Gemini use `codex mcp add` and
-   `gemini mcp add`). Check each command against the project README at install time:
+   `gemini mcp add`). Check each command against the project README at install time. Export the
+   keys (`OPENALEX_API_KEY`, `CROSSREF_MAILTO`, `EIA_API_KEY`) in the shell first and do not pass
+   them with `-e`: that option takes `KEY=value` pairs, and `claude mcp add` has been reported to
+   write expanded values into `.mcp.json` (Claude Code issue 18692). The servers are expected to
+   read the keys from the environment they inherit; confirm with `/mcp` after adding them.
    - `claude mcp add -s project ww3 -- uvx ww3-mcp==0.1.3`
    - `claude mcp add -s project erddap -- uvx erddap-mcp==0.1.3`
    - `pip install "copernicus-mcp[cmems,cds]==0.7.2"`, then `claude mcp add -s project copernicus -- copernicus-mcp serve`
-   - `claude mcp add -s project openalex -e OPENALEX_API_KEY -- npx -y @cyanheads/openalex-mcp-server@0.11.6`
-   - `claude mcp add -s project crossref -e CROSSREF_MAILTO -- npx -y @cyanheads/crossref-mcp-server@0.6.0`
-   - `claude mcp add -s project eia -e EIA_API_KEY -- npx -y @cyanheads/eia-energy-mcp-server@0.6.0`
+   - `claude mcp add -s project openalex -- npx -y @cyanheads/openalex-mcp-server@0.11.6`
+   - `claude mcp add -s project crossref -- npx -y @cyanheads/crossref-mcp-server@0.6.0`
+   - `claude mcp add -s project eia -- npx -y @cyanheads/eia-energy-mcp-server@0.6.0`
    - MarkItDown in Docker with one read-only mounted folder (`markitdown-mcp==0.0.1a9`)
    - `claude mcp add -s project excel -- uvx excel-mcp-server==2.5.5 stdio` with `--allow-dir` set to the job folder
    - `claude mcp add -s project playwright -- npx @playwright/mcp@0.0.88 --isolated --headless`
