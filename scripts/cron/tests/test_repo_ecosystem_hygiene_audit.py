@@ -11,6 +11,8 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import pytest
+
 import yaml
 
 
@@ -281,6 +283,7 @@ def test_probe_timeout_is_bounded_and_reported(tmp_path: Path) -> None:
     )
 
 
+@pytest.mark.nightly  # 13 s: a status slower than the old 10 s budget
 def test_status_short_probe_uses_default_timeout_budget(tmp_path: Path) -> None:
     env, _ecosystem, output = audit_env(tmp_path)
     env.pop("REPO_ECOSYSTEM_HYGIENE_PROBE_TIMEOUT_SEC")

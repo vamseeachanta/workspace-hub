@@ -81,8 +81,10 @@ def test_workflow_marker_label_parity_step_is_yaml_and_fail_capable():
     yaml = pytest.importorskip("yaml", reason="PyYAML is not installed")
     workflow = ROOT / ".github/workflows/enforcement-gate.yml"
     data = yaml.safe_load(workflow.read_text())
-    job = data["jobs"]["marker-label-parity"]
-    run_block = job["steps"][1]["run"]
+    step = next(step for step in data["jobs"]["pr-policy"]["steps"]
+                if step["name"] == "Marker-Label Parity Check")
+    assert "continue-on-error" not in step
+    run_block = step["run"]
 
     assert "python3 - <<'PY'" not in run_block
     assert "set -o pipefail" in run_block

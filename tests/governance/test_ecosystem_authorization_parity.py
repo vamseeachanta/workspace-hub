@@ -52,9 +52,16 @@ def _native_mirror_for_critical_route(relative):
     return ROOT / ".agents/skills" / relative
 
 
+def _assert_same_bytes(left: Path, right: Path) -> None:
+    # Compare outside the assert: on a mismatch pytest diffs both operands, and
+    # in CI (no truncation) a 52 kB pair took 56 s to format.
+    same = left.read_bytes() == right.read_bytes()
+    assert same, f"{left.relative_to(ROOT)} differs from {right.relative_to(ROOT)}"
+
+
 @pytest.mark.parametrize("relative", MIRRORS)
 def test_native_primary_skills_match_canonical_authority(relative):
-    assert (ROOT / ".agents/skills" / relative).read_bytes() == (ROOT / ".claude/skills" / relative).read_bytes()
+    _assert_same_bytes(ROOT / ".agents/skills" / relative, ROOT / ".claude/skills" / relative)
 
 
 @pytest.mark.parametrize("relative", ACTIVE)
@@ -84,7 +91,7 @@ def test_native_primary_referenced_resources_exist_and_match(relative):
         target = native.parent / name
         assert canonical.is_file(), str(canonical)
         assert target.is_file(), str(target)
-        assert canonical.read_bytes() == target.read_bytes(), name
+        _assert_same_bytes(canonical, target)
 
 
 CRITICAL_ROUTES = [
@@ -240,12 +247,12 @@ def test_all_owned_canonical_routes_match_native_mirrors(relative):
     source = _critical_source(relative)
     if relative.startswith(ARCHIVE_PREFIX):
         if native.exists():
-            assert native.read_bytes() == source.read_bytes()
+            _assert_same_bytes(native, source)
         else:
             assert not native.exists(), f"archived route has no native mirror yet: {native.relative_to(ROOT)}"
     else:
         if native.exists():
-            assert native.read_bytes() == source.read_bytes()
+            _assert_same_bytes(native, source)
 
 
 @pytest.mark.parametrize("relative,obsolete", [

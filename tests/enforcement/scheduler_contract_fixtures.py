@@ -11,10 +11,15 @@ from pathlib import Path
 _INDEX_SNAPSHOTS: dict[Path, dict[bytes, bytes]] = {}
 
 
-def checkout_records(checker, root: Path):
+def index_records(checker, root: Path) -> dict[bytes, bytes]:
+    """Index contents, read once per test process; each caller gets its own copy."""
     if root not in _INDEX_SNAPSHOTS:
         _INDEX_SNAPSHOTS[root] = checker.read_index_records(root)
-    records = dict(_INDEX_SNAPSHOTS[root])
+    return dict(_INDEX_SNAPSHOTS[root])
+
+
+def checkout_records(checker, root: Path):
+    records = index_records(checker, root)
     paths = [
         root / "docs/reports/hash-pinned-attestation-audit.json",
         root / "tests/enforcement/pin_helpers.py",

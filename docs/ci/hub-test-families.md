@@ -11,6 +11,7 @@ Existing checks and branch protection are unchanged.
 |---|---|---|
 | 1 | 2026-10-22 | Add directory inventory, explanations and conservative advisory execution. |
 | 2 | 2026-10-28 | Owner ruling: the family selection becomes the required PR fast gate; the full run moves to a daily main run; failing-on-main tests are quarantined. |
+| 4 | 2026-12-18 | Tests marked `nightly` run in the daily run only; the PR checks use four hosted runners instead of twelve. |
 | 3 | 2026-12-18 | Families run four at a time, slow families are split into shards, and the fast gate checks the inventory. |
 
 ## Fast gate, daily full run and quarantine (revision 2)
@@ -58,8 +59,29 @@ constants; `tests/security/test_seal_constants.py` reports that directly.
 
 The inventory is regenerated in memory by `hub_family_run.py`, so a new test
 file is covered on its first PR. The fast gate and the daily run both check that
-the committed inventory is current. `Enforcement Gate` is unchanged, because its scheduler job is a digested
-scheduler-mutation surface; its jobs are not required checks.
+the committed inventory is current.
+
+### Nightly tests and runner slots (revision 4)
+
+Mark a test `@pytest.mark.nightly` when it has to wait out a real production
+timeout (10 s or more) and the wait cannot be shortened without changing what it
+proves. The fast gate runs `-m "not nightly"`; the daily run includes them. If a
+PR changes a test file that holds a nightly test, the fast gate runs that file
+in full, as its own process. Mark single tests, never a whole file, and do not
+use the marker for a test that is merely slow: make that one faster.
+
+A failing `assert a == b` on large `bytes` or `str` values is slow in CI, where
+pytest formats the whole difference (56 s for two 52 kB files). Compare first
+and assert the boolean.
+
+Hosted runners are shared by every repository of the account, so a PR should ask
+for few of them. `Enforcement Gate` has two jobs: the scheduler guard, which is
+a digested scheduler-mutation surface, and `PR Policy Checks`, which holds the
+former eight jobs as steps. Each step keeps its check's name and runs even after
+another one fails. Add a new policy check as a step there, not as a job. After
+any edit to `enforcement-gate.yml` or `scheduler-mutation-main.yml`, stage the
+change and run `check-scheduler-mutation-surfaces.py --render-html` on the audit
+report; its digest covers both files.
 
 ## Inventory and mapping
 

@@ -20,6 +20,10 @@ The inventory is regenerated in memory so new test files are always covered.
 ``shards`` in ``config/ci/fast-gate.json`` are split by file into that many
 processes, so one slow family does not set the length of the whole run. Every
 test still runs exactly once; only the grouping changes.
+
+With ``--select-base``, tests marked ``nightly`` (they wait out a real production
+timeout) are left to the daily run, except in a test file the change touches:
+such a file runs in full, in a process of its own.
 """
 
 from __future__ import annotations
@@ -37,6 +41,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 NO_TESTS_COLLECTED = 5
+NIGHTLY_MARK = "mark.nightly"
 
 
 def _load(name: str):
@@ -81,22 +86,44 @@ def split(families: dict[str, list[str]], shards: dict[str, int]) -> list[tuple[
     return units
 
 
+def changed_nightly_files(root: Path, base: str, head: str) -> set[str]:
+    """Changed files that hold nightly-marked tests; the fast gate runs them in full."""
+    selector = _load("hub_test_select")
+    return {path for _status, path in selector.git_changes(root, base, head)
+            if path.endswith(".py") and (root / path).is_file()
+            and NIGHTLY_MARK in (root / path).read_text(encoding="utf-8", errors="replace")}
+
+
+def without_nightly(units: list[tuple[str, list[str]]],
+                    changed: set[str]) -> list[tuple[str, list[str], list[str]]]:
+    """Deselect nightly tests, keeping each changed nightly file whole as its own unit."""
+    planned = []
+    for name, paths in units:
+        rest = [path for path in paths if path not in changed]
+        if rest:
+            planned.append((name, rest, ["-m", "not nightly"]))
+        planned += [(f"{name} {Path(path).stem}", [path], []) for path in paths if path in changed]
+    return planned
+
+
 def run(root: Path, families: dict[str, list[str]], scratch: Path, junit_dir: Path | None,
-        extra: list[str], jobs: int = 1, shards: dict[str, int] | None = None) -> list[dict]:
+        extra: list[str], jobs: int = 1, shards: dict[str, int] | None = None,
+        changed: set[str] | None = None) -> list[dict]:
+    """Run every family; ``changed`` (not None) is the fast gate, without nightly tests."""
     scratch.mkdir(parents=True, exist_ok=True)
     if junit_dir is not None:
         junit_dir.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
 
-    def run_unit(unit: tuple[str, list[str]]) -> tuple[dict, str]:
-        family, paths = unit
+    def run_unit(unit: tuple[str, list[str], list[str]]) -> tuple[dict, str]:
+        family, paths, selection = unit
         slug = re.sub(r"[^A-Za-z0-9-]+", "_", family).strip("_")
         # -c/--rootdir pin the hub configuration, so a nested project file (for
         # example coordination/pyproject.toml) cannot move rootdir away from the
         # root conftest.py that applies the quarantine, and node ids stay repo-relative.
         cmd = [sys.executable, "-m", "pytest", "-q", "-rfE", "-p", "no:cacheprovider",
                "-c", str(root / "pyproject.toml"), "--rootdir", str(root),
-               "--basetemp", str(scratch / slug), *extra]
+               "--basetemp", str(scratch / slug), *selection, *extra]
         if junit_dir is not None:
             cmd += ["--junitxml", str(junit_dir / f"{slug}.xml")]
         cmd += ["--", *paths]
@@ -110,10 +137,13 @@ def run(root: Path, families: dict[str, list[str]], scratch: Path, junit_dir: Pa
                "seconds": round(time.monotonic() - started, 1)}
         return row, result.stdout
 
+    units = split(families, shards or {})
+    planned = ([(name, paths, []) for name, paths in units] if changed is None
+               else without_nightly(units, changed))
     rows = []
     with ThreadPoolExecutor(max_workers=max(jobs, 1)) as pool:
         # map() yields in submission order, so the log reads the same at any --jobs.
-        for row, output in pool.map(run_unit, split(families, shards or {})):
+        for row, output in pool.map(run_unit, planned):
             print(f"::group::{row['family']} ({row['files']} files)", flush=True)
             print(output, end="", flush=True)
             print("::endgroup::", flush=True)
@@ -166,7 +196,8 @@ def main() -> int:
         return 0
     config = root / "config/ci/fast-gate.json"
     shards = json.loads(config.read_text(encoding="utf-8")).get("shards", {}) if config.is_file() else {}
-    rows = run(root, families, scratch, args.junit_dir, args.pytest_args, args.jobs, shards)
+    changed = None if args.all else changed_nightly_files(root, args.select_base, args.head)
+    rows = run(root, families, scratch, args.junit_dir, args.pytest_args, args.jobs, shards, changed)
     text = summary(reason, rows)
     print(text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
