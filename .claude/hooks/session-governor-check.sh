@@ -3,9 +3,7 @@
 # Integrates session_governor.py check_session_limits() into Claude Code hooks.
 # Issue: #1839 Phase 2b - Wire runtime enforcement into hooks
 #
-# Tracks tool calls per-session using $PPID as the session key. Each new
-# Claude Code process gets a fresh counter — multi-session days no longer
-# accumulate toward the ceiling.
+# Tracks tool calls by the validated session_id in the hook payload.
 #
 # Below 80% of the governance ceiling, exits silently (fast path).
 # At 80%+, delegates to session_governor.py for authoritative verdict.
@@ -15,7 +13,7 @@
 # Follows {"decision":"block","reason":"..."} convention (cross-review-gate.sh).
 #
 # Error tracking: consecutive error count is maintained by error-loop-tracker.sh
-# (PostToolUse hook) in .claude/state/session-governor/consecutive-error-count.
+# (PostToolUse hook) in .claude/state/session-governor/consecutive-error-count-sid-<id>.
 
 set -uo pipefail
 
@@ -24,46 +22,49 @@ WS="${WORKSPACE_HUB:-$(cd "$SCRIPT_DIR/../.." 2>/dev/null && pwd)}"
 STATE_DIR="$WS/.claude/state/session-governor"
 GOVERNOR="$WS/scripts/workflow/session_governor.py"
 
-# Resolve Python interpreter portably (uv python find → python3 → python)
-_UV_PY=$(uv python find 2>/dev/null) || _UV_PY=""
-[[ -z "$_UV_PY" ]] && _UV_PY=$(command -v python3 2>/dev/null || command -v python 2>/dev/null || true)
-
-# Session key: $PPID is the PID of the Claude Code process that invoked this hook.
-# Each new Claude session is a new process — counter resets automatically.
-SESSION_KEY="${PPID:-0}"
-COUNTER_FILE="$STATE_DIR/tool-call-count-${SESSION_KEY}"
+# shellcheck source=scripts/workflow/session-governor-event.sh
+source "$SCRIPT_DIR/../../scripts/workflow/session-governor-event.sh" || exit 1
+read_governor_event pre session-governor || exit 0
+SESSION_KEY=${EVENT[0]}
+COUNTER_FILE="$STATE_DIR/tool-call-count-sid-$SESSION_KEY"
 
 # 80% of the 1000-call threshold in governance-checkpoints.yaml
 FAST_PATH_CEILING=800
 THRESHOLD=1000
 
-mkdir -p "$STATE_DIR" 2>/dev/null
+# Called by with_governor_lock.
+# shellcheck disable=SC2329
+increment_counter() {
+  local state_dir=$1 counter_file=$2 error_file=$3 count=0 errors=0
+  # Include the legacy numeric counters during the transition.
+  find "$state_dir" -maxdepth 1 -type f \( -name 'tool-call-count-*' \
+    -o -name 'consecutive-error-count-sid-*' -o -name 'last-error-hash-sid-*' \
+    -o -name 'error-date-sid-*' \) -mtime +7 -delete 2>/dev/null || true
+  if [[ -f "$counter_file" ]]; then
+    count=$(<"$counter_file")
+    [[ "$count" =~ ^[0-9]+$ ]] || count=0
+  fi
+  count=$((10#$count + 1))
+  printf '%s\n' "$count" > "$counter_file" || return 1
+  if ((count >= $4)) && [[ -f "$error_file" ]]; then
+    errors=$(<"$error_file")
+    [[ "$errors" =~ ^[0-9]+$ ]] || errors=0
+  fi
+  printf '%d %d\n' "$count" "$((10#$errors))"
+}
 
-# -- Clean up counter files from dead sessions (older than 7 days) --
-find "$STATE_DIR" -name "tool-call-count-*" -mtime +7 -delete 2>/dev/null || true
-
-# -- Increment per-session counter --
-COUNT=0
-if [[ -f "$COUNTER_FILE" ]]; then
-  COUNT=$(cat "$COUNTER_FILE" 2>/dev/null) || COUNT=0
-  [[ "$COUNT" =~ ^[0-9]+$ ]] || COUNT=0
-fi
-COUNT=$((COUNT + 1))
-echo "$COUNT" > "$COUNTER_FILE"
+ERROR_COUNT_FILE="$STATE_DIR/consecutive-error-count-sid-$SESSION_KEY"
+snapshot=$(with_governor_lock increment_counter "$STATE_DIR" "$COUNTER_FILE" "$ERROR_COUNT_FILE" "$FAST_PATH_CEILING") || exit 1
+read -r COUNT CONSEC_ERRORS <<< "$snapshot"
 
 # -- Fast path: below warning zone --
 if [[ $COUNT -lt $FAST_PATH_CEILING ]]; then
   exit 0
 fi
 
-# -- Read consecutive error count from error-loop-tracker.sh state --
-CONSEC_ERRORS=0
-ERROR_COUNT_FILE="$STATE_DIR/consecutive-error-count"
-if [[ -f "$ERROR_COUNT_FILE" ]]; then
-  CONSEC_ERRORS=$(cat "$ERROR_COUNT_FILE" 2>/dev/null) || CONSEC_ERRORS=0
-  # Validate it's a number
-  [[ "$CONSEC_ERRORS" =~ ^[0-9]+$ ]] || CONSEC_ERRORS=0
-fi
+# Resolve Python interpreter portably (uv python find → python3 → python)
+_UV_PY=$(uv python find 2>/dev/null) || _UV_PY=""
+[[ -z "$_UV_PY" ]] && _UV_PY=$(command -v python3 2>/dev/null || command -v python 2>/dev/null || true)
 
 # -- Delegate to session governor for authoritative verdict --
 GOV_EXIT=0

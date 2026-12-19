@@ -37,6 +37,7 @@ def isolated_workspace(tmp_path, monkeypatch):
         REVIEW_GATE_SH,
         SESSION_GOV_HOOK,
         ERROR_TRACKER_HOOK,
+        source_root / "scripts" / "workflow" / "session-governor-event.sh",
         source_root / "scripts" / "workflow" / "session_governor.py",
         GOVERNANCE_POLICY,
     )
@@ -69,9 +70,9 @@ def isolated_workspace(tmp_path, monkeypatch):
     # synthetic empty commit object without reading or setting a user identity.
     def fixture_git(*args, input=None):
         return subprocess.run(
-            ["git", *args], input=input, check=True, capture_output=True,
-            text=True, encoding="utf-8", timeout=10, cwd=root,
-        ).stdout.strip()
+            ["git", *args], input=input.encode("utf-8") if input is not None else None,
+            check=True, capture_output=True, timeout=10, cwd=root,
+        ).stdout.decode("utf-8").strip()
 
     tree = fixture_git("write-tree")
     commit = fixture_git(
@@ -121,7 +122,7 @@ def run_error_tracker(tool_input: dict, env_extra: dict | None = None) -> subpro
         env.update(env_extra)
     return subprocess.run(
         ["bash", str(ERROR_TRACKER_HOOK)],
-        input=json.dumps(tool_input),
+        input=json.dumps({"session_id": "test-session", **tool_input}),
         capture_output=True,
         text=True,
         timeout=10,
@@ -134,10 +135,10 @@ def assert_tracker_resets_on_success(payload: dict) -> None:
     """Issue #2078: success must replace a nonzero counter with an existing zero."""
     state_dir = REPO_ROOT / ".claude" / "state" / "session-governor"
     state_dir.mkdir(parents=True, exist_ok=True)
-    counter_file = state_dir / "consecutive-error-count"
+    counter_file = state_dir / "consecutive-error-count-sid-test-session"
     # Two synthetic prior failures give a nonzero seed; a success leaves no errors.
     counter_file.write_text("2", encoding="utf-8", newline="\n")
-    (state_dir / "last-error-hash").write_text("abc123", encoding="utf-8", newline="\n")
+    (state_dir / "last-error-hash-sid-test-session").write_text("abc123", encoding="utf-8", newline="\n")
     result = run_error_tracker(payload, env_extra={"WORKSPACE_HUB": str(REPO_ROOT)})
     assert result.returncode == 0, f"Tracker hook failed: {result.stderr}"
     assert counter_file.is_file(), "Expected counter file to exist after success"
@@ -262,19 +263,17 @@ class TestReviewGateStrictMode:
 
 
 class TestSessionCounterHook:
-    """session-governor-check.sh increments a per-session (PPID) counter file."""
+    """session-governor-check.sh increments a per-session counter file."""
 
     def test_governor_hook_exists(self):
         """session-governor-check.sh must exist."""
         assert SESSION_GOV_HOOK.exists(), f"Hook not found: {SESSION_GOV_HOOK}"
 
-    def test_governor_hook_uses_ppid_for_session(self):
-        """Hook must use PPID as the session key for counter isolation."""
+    def test_governor_hook_uses_session_id(self):
+        """A launcher PID must never identify a session."""
         content = SESSION_GOV_HOOK.read_text(encoding="utf-8")
-        assert "PPID" in content, "Hook must use $PPID as session key"
-        assert "tool-call-count-" in content, (
-            "Counter filename must include session key (PPID) to isolate sessions"
-        )
+        assert "PPID" not in content
+        assert "tool-call-count-sid-" in content
 
     def test_governor_hook_creates_counter_file(self):
         """Hook must create/increment a counter file in the state directory."""
@@ -284,7 +283,7 @@ class TestSessionCounterHook:
             # Run the hook with simulated tool input (non-blocking call count)
             result = subprocess.run(
                 ["bash", str(SESSION_GOV_HOOK)],
-                input='{"tool_name":"Bash","tool_input":{"command":"ls"}}',
+                input='{"session_id":"test-session","tool_name":"Bash","tool_input":{"command":"ls"}}',
                 capture_output=True,
                 text=True,
                 timeout=15,
@@ -315,8 +314,7 @@ class TestSessionCounterHook:
         """At the ceiling, the hook must emit a JSON block decision on stdout."""
         state_dir = REPO_ROOT / ".claude" / "state" / "session-governor"
         state_dir.mkdir(parents=True, exist_ok=True)
-        # subprocess.run starts Bash as a child of this Python process; Bash sets PPID.
-        counter_file = state_dir / f"tool-call-count-{os.getpid()}"
+        counter_file = state_dir / "tool-call-count-sid-test-session"
         policy = yaml.safe_load(GOVERNANCE_POLICY.read_text(encoding="utf-8"))
         threshold = next(
             checkpoint["threshold"]
@@ -329,7 +327,7 @@ class TestSessionCounterHook:
         env["WORKSPACE_HUB"] = str(REPO_ROOT)
         result = subprocess.run(
             ["bash", str(SESSION_GOV_HOOK)],
-            input='{"tool_name":"Bash","tool_input":{"command":"ls"}}',
+            input='{"session_id":"test-session","tool_name":"Bash","tool_input":{"command":"ls"}}',
             capture_output=True,
             text=True,
             timeout=30,
@@ -441,7 +439,7 @@ class TestAssertionRegressions:
     def test_reset_assertion_rejects_invalid_counter(self, monkeypatch, test_name, outcome):
         def unchanged_counter(command, **kwargs):
             if outcome == "missing":
-                counter = REPO_ROOT / ".claude" / "state" / "session-governor" / "consecutive-error-count"
+                counter = REPO_ROOT / ".claude" / "state" / "session-governor" / "consecutive-error-count-sid-test-session"
                 counter.rename(counter.with_suffix(".removed"))
             return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
 
