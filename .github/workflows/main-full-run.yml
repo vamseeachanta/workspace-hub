@@ -62,7 +62,7 @@ jobs:
       - name: Run every hub test family
         run: >-
           uv run python -I scripts/ci/hub_family_run.py --all
-          --scratch "$RUNNER_TEMP/full-run" --jobs 4
+          --scratch "$RUNNER_TEMP/full-run" --jobs 6
           --junit-dir "$RUNNER_TEMP/full-run-junit"
           --json "$RUNNER_TEMP/full-run-families.json"
           -- --timeout=600
