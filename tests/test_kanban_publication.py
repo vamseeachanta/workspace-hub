@@ -38,6 +38,7 @@ def mirror(tmp_path, rc):
         "slug": "repo-sample", "tier": "repo", "repo": "sample/repo",
         "file": "boards/repo-sample.yaml",
     }]}})
+    rc.write_yaml(root / "public-repos.yaml", {"public_repos": ["sample/repo"]})
     return root
 
 
@@ -161,6 +162,7 @@ def test_cli_reports_count_without_card_content(rc, mirror, monkeypatch, capsys,
 
 def test_cli_content_diff_requires_explicit_request(rc, mirror, monkeypatch, capsys):
     monkeypatch.setattr(rc, "fetch_repo_issues", live_issue)
+    monkeypatch.setattr(rc, "repo_visibility", lambda repo, **_kw: "public")
     assert rc.main(["--kanban-root", str(mirror), "--dry-run", "--show-diff"]) == 0
     assert "+    title: Synthetic task" in capsys.readouterr().out
     assert not (mirror / "boards/repo-sample.yaml").exists()
