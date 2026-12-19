@@ -4,7 +4,8 @@ Basis: issue #3820 and the existing cross-review.sh dispatch branches.
 Tracked modes come from Git, then clearing octal 111 removes all execute bits:
 755 & ~111 = 644. Fixtures preserve the remaining tracked permission bits.
 Hand count: five routes times two input shapes = ten success cases per matrix;
-five routes times two shapes = ten failure cases, plus two standalone checks.
+five routes times two shapes = ten failure cases, plus five standalone checks.
+The result helpers lose their execute bits together with the submitters.
 Policy values are read from the existing dispatch declarations, not copied.
 Exit 42 is a synthetic ordinary failure; zero is shell success, one is the
 existing dispatch failure contract. Direct Claude errors produce a failure
@@ -24,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 REVIEW = ROOT / "scripts/review"
 ROUTES = ("claude", "codex", "agy", "limit-substitute", "quota-substitute")
 SHAPES = ("file", "commit")
+HELPERS = ("validate-review-output.sh", "normalize-verdicts.sh")
 PROMPT = 'Synthetic prompt with spaces, "quotes", $literal and\na second line.'
 VERDICT = """### Verdict: APPROVE
 ### Summary
@@ -69,9 +71,10 @@ def dispatch(tmp_path):
     # written beside production scripts. Copy helpers, never real submitters.
     review = tmp_path / "checkout with spaces" / "scripts/review"
     review.mkdir(parents=True)
-    for name in ("cross-review.sh", "validate-review-output.sh"):
+    for name in ("cross-review.sh", *HELPERS):
         shutil.copyfile(REVIEW / name, review / name)
-        (review / name).chmod(_tracked_permissions(f"scripts/review/{name}"))
+        (review / name).chmod(
+            _tracked_permissions(f"scripts/review/{name}") & ~0o111)
     lib = review.parent / "lib"
     lib.mkdir()
     shutil.copyfile(ROOT / "scripts/lib/model-registry.sh", lib / "model-registry.sh")
@@ -99,13 +102,16 @@ def dispatch(tmp_path):
         MODEL_REGISTRY_FILE=str(ROOT / "config/agents/model-registry.yaml"),
         TMPDIR=str(tmp_path),
     )
+    # Expose the isolated environment to the consensus test, which needs the
+    # whole-panel route rather than run()'s single-reviewer contract.
     content = tmp_path / 'input with spaces and "quotes".md'
     content.write_text("Synthetic input.\n")
     source = (review / "cross-review.sh").read_text()
 
     def run(route, shape, *, fail=False, tracked_mode=False):
         if tracked_mode:
-            for path in review.glob("submit-to-*.sh"):
+            for path in (*review.glob("submit-to-*.sh"),
+                         *(review / name for name in HELPERS)):
                 path.chmod(_tracked_permissions(f"scripts/review/{path.name}"))
         reviewer = route if route in ("claude", "codex", "agy") else "codex"
         provider = reviewer if route in ("claude", "codex", "agy") else "claude"
@@ -140,6 +146,7 @@ def dispatch(tmp_path):
         artifact, = artifacts
         return result, artifact.read_text()
 
+    run.env, run.review, run.content = env, review, content
     return run
 
 
@@ -180,6 +187,31 @@ def test_submitter_failure_propagates(dispatch, route, shape):
     assert VERDICT not in artifact
 
 
+def test_nonexecutable_helpers_reach_fallback_consensus(dispatch):
+    # Exit 7 is the existing "Codex unavailable" contract; two approving
+    # reviewers then pass only if both result helpers can actually run.
+    result = subprocess.run(
+        ["bash", str(dispatch.review / "cross-review.sh"), str(dispatch.content),
+         "all", "--type", "implementation"],
+        cwd=ROOT, env={**dispatch.env, "QUOTA_EXIT": "7"},
+        capture_output=True, text=True, check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "2-of-3 consensus reached (Claude=APPROVE, Agy=APPROVE)" in result.stderr
+
+
+def test_normalizer_runs_nonexecutable_validator(dispatch, tmp_path):
+    # Text with no verdict is the validator's call: INVALID_OUTPUT if it ran,
+    # ERROR if it could not be executed.
+    unclear = tmp_path / "unclear.md"
+    unclear.write_text("Synthetic text without any recognised heading.\n")
+    result = subprocess.run(
+        ["bash", str(dispatch.review / "normalize-verdicts.sh"), str(unclear)],
+        env=dispatch.env, capture_output=True, text=True, check=False,
+    )
+    assert result.stdout.strip() == "INVALID_OUTPUT"
+
+
 def test_direct_nonexecutable_fixture_reproduces_permission_failure(dispatch, tmp_path):
     submitter, = tmp_path.glob("checkout with spaces/scripts/review/submit-to-codex.sh")
     # Bash reports command-found-but-not-executable as 126 (issue #3820).
@@ -199,3 +231,20 @@ def test_all_shell_submitter_sites_use_bash():
         assert len(selected) == count
         assert all(f'bash "${{SCRIPT_DIR}}/submit-to-{provider}.sh"' in line
                    for line in selected)
+
+
+def test_no_review_script_executes_a_sibling_script_by_path():
+    # A quoted path ending in .sh at command position (line start, or after an
+    # opening "$(", "&&", "||", ";", "|" or "VAR=value ") depends on the bit.
+    by_path = re.compile(
+        r'''(?:^\s*|\$\(\s*|[;|&]\s*|^\s*(?:\w+=[^\s(]+\s+)+)"\$[^\s"]*/[\w-]+\.sh"''')
+    assert by_path.search('  "${SCRIPT_DIR}/x.sh" arg')
+    assert by_path.search('v="$("${SCRIPT_DIR}/x.sh" "$f")"')
+    assert by_path.search('A="$B" "${SCRIPT_DIR}/x.sh" arg')
+    assert not by_path.search('A="$B" bash "${SCRIPT_DIR}/x.sh" arg')
+    assert not by_path.search('v="$(bash "${SCRIPT_DIR}/x.sh" "$f")"')
+    offenders = [f"{path.name}:{number}: {line.strip()}"
+                 for path in sorted(REVIEW.glob("*.sh"))
+                 for number, line in enumerate(path.read_text().splitlines(), 1)
+                 if by_path.search(line)]
+    assert offenders == []
