@@ -115,8 +115,7 @@ def snapshot(directory):
     }
 
 
-@pytest.fixture
-def sandbox(tmp_path):
+def build_sandbox(tmp_path):
     executable_dir = tmp_path / "fake tools"
     executable_dir.mkdir()
     fake = executable_dir / "git"
@@ -156,6 +155,11 @@ def sandbox(tmp_path):
     return tmp_path, program, repos, env
 
 
+@pytest.fixture
+def sandbox(tmp_path):
+    return build_sandbox(tmp_path)
+
+
 def execute(sandbox, repos=None):
     directory, program, all_repos, env = sandbox
     selected = all_repos if repos is None else repos
@@ -166,8 +170,7 @@ def execute(sandbox, repos=None):
     )
 
 
-@pytest.fixture
-def result(sandbox):
+def run_documented(sandbox):
     before = snapshot(sandbox[0])
     document_before = EXAMPLE.read_bytes()
     tests_before = Path(__file__).read_bytes()
@@ -184,11 +187,22 @@ def result(sandbox):
     return {row[0]: row[1:] for row in rows}
 
 
+@pytest.fixture
+def result(sandbox):
+    return run_documented(sandbox)
+
+
+@pytest.fixture(scope="module")
+def module_result(tmp_path_factory):
+    """One run over every case: the program and its input are the same for each row."""
+    return run_documented(build_sandbox(tmp_path_factory.mktemp("origin-status")))
+
+
 @pytest.mark.parametrize("name,status,local_ids,remote_ids,expected", CASES,
                          ids=[case[0] for case in CASES])
-def test_verbatim_example_rows(result, name, status, local_ids, remote_ids, expected):
+def test_verbatim_example_rows(module_result, name, status, local_ids, remote_ids, expected):
     branch = "(detached)" if name == "detached" else "topic/example"
-    assert result[name] == [branch, *expected]
+    assert module_result[name] == [branch, *expected]
 
 
 def test_only_expected_read_queries(sandbox, result):
