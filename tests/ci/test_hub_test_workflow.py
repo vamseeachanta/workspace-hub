@@ -82,6 +82,9 @@ def test_fast_gate_workflow_safety_properties():
     runs = " ".join(step.get("run", "") for step in job["steps"])
     assert "scripts/ci/lint_changed.py" in runs
     assert "scripts/ci/hub_family_run.py --select-base" in runs
+    # A hung test fails in one minute, and the whole gate inside ten.
+    assert "--timeout=60" in runs
+    assert job["timeout-minutes"] <= 10
     for step in job["steps"]:
         assert not step.get("continue-on-error", False)
         assert "if" not in step

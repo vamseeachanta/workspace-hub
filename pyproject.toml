@@ -50,6 +50,7 @@ dev = [
     "zss==1.2.0",
     "scipy>=1.11",
     "PyYAML>=6.0",
+    "pytest-timeout>=2.3",
 ]
 
 [tool.setuptools.packages.find]
@@ -65,5 +66,6 @@ python_functions = ["test_*"]
 markers = [
     "openfoam: tests that require an OpenFOAM runtime on the execution host",
     "nightly: waits out a real production timeout; the PR fast gate skips it unless the PR changes its file, the daily main run includes it",
+    "slow: takes over 5 s on a hosted runner; the PR fast gate skips it unless the PR changes its file, the daily main run includes it",
     "audit: opt-in audit-time tests (live network, registry freshness); excluded from default runs",
 ]

@@ -22,8 +22,8 @@ processes, so one slow family does not set the length of the whole run. Every
 test still runs exactly once; only the grouping changes.
 
 With ``--select-base``, tests marked ``nightly`` (they wait out a real production
-timeout) are left to the daily run, except in a test file the change touches:
-such a file runs in full, in a process of its own.
+timeout) or ``slow`` (over 5 s) are left to the daily run, except in a test file
+the change touches: such a file runs in full, in a process of its own.
 """
 
 from __future__ import annotations
@@ -41,7 +41,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 NO_TESTS_COLLECTED = 5
-NIGHTLY_MARK = "mark.nightly"
+# Markers the fast gate defers to the daily run unless the PR changes the file.
+DEFERRED_MARKERS = ("nightly", "slow")
+DEFERRED_SELECTION = " and ".join(f"not {name}" for name in DEFERRED_MARKERS)
 
 
 def _load(name: str):
@@ -87,21 +89,26 @@ def split(families: dict[str, list[str]], shards: dict[str, int]) -> list[tuple[
 
 
 def changed_nightly_files(root: Path, base: str, head: str) -> set[str]:
-    """Changed files that hold nightly-marked tests; the fast gate runs them in full."""
+    """Changed files that hold nightly- or slow-marked tests; the fast gate runs them in full."""
     selector = _load("hub_test_select")
-    return {path for _status, path in selector.git_changes(root, base, head)
-            if path.endswith(".py") and (root / path).is_file()
-            and NIGHTLY_MARK in (root / path).read_text(encoding="utf-8", errors="replace")}
+    marks = tuple(f"mark.{name}" for name in DEFERRED_MARKERS)
+    changed = set()
+    for _status, path in selector.git_changes(root, base, head):
+        if path.endswith(".py") and (root / path).is_file():
+            text = (root / path).read_text(encoding="utf-8", errors="replace")
+            if any(mark in text for mark in marks):
+                changed.add(path)
+    return changed
 
 
 def without_nightly(units: list[tuple[str, list[str]]],
                     changed: set[str]) -> list[tuple[str, list[str], list[str]]]:
-    """Deselect nightly tests, keeping each changed nightly file whole as its own unit."""
+    """Deselect nightly and slow tests, keeping each changed such file whole as its own unit."""
     planned = []
     for name, paths in units:
         rest = [path for path in paths if path not in changed]
         if rest:
-            planned.append((name, rest, ["-m", "not nightly"]))
+            planned.append((name, rest, ["-m", DEFERRED_SELECTION]))
         planned += [(f"{name} {Path(path).stem}", [path], []) for path in paths if path in changed]
     return planned
 
@@ -109,7 +116,7 @@ def without_nightly(units: list[tuple[str, list[str]]],
 def run(root: Path, families: dict[str, list[str]], scratch: Path, junit_dir: Path | None,
         extra: list[str], jobs: int = 1, shards: dict[str, int] | None = None,
         changed: set[str] | None = None) -> list[dict]:
-    """Run every family; ``changed`` (not None) is the fast gate, without nightly tests."""
+    """Run every family; ``changed`` (not None) is the fast gate, without nightly or slow tests."""
     scratch.mkdir(parents=True, exist_ok=True)
     if junit_dir is not None:
         junit_dir.mkdir(parents=True, exist_ok=True)

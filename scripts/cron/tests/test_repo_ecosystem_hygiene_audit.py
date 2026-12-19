@@ -250,6 +250,7 @@ def test_top_level_timeout_emits_execution_failure_marker(tmp_path: Path) -> Non
     assert "ERROR: repo-ecosystem-hygiene execution_failed" in result.stdout
 
 
+@pytest.mark.slow  # 6.9 s, local full run 19 Dec 2026
 def test_probe_timeout_is_bounded_and_reported(tmp_path: Path) -> None:
     env, ecosystem, output = audit_env(tmp_path)
     for repo in required_repos():

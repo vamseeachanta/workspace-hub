@@ -236,3 +236,14 @@ def test_self_hosted_jobs_keep_the_uv_cache_on_the_host():
         "main-full-run.yml", "pr-fast-gate.yml", "public-surface-guard.yml", "scheduler-mutation-main.yml",
         "skills-validation.yml",
     }
+
+
+def test_claude_review_runs_on_a_hosted_runner():
+    """The review job queued for up to 11 min and then waited 2.5 to 3.5 min for the
+    self-hosted clean-up hook (#4579, #4580); a hosted runner has neither."""
+    document = yaml.safe_load((ROOT / ".github/workflows/claude-code-review.yml").read_text())
+    job = document["jobs"]["claude-review"]
+    assert job["runs-on"] == "ubuntu-latest"
+    assert 0 < job["timeout-minutes"] <= 15
+    assert document["concurrency"]["cancel-in-progress"] is True
+    assert "github.event.pull_request.number" in document["concurrency"]["group"]

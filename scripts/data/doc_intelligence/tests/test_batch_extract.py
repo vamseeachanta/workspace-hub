@@ -246,6 +246,7 @@ class TestBatchExtractCLI:
         # 3 docs with 0.3s rate limit = at least 0.6s total delay
         assert elapsed >= 0.5
 
+    @pytest.mark.slow  # 8.5 s, local full run 19 Dec 2026
     def test_batch_extract_checkpoint(self, tmp_path):
         """Test 11: Saves queue every batch_size docs."""
         docs = [_pending_doc(f"/tmp/d{i}.pdf", f"T-{i:03d}") for i in range(5)]
