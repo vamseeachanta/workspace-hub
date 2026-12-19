@@ -1022,6 +1022,7 @@
       "tests/test_deduplication_fix.py",
       "tests/test_docling_integration.py",
       "tests/test_domain_coverage.py",
+      "tests/test_kanban_public_scope.py",
       "tests/test_kanban_publication.py",
       "tests/test_kanban_reconcile.py",
       "tests/test_path_invoked_scripts_executable.py",
@@ -1227,7 +1228,7 @@
       "tests/worktree_guard/test_worktree_guard_cli.py"
     ]
   },
-  "file_count": 1018,
+  "file_count": 1019,
   "pattern": "test_*.py",
   "schema_version": 1
 }
