@@ -404,19 +404,60 @@ def board_files(kanban_root: Path, entries: list[BoardEntry]) -> list[Path]:
     return sorted({entry.file for entry in entries})
 
 
-def validate_unmanifested_boards(kanban_root: Path, entries: list[BoardEntry]) -> None:
+def validate_unmanifested_boards(
+    kanban_root: Path,
+    entries: list[BoardEntry],
+    public_repos: frozenset[str] | None = None,
+) -> dict[Path, dict]:
+    """Refuse an unmanifested local board that still holds cards.
+
+    With ``public_repos`` given (#3770), non-public cards are purged first, so a
+    board left behind when its repository left the manifest does not block
+    every later run: a board whose ``board.repo`` is not public loses all its
+    cards, and any other board loses its non-public github_issue cards. Returns
+    the purged boards ({path: data}) for the caller to write; cards that remain
+    still raise.
+    """
     manifest_files = {entry.file for entry in entries}
+    purged: dict[Path, dict] = {}
     for path in sorted((kanban_root / "boards").glob("*.yaml")):
         if path in manifest_files:
             continue
         rel_path = path.relative_to(kanban_root).as_posix()
-        cards = load_yaml(path).get("cards") or []
+        data = load_yaml(path)
+        cards = data.get("cards") or []
+        if public_repos is not None and cards:
+            board = data.get("board")
+            board_repo = board.get("repo") if isinstance(board, dict) else None
+            if board_repo and str(board_repo).lower() not in public_repos:
+                kept = []
+            else:
+                kept = [
+                    card for card in cards
+                    if not (
+                        isinstance(card, dict)
+                        and card.get("source") == "github_issue"
+                        and (key_repo(card.get("idempotency_key")) or "").lower()
+                        not in public_repos
+                    )
+                ]
+            if len(kept) != len(cards):
+                print(
+                    f"WARNING: purging {len(cards) - len(kept)} non-public card(s) from "
+                    f"unmanifested board {rel_path} (#3770)",
+                    file=sys.stderr,
+                )
+                updated = copy.deepcopy(data)
+                updated["cards"] = kept
+                purged[path] = updated
+            cards = kept
         if cards:
             raise RuntimeError(
                 f"unmanifested board {rel_path} has {len(cards)} card(s); "
                 "add it to manifest.yaml before reconciling"
             )
         print(f"WARNING: unmanifested empty board ignored: {rel_path}", file=sys.stderr)
+    return purged
 
 
 def repo_board_map(entries: list[BoardEntry]) -> dict[str, Path]:
@@ -728,13 +769,13 @@ def reconcile_kanban(
 ) -> ReconcileResult:
     entries = load_manifest_entries(kanban_root)
     validate_local_destinations(kanban_root, entries)
-    validate_unmanifested_boards(kanban_root, entries)
-    repos = active_repos(entries)
-    if repo_filter:
-        repos = [repo for repo in repos if repo == repo_filter]
     # Public repositories only (#3770): an unlisted repo is never handed to the
     # fetcher; the default fetcher then re-checks live visibility per repo.
     public_repos = load_public_repos(kanban_root)
+    purged_orphans = validate_unmanifested_boards(kanban_root, entries, public_repos)
+    repos = active_repos(entries)
+    if repo_filter:
+        repos = [repo for repo in repos if repo == repo_filter]
     withheld = [repo for repo in repos if repo.lower() not in public_repos]
     repos = [repo for repo in repos if repo.lower() in public_repos]
     repo_boards = repo_board_map(entries)
@@ -771,7 +812,11 @@ def reconcile_kanban(
         # so the loader (which reads boards/*.yaml) sees it.
         unchanged = path.exists() and rebuilt[path] == board_data[path]
         after[path] = before[path] if unchanged else dump_yaml(rebuilt[path])
-    changed_files = [path for path in files if before[path] != after[path]]
+    # Unmanifested boards whose non-public cards were purged (#3770).
+    for path, data in purged_orphans.items():
+        before[path] = path.read_text(encoding="utf-8")
+        after[path] = dump_yaml(data)
+    changed_files = [path for path in [*files, *purged_orphans] if before[path] != after[path]]
     write = write_files and not dry_run
     if write:
         for path in changed_files:

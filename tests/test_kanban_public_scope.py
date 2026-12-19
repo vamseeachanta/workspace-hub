@@ -164,6 +164,56 @@ def test_fetch_refusal_withholds_the_repo_and_drops_its_cards(tmp_path, rc):
     assert len(rc.load_yaml(root / "boards/repo-public.yaml")["cards"]) == 1
 
 
+def seed_orphan_private_board(root: Path, rc, *, board_repo="sample/departed", extra_cards=()):
+    """A local board left behind after its non-public repo left the manifest."""
+    path = root / "boards/repo-departed-models.yaml"
+    rc.write_yaml(path, {
+        "board": {"slug": "repo-departed-models", "tier": "domain", "repo": board_repo},
+        "cards": [gh_card("sample/departed", 9),
+                  {"idempotency_key": "gap:repo-departed:001", "title": "Gap",
+                   "source": "detected_gap"},
+                  *extra_cards],
+    })
+    return path
+
+
+def test_orphan_board_of_a_non_public_repo_is_purged_not_fatal(tmp_path, rc):
+    root = make_mirror(tmp_path, rc)
+    orphan = seed_orphan_private_board(root, rc)
+
+    result = rc.reconcile_kanban(root, issue_fetcher=recording_fetcher([]), dry_run=False)
+
+    assert rc.load_yaml(orphan)["cards"] == []
+    assert rc.load_yaml(orphan)["board"]["slug"] == "repo-departed-models"
+    assert orphan in result.changed_files
+    assert len(rc.load_yaml(root / "boards/repo-public.yaml")["cards"]) == 1
+
+
+def test_orphan_board_purge_respects_dry_run(tmp_path, rc):
+    root = make_mirror(tmp_path, rc)
+    orphan = seed_orphan_private_board(root, rc)
+    before = orphan.read_bytes()
+
+    result = rc.reconcile_kanban(root, issue_fetcher=recording_fetcher([]), dry_run=True)
+
+    assert orphan.read_bytes() == before
+    assert orphan in result.changed_files
+
+
+def test_orphan_board_with_authored_cards_still_aborts(tmp_path, rc):
+    """Only non-public issue cards are purged; authored cards keep the #2878 guard."""
+    root = make_mirror(tmp_path, rc)
+    orphan = seed_orphan_private_board(root, rc, board_repo=None, extra_cards=[
+        {"idempotency_key": "manual:1", "title": "Authored", "source": "manual"},
+    ])
+    before = orphan.read_bytes()
+
+    with pytest.raises(RuntimeError, match="unmanifested board"):
+        rc.reconcile_kanban(root, issue_fetcher=recording_fetcher([]), dry_run=False)
+
+    assert orphan.read_bytes() == before
+
+
 def fake_gh(visibility_stdout="public\n", visibility_rc=0, raise_os=False):
     calls = []
 
