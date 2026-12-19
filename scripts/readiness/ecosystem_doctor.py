@@ -9,6 +9,10 @@ from pathlib import Path
 
 # Version and count semantics: ecosystem_doctor.md, Schema and Inventory input.
 SCHEMA_VERSION = 1
+# Inventory producer versions whose summary fields are identical. Version 2
+# changed only repository rows (issue 3816) and added a summary block this
+# adapter ignores.
+INVENTORY_VERSIONS = (1, 2)
 COUNT_FIELDS = (
     "declared", "configured", "present", "missing", "non_git",
     "contract_complete", "unexpected_count",
@@ -41,7 +45,7 @@ def normalize_repository_inventory(snapshot: object) -> dict:
     if not isinstance(snapshot, dict):
         return _unavailable("snapshot_malformed")
     version = snapshot.get("schema_version")
-    if type(version) is not int or version != SCHEMA_VERSION:
+    if type(version) is not int or version not in INVENTORY_VERSIONS:
         return _unavailable("snapshot_unsupported")
     summary = snapshot.get("summary")
     if not isinstance(summary, dict):

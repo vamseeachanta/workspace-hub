@@ -53,32 +53,44 @@ def load_machine_repositories(path: Path, machine: str) -> set[str]:
     return {name for name in record.get("repos", []) if isinstance(name, str)}
 
 
-def _contract(repo: Path, mcp_required: bool, sensitivity: str) -> dict[str, Any]:
-    facts = {
+# Adapters a complete provider contract needs. Claude reads AGENTS.md natively;
+# CLAUDE.md is retired as a repository file (2026-08-01), so a root or
+# `.claude/CLAUDE.md` is reported as `legacy_claude_md` and never required.
+REQUIRED_ADAPTERS = ("agents_md", "claude_dir", "codex_dir", "gemini_dir")
+ADAPTER_FACTS = REQUIRED_ADAPTERS + ("legacy_claude_md",)
+SCHEMA_VERSION = 2
+
+
+class UnrecordedRepositories(ValueError):
+    """A declared repository has no recorded observation to recompute from."""
+
+
+def _observe_facts(repo: Path) -> dict[str, Any]:
+    return {
         "agents_md": (repo / "AGENTS.md").is_file(),
         "claude_dir": (repo / ".claude").is_dir(),
-        "claude_in_dir": (repo / ".claude" / "CLAUDE.md").is_file(),
         "codex_dir": (repo / ".codex").is_dir(),
         "gemini_dir": (repo / ".gemini").is_dir(),
-        "root_claude_md": (repo / "CLAUDE.md").is_file(),
-        "mcp": "present" if (repo / ".mcp.json").is_file() else (
-            "missing-required" if mcp_required else "not-required"),
+        "legacy_claude_md": (repo / "CLAUDE.md").is_file()
+        or (repo / ".claude" / "CLAUDE.md").is_file(),
+        "mcp_file": (repo / ".mcp.json").is_file(),
     }
-    required = ("agents_md", "claude_dir", "claude_in_dir", "codex_dir", "gemini_dir")
-    facts["complete"] = (
-        all(facts[key] for key in required)
-        and facts["mcp"] != "missing-required"
+
+
+def _absent_facts() -> dict[str, Any]:
+    return {key: False for key in ADAPTER_FACTS} | {"mcp_file": False}
+
+
+def _contract(facts: dict[str, Any], mcp_required: bool, sensitivity: str) -> dict[str, Any]:
+    contract = {key: bool(facts[key]) for key in ADAPTER_FACTS}
+    contract["mcp"] = "present" if facts["mcp_file"] else (
+        "missing-required" if mcp_required else "not-required")
+    contract["complete"] = (
+        all(contract[key] for key in REQUIRED_ADAPTERS)
+        and contract["mcp"] != "missing-required"
         and sensitivity != "unclassified"
     )
-    return facts
-
-
-def _missing_contract(mcp_required: bool) -> dict[str, Any]:
-    return {
-        "agents_md": False, "claude_dir": False, "claude_in_dir": False,
-        "codex_dir": False, "gemini_dir": False, "root_claude_md": False,
-        "mcp": "missing-required" if mcp_required else "not-required", "complete": False,
-    }
+    return contract
 
 
 def observe_work_surface(
@@ -98,7 +110,7 @@ def observe_work_surface(
             continue
         observed[child.name] = {
             "observed_local": is_repo, "non_git": is_dir and not is_repo,
-            "path": child if is_repo else None,
+            "facts": _observe_facts(child) if is_repo else _absent_facts(),
         }
     return observed, unexpected
 
@@ -110,28 +122,28 @@ def join_inventory(
     unexpected_count: int,
 ) -> dict[str, Any]:
     records = []
-    complete = 0
-    observed_count = 0
-    missing_count = 0
-    non_git_count = 0
+    counts = {"complete": 0, "present": 0, "missing": 0, "non_git": 0}
+    adapters = {key: 0 for key in ADAPTER_FACTS} | {"mcp_present": 0}
     for name in sorted(declared):
         meta = declared[name]
-        local = bool(observed.get(name, {}).get("observed_local"))
+        seen = observed.get(name, {})
+        local = bool(seen.get("observed_local"))
         configured_here = name in configured
+        facts = seen.get("facts") if local else _absent_facts()
+        contract = _contract(facts, meta["mcp_required"], meta["sensitivity"])
         if local:
-            repo_path = observed[name].get("path")
-            contract = _contract(repo_path, meta["mcp_required"], meta["sensitivity"])
             state = "configured-present" if configured_here else "observed-unregistered"
-            observed_count += 1
-        elif observed.get(name, {}).get("non_git"):
-            contract = _missing_contract(meta["mcp_required"])
+            counts["present"] += 1
+            for key in ADAPTER_FACTS:
+                adapters[key] += int(contract[key])
+            adapters["mcp_present"] += int(contract["mcp"] == "present")
+        elif seen.get("non_git"):
             state = "non-git"
-            non_git_count += 1
+            counts["non_git"] += 1
         else:
-            contract = _missing_contract(meta["mcp_required"])
             state = "configured-missing" if configured_here else "declared-missing"
-            missing_count += 1
-        complete += int(contract["complete"])
+            counts["missing"] += 1
+        counts["complete"] += int(contract["complete"])
         records.append({
             "configured_for_machine": configured_here,
             "contract": contract,
@@ -142,18 +154,20 @@ def join_inventory(
             "sensitivity": meta["sensitivity"],
             "state": state,
         })
+    complete = counts["complete"]
     return {
         "repositories": records,
-        "schema_version": 1,
+        "schema_version": SCHEMA_VERSION,
         "summary": {
             "adapter_coverage": {"complete": complete, "incomplete": len(declared) - complete},
+            "adapters": adapters,
             "contract_complete": complete,
             "configured": len(configured),
             "declared": len(declared),
-            "missing": missing_count,
-            "non_git": non_git_count,
-            "observed_declared": observed_count,
-            "present": observed_count,
+            "missing": counts["missing"],
+            "non_git": counts["non_git"],
+            "observed_declared": counts["present"],
+            "present": counts["present"],
             "unexpected_count": unexpected_count,
             "unknown": unexpected_count,
         },
@@ -168,22 +182,90 @@ def build_inventory(mission_map: Path, workstation_registry: Path,
     return join_inventory(declared, configured, observed, unexpected)
 
 
+def _recorded_facts(contract: dict[str, Any]) -> dict[str, Any]:
+    """Return observed facts from a recorded contract (schema 1 or 2)."""
+    if "legacy_claude_md" in contract:
+        legacy = contract["legacy_claude_md"]
+    else:  # schema 1 recorded the two CLAUDE.md locations separately
+        legacy = contract.get("root_claude_md", False) or contract.get("claude_in_dir", False)
+    facts = {key: bool(contract.get(key, False)) for key in REQUIRED_ADAPTERS}
+    return facts | {"legacy_claude_md": bool(legacy), "mcp_file": contract.get("mcp") == "present"}
+
+
+def recompute_inventory(record: dict[str, Any], declared: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Reapply the registry and contract rule to recorded observations.
+
+    Nothing on the work surface is read. A declared repository without a
+    recorded observation raises ValueError: it needs an observation run. A
+    recorded local repository that is no longer declared becomes an undeclared
+    local repository, which is what an observation run would count.
+    """
+    if not isinstance(record, dict) or not isinstance(record.get("repositories"), list):
+        raise ValueError("invalid recorded inventory")
+    recorded = {item["name"]: item for item in record["repositories"]}
+    unrecorded = sorted(set(declared) - set(recorded))
+    if unrecorded:
+        raise UnrecordedRepositories(
+            "no recorded observation for declared repositories "
+            f"{', '.join(unrecorded)}; run the generator without --recompute on a workstation")
+    observed: dict[str, dict[str, Any]] = {}
+    configured: set[str] = set()
+    unexpected = int(record["summary"]["unexpected_count"])
+    for name, item in recorded.items():
+        if item["configured_for_machine"]:
+            configured.add(name)
+        if name not in declared:
+            unexpected += int(item["observed_local"])
+            continue
+        observed[name] = {
+            "observed_local": item["observed_local"],
+            "non_git": item["state"] == "non-git",
+            "facts": _recorded_facts(item["contract"]),
+        }
+    # Configured names that were never declared are recorded only as a count;
+    # placeholders keep that count without inventing names.
+    extra = int(record["summary"]["configured"]) - len(configured)
+    configured |= {f"\0undeclared-{index}" for index in range(max(extra, 0))}
+    return join_inventory(declared, configured, observed, unexpected)
+
+
+_ADAPTER_ROWS = (
+    ("`AGENTS.md`", "yes", "agents_md"),
+    ("`.claude/`", "yes", "claude_dir"),
+    ("`.codex/`", "yes", "codex_dir"),
+    ("`.gemini/`", "yes", "gemini_dir"),
+    ("`.mcp.json`", "where declared", "mcp_present"),
+    ("`CLAUDE.md` (retired)", "no", "legacy_claude_md"),
+)
+
+
 def render_markdown(inventory: dict[str, Any]) -> str:
     summary = inventory["summary"]
     lines = [
         "# Workspace Repository Overview", "",
         "> Generated by `scripts/repositories/work_surface_inventory.py`. Do not edit manually.", "",
-        "This is discovery evidence only. It is not a routing, placement, or membership authority.", "",
+        "This is discovery evidence only. It is not a routing, placement, or membership authority. "
+        "Repository observations come from the last observation run on one workstation; "
+        "`--recompute` reapplies the registry and the contract rule to them without observing again.", "",
         "## Summary", "",
         f"- Declared repositories: {summary['declared']}",
         f"- Configured for this machine: {summary['configured']}",
         f"- Present Git repositories: {summary['present']}",
         f"- Missing declared repositories: {summary['missing']}",
         f"- Declared non-Git directories: {summary['non_git']}",
-        f"- Declared repositories observed locally: {summary['observed_declared']}",
         f"- Complete provider contracts: {summary['contract_complete']}",
         f"- Incomplete provider contracts: {summary['adapter_coverage']['incomplete']}",
         f"- Undeclared local repositories: {summary['unexpected_count']} (names suppressed)", "",
+        "## Adapter coverage", "",
+        f"Counted over the {summary['present']} present repositories. A complete contract has "
+        "every required adapter, `.mcp.json` where the registry requires it, and a sensitivity class.", "",
+        "| Adapter | Required | Present repositories |",
+        "|---|---|---:|",
+    ]
+    lines += [f"| {label} | {required} | {summary['adapters'][key]} |"
+              for label, required, key in _ADAPTER_ROWS]
+    lines += [
+        "",
         "## Declared repositories", "",
         "| Repository | Profile | Sensitivity | State | Machine configured | Local | Contract |",
         "|---|---|---|---|---:|---:|---|",
@@ -216,10 +298,22 @@ def main() -> int:
     parser.add_argument("--json-output", type=Path, default=root / "docs/reports/work-surface-inventory.json")
     parser.add_argument("--markdown-output", type=Path, default=root / "docs/WORKSPACE_HUB_REPOSITORY_OVERVIEW.md")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument(
+        "--recompute", action="store_true",
+        help="reapply the registry and contract rule to the observations recorded in "
+             "--json-output; the work surface is not read")
     args = parser.parse_args()
     try:
-        inventory = build_inventory(args.mission_map, args.workstations, args.workspace_root, args.machine)
-    except (OSError, ValueError):
+        if args.recompute:
+            record = json.loads(args.json_output.read_text(encoding="utf-8"))
+            inventory = recompute_inventory(record, load_declared_repositories(args.mission_map))
+        else:
+            inventory = build_inventory(
+                args.mission_map, args.workstations, args.workspace_root, args.machine)
+    except UnrecordedRepositories as error:
+        print(error, file=sys.stderr)
+        return 1
+    except (OSError, ValueError, KeyError, TypeError):
         print("invalid inventory input", file=sys.stderr)
         return 1
     json_text = json.dumps(inventory, indent=2, sort_keys=True) + "\n"

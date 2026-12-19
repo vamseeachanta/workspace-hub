@@ -5,12 +5,11 @@
       "contract": {
         "agents_md": false,
         "claude_dir": false,
-        "claude_in_dir": false,
         "codex_dir": false,
         "complete": false,
         "gemini_dir": false,
-        "mcp": "not-required",
-        "root_claude_md": false
+        "legacy_claude_md": false,
+        "mcp": "not-required"
       },
       "mcp_required": false,
       "name": "CAD-DEVELOPMENTS",
@@ -24,12 +23,11 @@
       "contract": {
         "agents_md": true,
         "claude_dir": true,
-        "claude_in_dir": true,
         "codex_dir": true,
         "complete": true,
         "gemini_dir": true,
-        "mcp": "not-required",
-        "root_claude_md": false
+        "legacy_claude_md": true,
+        "mcp": "not-required"
       },
       "mcp_required": false,
       "name": "aceengineer-admin",
@@ -43,12 +41,11 @@
       "contract": {
         "agents_md": false,
         "claude_dir": true,
-        "claude_in_dir": true,
         "codex_dir": true,
         "complete": false,
         "gemini_dir": true,
-        "mcp": "not-required",
-        "root_claude_md": false
+        "legacy_claude_md": true,
+        "mcp": "not-required"
       },
       "mcp_required": false,
       "name": "aceengineer-strategy",
@@ -62,12 +59,11 @@
       "contract": {
         "agents_md": true,
         "claude_dir": true,
-        "claude_in_dir": true,
         "codex_dir": true,
         "complete": true,
         "gemini_dir": true,
-        "mcp": "not-required",
-        "root_claude_md": false
+        "legacy_claude_md": true,
+        "mcp": "not-required"
       },
       "mcp_required": false,
       "name": "aceengineer-website",
@@ -81,12 +77,11 @@
       "contract": {
         "agents_md": true,
         "claude_dir": true,
-        "claude_in_dir": true,
         "codex_dir": true,
         "complete": true,
         "gemini_dir": true,
-        "mcp": "not-required",
-        "root_claude_md": false
+        "legacy_claude_md": true,
+        "mcp": "not-required"
       },
       "mcp_required": false,
       "name": "achantas-data",
@@ -100,12 +95,11 @@
       "contract": {
         "agents_md": false,
         "claude_dir": false,
-        "claude_in_dir": false,
         "codex_dir": false,
         "complete": false,
         "gemini_dir": false,
-        "mcp": "not-required",
-        "root_claude_md": false
+        "legacy_claude_md": false,
+        "mcp": "not-required"
       },
       "mcp_required": false,
       "name": "achantas-media",
@@ -119,12 +113,11 @@
       "contract": {
         "agents_md": true,
         "claude_dir": true,
-        "claude_in_dir": true,
         "codex_dir": true,
         "complete": true,
         "gemini_dir": true,
-        "mcp": "not-required",
-        "root_claude_md": false
+        "legacy_claude_md": true,
+        "mcp": "not-required"
       },
       "mcp_required": false,
       "name": "assethold",
@@ -138,12 +131,11 @@
       "contract": {
         "agents_md": true,
         "claude_dir": true,
-        "claude_in_dir": true,
         "codex_dir": true,
         "complete": true,
         "gemini_dir": true,
-        "mcp": "not-required",
-        "root_claude_md": false
+        "legacy_claude_md": true,
+        "mcp": "not-required"
       },
       "mcp_required": false,
       "name": "assetutilities",
@@ -155,33 +147,13 @@
     {
       "configured_for_machine": false,
       "contract": {
-        "agents_md": false,
-        "claude_dir": false,
-        "claude_in_dir": false,
-        "codex_dir": false,
-        "complete": false,
-        "gemini_dir": false,
-        "mcp": "not-required",
-        "root_claude_md": false
-      },
-      "mcp_required": false,
-      "name": "deckhand",
-      "observed_local": false,
-      "profile": "control-product",
-      "sensitivity": "public",
-      "state": "declared-missing"
-    },
-    {
-      "configured_for_machine": false,
-      "contract": {
         "agents_md": true,
         "claude_dir": true,
-        "claude_in_dir": true,
         "codex_dir": true,
         "complete": false,
         "gemini_dir": true,
-        "mcp": "missing-required",
-        "root_claude_md": false
+        "legacy_claude_md": true,
+        "mcp": "missing-required"
       },
       "mcp_required": true,
       "name": "digitalmodel",
@@ -195,12 +167,11 @@
       "contract": {
         "agents_md": false,
         "claude_dir": false,
-        "claude_in_dir": false,
         "codex_dir": false,
         "complete": false,
         "gemini_dir": false,
-        "mcp": "not-required",
-        "root_claude_md": false
+        "legacy_claude_md": false,
+        "mcp": "not-required"
       },
       "mcp_required": false,
       "name": "hobbies",
@@ -214,12 +185,11 @@
       "contract": {
         "agents_md": false,
         "claude_dir": false,
-        "claude_in_dir": false,
         "codex_dir": false,
         "complete": false,
         "gemini_dir": false,
-        "mcp": "not-required",
-        "root_claude_md": false
+        "legacy_claude_md": false,
+        "mcp": "not-required"
       },
       "mcp_required": false,
       "name": "kaggle-rogii-2026",
@@ -233,12 +203,11 @@
       "contract": {
         "agents_md": false,
         "claude_dir": true,
-        "claude_in_dir": false,
         "codex_dir": true,
         "complete": false,
         "gemini_dir": true,
-        "mcp": "not-required",
-        "root_claude_md": true
+        "legacy_claude_md": true,
+        "mcp": "not-required"
       },
       "mcp_required": false,
       "name": "llm-wiki",
@@ -252,12 +221,11 @@
       "contract": {
         "agents_md": false,
         "claude_dir": true,
-        "claude_in_dir": false,
         "codex_dir": false,
         "complete": false,
         "gemini_dir": false,
-        "mcp": "not-required",
-        "root_claude_md": true
+        "legacy_claude_md": true,
+        "mcp": "not-required"
       },
       "mcp_required": false,
       "name": "llm-wiki-fdas",
@@ -271,12 +239,11 @@
       "contract": {
         "agents_md": false,
         "claude_dir": false,
-        "claude_in_dir": false,
         "codex_dir": false,
         "complete": false,
         "gemini_dir": false,
-        "mcp": "not-required",
-        "root_claude_md": false
+        "legacy_claude_md": false,
+        "mcp": "not-required"
       },
       "mcp_required": false,
       "name": "llm-wiki-mkt-a",
@@ -290,12 +257,11 @@
       "contract": {
         "agents_md": false,
         "claude_dir": true,
-        "claude_in_dir": false,
         "codex_dir": false,
         "complete": false,
         "gemini_dir": false,
-        "mcp": "not-required",
-        "root_claude_md": false
+        "legacy_claude_md": false,
+        "mcp": "not-required"
       },
       "mcp_required": false,
       "name": "raw-to-knowledge-playbook",
@@ -309,12 +275,11 @@
       "contract": {
         "agents_md": true,
         "claude_dir": true,
-        "claude_in_dir": true,
         "codex_dir": true,
         "complete": true,
         "gemini_dir": true,
-        "mcp": "not-required",
-        "root_claude_md": false
+        "legacy_claude_md": true,
+        "mcp": "not-required"
       },
       "mcp_required": false,
       "name": "sabithaandkrishnaestates",
@@ -328,12 +293,11 @@
       "contract": {
         "agents_md": false,
         "claude_dir": false,
-        "claude_in_dir": false,
         "codex_dir": false,
         "complete": false,
         "gemini_dir": false,
-        "mcp": "not-required",
-        "root_claude_md": false
+        "legacy_claude_md": false,
+        "mcp": "not-required"
       },
       "mcp_required": false,
       "name": "teamresumes",
@@ -347,12 +311,11 @@
       "contract": {
         "agents_md": true,
         "claude_dir": true,
-        "claude_in_dir": false,
         "codex_dir": true,
-        "complete": false,
+        "complete": true,
         "gemini_dir": true,
-        "mcp": "present",
-        "root_claude_md": false
+        "legacy_claude_md": false,
+        "mcp": "present"
       },
       "mcp_required": false,
       "name": "workspace-hub",
@@ -366,12 +329,11 @@
       "contract": {
         "agents_md": false,
         "claude_dir": false,
-        "claude_in_dir": false,
         "codex_dir": false,
         "complete": false,
         "gemini_dir": false,
-        "mcp": "missing-required",
-        "root_claude_md": false
+        "legacy_claude_md": false,
+        "mcp": "missing-required"
       },
       "mcp_required": true,
       "name": "worldenergydata",
@@ -385,12 +347,11 @@
       "contract": {
         "agents_md": false,
         "claude_dir": true,
-        "claude_in_dir": false,
         "codex_dir": false,
         "complete": false,
         "gemini_dir": false,
-        "mcp": "not-required",
-        "root_claude_md": false
+        "legacy_claude_md": false,
+        "mcp": "not-required"
       },
       "mcp_required": false,
       "name": "worldenergydata-wiki",
@@ -400,16 +361,24 @@
       "state": "observed-unregistered"
     }
   ],
-  "schema_version": 1,
+  "schema_version": 2,
   "summary": {
     "adapter_coverage": {
-      "complete": 6,
-      "incomplete": 15
+      "complete": 7,
+      "incomplete": 13
+    },
+    "adapters": {
+      "agents_md": 8,
+      "claude_dir": 13,
+      "codex_dir": 10,
+      "gemini_dir": 10,
+      "legacy_claude_md": 10,
+      "mcp_present": 1
     },
     "configured": 1,
-    "contract_complete": 6,
-    "declared": 21,
-    "missing": 8,
+    "contract_complete": 7,
+    "declared": 20,
+    "missing": 7,
     "non_git": 0,
     "observed_declared": 13,
     "present": 13,
