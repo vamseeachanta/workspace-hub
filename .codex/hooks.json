@@ -7,11 +7,13 @@
           {
             "type": "command",
             "command": "bash \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.codex/hooks/session-governor-check.sh\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command bash -ErrorAction Stop | Out-Null; & bash ($r + '/.codex/hooks/session-governor-check.sh'); exit $LASTEXITCODE\"",
             "timeout": 10
           },
           {
             "type": "command",
             "command": "bash \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.codex/hooks/session-logger.sh\" pre",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command bash -ErrorAction Stop | Out-Null; & bash ($r + '/.codex/hooks/session-logger.sh') pre; exit $LASTEXITCODE\"",
             "timeout": 5
           }
         ]
@@ -22,6 +24,7 @@
           {
             "type": "command",
             "command": "bash \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.codex/hooks/plan-approval-gate.sh\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command bash -ErrorAction Stop | Out-Null; & bash ($r + '/.codex/hooks/plan-approval-gate.sh'); exit $LASTEXITCODE\"",
             "timeout": 5
           }
         ]
@@ -32,6 +35,7 @@
           {
             "type": "command",
             "command": "bash \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.codex/hooks/config-protection-pretooluse.sh\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command bash -ErrorAction Stop | Out-Null; & bash ($r + '/.codex/hooks/config-protection-pretooluse.sh'); exit $LASTEXITCODE\"",
             "timeout": 5
           }
         ]
@@ -42,6 +46,7 @@
           {
             "type": "command",
             "command": "node \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.codex/hooks/gsd-prompt-guard.js\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command node -ErrorAction Stop | Out-Null; & node ($r + '/.codex/hooks/gsd-prompt-guard.js'); exit $LASTEXITCODE\"",
             "timeout": 5
           }
         ]
@@ -52,6 +57,7 @@
           {
             "type": "command",
             "command": "bash \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.codex/hooks/skill-content-pretooluse.sh\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command bash -ErrorAction Stop | Out-Null; & bash ($r + '/.codex/hooks/skill-content-pretooluse.sh'); exit $LASTEXITCODE\"",
             "timeout": 10
           }
         ]
@@ -62,6 +68,7 @@
           {
             "type": "command",
             "command": "bash \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.codex/hooks/cross-review-gate.sh\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command bash -ErrorAction Stop | Out-Null; & bash ($r + '/.codex/hooks/cross-review-gate.sh'); exit $LASTEXITCODE\"",
             "timeout": 15
           }
         ]
@@ -72,6 +79,7 @@
           {
             "type": "command",
             "command": "node \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.codex/hooks/gsd-read-guard.js\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command node -ErrorAction Stop | Out-Null; & node ($r + '/.codex/hooks/gsd-read-guard.js'); exit $LASTEXITCODE\"",
             "timeout": 5
           }
         ]
@@ -82,6 +90,7 @@
           {
             "type": "command",
             "command": "node \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.codex/hooks/gsd-workflow-guard.js\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command node -ErrorAction Stop | Out-Null; & node ($r + '/.codex/hooks/gsd-workflow-guard.js'); exit $LASTEXITCODE\"",
             "timeout": 5
           }
         ]
@@ -92,6 +101,7 @@
           {
             "type": "command",
             "command": "bash \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.codex/hooks/gsd-validate-commit.sh\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command bash -ErrorAction Stop | Out-Null; & bash ($r + '/.codex/hooks/gsd-validate-commit.sh'); exit $LASTEXITCODE\"",
             "timeout": 5
           }
         ]
@@ -104,6 +114,7 @@
           {
             "type": "command",
             "command": "bash \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.codex/hooks/error-loop-tracker.sh\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command bash -ErrorAction Stop | Out-Null; & bash ($r + '/.codex/hooks/error-loop-tracker.sh'); exit $LASTEXITCODE\"",
             "timeout": 5
           }
         ]
@@ -114,6 +125,7 @@
           {
             "type": "command",
             "command": "cat | \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.claude/hooks/capture-corrections.sh\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command bash -ErrorAction Stop | Out-Null; & bash ($r + '/.claude/hooks/capture-corrections.sh'); exit $LASTEXITCODE\"",
             "timeout": 10
           }
         ]
@@ -124,6 +136,7 @@
           {
             "type": "command",
             "command": "node \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.codex/hooks/gsd-context-monitor.js\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command node -ErrorAction Stop | Out-Null; & node ($r + '/.codex/hooks/gsd-context-monitor.js'); exit $LASTEXITCODE\"",
             "timeout": 10
           }
         ]
@@ -134,6 +147,7 @@
           {
             "type": "command",
             "command": "bash \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.codex/hooks/gsd-phase-boundary.sh\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command bash -ErrorAction Stop | Out-Null; & bash ($r + '/.codex/hooks/gsd-phase-boundary.sh'); exit $LASTEXITCODE\"",
             "timeout": 5
           }
         ]
@@ -144,6 +158,7 @@
           {
             "type": "command",
             "command": "bash \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.codex/hooks/session-logger.sh\" post",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command bash -ErrorAction Stop | Out-Null; & bash ($r + '/.codex/hooks/session-logger.sh') post; exit $LASTEXITCODE\"",
             "timeout": 5
           }
         ]
@@ -154,6 +169,7 @@
           {
             "type": "command",
             "command": "node \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.codex/hooks/gsd-read-injection-scanner.js\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command node -ErrorAction Stop | Out-Null; & node ($r + '/.codex/hooks/gsd-read-injection-scanner.js'); exit $LASTEXITCODE\"",
             "timeout": 5
           }
         ]
@@ -165,16 +181,19 @@
           {
             "type": "command",
             "command": "node \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.codex/hooks/gsd-check-update.js\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command node -ErrorAction Stop | Out-Null; & node ($r + '/.codex/hooks/gsd-check-update.js'); exit $LASTEXITCODE\"",
             "timeout": 15
           },
           {
             "type": "command",
             "command": "bash \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.claude/hooks/skill-nudge-start.sh\" 2>/dev/null || true",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command bash -ErrorAction Stop | Out-Null; & bash ($r + '/.claude/hooks/skill-nudge-start.sh') 2>$null; exit 0\"",
             "timeout": 5
           },
           {
             "type": "command",
             "command": "bash \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.claude/hooks/daily-learning-tip.sh\" 2>/dev/null || true",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command bash -ErrorAction Stop | Out-Null; & bash ($r + '/.claude/hooks/daily-learning-tip.sh') 2>$null; exit 0\"",
             "timeout": 3,
             "statusMessage": "Daily learning tip"
           }
@@ -184,7 +203,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.codex/hooks/gsd-session-state.sh\""
+            "command": "bash \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.codex/hooks/gsd-session-state.sh\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command bash -ErrorAction Stop | Out-Null; & bash ($r + '/.codex/hooks/gsd-session-state.sh'); exit $LASTEXITCODE\""
           }
         ]
       }
@@ -195,24 +215,28 @@
           {
             "type": "command",
             "command": "bash -c 'SCRIPT=\"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.claude/hooks/consume-signals.sh\"; [ -f \"$SCRIPT\" ] && bash \"$SCRIPT\" >/dev/null 2>&1 || true'",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command bash -ErrorAction Stop | Out-Null; & bash ($r + '/.claude/hooks/consume-signals.sh') >$null 2>&1; exit 0\"",
             "timeout": 10,
             "statusMessage": "Capturing session signals"
           },
           {
             "type": "command",
             "command": "cat | bash \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.claude/hooks/emit-session-quality-signals.sh\" >/dev/null 2>&1 || true",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command bash -ErrorAction Stop | Out-Null; & bash ($r + '/.claude/hooks/emit-session-quality-signals.sh') >$null 2>&1; exit 0\"",
             "timeout": 10,
             "statusMessage": "Emitting session quality signals"
           },
           {
             "type": "command",
             "command": "cat | bash \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.claude/hooks/skill-nudge-stop.sh\" >/dev/null 2>&1 || true",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command bash -ErrorAction Stop | Out-Null; & bash ($r + '/.claude/hooks/skill-nudge-stop.sh') >$null 2>&1; exit 0\"",
             "timeout": 10,
             "statusMessage": "Checking for skill creation opportunities"
           },
           {
             "type": "command",
             "command": "bash \"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.claude/hooks/session-review.sh\" >/dev/null 2>&1 || true",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$r=$env:WORKSPACE_HUB; if (!$r) { $r=git rev-parse --show-superproject-working-tree 2>$null; if (!$r) { $r=git rev-parse --show-toplevel 2>$null } }; if (!$r) { exit 1 }; Get-Command bash -ErrorAction Stop | Out-Null; & bash ($r + '/.claude/hooks/session-review.sh') >$null 2>&1; exit 0\"",
             "timeout": 30,
             "statusMessage": "Extracting session review signals"
           }
