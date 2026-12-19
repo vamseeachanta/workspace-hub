@@ -318,6 +318,7 @@
     ],
     "tests/config": [
       "tests/config/test_cost_ceiling_policy.py",
+      "tests/config/test_recommended_mcp_config.py",
       "tests/config/test_routing_config_observed_behavior.py",
       "tests/config/test_user_profile_and_review_policy.py",
       "tests/config/test_work_surface_inventory_drift.py"
@@ -1217,7 +1218,7 @@
       "tests/worktree_guard/test_worktree_guard_cli.py"
     ]
   },
-  "file_count": 1010,
+  "file_count": 1011,
   "pattern": "test_*.py",
   "schema_version": 1
 }
