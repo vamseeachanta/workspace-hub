@@ -409,15 +409,6 @@ exclusions:
   - path: 'scripts/windows/setup-scheduler-tasks.ps1'
     reason: >-
       C15 reported: host-detection arm or live path that runtime host resolution depends on; removing it needs the per-box identity file (#3571) and a fallback in the script. Owner decision pending.
-  - path: 'state/reflect-history/2026-05-01.md'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: 'state/reflect-history/2026-05-05.md'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
-  - path: 'state/reflect-history/2026-05-21.md'
-    reason: >-
-      C15 reported: agent or session log recorded verbatim. Owner decision pending (delete or move private).
   - path: 'tests/analysis/test_claude_session_ecosystem_audit.py'
     reason: >-
       C15 reported: test pinned to the live workstation registry; it clears when the registry does.
