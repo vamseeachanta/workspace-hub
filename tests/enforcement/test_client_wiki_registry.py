@@ -220,6 +220,32 @@ def _nonempty_registry(tmp_path: Path) -> Path:
     return _write_registry(directory)
 
 
+def test_merge_override_is_read_with_explicit_precedence(tmp_path):
+    reader = REPO_ROOT / "scripts" / "enforcement" / "client_wiki_registry_read.py"
+    registry = tmp_path / "registry.yml"
+    registry.write_text(
+        "registry_version: '0.2'\n"
+        "base: &base {posture: client-private, status: planned, repo: example-org/r}\n"
+        "wikis:\n"
+        "  - <<: *base\n"
+        "    short_name: example-client\n"
+        "    status: retired\n",
+        encoding="utf-8",
+    )
+
+    result = subprocess.run(
+        [sys.executable, "-I", str(reader), "entries", str(registry)],
+        capture_output=True,
+        check=False,
+    )
+
+    assert result.returncode == 0, result.stderr
+    fields = result.stdout.split(b"\0")[:-1]
+    assert fields == [
+        b"0", b"example-client", b"example-org/r", b"client-private", b"retired", b"", b"0",
+    ]
+
+
 def test_checker_does_not_need_a_host_yq(tmp_path):
     """#4615: the checker reads YAML with PyYAML and never calls a host yq."""
     registry = _write_registry(tmp_path, entries=[], relocated=True)

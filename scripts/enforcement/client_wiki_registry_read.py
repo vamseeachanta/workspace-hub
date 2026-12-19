@@ -66,12 +66,16 @@ def _construct_bool(loader: yaml.SafeLoader, node: yaml.Node) -> bool:
 
 
 def _construct_mapping(loader: yaml.SafeLoader, node: yaml.MappingNode) -> dict:
-    loader.flatten_mapping(node)
-    mapping: dict = {}
-    for key_node, value_node in node.value:
+    # Duplicates are checked on the explicit keys only, before merge keys
+    # (``<<: *anchor``) are expanded: an explicit key may override a merged
+    # one. flatten_mapping puts merged pairs first, so the explicit value wins.
+    seen: set = set()
+    for key_node, _ in node.value:
+        if key_node.tag == "tag:yaml.org,2002:merge":
+            continue
         key = loader.construct_object(key_node, deep=True)
         try:
-            duplicate = key in mapping
+            duplicate = key in seen
         except TypeError as exc:
             raise yaml.constructor.ConstructorError(
                 None, None, "unhashable mapping key", key_node.start_mark
@@ -80,6 +84,11 @@ def _construct_mapping(loader: yaml.SafeLoader, node: yaml.MappingNode) -> dict:
             raise yaml.constructor.ConstructorError(
                 None, None, f"duplicate mapping key {key!r}", key_node.start_mark
             )
+        seen.add(key)
+    loader.flatten_mapping(node)
+    mapping: dict = {}
+    for key_node, value_node in node.value:
+        key = loader.construct_object(key_node, deep=True)
         mapping[key] = loader.construct_object(value_node, deep=True)
     return mapping
 
