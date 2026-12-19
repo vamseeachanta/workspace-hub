@@ -419,7 +419,8 @@ def test_refuses_unexpected_staged_paths(tmp_path):
     before = _git("rev-parse", "main", cwd=origin).strip()
     (clone / ".claude" / "state" / "equality-dev-primary.yaml").write_text(
         _yaml("dev-primary", "2026-07-01T12:00:00"))
-    _run(clone, "--rebuild", expect_rc=1)
+    # No retry delay: the refusal is the point, not the 2 s back-off between attempts (#4631).
+    _run(clone, "--rebuild", "--retry-delay-seconds", "0", expect_rc=1)
     assert _git("rev-parse", "main", cwd=origin).strip() == before
 
 
@@ -515,7 +516,7 @@ def test_mkdir_lock_released_with_worktree_on_failure(tmp_path):
     _git("push", "origin", "main", cwd=seed)
     (clone / ".claude" / "state" / "equality-dev-primary.yaml").write_text(
         _yaml("dev-primary", "2026-07-01T12:00:00"))
-    _run_mkdir_lock(clone, tmp_path, "--rebuild", expect_rc=1)
+    _run_mkdir_lock(clone, tmp_path, "--rebuild", "--retry-delay-seconds", "0", expect_rc=1)
     assert not _host_lock_dir(tmp_path).exists()
     wts = _git("worktree", "list", "--porcelain", cwd=clone)
     assert wts.count("worktree ") == 1
