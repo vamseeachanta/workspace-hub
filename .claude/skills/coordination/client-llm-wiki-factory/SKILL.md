@@ -241,5 +241,5 @@ approved private integration contract.
 
 - [Issue #3449](https://github.com/vamseeachanta/workspace-hub/issues/3449)
 - `scripts/client_llm_wiki/bootstrap_contract.py`
-- `scripts/enforcement/check-client-wiki-registry.sh`
+- `scripts/enforcement/check-client-wiki-registry.sh` (reads YAML with PyYAML through `client_wiki_registry_read.py`; `REGISTRY_PYTHON` names an interpreter with PyYAML, default `python3`; no host yq since #4615)
 - `.claude/rules/wiki-sibling-routing.md`

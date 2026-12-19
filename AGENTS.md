@@ -1,4 +1,13 @@
 # Workspace Hub
+## Objective
+- workspace-hub is the control repository of the engineering repo ecosystem: shared agent rules and skills, machine and scheduled-job scripts, CI and enforcement checks, and the standards the other repositories follow.
+- It benefits the agents and engineers who work in every ecosystem repository; engineering code lives in digitalmodel, assetutilities and the other tier-1 repos (docs/REPO_MISSION_PORTFOLIO.md).
+- Its work reaches users indirectly: tooling and checks that keep those repositories, the public MCP server in aceengineer-website and the published reports correct and current.
+## How to pick work
+- Take the highest-priority open issue labelled `agent-ready` (priority:critical, then high, medium, low; oldest first) that no open PR and no `pump/*` or `desk/*` branch references.
+- One issue per PR. Write or update the tests the change touches, and run the fast check below before opening the PR.
+- Never merge: open the PR and stop; the merge is made under .claude/rules/merge-authorization.md. If the issue turns out to need an owner decision, credentials, paid services or installs, comment on it, remove `agent-ready` and take the next one.
+- Fast check before every PR (under 3 minutes; 54 s on 4 cores on 19 Dec 2026; the same steps as the PR Fast Gate): `uv sync --frozen --group dev && uv run --no-project --with ruff==0.8.6 python -I scripts/ci/lint_changed.py --base origin/main --head HEAD && uv run python -I scripts/ci/hub_family_run.py --select-base origin/main --head HEAD --scratch "$(mktemp -d)" --jobs 4`
 > Standing rules: the 10 rules in fleet-ops harness/AGENTS.md. Shared identity and authority: config/agents/SHARED_SOUL.md; provider runtimes inherit this contract.
 ## Retrieval and planning
 - Consult docs/ and existing code; track meaningful work with GitHub issues and proportionate plans.

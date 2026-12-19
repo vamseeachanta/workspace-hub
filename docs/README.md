@@ -54,7 +54,7 @@ This folder holds the standards, plans, reports and runbooks of workspace-hub, t
 | [ecosystem/](ecosystem/) | Cross-repository navigation and platform-specific integration notes |
 | [email/](email/) | Mail workflow, state labels and filter installation procedures |
 | [enforcement/](enforcement/) | Definitions and known defects of repository enforcement checks |
-| [engineering/](engineering/) | Operator guidance for engineering software, review packs and result precision |
+| [engineering/](engineering/) | Operator guidance for engineering software, review packs and result precision, with the [OpenFOAM v2312 baseline workflow](engineering/portability/openfoam-v2312-baseline-workflow.md) |
 | [examples/](examples/) | Example records and explanations for published specification formats |
 | [field-development/](field-development/) | Investigations and resource inventories supporting offshore field development |
 | [governance/](governance/) | Designs and decisions governing data routing, objectives and engineering workflows |

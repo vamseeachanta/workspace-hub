@@ -13,6 +13,7 @@ Existing checks and branch protection are unchanged.
 | 2 | 2026-10-28 | Owner ruling: the family selection becomes the required PR fast gate; the full run moves to a daily main run; failing-on-main tests are quarantined. |
 | 4 | 2026-12-18 | Tests marked `nightly` run in the daily run only; the PR checks use four hosted runners instead of twelve. |
 | 3 | 2026-12-18 | Families run four at a time, slow families are split into shards, and the fast gate checks the inventory. |
+| 5 | 2026-12-19 | Units start longest first and shards are balanced by recorded per-file seconds; the daily run records a fresh map. |
 
 ## Fast gate, daily full run and quarantine (revision 2)
 
@@ -47,7 +48,12 @@ and the full suite runs once a day on main.
 
 ### Parallel runs and shards (revision 3)
 
-Both workflows pass `--jobs 4`, so up to four pytest processes run at a time.
+The fast gate passes `--jobs 4` and the daily run `--jobs 6`, so up to four or six
+pytest processes run at a time. The daily run uses more processes than its 4 vCPU
+because about a third of its time is spent waiting on subprocesses and real
+timeouts. Measured 2026-12-19 on 4 vCPU (wall time, CPU busy): `--jobs 4` 228 s,
+67 %; `--jobs 6` 205 s, 68 %; `--jobs 6` with units started longest first (PR
+4633) 149 s, 92 %. The same tests failed at every setting.
 `shards` in `config/ci/fast-gate.json` splits a slow family by file into that
 many processes; `tests/enforcement` took 172 s in one process and set the
 length of the whole gate. Every test still runs once. Output is printed per
@@ -69,6 +75,23 @@ proves. The fast gate runs `-m "not nightly"`; the daily run includes them. If a
 PR changes a test file that holds a nightly test, the fast gate runs that file
 in full, as its own process. Mark single tests, never a whole file, and do not
 use the marker for a test that is merely slow: make that one faster.
+
+### Longest first (revision 5)
+
+Tracking issue: #4636 (full suite to 2 minutes on 4 vCPU), which holds the
+baseline measurements.
+
+`config/ci/hub-test-durations.json` records the seconds each test file took in
+one full run (files under 0.5 s are left out and count as 0.1 s).
+`hub_family_run.py` starts the units with the most recorded seconds first and
+deals a sharded family's files heaviest first into the lightest shard. Before
+this, units started in order of file count, so `scripts/operations/tests` (6
+files, about 90 s of real production timeouts) started last and ran alone:
+measured on 4 vCPU, 2026-12-19, the full run went from 228 s to 183 s at
+`--jobs 4`. The map orders and groups work only; a stale or missing entry can
+make a run slower but never drops a test. The daily run writes a fresh map to
+its artifact (`--record-durations`); copy it over the committed file when the
+order drifts.
 
 A failing `assert a == b` on large `bytes` or `str` values is slow in CI, where
 pytest formats the whole difference (56 s for two 52 kB files). Compare first

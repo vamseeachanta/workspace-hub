@@ -7,7 +7,6 @@ operational feedback, and current context.
 """
 from __future__ import annotations
 
-import argparse
 import re
 import sys
 from dataclasses import dataclass
@@ -15,6 +14,9 @@ from pathlib import Path
 from typing import Iterable
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lib.safe_cli import SafeArgumentParser  # noqa: E402
 
 CLAUDE_ONLY_SLUGS = (
     "claude_in_chrome",
@@ -257,7 +259,7 @@ def curate(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = SafeArgumentParser(prog="curate_readback_slice.py", description=__doc__)
     parser.add_argument("--target", choices=list(DEFAULT_CAPS), required=True)
     parser.add_argument("--source-dir", default=".claude/memory")
     parser.add_argument("--cap", type=int, default=0, help="UTF-8 byte cap (0 = target default)")

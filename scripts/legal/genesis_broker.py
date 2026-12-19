@@ -4,7 +4,16 @@ import os
 import stat
 import hashlib
 
-SEALS = fcntl.F_SEAL_WRITE | fcntl.F_SEAL_GROW | fcntl.F_SEAL_SHRINK | fcntl.F_SEAL_SEAL
+# uv's bundled CPython omits these names. The numbers are Linux kernel ABI
+# (include/uapi/linux/fcntl.h); sealed_memfd() reads the seals back, so a kernel
+# that did not apply them still fails closed.
+F_ADD_SEALS = getattr(fcntl, "F_ADD_SEALS", 1024 + 9)
+F_GET_SEALS = getattr(fcntl, "F_GET_SEALS", 1024 + 10)
+F_SEAL_SEAL = getattr(fcntl, "F_SEAL_SEAL", 0x0001)
+F_SEAL_SHRINK = getattr(fcntl, "F_SEAL_SHRINK", 0x0002)
+F_SEAL_GROW = getattr(fcntl, "F_SEAL_GROW", 0x0004)
+F_SEAL_WRITE = getattr(fcntl, "F_SEAL_WRITE", 0x0008)
+SEALS = F_SEAL_WRITE | F_SEAL_GROW | F_SEAL_SHRINK | F_SEAL_SEAL
 
 def fd_sha256(fd: int) -> str:
     h = hashlib.sha256()
@@ -63,8 +72,8 @@ def sealed_memfd(name: str, payload: bytes) -> int:
     view = memoryview(payload)
     while view:
         view = view[os.write(fd, view):]
-    fcntl.fcntl(fd, fcntl.F_ADD_SEALS, SEALS)
-    if fcntl.fcntl(fd, fcntl.F_GET_SEALS) != SEALS or os.pread(fd, len(payload), 0) != payload:
+    fcntl.fcntl(fd, F_ADD_SEALS, SEALS)
+    if fcntl.fcntl(fd, F_GET_SEALS) != SEALS or os.pread(fd, len(payload), 0) != payload:
         os.close(fd)
         raise PermissionError("memfd seal/readback mismatch")
     return fd

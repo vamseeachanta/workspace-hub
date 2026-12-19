@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -3335,6 +3335,7 @@ dependencies = [
 [package.optional-dependencies]
 dev = [
     { name = "jsonschema", extra = ["format-nongpl"] },
+    { name = "openpyxl" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "pytest-socket" },
@@ -3354,6 +3355,7 @@ workqueue = [
 [package.dev-dependencies]
 dev = [
     { name = "jsonschema", extra = ["format-nongpl"] },
+    { name = "openpyxl" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "pytest-socket" },
@@ -3370,6 +3372,7 @@ requires-dist = [
     { name = "docling", marker = "extra == 'docling'", specifier = ">=2.82" },
     { name = "jsonschema", extras = ["format-nongpl"], marker = "extra == 'dev'", specifier = ">=4.21" },
     { name = "markdown", marker = "extra == 'workqueue'", specifier = ">=3.6" },
+    { name = "openpyxl", marker = "extra == 'dev'", specifier = ">=3.1" },
     { name = "pdf2image", specifier = ">=1.17.0" },
     { name = "pdfplumber", specifier = ">=0.11.9" },
     { name = "pillow", specifier = ">=12.1.1" },
@@ -3390,6 +3393,7 @@ provides-extras = ["dev", "workqueue", "docling"]
 [package.metadata.requires-dev]
 dev = [
     { name = "jsonschema", extras = ["format-nongpl"], specifier = ">=4.21" },
+    { name = "openpyxl", specifier = ">=3.1" },
     { name = "pytest", specifier = ">=8.0" },
     { name = "pytest-cov", specifier = ">=4.0" },
     { name = "pytest-socket" },

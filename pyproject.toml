@@ -28,6 +28,7 @@ dev = [
     "zss==1.2.0",
     "scipy>=1.11",
     "PyYAML>=6.0",
+    "openpyxl>=3.1",
 ]
 workqueue = [
     "markdown>=3.6",
@@ -51,6 +52,7 @@ dev = [
     "scipy>=1.11",
     "PyYAML>=6.0",
     "pytest-timeout>=2.3",
+    "openpyxl>=3.1",
 ]
 
 [tool.setuptools.packages.find]

@@ -102,12 +102,50 @@ test_harness_message_cites_file_and_line_count() {
   fi
 }
 
+make_lines() {  # make_lines <path> <count>
+  local i
+  : > "$1"
+  for ((i = 1; i <= $2; i++)); do echo "line $i" >> "$1"; done
+}
+
+test_agents_md_cap_is_60() {
+  run_test "AGENTS.md has a 60-line cap; GEMINI.md keeps 20"
+  local tmp
+  tmp="$(mktemp -d)"
+  mkdir -p "$tmp/ok" "$tmp/big" "$tmp/gem"
+  make_lines "$tmp/ok/AGENTS.md" 45
+  make_lines "$tmp/big/AGENTS.md" 61
+  make_lines "$tmp/gem/GEMINI.md" 45
+  if bash "$SCRIPT_UNDER_TEST" "$tmp/ok/AGENTS.md" >/dev/null 2>&1; then
+    pass "45-line AGENTS.md accepted"
+  else
+    fail "45-line AGENTS.md rejected under the 60-line cap"
+  fi
+  if bash "$SCRIPT_UNDER_TEST" "$tmp/big/AGENTS.md" >/dev/null 2>&1; then
+    fail "61-line AGENTS.md accepted"
+  else
+    pass "61-line AGENTS.md rejected"
+  fi
+  if bash "$SCRIPT_UNDER_TEST" "$tmp/gem/GEMINI.md" >/dev/null 2>&1; then
+    fail "45-line GEMINI.md accepted (cap is 20)"
+  else
+    pass "45-line GEMINI.md rejected"
+  fi
+  if bash "$SCRIPT_UNDER_TEST" --max=20 "$tmp/ok/AGENTS.md" >/dev/null 2>&1; then
+    fail "--max=20 did not apply to AGENTS.md"
+  else
+    pass "--max applies to AGENTS.md too"
+  fi
+  rm -rf "$tmp"
+}
+
 test_harness_pass_under_20
 test_harness_fail_over_20
 test_harness_ignores_skill_md
 test_harness_ignores_excluded_dirs
 test_harness_bypass_env
 test_harness_message_cites_file_and_line_count
+test_agents_md_cap_is_60
 
 echo ""
 echo "=================================="

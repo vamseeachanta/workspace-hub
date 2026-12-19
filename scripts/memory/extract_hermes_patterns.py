@@ -47,6 +47,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lib.safe_cli import SafeArgumentParser  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[2]
 
 # Cross-dir reuse: the dependency lives in scripts/curation/, this module in scripts/memory/.
@@ -377,7 +380,8 @@ def run_cli(args: argparse.Namespace, notify_fn: Callable[[dict], None] = _defau
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(
+    p = SafeArgumentParser(
+        prog="extract_hermes_patterns.py",
         description="Emit Hermes-authored learnings as review-gated skill/memory candidates."
     )
     p.add_argument("--publish", action="store_true",

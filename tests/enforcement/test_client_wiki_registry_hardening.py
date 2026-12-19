@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-import shutil
 import stat
 import subprocess
 import sys
@@ -16,7 +15,6 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CHECKER = REPO_ROOT / "scripts" / "enforcement" / "check-client-wiki-registry.sh"
 REPO_SLUG = "example-org/llm-wiki-example-client"
-YQ = shutil.which("yq")
 
 
 def _entry(**overrides: object) -> dict[str, object]:
@@ -74,7 +72,7 @@ def _run_checker(tmp_path: Path, registry: Path) -> subprocess.CompletedProcess[
             "REGISTRY_PATH": str(registry),
             "UV_BIN": str(_fake_uv(tmp_path)),
             "GH_BIN": str(tmp_path / "missing-gh"),
-            "YQ_BIN": str(YQ or tmp_path / "missing-yq"),
+            "REGISTRY_PYTHON": sys.executable,
             "PYTHONDONTWRITEBYTECODE": "1",
         }
     )

@@ -124,6 +124,8 @@ Path(output).write_text(json.dumps({"verdict": "APPROVE", "summary": "synthetic"
     for key in tuple(env):
         if key.startswith(("GIT_", "CODEX_")):
             env.pop(key)
+    # Set by a Claude Code shell; the version guard then refuses before its checks.
+    env.pop("CLAUDECODE", None)
     env.update(
         PATH=str(bins) + os.pathsep + env["PATH"],
         CODEX_BIN=str(bins / "codex"),
