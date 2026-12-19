@@ -236,7 +236,7 @@ See **README.md** → Troubleshooting section for quick fixes.
 - [README](README.md) - Quick reference
 
 ### Script
-- [unified_test_runner.py](../../../scripts/testing/unified_test_runner.py) - Main script
+- `unified_test_runner.py` - Main script (retired; hub tests now run through [`hub_family_run.py`](../../../scripts/ci/hub_family_run.py))
 
 ### Related Documentation
 - [Testing Framework Standards](TESTING_FRAMEWORK_STANDARDS.md) - General testing standards

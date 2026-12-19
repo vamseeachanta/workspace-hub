@@ -10,7 +10,7 @@
 - Absolute paths permitted only when a tool call explicitly requires them (e.g., `file_path` parameter)
 
 ## Agent Harness Files
-AGENTS.md is the canonical contract. It, MEMORY.md, and GEMINI.md must not exceed 20 lines. Migrate excess to a skill or doc. (enforced: `scripts/enforcement/check-harness-file-size.sh`)
+AGENTS.md is the canonical contract. AGENTS.md must not exceed 60 lines: it opens with the repository objective, how to pick work and the fast check (owner, 19 Dec 2026). MEMORY.md and GEMINI.md must not exceed 20 lines. Migrate excess to a skill or doc. (enforced: `scripts/enforcement/check-harness-file-size.sh`)
 
 CLAUDE.md is retired **as a repo file** (2026-08-01) — do not reintroduce one. The cap still applies to sibling repos that carry one.
 

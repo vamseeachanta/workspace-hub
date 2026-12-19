@@ -169,7 +169,10 @@ def test_release_dates_with_real_git(tmp_path, monkeypatch, commit_date,
     assert git("cat-file", "-t", "refs/tags/v1.0.0") == (
         "commit" if tagger_date is None else "tag"
     )
-    assert git("log", "-1", "--format=%cI", "v1.0.0") == commit_date
+    # Newer git prints UTC as "Z", older git as "+00:00"; compare the instants.
+    assert datetime.fromisoformat(git("log", "-1", "--format=%cI", "v1.0.0")) == (
+        datetime.fromisoformat(commit_date)
+    )
 
     state = RepoState(last_sync_utc="2026-04-01T00:00:00Z",
                       last_commit_sha="", last_seen_tags=[])

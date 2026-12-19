@@ -30,7 +30,7 @@ Recommended mapping pattern:
 | `/mnt/ace/client-c` | `/mnt/local-analysis/client-c-llm-wiki` | Private-client corpus; no public promotion by default |
 | `/mnt/ace/lng-a` | `/mnt/local-analysis/lng-a-llm-wiki` | Private-client corpus; no public promotion by default |
 | `/mnt/ace/mkt-a` | `/mnt/local-analysis/mkt-a-llm-wiki` | Private-client corpus; no public promotion by default |
-| `/mnt/ace/frontier-deepwater` | `/mnt/local-analysis/frontier-deepwater-llm-wiki` | Private-client corpus; no public promotion by default |
+| `/mnt/ace/client-a` | `/mnt/local-analysis/client-a-llm-wiki` | Private-client corpus; no public promotion by default |
 | `/mnt/ace/client-d` and similar roots | `/mnt/local-analysis/<client>-llm-wiki` | Private-client corpus; no public promotion by default |
 
 Report-time combination rule:

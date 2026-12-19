@@ -30,11 +30,11 @@ def test_repository_overview_is_rendered_from_committed_inventory():
 def test_committed_inventory_is_public_safe():
     inventory = json.loads(JSON_REPORT.read_text(encoding="utf-8"))
     encoded = JSON_REPORT.read_text(encoding="utf-8")
-    assert inventory["schema_version"] == 1
+    assert inventory["schema_version"] == 2
     assert set(inventory) == {"repositories", "schema_version", "summary"}
     assert set(inventory["summary"]) >= {
-        "configured", "present", "missing", "non_git", "unknown", "adapter_coverage"
+        "configured", "present", "missing", "non_git", "unknown", "adapter_coverage", "adapters"
     }
-    assert "/Users/" not in encoded and "/mnt/" not in encoded
+    assert "/Users/" not in encoded and "/mnt/" not in encoded and "/home/" not in encoded
     assert "https://" not in encoded and "git@" not in encoded
     assert all(item["name"] for item in inventory["repositories"])

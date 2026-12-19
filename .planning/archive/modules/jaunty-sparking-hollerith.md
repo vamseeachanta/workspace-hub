@@ -27,7 +27,7 @@ Hostname-to-role mapping is **scattered across 6+ files** with no single source 
 | Machine | Physical Hostname | Reachable | Method |
 |---------|------------------|-----------|--------|
 | dev-primary | ace-linux-1 | Yes (local) | — |
-| dev-secondary | ace-linux-2 | Yes (by physical name) | SSH to 192.168.1.103 |
+| dev-secondary | ace-linux-2 | Yes (by physical name) | SSH to <host-address> |
 | dev-secondary | — | No (by logical name) | `ssh dev-secondary` fails DNS |
 | licensed-win-1 | — | No | unreachable |
 

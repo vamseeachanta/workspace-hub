@@ -82,7 +82,7 @@ System tools observed on ace-linux-2 setup report:
 
 - Remote setup tmux session `ace2-gis-2538-setup` completed before this handoff.
 - Follow-up SSH readiness check confirmed:
-  - `ace-linux-2` resolves to `192.168.1.103`
+  - `ace-linux-2` resolves to `<host-address>`
   - `ssh ace-linux-2 'hostname; whoami; pwd'` returns `ace-linux-2`, `vamsee`, `/home/vamsee`
 - A later quick `tmux list-sessions` command initially printed `host=ace-linux-1`; this appears to have been a quoting/command issue, because a direct host check immediately after returned `ace-linux-2`. Treat direct host check as authoritative.
 

@@ -55,7 +55,7 @@ For every repository, the audit reported:
 
 ## Material merge resolutions
 
-- `aceengineer-admin/docs/sonardyne-agreement-review` had no open PR. It was merged directly into
+- `aceengineer-admin/a client agreement branch` had no open PR. It was merged directly into
   `main` and pushed before the local branch was removed.
 - `aceengineer-strategy/campaign/small-operator-outreach` had an add/add conflict in the session
   journal. The `main` version was a strict superset of the branch version, so the newer superset was

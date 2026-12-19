@@ -1,6 +1,7 @@
 # Tier-1 Repo Kanban Portfolio Review — 2026-05-06
 
 > Scope: `workspace-hub`, `digitalmodel`, `assetutilities`, `worldenergydata`, `assethold`, `aceengineer-website`. Data pulled live with `gh issue list` on 2026-05-06; local repo state checked with `git status --short`. This is a repo-tracked review board, not an implementation authorization.
+> Issue rows from repositories that are not public are withheld from this public report (workspace-hub#3770).
 
 ## Executive summary
 
@@ -44,11 +45,6 @@ Use this column to audit whether recently closed work was transactionally comple
 | `workspace-hub` | [#2618](https://github.com/vamseeachanta/workspace-hub/issues/2618) | fix(hooks): pre-push config-drift check fails with ModuleNotFoundError: yaml under uv ephemeral env | priority:medium, status:plan-approved | 2026-05-03 |
 | `worldenergydata` | [#374](https://github.com/vamseeachanta/worldenergydata/issues/374) | feat(lt): backfill field configs for Big Foot + North Platte (Phase 1 of #373) | enhancement, priority:high, cat:data, status:plan-approved | 2026-05-03 |
 | `digitalmodel` | [#546](https://github.com/vamseeachanta/digitalmodel/issues/546) | ci: Quality Gates artifact truncates pytest log to 8.6 KB JSON tail — upload full log instead | cat:ci, status:plan-approved | 2026-05-03 |
-| `assethold` | [#48](https://github.com/vamseeachanta/assethold/issues/48) | fix(ci): resolve coverage and Python 3.9 market-hours failures blocking PR #47 | bug, priority:high | 2026-04-29 |
-| `assethold` | [#38](https://github.com/vamseeachanta/assethold/issues/38) | Phase 1 follow-ups — code polish and test hygiene | enhancement, cat:engineering, priority:low, status:done, status:plan-approved | 2026-04-17 |
-| `assethold` | [#39](https://github.com/vamseeachanta/assethold/issues/39) | Extend market_hours_aware to signals consumers (alert_engine, trend_detector, dashboard) | enhancement, priority:medium, cat:engineering, status:done, status:plan-approved | 2026-04-17 |
-| `assethold` | [#35](https://github.com/vamseeachanta/assethold/issues/35) | Realtime feeds Phase 1 — market-hours awareness + intraday TTL | enhancement, priority:medium, cat:engineering | 2026-04-17 |
-| `assethold` | [#30](https://github.com/vamseeachanta/assethold/issues/30) | Remove legacy code and consolidate duplicate module hierarchy | enhancement, priority:high, status:plan-approval | 2026-04-16 |
 | `digitalmodel` | [#525](https://github.com/vamseeachanta/digitalmodel/issues/525) | Remove silent defaults in OrcaWaveInputParser for semantic-equivalence hardening | enhancement, project, priority:high, cat:engineering-models, cat:development | 2026-04-15 |
 | `assetutilities` | [#74](https://github.com/vamseeachanta/assetutilities/issues/74) | Missing pytest-asyncio in test dependencies causes 23 async test failures |  | 2026-04-11 |
 | `assetutilities` | [#73](https://github.com/vamseeachanta/assetutilities/issues/73) | Fix and document the supported uv/pytest workflow after pytest dependency cleanup |  | 2026-04-11 |
@@ -160,7 +156,6 @@ These lack a `status:plan-*` label in the live issue list. They should enter the
 | Repo | Issue | Title | Resolution | Evidence comment |
 |---|---:|---|---|---|
 | `assetutilities` | [#72](https://github.com/vamseeachanta/assetutilities/issues/72) | Cleanup: resolve merge markers blocking editable install and downstream pytest | Removed stale `status:plan-review`; retained `status:plan-approved` after verifying `docs/plans/2026-05-05-issue-72-merge-markers-cleanup.md` and `.planning/plan-approved/72.md`. | [comment](https://github.com/vamseeachanta/assetutilities/issues/72#issuecomment-4393231306) |
-| `assethold` | [#7](https://github.com/vamseeachanta/assethold/issues/7) | Portfolio value | Removed stale `status:plan-review`; retained `status:plan-approved` after verifying `docs/plans/2026-05-05-issue-7-portfolio-value.md` and `.planning/plan-approved/7.md`. | [comment](https://github.com/vamseeachanta/assethold/issues/7#issuecomment-4393231526) |
 
 ## Additional planning needed
 
@@ -175,7 +170,7 @@ These lack a `status:plan-*` label in the live issue list. They should enter the
 | Priority | Work item | Primary agent | Why | Suggested gate |
 |---:|---|---|---|---|
 | P0 | Create a live portfolio spine issue/board that groups tier-1 work into P0/P1/P2 lanes and links this report | Claude orchestrator | The open issue surface is too large for ad-hoc execution. | Planning-only issue; no implementation until approved. |
-| P0 | Reconcile conflicting labels on assetutilities #72 and assethold #7 | Claude/Codex ops lane | **Completed 2026-05-06:** both issues audited, commented, and normalized to `status:plan-approved` only. | Evidence comments: assetutilities [#72](https://github.com/vamseeachanta/assetutilities/issues/72#issuecomment-4393231306), assethold [#7](https://github.com/vamseeachanta/assethold/issues/7#issuecomment-4393231526). |
+| P0 | Reconcile conflicting labels on assetutilities #72 and assethold #7 | Claude/Codex ops lane | **Completed 2026-05-06:** both issues audited, commented, and normalized to `status:plan-approved` only. | Evidence comments: assetutilities [#72](https://github.com/vamseeachanta/assetutilities/issues/72#issuecomment-4393231306), assethold #7 (link withheld: repository not public). |
 | P0 | Audit `status:plan-approved` issues for missing plan files/approval markers in digitalmodel/worldenergydata/assethold/assetutilities | Codex verifier lane | **Completed 2026-05-06:** wrote `docs/reports/2026-05-06-tier1-approval-state-audit.md`; found 192 approved, 129 fully evidenced non-working candidates, 25 missing plan evidence, 73 missing markers, 0 label conflicts. | Use audit gates before worker launch; create drift-repair/follow-up issues before broad execution. |
 | P1 | Backfill `agent:*` labels in digitalmodel/worldenergydata/assethold/assetutilities/aceengineer-website | Gemini classifier + Claude reviewer | Non-workspace repos currently have no agent routing labels in scoped query. | Dry-run classification artifact, then batch-label after review. |
 | P1 | Execute bounded RED/YELLOW readiness fixes: website `docs/registry/module-routing.yaml`, digitalmodel broken README link, workspace-hub routing surfaces | Codex implementation lanes | Small, verifiable repo-readiness improvements unblock future agents. | Each fix needs issue/plan approval or an existing approved issue. |

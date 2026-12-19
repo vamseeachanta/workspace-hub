@@ -1,5 +1,6 @@
 """Tests for schedule-tasks.yaml validator."""
 
+import re
 import shutil
 import socket
 import subprocess
@@ -289,16 +290,26 @@ def test_hermes_bridge_uses_canonical_rendered_identity(tasks):
     assert "installed_fingerprint" not in task
 
 
-def test_deckhand_presence_sync_has_exact_installed_fingerprint(tasks):
-    task = next(t for t in tasks if t["id"] == "deckhand-api-presence-sync")
+def test_every_scheduled_repo_script_exists(tasks):
+    """A catalog entry whose script was removed can only fail when it runs (#4107).
 
-    assert task["installed_fingerprint"] == {
-        "command_tokens": [
-            "python",
-            ".claude/skills/business-marketing/deckhand-api-presence-sync/catalog_delta.py",
-        ],
-        "cwd_basename": "workspace-hub",
-    }
+    A task that changes into another checkout runs that checkout's scripts, so
+    their absence here says nothing about it.
+    """
+    def runs_elsewhere(command):
+        targets = re.findall(r"\bcd\s+(?:/d\s+)?(\S+)", command)
+        return any("workspace_hub" not in target.lower().replace("-", "_") for target in targets)
+
+    elsewhere = {task["id"] for task in tasks if runs_elsewhere(task.get("command") or "")}
+    assert elsewhere == {"licensed-run-alarm"}
+    tasks = [task for task in tasks if task["id"] not in elsewhere]
+    missing = sorted(
+        f"{task['id']}: {script}"
+        for task in tasks
+        for script in re.findall(r"(?:scripts|\.claude)/[\w./-]+\.(?:sh|py|ps1)", task.get("command") or "")
+        if not (REPO_ROOT / script).is_file()
+    )
+    assert missing == []
 
 
 def test_installed_fingerprint_schema_rejects_broad_or_malformed_values():

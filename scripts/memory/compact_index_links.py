@@ -15,12 +15,14 @@ entire original input, even when it exceeds the requested budget.
 """
 from __future__ import annotations
 
-import argparse
 import json
 import re
 import sys
 from pathlib import Path
 from typing import Literal, NamedTuple
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lib.safe_cli import SafeArgumentParser  # noqa: E402
 
 # CommonMark list/fence indentation is at most three spaces; ordered markers
 # contain one to nine digits. See https://spec.commonmark.org/0.31.2/#list-items
@@ -197,19 +199,19 @@ def shorten_index(text: str, byte_budget: int) -> ShortenResult:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = SafeArgumentParser(prog="compact_index_links.py", description=__doc__)
     parser.add_argument("index", type=Path, help="UTF-8 index to preview")
     parser.add_argument("--byte-budget", type=int, required=True, help="Maximum UTF-8 bytes")
     parser.add_argument("--dry-run", action="store_true", required=True,
                         help="Print a JSON preview; no files are written")
     args = parser.parse_args(argv)
     if args.byte_budget < 0:
-        parser.error("--byte-budget must be nonnegative")
+        parser.static_error("--byte-budget must be nonnegative")
     try:
         # read_bytes avoids universal-newline conversion of preserved CRLF text.
         text = args.index.read_bytes().decode("utf-8")
     except (OSError, UnicodeError):
-        parser.error("cannot read index as UTF-8")
+        parser.static_error("cannot read index as UTF-8")
     result = shorten_index(text, args.byte_budget)
     print(json.dumps(result._asdict(), ensure_ascii=False))
     return 1 if result.status == "cannot-fit" else 0

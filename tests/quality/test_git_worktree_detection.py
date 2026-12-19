@@ -245,4 +245,4 @@ def test_shell_fixture_initialization_isolates_git_bindings(
     )
     assert snapshot() == before, "caller files or metadata changed"
     assert result.returncode == 0, "resolver fixture suite failed with inherited bindings"
-    assert "PASS=8 FAIL=0" in result.stdout
+    assert "PASS=11 FAIL=0" in result.stdout

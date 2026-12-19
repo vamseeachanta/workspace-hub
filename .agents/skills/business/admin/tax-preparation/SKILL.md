@@ -15,10 +15,10 @@ scripts_exempt: true
 | Field | Value |
 |-------|-------|
 | Entity | Achanta AceEngineer Inc |
-| EIN | 46-2870262 |
+| EIN | (in the private admin repository) |
 | TX Tax ID | 32051090721 |
 | TX SOS File # | 801789942 |
-| TX Webfile # | XT710045 |
+| TX Webfile # | (in the private admin repository) |
 | Type | C-Corp (21% flat rate) |
 | Incorporated | 2013-05-24 |
 | Address | 11511 Piping Rock Dr, Houston, TX 77077 |

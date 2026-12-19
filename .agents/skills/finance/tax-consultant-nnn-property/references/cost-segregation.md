@@ -50,26 +50,26 @@ is recovered under regular MACRS over the asset life.
 
 ---
 
-## SKEstates Inc 2025 Calculation
+## Illustrative Calculation
 
-Building basis: $1,089,534 | Placed in service: September 2025 | Bonus rate: 40%
+Building basis: $1,000,000 | Placed in service: September 2025 | Bonus rate: 40%
 
 | Component | Basis | Life | Bonus (40%) | MACRS Year 1 | Total Year 1 |
 |-----------|-------|------|------------|--------------|-------------|
-| Structure (75%) | $817,151 | 39 yr | None | $6,120 (0.749%) | $6,120 |
-| Land improvements (15%) | $163,430 | 15 yr | $65,372 | $8,172 | $73,544 |
-| Personal property (10%) | $108,953 | 5-7 yr | $43,581 | $9,360 | $52,942 |
-| TOTAL | $1,089,534 | -- | $108,953 | $23,652 | $132,606 |
+| Structure (75%) | $750,000 | 39 yr | None | $5,617 (0.749%) | $5,617 |
+| Land improvements (15%) | $150,000 | 15 yr | $60,000 | $7,500 | $67,500 |
+| Personal property (10%) | $100,000 | 5-7 yr | $40,000 | $8,591 | $48,591 |
+| TOTAL | $1,000,000 | -- | $100,000 | $21,708 | $121,709 |
 
-Standard depreciation Year 1: $8,161
-Cost segregation Year 1: $132,606
-Additional Year 1 deduction: $124,445
+Standard depreciation Year 1: $7,490
+Cost segregation Year 1: $121,709
+Additional Year 1 deduction: $114,219
 
 ### Tax Impact (21% C-Corp Rate)
 | Scenario | Taxable Income | Federal Tax |
 |---------|--------------|------------|
-| Standard depreciation | $23,513 | $4,938 |
-| Cost segregation | -$105,932 (NOL) | $0 |
+| Standard depreciation | $21,581 | $4,532 |
+| Cost segregation | -$97,227 (NOL) | $0 |
 
 ---
 

@@ -29,7 +29,8 @@ jobs:
   fast-gate:
     name: Fast Gate
     runs-on: ${{ (github.event.pull_request.head.repo.full_name == github.repository && vars.WH_PR_RUNNER == 'self-hosted') && fromJSON('["self-hosted","Linux"]') || 'ubuntu-latest' }}
-    timeout-minutes: 30
+    # Typical run 1 to 2 min; a hung test is stopped at 60 s by pytest-timeout.
+    timeout-minutes: 10
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -73,13 +74,64 @@ jobs:
           uv run --no-project --with ruff==0.8.6 python -I
           scripts/ci/lint_changed.py --base "$BASE" --head HEAD
 
+      # Same check as the nightly currency job, so a new or removed test file
+      # cannot leave main's nightly run red.
+      - name: Hub test inventory is current
+        run: python -I scripts/ci/hub_test_inventory.py --check
+
+      # Only when scanner files change: run the pinned scanner against a planted
+      # key, so a config that detects nothing fails here (#3552).
+      - name: Provide the pinned secret scanner
+        env:
+          BASE: ${{ steps.base.outputs.sha }}
+          VERSION: 8.21.2
+          SHA256: 5bc41815076e6ed6ef8fbecc9d9b75bcae31f39029ceb55da08086315316e3ba
+        run: |
+          if git diff --quiet "$BASE" HEAD -- .gitleaks.toml .pre-commit-config.yaml \
+              .github/workflows/pr-fast-gate.yml scripts/security tests/quality; then
+            echo "no scanner files changed"; exit 0
+          fi
+          if [ "$(uname -m)" != "x86_64" ]; then
+            echo "no pinned scanner for $(uname -m); its tests will skip"; exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/gitleaks"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/gitleaks.tar.gz" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "$SHA256  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP/gitleaks" gitleaks
+          echo "GITLEAKS_BIN=$RUNNER_TEMP/gitleaks/gitleaks" >> "$GITHUB_ENV"
+          echo "REQUIRE_GITLEAKS=1" >> "$GITHUB_ENV"
+
       - name: Install project environment
         run: uv sync --frozen --group dev
 
+      # Ubuntu 26.04 ships a non-GNU sort; the clean-up archive code needs GNU
+      # find, sort and tar and refuses others (#4534). Put the packaged GNU
+      # build first on PATH, then make its tests fail rather than skip.
+      - name: Provide GNU find, sort and tar
+        run: |
+          mkdir -p "$RUNNER_TEMP/gnu-bin"
+          for tool in find sort tar; do
+            banner="$("$tool" --version | sed -n '/./{p;q;}')"
+            echo "$tool: $banner"
+            case "$banner" in *GNU*) continue ;; esac
+            if ! command -v "gnu$tool" >/dev/null; then
+              sudo apt-get update -q && sudo apt-get install -yq gnu-coreutils
+            fi
+            ln -sf "$(command -v "gnu$tool")" "$RUNNER_TEMP/gnu-bin/$tool"
+            "$RUNNER_TEMP/gnu-bin/$tool" --version | sed -n '1p'
+          done
+          echo "$RUNNER_TEMP/gnu-bin" >> "$GITHUB_PATH"
+          echo "REQUIRE_GNU_ARCHIVE_TESTS=1" >> "$GITHUB_ENV"
+
+      # Tests marked nightly or slow (over 5 s) are left to the daily run unless
+      # this PR changes their file. --timeout fails a hung test after 60 s
+      # instead of holding the job until timeout-minutes.
       - name: Test touched families
         env:
           BASE: ${{ steps.base.outputs.sha }}
         run: >-
           uv run python -I scripts/ci/hub_family_run.py
           --select-base "$BASE" --head HEAD
-          --scratch "$RUNNER_TEMP/fast-gate"
+          --scratch "$RUNNER_TEMP/fast-gate" --jobs 4
+          -- --timeout=60

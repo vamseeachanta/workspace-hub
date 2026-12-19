@@ -66,8 +66,6 @@ entries:
     purpose: "Registered Gemini commands for planning and repository reconciliation"
   - path: .gemini/get-shit-done/
     purpose: "Bundled planning commands, templates and runtime utilities"
-  - path: .gemini/gsd-local-patches/
-    purpose: "Local planning-runtime patch backups and metadata"
   - path: .gemini/hooks/
     purpose: "Provider session hooks and workflow checks"
   - path: .gemini/prompts/
@@ -214,8 +212,6 @@ entries:
     purpose: "Draft plan review for WRK-687"
   - path: assets/shared/
     purpose: "Shared stylesheet for work-item review pages"
-  - path: claude_unattended_test_accept/
-    purpose: "UNKNOWN - contains a single text marker with a greeting"
   - path: compute-program/
     purpose: "Plan and status of licensed and open-source solver workstreams"
   - path: config/
@@ -382,6 +378,8 @@ entries:
     purpose: "Incident record of a stash cleanup operation"
   - path: docs/integrations/
     purpose: "Evaluations of external document conversion and section analysis libraries"
+  - path: docs/knowledge-maps/
+    purpose: "One-page maps of machines, repositories, seats, skills and file structure"
   - path: docs/lessons/
     purpose: "Lessons retained from technical analyses and retired projects"
   - path: docs/maps/
@@ -630,6 +628,8 @@ entries:
     purpose: "Classifies records by domain and generates index entries in batches."
   - path: scripts/dotfiles/
     purpose: "Applies the terminal theme and profile."
+  - path: scripts/ecosystem-doctor/
+    purpose: "Health probes, comparison and roll-up for fleet machines"
   - path: scripts/ecosystem-sync/
     purpose: "Produces cross-repository synchronization digests from configuration and issues."
   - path: scripts/email/
@@ -876,6 +876,8 @@ entries:
     purpose: "Exercises complete workflows end to end."
   - path: tests/ecosystem-sync/
     purpose: "Tests synchronization configuration, digests and issue handling against fixtures."
+  - path: tests/ecosystem_doctor/
+    purpose: "Tests for the ecosystem doctor probes and reports"
   - path: tests/email/
     purpose: "Tests email queue contracts, interfaces, operations and state."
   - path: tests/enforcement/

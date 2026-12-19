@@ -10,11 +10,15 @@ import json
 import os
 import re
 import subprocess
+import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Iterable
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lib.safe_cli import SafeArgumentParser  # noqa: E402
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -317,7 +321,7 @@ def emit(findings: list[Finding], fmt: str) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = SafeArgumentParser(prog="check-public-surface.py", description=__doc__)
     parser.add_argument("--mode", choices=("blocking", "identifiers"), default="blocking")
     parser.add_argument("--base-ref", default=os.environ.get("PUBLIC_SURFACE_BASE_REF", "origin/main"))
     parser.add_argument("--head-ref", default=os.environ.get("PUBLIC_SURFACE_HEAD_REF", "HEAD"))

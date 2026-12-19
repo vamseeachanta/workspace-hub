@@ -38,7 +38,7 @@ work_item: WRK-050
 
 | Interface | Driver | State | Speed | IPv4 | Notes |
 |-----------|--------|-------|-------|------|-------|
-| Ethernet 2 | Intel I225-LM | Up | 1000 Mbps | 192.168.1.132 | Primary |
+| Ethernet 2 | Intel I225-LM | Up | 1000 Mbps | <host-address> | Primary |
 | Ethernet | Intel I210 Gigabit | Disconnected | — | 169.254.255.230 | Unused |
 | Wi-Fi | Intel Wi-Fi 6E AX211 160MHz | Disconnected | — | 169.254.18.95 | Not in use |
 

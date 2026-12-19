@@ -49,10 +49,6 @@ TOOLING_RETAINED_REFERENCE_FILES: frozenset[str] = frozenset(
         "tests/docs/test_stage_transition_reference_confinement.py",
         "tests/analysis/test_provider_session_ecosystem_audit.py",
         "tests/session-analysis/test_stage_exit_signal.bats",
-        "tests/work-queue/test_engine_integration.sh",
-        "tests/work-queue/test_stage_lifecycle.py",
-        "tests/work-queue/test_stderr_cleanup.py",
-        "tests/work-queue/test_transition_hardening.py",
         "scripts/analysis/provider_session_ecosystem_audit.py",
     }
 )

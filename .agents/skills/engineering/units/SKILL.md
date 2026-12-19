@@ -68,10 +68,10 @@ data = depth.to_dict()
 restored = TrackedQuantity.from_dict(data)
 ```
 
-### OrcaFlex Adapter (rock_oil_field.units.orcaflex_adapter)
+### OrcaFlex Adapter (private_package.units.orcaflex_adapter)
 
 ```python
-from rock_oil_field.units.orcaflex_adapter import (
+from private_package.units.orcaflex_adapter import (
     wrap_orcaflex_value,     # Single value → TrackedQuantity
     unwrap_for_orcaflex,     # TrackedQuantity → raw float (converts to OrcaFlex units)
     wrap_model_parameters,   # Dict of (value, type) → TrackedQuantity dict
@@ -83,7 +83,7 @@ from rock_oil_field.units.orcaflex_adapter import (
 ### Instrumented Workflow Pattern
 
 ```python
-from rock_oil_field.workflows.diffraction import (
+from private_package.workflows.diffraction import (
     setup_environment,       # Water depth, mesh positions
     setup_vessel_inertia,    # Mass, CoG, inertia tensor, draught
     setup_wave_parameters,   # Headings, periods
@@ -120,7 +120,7 @@ seabed_depth = 1300
 diff.SetData('WaterDepth', 0, seabed_depth)
 
 # AFTER (tracked — full provenance)
-from rock_oil_field.units.orcaflex_adapter import wrap_orcaflex_value, unwrap_for_orcaflex
+from private_package.units.orcaflex_adapter import wrap_orcaflex_value, unwrap_for_orcaflex
 
 seabed_depth = wrap_orcaflex_value(1300.0, "length", source="gulf_of_mexico")
 diff.SetData('WaterDepth', 0, unwrap_for_orcaflex(seabed_depth, "length"))

@@ -5,7 +5,8 @@ param(
     [string]$Method = "tabby"  # Options: tabby, cmd, powershell
 )
 
-$WorkspaceHost = "192.168.1.100"
+# Set WORKSPACE_HOST to an address if the name does not resolve on this machine.
+$WorkspaceHost = if ($env:WORKSPACE_HOST) { $env:WORKSPACE_HOST } else { "ace-linux-1" }
 $WorkspaceUser = "vamsee"
 $WorkspacePort = 22
 

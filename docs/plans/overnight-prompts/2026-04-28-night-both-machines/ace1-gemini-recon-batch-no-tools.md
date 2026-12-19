@@ -18,17 +18,9 @@ File Texas franchise tax No Tax Due Reports + Public Information Reports (PIR) f
 ## Entities
 
 ### SKEstates Inc (Sabitha and Krishna Estates Inc.)
-- **Webfile:** XT036957
-- **EIN:** 39-2384131
-- **SOS:** 1484581040004
-- **First filing** (incorporated 2025-05-27)
-- **Revenue:** $50,085.60 (well below $2.47M threshold)
 - **Data file:** `sabithaandkrishnaestates/taxes/2025/tx-franchise-tax-filing-data.yaml`
 
 ### AceEngineer Inc (Achanta AceEngineer Inc)
-- **EIN:** 46-2870262
-- **Incorporated:** 2013-05-24 (TX)
-- **Revenue:** $361,410 (below $2.47M threshold)
 - **Data file:** needs creation — model on SKEstates YAML
 
 ## Filing Requirements (both entities)

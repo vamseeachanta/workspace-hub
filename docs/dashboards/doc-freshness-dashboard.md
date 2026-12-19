@@ -880,7 +880,6 @@
 | `docs/reports/2026-04-24-overnight-orcaflex-orcawave-planning-batch.md` | 92 | 2026-04-24 | git |
 | `docs/reports/batch-pack-3-tier-a-carry-forward.md` | 92 | 2026-04-24 | git |
 | `docs/reports/batch-pack-3-tier-a-engineering-software-profiles.md` | 92 | 2026-04-24 | git |
-| `docs/sessions/2026-04-24-gmail-stream-handoff.md` | 92 | 2026-04-24 | git |
 | `docs/architecture/api-surface-map.md` | 91 | 2026-04-26 | git |
 | `docs/handoffs/2026-04-25-orcaflex-issue-504-buoys-builder-refactor-handoff.md` | 91 | 2026-04-25 | git |
 | `docs/handoffs/2026-04-25-wave-a-session-close-handoff.md` | 91 | 2026-04-25 | git |
@@ -961,7 +960,6 @@
 | `docs/reports/2026-04-27-issue-2519-ace-linux-2-readiness-probe.md` | 89 | 2026-04-27 | git |
 | `docs/reports/batch-pack-2-conference-summary-stubs.md` | 89 | 2026-04-28 | git |
 | `docs/roadmaps/orcawave-orcaflex-canonical-spec-contract-roadmap.md` | 89 | 2026-04-27 | git |
-| `docs/sessions/2026-04-27-achantas-data-photo-fix-and-travel-skills.md` | 89 | 2026-04-27 | git |
 | `docs/sessions/2026-04-27-gmail-inbox-manageability-stream.md` | 89 | 2026-04-27 | git |
 | `docs/standards/repo-ecosystem-autoresearch.md` | 89 | 2026-04-27 | git |
 | `docs/document-intelligence/freshness-governance-contract.md` | 88 | 2026-04-28 | git |
@@ -1393,7 +1391,6 @@
 | `docs/reports/kanban/2026-05-09-working-state-audit-kanban.md` | 77 | 2026-05-09 | git |
 | `docs/session-handoffs/2026-05-09-exit-refresh-appendix.md` | 77 | 2026-05-09 | git |
 | `docs/session-handoffs/2026-05-09-exit-refresh.md` | 77 | 2026-05-09 | git |
-| `docs/session-handoffs/2026-05-10-shell-interventions-outreach-closeout.md` | 77 | 2026-05-09 | git |
 | `docs/governance/2026-05-09-anthropics-financial-services-ingest-design.md` | 76 | 2026-05-10 | git |
 | `docs/plans/agent-swarm-audits/2026-05-10/prompt-swarm-1-live-state-gate-audit.md` | 76 | 2026-05-10 | git |
 | `docs/plans/agent-swarm-audits/2026-05-10/prompt-swarm-2-capability-gap-map.md` | 76 | 2026-05-10 | git |
@@ -1532,7 +1529,6 @@
 | `docs/field-development/mooring-preliminary-inventory.md` | 74 | 2026-05-12 | git |
 | `docs/field-development/rao-hydrodynamics-mapping.md` | 74 | 2026-05-12 | git |
 | `docs/reports/tier-1-indexing-freshness-2026-05-12.md` | 74 | 2026-05-13 | git |
-| `docs/session-handoffs/2026-05-12-shell-chris-gerace-outreach-exit.md` | 74 | 2026-05-12 | git |
 | `docs/sessions/2026-05-12-llm-wiki-three-ingests-handoff.md` | 74 | 2026-05-13 | git |
 | `docs/sessions/2026-05-12-local-analysis-cleanup-and-skill.md` | 74 | 2026-05-12 | git |
 | `docs/ROUTING_INDEX.md` | 73 | 2026-05-13 | git |
@@ -1637,12 +1633,10 @@
 | `docs/runbooks/telegram-hermes-gateway-vscode-commands.md` | 68 | 2026-05-18 | git |
 | `docs/runbooks/telegram-hermes-mobile.md` | 68 | 2026-05-18 | git |
 | `docs/session-handoffs/2026-05-18-data-execution-report-layer-exit.md` | 68 | 2026-05-18 | git |
-| `docs/session-handoffs/2026-05-18-devakrishna-tennis-track-exit.md` | 68 | 2026-05-18 | git |
 | `docs/session-handoffs/2026-05-18-final-exit-closeout.md` | 68 | 2026-05-18 | git |
 | `docs/session-handoffs/2026-05-18-hermes-workspace-cleanup-exit.md` | 68 | 2026-05-18 | git |
 | `docs/session-handoffs/2026-05-18-llm-wiki-40-close-waves-3-4-exit.md` | 68 | 2026-05-18 | git |
 | `docs/session-handoffs/2026-05-18-ok-trip-activities-exit.md` | 68 | 2026-05-18 | git |
-| `docs/session-handoffs/2026-05-18-ok-trip-booking-handoff.md` | 68 | 2026-05-18 | git |
 | `docs/session-handoffs/2026-05-18-shell-call-prep-and-marketing-pipeline-exit.md` | 68 | 2026-05-18 | git |
 | `docs/session-handoffs/2026-05-18-telegram-hermes-machine-connectivity-exit.md` | 68 | 2026-05-18 | git |
 | `docs/standards/AI_ECOSYSTEM_DESIGN.md` | 68 | 2026-05-18 | git |
@@ -1653,7 +1647,6 @@
 | `docs/reports/fleet-harness-status.md` | 67 | 2026-05-19 | git |
 | `docs/reports/tier-1-indexing-freshness-2026-05-19.md` | 67 | 2026-05-20 | git |
 | `docs/research/hermes-memory-audit.md` | 67 | 2026-05-19 | git |
-| `docs/session-handoffs/2026-05-19-arkansas-cabin-issues-exit.md` | 67 | 2026-05-19 | git |
 | `docs/session-handoffs/2026-05-19-cross-platform-harness-and-hermes-memory-audit-exit.md` | 67 | 2026-05-19 | git |
 | `docs/session-handoffs/2026-05-19-mnt-analysis-cleanup-cron-establishment-exit.md` | 67 | 2026-05-19 | git |
 | `docs/sessions/2026-05-19-mnt-analysis-cleanup.md` | 67 | 2026-05-19 | git |
@@ -1675,7 +1668,6 @@
 | `docs/plans/2026-05-20-issue-2772-licensed-win-1-placement-decision.md` | 66 | 2026-05-20 | git |
 | `docs/plans/2026-05-20-issue-2773-licensed-win-2-placement-decision.md` | 66 | 2026-05-20 | git |
 | `docs/session-handoffs/2026-05-19-llm-wiki-21-linkedin-batch-ingest-exit.md` | 66 | 2026-05-20 | git |
-| `docs/session-handoffs/2026-05-20-travel-planning-github-issues-exit.md` | 66 | 2026-05-20 | git |
 | `docs/architecture/report-evidence-bundle-schema.md` | 65 | 2026-05-21 | git |
 | `docs/architecture/report-layer-contract.md` | 65 | 2026-05-21 | git |
 | `docs/handoffs/2026-05-20-exit-scheduler-plan-review.md` | 65 | 2026-05-21 | git |
@@ -1833,7 +1825,6 @@
 | `docs/handoffs/2026-05-21-multi-repo-bulk-cleanup-exit.md` | 40 | 2026-06-15 | git |
 | `docs/handoffs/session-2026-04-13-doc-intel-2246-2247-exit.md` | 40 | 2026-06-15 | git |
 | `docs/handoffs/session-2026-04-13-gh-approval-sync-exit.md` | 40 | 2026-06-15 | git |
-| `docs/handoffs/session-2026-04-14-expense-workbook-and-repo-sync-exit.md` | 40 | 2026-06-15 | git |
 | `docs/modules/ai-native/workspace-hub-structure.md` | 40 | 2026-06-15 | git |
 | `docs/modules/ai/AI_AGENT_USAGE_OPTIMIZATION_PLAN.md` | 40 | 2026-06-15 | git |
 | `docs/modules/ai/AI_MODEL_SELECTION_AUTOMATION.md` | 40 | 2026-06-15 | git |
@@ -2137,7 +2128,6 @@
 | `docs/session-handoffs/2026-06-15-epic-3078-flywheel-and-context-flow.md` | 40 | 2026-06-15 | git |
 | `docs/session-handoffs/2026-06-15-pii-3098-ctaB-remainder-handover.md` | 40 | 2026-06-15 | git |
 | `docs/session-handoffs/2026-06-15-public-repo-pii-epic-3095-exit.md` | 40 | 2026-06-15 | git |
-| `docs/sessions/2026-04-24-gmail-ace-sweep.md` | 40 | 2026-06-15 | git |
 | `docs/sessions/2026-04-27-elements-drive-ingest-handoff.md` | 40 | 2026-06-15 | git |
 | `docs/sessions/2026-05-01-gtm-review-C-silent-failures.md` | 40 | 2026-06-15 | git |
 | `docs/sessions/2026-05-01-mkt-a-sparse-checkout-proj-a.md` | 40 | 2026-06-15 | git |
@@ -2262,7 +2252,7 @@
 | `docs/session-handoffs/2026-07-02-handoff-equality-matrix-always-committed.md` | 23 | 2026-07-02 | git |
 | `docs/standards/canonical-drive-references.md` | 23 | 2026-07-02 | git |
 | `docs/session-handoffs/2026-07-03-cross-machine-consistency-prompt.md` | 22 | 2026-07-03 | git |
-| `docs/session-handoffs/2026-07-03-handoff-subsea7-preread-logo-portability.md` | 22 | 2026-07-03 | git |
+| `docs/session-handoffs/2026-07-03-handoff-contractor-preread-logo-portability.md` | 22 | 2026-07-03 | git |
 | `docs/session-handoffs/2026-07-04-dev-secondary-equality-reconcile-exit.md` | 21 | 2026-07-04 | git |
 | `docs/orchestrator-consistency/2026-07-05-matrix.md` | 20 | 2026-07-05 | filesystem |
 | `docs/plans/2026-07-06-issue-3384-bridge-commit-self-stash.md` | 19 | 2026-07-06 | git |
@@ -2287,7 +2277,6 @@
 | `docs/session-handoffs/2026-07-08-reconcile-ace-win-2-exit.md` | 17 | 2026-07-08 | git |
 | `docs/session-handoffs/2026-06-30-handoff-voice-dictation-ecosystem.md` | 16 | 2026-07-09 | git |
 | `docs/session-handoffs/2026-07-09-email-to-gh-issues-exit.md` | 16 | 2026-07-09 | git |
-| `docs/session-handoffs/2026-07-09-exmar-fdas-gmail-facilities-review-exit.md` | 16 | 2026-07-09 | git |
 | `docs/plans/2026-07-10-issue-wed-946-explorer-shell-tracer.md` | 15 | 2026-07-10 | git |
 | `docs/plans/2026-07-11-issue-wed-947-global-spine-wave1.md` | 15 | 2026-07-10 | git |
 | `docs/session-handoffs/2026-07-09-ace-win-1-ecosystem-reconcile-entry-prompt.md` | 15 | 2026-07-10 | git |
@@ -2322,7 +2311,6 @@
 | `docs/runbooks/windows-rdp-microphone.md` | 11 | 2026-07-14 | git |
 | `docs/session-handoffs/2026-07-14-ace-win-1-equivalence-scheduler-exit.md` | 11 | 2026-07-14 | git |
 | `docs/session-handoffs/2026-07-14-rdp-microphone-implementation-ready.md` | 11 | 2026-07-14 | git |
-| `docs/session-handoffs/2026-07-14-rdp-microphone-ws014-rds02-exit.md` | 11 | 2026-07-14 | git |
 | `docs/README.md` | 10 | 2026-07-15 | git |
 | `docs/ops/ace-linux-2-handoff-runbook.md` | 10 | 2026-07-15 | git |
 | `docs/ops/machine-inventory.md` | 10 | 2026-07-15 | git |
@@ -2355,7 +2343,6 @@
 | `docs/session-handoffs/2026-07-18-issue-3566-hitl-blocked.md` | 7 | 2026-07-18 | git |
 | `docs/orchestrator-consistency/2026-07-19-matrix.md` | 6 | 2026-07-19 | filesystem |
 | `docs/reports/claude-plugin-audit-latest.md` | 6 | 2026-07-19 | git |
-| `docs/session-handoffs/2026-07-19-handoff-3589-phone-media-extraction.md` | 6 | 2026-07-19 | git |
 | `docs/strategy/gtm/job-market-scan/dashboard.md` | 5 | 2026-07-20 | git |
 | `docs/strategy/gtm/job-market-scan/new-this-week.md` | 5 | 2026-07-20 | git |
 | `docs/strategy/gtm/job-market-scan/priority-targets.md` | 5 | 2026-07-20 | git |

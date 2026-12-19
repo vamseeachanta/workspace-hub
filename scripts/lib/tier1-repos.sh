@@ -52,6 +52,8 @@ is_git_worktree_root() (
 # (the source-export fallback). Prints the first qualifying candidate; warns to
 # stderr when a slug resolves at more than one DISTINCT layout (silent stale-copy
 # guard); returns 1 with no output when none qualifies (fail-closed).
+# From a linked worktree, when none of those exist, the same nested/sibling probe
+# is repeated from the main checkout, whose path is read from the .git file (#3436).
 resolve_tier1_repo_path() {
     local slug="$1" root c
     local -a candidates=() seen=() found=()
@@ -69,6 +71,12 @@ resolve_tier1_repo_path() {
             found+=("$c")
         fi
     done
+    if [[ "${#found[@]}" -eq 0 && -f "$root/.git" ]]; then
+        c="$(sed -n 's#^gitdir: \(.*\)/\.git/worktrees/[^/]*$#\1#p' "$root/.git" | tr -d '\r')"
+        if [[ -n "$c" ]] && c="$(cd "$root" && cd "$c" 2>/dev/null && pwd -P)"; then
+            TIER1_REPOS_BASE="" REPO_ROOT="$c" resolve_tier1_repo_path "$slug"; return
+        fi
+    fi
     [[ "${#found[@]}" -eq 0 ]] && return 1
     if [[ "${#found[@]}" -gt 1 ]]; then
         printf 'tier1-repos.sh: WARN %s resolves at multiple layouts: %s; using %s\n' \

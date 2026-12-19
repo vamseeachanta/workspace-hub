@@ -48,3 +48,18 @@ def test_missing_repo_fails_closed(tmp_path: Path) -> None:
 
     with pytest.raises(FileNotFoundError):
         resolve_tier1_repo_path("assetutilities", repo_root=hub)
+
+
+@pytest.mark.parametrize("gitdir", ["{main}/.git/worktrees/wt", "../../ws/workspace-hub/.git/worktrees/wt"])
+def test_linked_worktree_resolves_siblings_of_main_checkout(tmp_path: Path, gitdir: str) -> None:
+    main = tmp_path / "ws" / "workspace-hub"
+    (main / ".git" / "worktrees" / "wt").mkdir(parents=True)
+    worktree = tmp_path / "elsewhere" / "wt"
+    worktree.mkdir(parents=True)
+    (worktree / ".git").write_text(f"gitdir: {gitdir.format(main=main.as_posix())}\n", encoding="utf-8")
+    _repo_marker(main.parent / "assetutilities")
+
+    resolved = resolve_tier1_repo_path("assetutilities", repo_root=worktree)
+    assert resolved == (main.parent / "assetutilities").resolve()
+    with pytest.raises(FileNotFoundError):
+        resolve_tier1_repo_path("digitalmodel", repo_root=worktree)

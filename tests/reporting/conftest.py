@@ -21,10 +21,10 @@ sys.modules["generate_calc_report"] = generate_calc_report
 _spec.loader.exec_module(generate_calc_report)
 
 EXAMPLE_GIRTH = os.path.join(
-    REPO_ROOT, "examples", "reporting", "fatigue-pipeline-girth-weld.yaml"
+    REPO_ROOT, "tests", "reporting", "fixtures", "fatigue-pipeline-girth-weld.yaml"
 )
 EXAMPLE_SCR = os.path.join(
-    REPO_ROOT, "examples", "reporting", "fatigue-scr-touchdown.yaml"
+    REPO_ROOT, "tests", "reporting", "fixtures", "fatigue-scr-touchdown.yaml"
 )
 
 

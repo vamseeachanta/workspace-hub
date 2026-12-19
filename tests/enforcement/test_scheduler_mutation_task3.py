@@ -180,7 +180,7 @@ def test_state_classes_inventory_and_workflow_are_fail_closed():
     workflow = records[b".github/workflows/enforcement-gate.yml"].decode()
     assert 'python -I -S "$snapshot_helper" --tree-oid "$tree_oid" all' in workflow
     assert "uv run python scripts/cron/build-cron-identity-inventory.py --check" not in workflow
-    scheduler_block = workflow.split("  stage-prompt-drift:", 1)[0]
+    scheduler_block = workflow.split("  pr-policy:", 1)[0]
     assert "|| true" not in scheduler_block
 
     stale = copy.deepcopy(records)

@@ -21,6 +21,20 @@ class InstructionHygiene(unittest.TestCase):
             self.assertIn(".claude/rules/review.md:1 unresolved local reference: missing.md",
                           row["evidence"])
 
+    def test_agents_md_has_its_own_line_cap(self):
+        targets = dict(TARGETS, agents_md_lines="60")
+        with fixture() as hub:
+            (hub / ".claude/memory").mkdir(parents=True)
+            (hub / ".claude/memory/MEMORY.md").write_text("index\n")
+            (hub / "AGENTS.md").write_text("line\n" * 45)
+            row = hygiene.checks(hub, "test", targets)["instructions.size"]
+            self.assertEqual(row["status"], "ok")
+            self.assertIn("AGENTS.md: 45 lines", row["evidence"])
+            self.assertIn("cap 60 lines", row["evidence"])
+            (hub / "AGENTS.md").write_text("line\n" * 61)
+            row = hygiene.checks(hub, "test", targets)["instructions.size"]
+            self.assertEqual(row["status"], "warn")
+
     def test_scoped_entries(self):
         with fixture() as temp:
             hub = Path(temp)

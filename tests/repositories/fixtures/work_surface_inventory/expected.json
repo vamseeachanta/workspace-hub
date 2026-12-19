@@ -5,12 +5,11 @@
       "contract": {
         "agents_md": true,
         "claude_dir": true,
-        "claude_in_dir": true,
         "codex_dir": true,
         "complete": true,
         "gemini_dir": true,
-        "mcp": "present",
-        "root_claude_md": false
+        "legacy_claude_md": false,
+        "mcp": "present"
       },
       "mcp_required": true,
       "name": "alpha",
@@ -24,12 +23,11 @@
       "contract": {
         "agents_md": false,
         "claude_dir": false,
-        "claude_in_dir": false,
         "codex_dir": false,
         "complete": false,
         "gemini_dir": false,
-        "mcp": "not-required",
-        "root_claude_md": false
+        "legacy_claude_md": false,
+        "mcp": "not-required"
       },
       "mcp_required": false,
       "name": "notes",
@@ -39,11 +37,19 @@
       "state": "declared-missing"
     }
   ],
-  "schema_version": 1,
+  "schema_version": 2,
   "summary": {
     "adapter_coverage": {
       "complete": 1,
       "incomplete": 1
+    },
+    "adapters": {
+      "agents_md": 1,
+      "claude_dir": 1,
+      "codex_dir": 1,
+      "gemini_dir": 1,
+      "legacy_claude_md": 0,
+      "mcp_present": 1
     },
     "contract_complete": 1,
     "configured": 1,

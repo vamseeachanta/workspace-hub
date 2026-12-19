@@ -18,7 +18,7 @@ Issues: #3584 (pull), #3586 (Drive capacity and checks), epic #3589.
   and the owner's Google Drive (`gdrive:backups/phone-media`). Never paste
   file names, counts per file, EXIF data or report contents into an issue,
   PR, commit, chat summary or log off that host. Totals (files, GB) are fine.
-- Never on rds02. The phone is plugged into ace-linux-1.
+- Never on ace-win-1. The phone is plugged into ace-linux-1.
 - The script never deletes on the phone. The owner deletes in the Photos app.
 - No sudo. If a tool is missing, list it for the owner.
 

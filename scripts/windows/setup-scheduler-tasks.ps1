@@ -78,15 +78,19 @@ function Get-DefaultTaskSetting {
         -MultipleInstances IgnoreNew
 }
 
+. "$PSScriptRoot/machine-identity.ps1"
+
 function Get-CurrentMachineLabel {
     if ($MachineIdOverride) { return $MachineIdOverride }
     $hostName = if ($env:COMPUTERNAME) { $env:COMPUTERNAME.ToLowerInvariant() } else { "" }
     switch -Wildcard ($hostName) {
         "ace-win-1" { return "ace-win-1" }
-        "acma-ansys05*" { return "ace-win-1" }
         "ace-win-2" { return "ace-win-2" }
-        "acma-ws014*" { return "ace-win-2" }
-        default { throw "Unknown Windows scheduler host '$hostName'; refusing to assume a ace-win-* identity" }
+        default {
+            $fromFile = Get-MachineIdentityFromFile -HostName $hostName
+            if ($fromFile) { return $fromFile }
+            throw "Unknown Windows scheduler host '$hostName'; refusing to assume a ace-win-* identity"
+        }
     }
 }
 

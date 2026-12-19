@@ -1,7 +1,7 @@
 # Session handoff — World Oil April 2026 validation: complete + parked
 
 **Date:** 2026-07-06 · **Repo:** worldenergydata · **Machine:** ace-linux-1
-**State:** COMPLETE and PARKED awaiting Roy Shilling's email response.
+**State:** COMPLETE and PARKED awaiting FDAS's email response.
 
 ## What shipped (all MERGED, live-verified)
 
@@ -22,11 +22,11 @@
 
 ## Email state
 
-Owner SENT their own short email 2026-07-06 19:27 UTC — **new thread "BSEE Field Data | QA/QC"** (to Roy, cc Chuck), validation link vs the published article, ask = "are the days acceptable?". Style deltas from the unsent agent draft captured in memory `feedback_vamsee_technical_outreach_email_style` (shorter, new pipe-subject for work items, narrow recipients, agree-first opening, early direct ask, juxtapose both artifacts).
+Owner SENT their own short email 2026-07-06 19:27 UTC — **new thread "BSEE Field Data | QA/QC"** (to FDAS), validation link vs the published article, ask = "are the days acceptable?". Style deltas from the unsent agent draft captured in memory `feedback_vamsee_technical_outreach_email_style` (shorter, new pipe-subject for work items, narrow recipients, agree-first opening, early direct ask, juxtapose both artifacts).
 
-**Published article URL (captured):** https://read.nxtbook.com/gulf_energy_information/world_oil/april_2026/sf_offshore_technology_shilling_frontier_deepwater_appraisal_solutions_llc.html
+**Published article URL (captured):** World Oil, April 2026 issue
 
-## Next actions (on Roy's reply — REVISIT TRIGGER)
+## Next actions (on FDAS's reply — REVISIT TRIGGER)
 
 1. If days accepted → **V30 supersede migration** ([#842](https://github.com/vamseeachanta/worldenergydata/issues/842)): full-raw extraction becomes canonical D&C; migrate `v30_reproducer` + `financial/config_loader`; regen frozen workbook.
 2. Resolve the **Stones reserves basis** (BOEM 128.3 vs announced 250 MMboe) and STOIIP source / cost-deck vintage asks (report §5).

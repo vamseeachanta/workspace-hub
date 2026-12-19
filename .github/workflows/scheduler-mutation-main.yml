@@ -9,7 +9,9 @@ on:
 jobs:
   scheduler-mutation-surfaces:
     name: Scheduler Mutation Landed-Tree Guard
-    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted","Linux"]') }}
+    # Hosted: the checks take about 40 s, but the self-hosted runners' clean-up
+    # hook adds 1 to 3 min and pushed some runs over the time limit (2026-12-18).
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Checkout landed commit

@@ -24,13 +24,15 @@ Usage:
 """
 from __future__ import annotations
 
-import argparse
 import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lib.safe_cli import SafeArgumentParser  # noqa: E402
 
 
 @dataclass
@@ -75,7 +77,7 @@ def redact_text(text: str, rules: list[Rule]) -> tuple[str, int]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = SafeArgumentParser(prog="redact-client-pii.py", description=__doc__)
     ap.add_argument("--map", required=True, type=Path, help="private YAML codename map")
     ap.add_argument("--files", type=Path, help="file containing newline-separated paths to redact")
     ap.add_argument("paths", nargs="*", help="paths to redact (alternative to --files)")

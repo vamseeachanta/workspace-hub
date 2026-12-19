@@ -52,7 +52,7 @@ Email routing is defined in `scripts/email/email-routing.yaml` (workspace-hub re
 
 ```yaml
 rules:
-  "familydollar.com"     → "sabithaandkrishnaestates/docs/email/tenant"
+  "tenant.example"     → "sabithaandkrishnaestates/docs/email/tenant"
   "sandsig.com"          → "assethold/data/sandsig-cre-listings/email"
   "github.com"           → "achantas-data/docs/email/dev-notifications"
   "collide.io"           → DELETE          # spam — just delete, don't archive

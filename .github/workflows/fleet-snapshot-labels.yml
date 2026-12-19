@@ -20,7 +20,9 @@ on:
 jobs:
   labels:
     name: Snapshots carry public labels only
-    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted","Linux"]') }}
+    # Hosted: the job needs no private data, and the self-hosted runs of 16 and
+    # 17 Dec 2026 were cancelled at the time limit before reporting a result.
+    runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
@@ -35,8 +37,6 @@ jobs:
           restore-cache: ${{ runner.environment != 'self-hosted' }}
           save-cache: ${{ runner.environment != 'self-hosted' }}
 
-      # test_only_the_latest_snapshot_is_kept is deselected: the dated files
-      # contradict owner decision S01 and that choice is still open on #3944.
       - name: Run labeller tests
         run: |
-          UV_CACHE_DIR=.claude/state/uv-cache uv run --no-project --with pytest --with pyyaml pytest tests/fleet/test_fleet_snapshot_labels.py -v -k "not only_the_latest_snapshot_is_kept"
+          UV_CACHE_DIR=.claude/state/uv-cache uv run --no-project --with pytest --with pyyaml pytest tests/fleet/test_fleet_snapshot_labels.py -v

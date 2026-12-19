@@ -5,7 +5,6 @@ from __future__ import annotations
 import hashlib
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 
@@ -16,7 +15,6 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CHECKER = REPO_ROOT / "scripts" / "enforcement" / "check-client-wiki-registry.sh"
 REPO_SLUG = "example-org/llm-wiki-example-client"
-YQ = shutil.which("yq")
 
 
 def _entry(**overrides: object) -> dict[str, object]:
@@ -72,16 +70,16 @@ os.execv(sys.executable, [sys.executable, *args[5:]])
     )
 
 
-def _failing_yq(tmp_path: Path, needle: str) -> Path:
+def _failing_reader_python(tmp_path: Path, needle: str) -> Path:
     return _write_executable(
-        tmp_path / "fake-yq",
+        tmp_path / "fake-python",
         f"""#!{sys.executable}
 import os
 import sys
-if {needle!r} in " ".join(sys.argv[1:]):
-    print("injected late yq failure", file=sys.stderr)
+if {needle!r} in sys.argv[1:]:
+    print("injected late registry reader failure", file=sys.stderr)
     raise SystemExit(88)
-os.execv({YQ!r}, [{YQ!r}, *sys.argv[1:]])
+os.execv({sys.executable!r}, [{sys.executable!r}, *sys.argv[1:]])
 """,
     )
 
@@ -90,7 +88,7 @@ def _run_checker(
     tmp_path: Path,
     registry: Path,
     *,
-    yq_bin: str | Path | None = None,
+    registry_python: str | Path | None = None,
     extra_env: dict[str, str] | None = None,
 ) -> subprocess.CompletedProcess[str]:
     env = os.environ.copy()
@@ -99,7 +97,7 @@ def _run_checker(
             "REGISTRY_PATH": str(registry),
             "UV_BIN": str(_fake_uv(tmp_path)),
             "GH_BIN": str(tmp_path / "missing-gh"),
-            "YQ_BIN": str(yq_bin or YQ or tmp_path / "missing-yq"),
+            "REGISTRY_PYTHON": str(registry_python or sys.executable),
             "PYTHONDONTWRITEBYTECODE": "1",
         }
     )
@@ -108,12 +106,14 @@ def _run_checker(
     return subprocess.run([str(CHECKER)], cwd=tmp_path, env=env, capture_output=True, text=True)
 
 
-def test_late_yq_failure_is_dependency_exit_two_not_empty_success(tmp_path):
+def test_late_reader_failure_is_dependency_exit_two_not_empty_success(tmp_path):
     registry = _write_registry(tmp_path)
-    result = _run_checker(tmp_path, registry, yq_bin=_failing_yq(tmp_path, ".wikis | keys | .[]"))
+    result = _run_checker(
+        tmp_path, registry, registry_python=_failing_reader_python(tmp_path, "entries")
+    )
 
     assert result.returncode == 2
-    assert "yq" in result.stderr.lower()
+    assert "registry reader" in result.stderr.lower()
 
 
 def test_registry_replacement_after_validation_cannot_change_audit_snapshot(tmp_path):

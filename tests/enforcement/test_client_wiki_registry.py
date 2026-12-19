@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import json
 import os
-from pathlib import Path
 import shutil
+from pathlib import Path
 import subprocess
 import sys
 
@@ -16,7 +16,6 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CHECKER = REPO_ROOT / "scripts" / "enforcement" / "check-client-wiki-registry.sh"
 REPO_SLUG = "example-org/llm-wiki-example-client"
-YQ = shutil.which("yq")
 
 
 def _entry(**overrides: object) -> dict[str, object]:
@@ -64,6 +63,7 @@ def _fake_uv(tmp_path: Path, *, fail: bool = False) -> Path:
         script,
         f"""#!{sys.executable}
 import os
+import shutil
 import subprocess
 import sys
 
@@ -101,6 +101,7 @@ def _fake_gh(tmp_path: Path) -> tuple[Path, Path, Path]:
         script,
         f"""#!{sys.executable}
 import os
+import shutil
 import sys
 
 args = sys.argv[1:]
@@ -124,7 +125,7 @@ def _run_checker(
     *,
     uv_bin: str | Path | None = None,
     gh_bin: str | Path | None = None,
-    yq_bin: str | Path | None = None,
+    registry_python: str | Path | None = None,
     extra_env: dict[str, str] | None = None,
 ) -> subprocess.CompletedProcess[str]:
     env = os.environ.copy()
@@ -133,7 +134,7 @@ def _run_checker(
             "REGISTRY_PATH": str(registry),
             "UV_BIN": str(uv_bin or _fake_uv(tmp_path)),
             "GH_BIN": str(gh_bin or tmp_path / "missing-gh"),
-            "YQ_BIN": str(yq_bin or YQ or tmp_path / "missing-yq"),
+            "REGISTRY_PYTHON": str(registry_python or sys.executable),
             "PYTHONDONTWRITEBYTECODE": "1",
         }
     )
@@ -159,7 +160,7 @@ def test_missing_registry_warns_without_resolving_dependencies(tmp_path):
         tmp_path,
         tmp_path / "absent.yml",
         uv_bin=tmp_path / "missing-uv",
-        yq_bin=tmp_path / "missing-yq",
+        registry_python=tmp_path / "missing-python",
     )
 
     assert result.returncode == 0
@@ -205,12 +206,66 @@ def test_malformed_yaml_is_not_treated_as_empty_stub(tmp_path):
     assert result.returncode == 1
 
 
-def test_missing_yq_is_dependency_exit_two(tmp_path):
+def test_missing_registry_python_is_dependency_exit_two(tmp_path):
     registry = _write_registry(tmp_path)
 
-    result = _run_checker(tmp_path, registry, yq_bin=tmp_path / "missing-yq")
+    result = _run_checker(tmp_path, registry, registry_python=tmp_path / "missing-python")
 
     assert result.returncode == 2
+
+
+def _nonempty_registry(tmp_path: Path) -> Path:
+    directory = tmp_path / "nonempty"
+    directory.mkdir()
+    return _write_registry(directory)
+
+
+def test_checker_does_not_need_a_host_yq(tmp_path):
+    """#4615: the checker reads YAML with PyYAML and never calls a host yq."""
+    registry = _write_registry(tmp_path, entries=[], relocated=True)
+    shim_dir = tmp_path / "shim"
+    shim_dir.mkdir()
+    marker = tmp_path / "yq-called"
+    _write_executable(
+        shim_dir / "yq",
+        f"#!/bin/sh\ntouch {str(marker)!r}\necho 'yq must not be called' >&2\nexit 99\n",
+    )
+
+    results = [
+        _run_checker(
+            tmp_path,
+            path,
+            uv_bin=tmp_path / "missing-uv",
+            extra_env={"PATH": f"{shim_dir}{os.pathsep}{os.environ.get('PATH', '')}"},
+        )
+        for path in (registry, _nonempty_registry(tmp_path))
+    ]
+
+    assert not marker.exists()
+    result, nonempty = results
+    assert nonempty.returncode == 2  # it reached the uv step, which is missing here
+    assert result.returncode == 0, result.stderr
+    assert "public stub" in result.stdout
+
+
+@pytest.mark.parametrize(
+    ("document", "expected"),
+    [
+        # YAML 1.1 spellings stay strings, as in yq v4 (YAML 1.2).
+        ("registry_version: '0.2'\nrelocated: yes\nwikis: []\n", 1),
+        ("registry_version: '0.2'\nrelocated: on\nwikis: []\n", 1),
+        # A duplicate key is malformed, not a silent last-wins.
+        ("registry_version: '0.2'\nrelocated: false\nrelocated: true\nwikis: []\n", 1),
+        ("registry_version: '0.2'\nrelocated: True\nwikis: []\n", 0),
+    ],
+)
+def test_stub_detection_keeps_yaml_1_2_meaning(tmp_path, document, expected):
+    registry = tmp_path / "registry.yml"
+    registry.write_text(document, encoding="utf-8")
+
+    result = _run_checker(tmp_path, registry, uv_bin=tmp_path / "missing-uv")
+
+    assert result.returncode == expected, result.stderr
 
 
 def test_nonempty_registry_missing_or_failed_uv_exits_two(tmp_path):

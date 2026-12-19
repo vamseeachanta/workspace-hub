@@ -7,7 +7,7 @@ a CI gate) can discover and resolve a workflow without reading four registries.
 
 - **Generator:** `scripts/workflow/generate_workflow_manifest.py`
 - **Schema:** `workflow-manifest.schema.json`
-- **Reference resolver:** [`deckhand/src/deckhand/capability_smoke.py`](../../../deckhand/src/deckhand/capability_smoke.py) — the manifest's per-workflow field-set is chosen to be exactly what this resolver's `resolve_workflow()` consumes, so a manifest entry round-trips through it.
+- **Reference resolver:** `src/deckhand/capability_smoke.py` in the sibling `deckhand` repository — the manifest's per-workflow field-set is chosen to be exactly what this resolver's `resolve_workflow()` consumes, so a manifest entry round-trips through it.
 - **Source registries:** the four tier-1 repos in `config/tier1-python-repos.txt` (`assetutilities`, `digitalmodel`, `worldenergydata`, `assethold`), resolved via `scripts/lib/tier1_repos.py` — never hardcoded paths.
 
 ## Usage

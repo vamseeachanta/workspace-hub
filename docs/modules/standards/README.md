@@ -53,7 +53,7 @@ This directory contains all documentation related to coding standards, complianc
 
 - [AI Guidelines](../ai/) - AI agent workflow rules
 - [Development Workflow](../workflow/) - Complete workflow process
-- [Testing Module](../modules/testing/) - Detailed testing infrastructure
+- [Testing Module](../testing/) - Detailed testing infrastructure
 
 ---
 

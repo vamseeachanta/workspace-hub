@@ -93,7 +93,7 @@ For whichever direction the user takes next:
 
 | If you want to... | Start at |
 |---|---|
-| Execute the Shell Wednesday call | Open Google Calendar event + read `aceengineer-strategy/pipeline/shell-chris-gerace-intervention-discovery-2026-05-20.md` |
+| Execute the Shell Wednesday call | Open Google Calendar event + read `aceengineer-strategy/pipeline/shell-the prospect-intervention-discovery-2026-05-20.md` |
 | Send Chris a post-call leave-behind | `aceengineer-website/docs/marketing/ENGINEERING_SERVICES_ONE_PAGER.md` (use the GitHub raw URL or render to PDF via `data:md-to-pdf` skill) |
 | Continue Phase 1A on #416 | Apply `status:plan-approved`, then run re-classification per Option D → A in `reports/hse/intervention-hse-patterns-2026-05-18.md` |
 | Begin operator HSE benchmarking (#425) | First close the MAJOR anonymization-reversibility finding. Recommended: defer until #418 reusable module exists. |

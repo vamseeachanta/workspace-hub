@@ -15,6 +15,9 @@ from .bootstrap_finalizer import (
     residue_json,
 )
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lib.safe_cli import SafeArgumentParser  # noqa: E402
+
 
 def _contract():
     from . import bootstrap_contract
@@ -115,7 +118,7 @@ def _registry(parser: argparse.ArgumentParser) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="client-wiki-bootstrap")
+    parser = SafeArgumentParser(prog="client-wiki-bootstrap")
     commands = parser.add_subparsers(dest="command", required=True)
     handlers = (
         ("validate-registry", _validate),

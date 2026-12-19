@@ -4,12 +4,14 @@ import sys
 from pathlib import Path
 from unittest.mock import patch
 
+import pytest
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from skill_eval_ecosystem import run_ecosystem_eval, EvalResult
 
 
+@pytest.mark.slow  # 5.8 s on a hosted runner, 19 Dec 2026
 def test_run_ecosystem_eval_returns_result():
     """Integration test: runs real scripts against the workspace."""
     result = run_ecosystem_eval(Path("."))

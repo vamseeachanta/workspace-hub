@@ -604,9 +604,8 @@ workspace-hub/
 
 ## Related Documentation
 
-- [Git Management Module](modules/git-management/README.md)
 - [Workspace Hub Overview](README.md)
-- [Development Workflow](docs/DEVELOPMENT_WORKFLOW.md)
+- [Development Workflow](../workflow/DEVELOPMENT_WORKFLOW.md)
 
 ## Version History
 

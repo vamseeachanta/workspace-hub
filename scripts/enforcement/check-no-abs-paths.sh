@@ -104,6 +104,7 @@ declare -a NEW_VIOLATIONS=()
 declare -a ALL_VIOLATIONS=()
 
 for file in "${TARGETS[@]}"; do
+  [[ -f "$file" ]] || continue  # tracked but not checked out (sparse checkout, #3459)
   rel="$(to_repo_relative "$file")"
   line_no=0
   while IFS= read -r line; do

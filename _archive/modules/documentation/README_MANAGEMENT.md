@@ -29,7 +29,7 @@ The following directories are independent git repositories and are excluded from
 - `investments/` - Investment tracking repository
 - `OGManufacturing/` - OG Manufacturing repository
 - `pyproject-starter/` - Python project starter repository
-- `client-b/` - Rock oil field repository
+- `client-b/` - client repository
 - `sabithaandkrishnaestates/` - Estates management repository
 - `client-d/` - client-d project repository
 - `sd-work/` - SD work repository

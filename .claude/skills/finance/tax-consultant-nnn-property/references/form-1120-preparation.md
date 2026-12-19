@@ -31,7 +31,7 @@ stay within the entity. The 21% flat rate applies to all taxable income.
 - Do NOT net reimbursements -- report gross in, deduct gross out
 
 ### 1099-MISC from Tenant
-- National tenants (Family Dollar / Dollar Tree) issue Form 1099-MISC Box 1 (Rents)
+- National tenants (large retail chains) issue Form 1099-MISC Box 1 (Rents)
 - Reported amount may include: base rent + insurance reimbursement + HOA reimbursement
 - Property tax reimbursements often appear in the FOLLOWING year (paid Jan-June after taxes)
 - Always reconcile 1099 to bank deposits -- see references/1099-reconciliation.md
@@ -57,12 +57,10 @@ stay within the entity. The 21% flat rate applies to all taxable income.
 ### Property Taxes
 - Deductible in year PAID (cash basis)
 - Texas: Harris County + Alief ISD + MUD -- each a separate deductible item
-- SKEstates 2025 example: $29,194.58 paid Dec 30, 2025
 
 ### Property Insurance
 - Deductible in year premium is paid
 - Pro-rate if policy spans tax years (deduct only the portion applicable to current year)
-- SKEstates Crown policy: $10,135.92 (Sept 2025-Sept 2026) -- prorated if needed
 
 ### Mortgage/Loan Interest
 - Deductible interest on property loans
@@ -103,7 +101,7 @@ stay within the entity. The 21% flat rate applies to all taxable income.
 - Texas imposes Franchise Tax on entities with Texas nexus
 - 2024 threshold: $2.47M revenue -- entities BELOW pay $0 (No Tax Due)
 - File Form 05-163 (No Tax Due) annually even if $0 owed
-- SKEstates with ~$50K gross revenue: file No Tax Due report
+- An entity below the threshold: file No Tax Due report
 
 ---
 

@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 # check-harness-file-size.sh — #2322
-# Enforce the 20-line cap on agent harness files
-# (CLAUDE.md, MEMORY.md, AGENTS.md, GEMINI.md) per
-# .claude/rules/coding-style.md "Agent Harness Files".
+# Enforce the line caps on agent harness files per
+# .claude/rules/coding-style.md "Agent Harness Files": AGENTS.md 60 lines
+# (owner, 19 Dec 2026: objective, how to pick work and the fast check live
+# there); CLAUDE.md, MEMORY.md and GEMINI.md 20 lines.
 #
 # Usage:
 #   scripts/enforcement/check-harness-file-size.sh [--max=<N>] [<file>...]
+#
+# --max=<N> applies one cap to every file, AGENTS.md included.
 #
 # With no positional args, scans the repo for the four harness filenames,
 # excluding well-known content dirs that contain look-alike files:
@@ -26,12 +29,14 @@ SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(git -C "$SELF_DIR" rev-parse --show-toplevel 2>/dev/null || echo "$SELF_DIR")"
 
 MAX_LINES=20
+AGENTS_MAX_LINES=60
+MAX_GIVEN=0
 declare -a POSITIONAL=()
 
 while (( $# > 0 )); do
   case "$1" in
-    --max=*) MAX_LINES="${1#*=}"; shift ;;
-    --max)   MAX_LINES="${2:?--max requires a value}"; shift 2 ;;
+    --max=*) MAX_LINES="${1#*=}"; MAX_GIVEN=1; shift ;;
+    --max)   MAX_LINES="${2:?--max requires a value}"; MAX_GIVEN=1; shift 2 ;;
     --)      shift; POSITIONAL+=("$@"); break ;;
     -*)      echo "check-harness-file-size: unknown flag: $1" >&2; exit 2 ;;
     *)       POSITIONAL+=("$1"); shift ;;
@@ -82,9 +87,13 @@ for f in "${TARGETS[@]}"; do
   last="$(tail -c1 "$f"; printf x)"
   last="${last%x}"
   [[ -s "$f" && "$last" != $'\n' ]] && count=$((count + 1))
-  if (( count > MAX_LINES )); then
+  cap="$MAX_LINES"
+  if (( MAX_GIVEN == 0 )) && [[ "$(basename "$f")" == "AGENTS.md" ]]; then
+    cap="$AGENTS_MAX_LINES"
+  fi
+  if (( count > cap )); then
     OFFENDERS+=("$f:$count")
-    printf '%s: %d lines (>%d)\n' "$f" "$count" "$MAX_LINES"
+    printf '%s: %d lines (>%d)\n' "$f" "$count" "$cap"
   fi
 done
 
@@ -94,7 +103,7 @@ if (( ${#OFFENDERS[@]} > 0 )); then
     exit 0
   fi
   echo "" >&2
-  echo "check-harness-file-size: ${#OFFENDERS[@]} file(s) exceed the ${MAX_LINES}-line cap." >&2
+  echo "check-harness-file-size: ${#OFFENDERS[@]} file(s) exceed their line cap (AGENTS.md ${AGENTS_MAX_LINES}, others ${MAX_LINES})." >&2
   echo "  Migrate excess content to a skill or doc per .claude/rules/coding-style.md." >&2
   echo "  One-shot bypass (logged): ALLOW_HARNESS_OVERSIZE=1 ..." >&2
   exit 1

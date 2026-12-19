@@ -139,7 +139,7 @@ repeat a stage whose log exists. That is an accident, not a guarantee.
 **Access established (my stored note was STALE and said otherwise — verify, don't trust):**
 
 ```
-host    ace-win-1   tailnet 100.93.182.24   domain <org-domain>
+host    ace-win-1   tailnet <host-address>   domain <org-domain>
 user    vamseea          (also Administrator)    SSH: WORKS
 drives  C:  D: (Data)  S: (VM storage)           <- NO J:
 ```

@@ -16,9 +16,11 @@ Usage:
 """
 from __future__ import annotations
 
-import argparse
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lib.safe_cli import SafeArgumentParser  # noqa: E402
 
 INDEX_NAME = "INDEX.md"
 # Display order + headings for known classes; unknown classes fall to "other".
@@ -97,7 +99,7 @@ def build_index(topics_dir) -> str:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = SafeArgumentParser(prog="build_topics_index.py", description=__doc__)
     ap.add_argument("--topics-dir", default=".claude/memory/topics")
     ap.add_argument("--out", default=None, help="default: <topics-dir>/INDEX.md")
     ap.add_argument("--check", action="store_true", help="print to stdout, do not write")

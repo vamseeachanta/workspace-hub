@@ -45,7 +45,8 @@ Both formats carry identical status, reason and aggregate count values.
 
 ## Inventory input
 
-Input version `1` and the summary fields come from
+Input versions `1` and `2` (identical summary fields; version 2 changed only
+repository rows, issue 3816) and the summary fields come from
 `scripts/repositories/work_surface_inventory.py`, function `join_inventory`.
 The adapter consumes only the version and summary; repository rows are ignored.
 It validates the producer's aggregate claims, not row consistency, provenance,

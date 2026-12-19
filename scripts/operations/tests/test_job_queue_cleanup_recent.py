@@ -228,12 +228,15 @@ exec {shlex.quote(real_git)} "$@"
 ''')
     (tools / "git").chmod(int("755", 8))
     monkeypatch.setenv("PATH", str(tools) + os.pathsep + os.environ["PATH"])
+    # The production bound is 15 s (pinned by test_remote_probe_default_bound_is_15_s);
+    # 1 s proves the same TERM-then-KILL escalation without waiting it out (#4631).
+    monkeypatch.setenv("JOB_QUEUE_REMOTE_PROBE_TIMEOUT", "1s")
     started = time.monotonic()
     result = run(["bash", str(SCRIPT_DIR / "run-job.sh"), "cleanup-recent", "all",
                   "none", str(config), *(["--dry-run"] if dry_run else [])],
                  check=False, timeout=25)
     assert result.returncode == 0, result.stderr
-    assert time.monotonic() - started < 25
+    assert time.monotonic() - started < 12  # 1 s + 2 s kill-after, far below the 60 s stall
     assert "head is not on its remote branch" in (result.stdout if dry_run else
                                                 (queue / "logs" / "kept-worktrees.tsv").read_text())
     assert "retry cleanup: next" in result.stdout
@@ -300,6 +303,7 @@ def test_pump_bounds_cleanup_and_disables_interactive_git():
 
 
 @WINDOWS_ONLY
+@pytest.mark.nightly  # 10 min: the production bound, unshortened
 def test_pump_times_out_sleeping_cleanup_child(tmp_path):
     queue, _, _, wt, config = retain_recent(tmp_path)
     fake_bash = tmp_path / "sleeping-bash.exe"
@@ -358,7 +362,16 @@ public class SleepingBash {
     assert wt.exists() and retry_path(queue).exists()
 
 
-@pytest.mark.parametrize("probe", ["du", "status"])
+def test_remote_probe_default_bound_is_15_s():
+    """The stalled-probe test shortens the bound; production keeps 15 s with a 2 s kill-after."""
+    text = (SCRIPT_DIR / "run-job.sh").read_text(encoding="utf-8")
+    assert 'timeout --kill-after=2s "${JOB_QUEUE_REMOTE_PROBE_TIMEOUT:-15s}"' in text
+    assert text.count("JOB_QUEUE_REMOTE_PROBE_TIMEOUT") == 1
+
+
+@pytest.mark.parametrize("probe", [
+    "du", pytest.param("status", marks=pytest.mark.nightly),  # 18 s: one slow git status
+])
 def test_slow_local_probe_keeps_a_durable_record(tmp_path, monkeypatch, probe):
     queue, _, _, wt, config = retain_recent(tmp_path)
     age_worktree(wt)

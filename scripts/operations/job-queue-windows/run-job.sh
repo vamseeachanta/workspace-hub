@@ -129,8 +129,10 @@ is_pushed() {
   local wt="$1" branch="$2" head remote
   head=$(git -C "$wt" rev-parse HEAD)
   # Issue 4081, cleanup criterion: work must be pushed, not merely cached locally.
-  # Preserve the existing network timeout used by cleanup-recent.
-  remote=$(GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never timeout --kill-after=2s 15s \
+  # Preserve the existing network timeout used by cleanup-recent (15 s). Tests
+  # shorten it to prove the bound without waiting it out (#4631).
+  remote=$(GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never \
+    timeout --kill-after=2s "${JOB_QUEUE_REMOTE_PROBE_TIMEOUT:-15s}" \
     git -C "$wt" ls-remote origin "refs/heads/$branch" 2>/dev/null |
     cut -f1 | head -n 1) || return 1
   [ -n "$remote" ] || return 1

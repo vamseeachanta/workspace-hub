@@ -44,7 +44,6 @@ Called by: scripts/memory/bridge-providers-to-dream.sh (cron, 04:00 daily)
 
 from __future__ import annotations
 
-import argparse
 import atexit
 import contextlib
 import fcntl
@@ -60,6 +59,9 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from shutil import which
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lib.safe_cli import SafeArgumentParser  # noqa: E402
 
 HOME = Path.home()
 
@@ -720,7 +722,7 @@ def run_provider(provider: str, args, watermark: dict) -> dict:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = SafeArgumentParser(prog="distill-provider-sessions.py", description=__doc__)
     ap.add_argument("--provider", choices=list(PROVIDERS) + ["all"], default="all")
     ap.add_argument("--backfill", action="store_true",
                     help="ignore watermark; process ALL history (token-heavy)")

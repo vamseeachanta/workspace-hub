@@ -82,6 +82,9 @@ def test_fast_gate_workflow_safety_properties():
     runs = " ".join(step.get("run", "") for step in job["steps"])
     assert "scripts/ci/lint_changed.py" in runs
     assert "scripts/ci/hub_family_run.py --select-base" in runs
+    # A hung test fails in one minute, and the whole gate inside ten.
+    assert "--timeout=60" in runs
+    assert job["timeout-minutes"] <= 10
     for step in job["steps"]:
         assert not step.get("continue-on-error", False)
         assert "if" not in step
@@ -94,6 +97,9 @@ def test_main_full_run_is_dispatch_only():
     assert set(trigger) == {"workflow_dispatch"}
     runs = " ".join(step.get("run", "") for job in workflow["jobs"].values() for step in job["steps"])
     assert "scripts/ci/hub_family_run.py --all" in runs
+    # More processes than the 4 vCPU: the run waits on subprocesses and timeouts
+    # about a third of the time (docs/ci/hub-test-families.md, revision 4 section).
+    assert "--jobs 6" in runs
     for check in ("hub_test_inventory.py --check", "build-cron-identity-inventory.py --check",
                   "--check-html", "check-skill-index-coherence.py", "check-marker-label-parity.sh"):
         assert check in runs

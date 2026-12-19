@@ -9,7 +9,7 @@ The AI-native module defines the fundamental requirements and standards for crea
 ## Documents
 
 ### Core Specifications
-- **[ai_native_infrastructure_input.yaml](../../../specs/modules/ai-native/ai_native_infrastructure_input.yaml)** - Comprehensive AI-native infrastructure specification including file structure, naming conventions, module-based development, and software architecture patterns
+- **[ai_native_infrastructure_input.yaml](../../../.planning/archive/modules/ai-native/ai_native_infrastructure_input.yaml)** - Comprehensive AI-native infrastructure specification including file structure, naming conventions, module-based development, and software architecture patterns
 
 ### Structure Reviews
 - **[ai-native-structure-review.md](ai-native-structure-review.md)** - Detailed comparison of expected vs current structure for assetutilities and digitalmodel repositories
@@ -32,9 +32,8 @@ The AI-native module defines the fundamental requirements and standards for crea
 - **Completion** - Implementation and validation
 
 ## Related Documentation
-- [Agent OS Product Mission](../../../.agent-os/product/mission.md)
-- [Technical Stack](../../../.agent-os/product/tech-stack.md)
-- [Development Roadmap](../../../.agent-os/product/roadmap.md)
+- [Repository mission portfolio](../../REPO_MISSION_PORTFOLIO.md)
+- [Repository overview](../../WORKSPACE_HUB_REPOSITORY_OVERVIEW.md)
 
 ## Implementation Status
 - ✅ AI-native specification created

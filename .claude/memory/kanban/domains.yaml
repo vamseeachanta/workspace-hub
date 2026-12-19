@@ -9,9 +9,11 @@
 #   review    — existing board NOT in the confirmed list; awaiting user decision
 #
 # Repos with no `domains:` key are intentionally FLAT (below the meaningful-
-# subsystem bar): aceengineer-admin, aceengineer-strategy, hobbies,
-# kaggle-rogii-2026, llm-wiki-mkt-a. Issues there carry only repo/machine/ai
-# labels, no domain.
+# subsystem bar), e.g. kaggle-rogii-2026. Issues there carry only
+# repo/machine/ai labels, no domain.
+#
+# Only public repositories appear here; non-public repositories are kept out
+# of this public tree (workspace-hub#3770).
 
 repos:
 
@@ -50,16 +52,6 @@ repos:
       - {name: hse,     status: existing}  # board def created; awaiting card categorization
       - {name: reports, status: existing}
       - {name: quality, status: existing, cards: 28}        # kept per user 2026-05-25
-
-  vamseeachanta/llm-wiki:
-    board: repo-llm-wiki
-    domains:
-      - {name: content,    status: existing}
-      - {name: ingest,     status: existing}
-      - {name: ingest-batch-extraction, status: new}
-      - {name: ingest-corpus-acquisition, status: new}
-      - {name: governance, status: existing}
-      - {name: tooling,    status: existing}
 
   vamseeachanta/workspace-hub:
     board: repo-workspace-hub
@@ -118,32 +110,6 @@ repos:
       - {name: workstations-fleet-equivalence, status: new}
       - {name: workstations-machine-bringup, status: new}
       - {name: workstations-windows-readiness, status: new}
-
-  vamseeachanta/achantas-data:
-    board: repo-achantas-data
-    domains:
-      - {name: devakrishna,     status: existing}
-      - {name: family-planning, status: existing}
-      - {name: finance,         status: existing}
-      - {name: household,       status: existing}
-      - {name: travel-arkansas, status: new}
-      - {name: travel-oklahoma-texas, status: new}
-      - {name: travel-gulf-prairie, status: new}
-      - {name: travel-planning-international, status: new}
-
-  vamseeachanta/assethold:
-    board: repo-assethold
-    domains:
-      - {name: infra,   status: existing}
-      - {name: models,  status: existing}
-      - {name: reports, status: existing}
-
-  vamseeachanta/sabithaandkrishnaestates:
-    board: repo-sabithaandkrishnaestates
-    domains:
-      - {name: admin-comms, status: existing}
-      - {name: hoa-vendors, status: existing}
-      - {name: tax-1099,    status: existing}
 
   vamseeachanta/aceengineer-website:
     board: repo-aceengineer-website

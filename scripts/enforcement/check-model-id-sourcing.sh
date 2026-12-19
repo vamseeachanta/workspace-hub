@@ -97,7 +97,7 @@ findings() {
         printf '%s\t%s\t%s\n' "$f" "$tok" "$line_hash"
       done
     done
-  done < <(scope_files) |
+  done < <(scope_files | tr '\n' '\0' | xargs -0 grep -lIE "$PAT" -- 2>/dev/null) |
     sort |
     awk -F '\t' 'BEGIN { OFS = "\t" } { key = $1 FS $2 FS $3; seen[key] += 1; print $1, $2, $3, seen[key] }' |
     sort -u

@@ -12,12 +12,21 @@ name: Enforcement Gate
 # these ~2 min jobs queued a median ~100 min (p90 ~390 min) on the two
 # self-hosted runners. This file is a scheduler-mutation digest input, so the
 # HTML audit was regenerated with --render-html in the same change.
+# Two jobs, not nine (2026-12-18): each check runs for 1 to 25 s but had its own
+# runner, checkout and setup, so a PR asked for twelve hosted runners and waited
+# 7 to 10 min for them when other PRs were open. Every policy step runs even
+# after another one fails, so one run still reports every problem.
 
 on:
   pull_request:
     branches:
       - main
     types: [opened, synchronize, reopened]
+
+# A newer push replaces the run for the older one.
+concurrency:
+  group: enforcement-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   scheduler-mutation-surfaces:
@@ -48,7 +57,7 @@ jobs:
         run: python3 scripts/enforcement/check-archived-marine-skills.py && bash scripts/enforcement/tests/test_check_archived_marine_skills.sh
       - name: Validate exact cron identity inventory
         run: uv run python scripts/cron/build-cron-identity-inventory.py --check
-      - name: Test ecosystem sync direct-push guard
+      - name: Test that ecosystem sync publishes by pull request
         run: bash scripts/cron/tests/test_ecosystem_sync_push_guard.sh
       - name: Verify scheduler mutation audit report
         run: uv run python scripts/enforcement/check-scheduler-mutation-surfaces.py --check-html docs/reports/2026-07-11-issue-3470-scheduler-mutation-safety.html
@@ -61,8 +70,8 @@ jobs:
       - name: Validate scheduled-task catalog schema
         run: uv run python scripts/cron/validate-schedule.py
 
-  stage-prompt-drift:
-    name: Stage Prompt Drift Guard
+  pr-policy:
+    name: PR Policy Checks
     runs-on: ${{ (github.event.pull_request.head.repo.full_name == github.repository && vars.WH_PR_RUNNER == 'self-hosted') && fromJSON('["self-hosted","Linux"]') || 'ubuntu-latest' }}
     timeout-minutes: 10
 
@@ -93,13 +102,15 @@ jobs:
       # The smoke step below catches a regression of either assumption with a
       # precise error before the deep import traceback fires. Issue #2532.
       - name: Smoke — workspace_hub importable (PEP 420 + PYTHONPATH=src)
+        if: ${{ !cancelled() }}
         env:
           PYTHONPATH: src
         run: |
           uv sync --frozen --group dev
           uv run python -m pytest tests/ci_smoke/test_workspace_hub_importable.py -v --tb=short
 
-      - name: Check newly introduced stage prompt drift
+      - name: Stage Prompt Drift Guard
+        if: ${{ !cancelled() }}
         env:
           PYTHONPATH: src
         run: |
@@ -122,33 +133,16 @@ jobs:
             echo "No stage prompt drift report produced." >> $GITHUB_STEP_SUMMARY
           fi
 
-      - name: Check brand token drift (#3402)
+      - name: Brand-Token Drift Guard (#3402)
+        if: ${{ !cancelled() }}
         run: |
           echo "## Brand-Token Drift Guard (#3402)" >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
           uv run python scripts/enforcement/check-brand-token-drift.py | tee -a $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
 
-  review-evidence:
-    name: Review Evidence Check
-    runs-on: ${{ (github.event.pull_request.head.repo.full_name == github.repository && vars.WH_PR_RUNNER == 'self-hosted') && fromJSON('["self-hosted","Linux"]') || 'ubuntu-latest' }}
-    timeout-minutes: 10
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0  # full history for commit range analysis
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v7
-        with:
-          enable-cache: true
-          # Self-hosted: keep ~/.cache/uv between jobs; no GitHub download, upload or prune.
-          restore-cache: ${{ runner.environment != 'self-hosted' }}
-          save-cache: ${{ runner.environment != 'self-hosted' }}
-
-      - name: Check review evidence for PR commits
+      - name: Review Evidence Check
+        if: ${{ !cancelled() }}
         env:
           REVIEW_GATE_STRICT: "1"
         run: |
@@ -181,38 +175,23 @@ jobs:
             exit $EXIT_CODE
           fi
 
-  plan-approval:
-    # Preserve the required-check name while retiring the implementation gate.
-    name: Plan Approval Check
-    runs-on: ${{ (github.event.pull_request.head.repo.full_name == github.repository && vars.WH_PR_RUNNER == 'self-hosted') && fromJSON('["self-hosted","Linux"]') || 'ubuntu-latest' }}
-    timeout-minutes: 10
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-      - name: Verify retired compatibility entry points
+      # Preserve the required-check name while retiring the implementation gate.
+      - name: Plan Approval Check
+        if: ${{ !cancelled() }}
         run: |
           bash scripts/enforcement/require-plan-approval.sh --strict
           python3 scripts/workflow/plan_approval_gate_check.py
           echo "Separate plan approval retired; task authority and other controls remain." >> "$GITHUB_STEP_SUMMARY"
 
-  marker-label-parity:
-    name: Marker-Label Parity Check
-    # Label-provenance gate: for issues referenced by the PR, reject
-    # status:plan-approved labels applied by a GitHub App or workflow token
-    # (actor type Bot or login ending in [bot]). A pass is not evidence that a
-    # person approved the plan, because the check cannot distinguish an agent
-    # using the owner's token from the owner. The PR's own script/workflow run on
-    # opened, synchronize, and reopened events only; this is advisory until the
-    # owner makes it a required status check.
-    runs-on: ${{ (github.event.pull_request.head.repo.full_name == github.repository && vars.WH_PR_RUNNER == 'self-hosted') && fromJSON('["self-hosted","Linux"]') || 'ubuntu-latest' }}
-    timeout-minutes: 10
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Validate referenced issue plan-approval label provenance
+      # Label-provenance gate: for issues referenced by the PR, reject
+      # status:plan-approved labels applied by a GitHub App or workflow token
+      # (actor type Bot or login ending in [bot]). A pass is not evidence that a
+      # person approved the plan, because the check cannot distinguish an agent
+      # using the owner's token from the owner. The PR's own script/workflow run on
+      # opened, synchronize, and reopened events only; this is advisory until the
+      # owner makes it a required status check.
+      - name: Marker-Label Parity Check
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -239,35 +218,19 @@ jobs:
             exit $EXIT_CODE
           fi
 
-  retired-queue-paths:
-    name: Retired Queue Path Check
-    runs-on: ${{ (github.event.pull_request.head.repo.full_name == github.repository && vars.WH_PR_RUNNER == 'self-hosted') && fromJSON('["self-hosted","Linux"]') || 'ubuntu-latest' }}
-    timeout-minutes: 5
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Reject new local queue files
+      - name: Retired Queue Path Check
+        if: ${{ !cancelled() }}
         run: |
           python3 scripts/enforcement/check-retired-queue-paths.py \
             --base-ref origin/${{ github.base_ref }} \
             --head-ref HEAD
 
-  model-id-sourcing:
-    name: Model-ID Sourcing Guard
-    # Ratchet guard (#3060, epic #3058): flags NEW hardcoded model IDs outside
-    # config/agents/model-registry.yaml vs the grandfathered baseline. ADVISORY
-    # first (does not fail the build) per the #3060 plan; promote to --enforce
-    # once trusted by flipping the run line below.
-    runs-on: ${{ (github.event.pull_request.head.repo.full_name == github.repository && vars.WH_PR_RUNNER == 'self-hosted') && fromJSON('["self-hosted","Linux"]') || 'ubuntu-latest' }}
-    timeout-minutes: 5
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Check for newly hardcoded model IDs (advisory)
+      # Ratchet guard (#3060, epic #3058): flags NEW hardcoded model IDs outside
+      # config/agents/model-registry.yaml vs the grandfathered baseline. ADVISORY
+      # first (does not fail the build) per the #3060 plan; promote to --enforce
+      # once trusted by flipping the run line below.
+      - name: Model-ID Sourcing Guard (advisory)
+        if: ${{ !cancelled() }}
         run: |
           set -o pipefail
           echo "## Model-ID Sourcing Guard (advisory)" >> $GITHUB_STEP_SUMMARY
@@ -278,28 +241,13 @@ jobs:
           cat /tmp/model-id.log >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
 
-  skill-index-coherence:
-    name: Skill-Index Coherence
-    # #3208 (epic #3058): binds the curated skill graph and the generated full
-    # index. BLOCKING checks: (a) curated skill basename exists in the tree;
-    # (c) the full index is freshly regenerable (no diff). (b) authored-but-
-    # backfilled is advisory (stderr only). Runs red in PR checks on drift;
-    # becomes merge-blocking once added to the protected-branch ruleset.
-    runs-on: ${{ (github.event.pull_request.head.repo.full_name == github.repository && vars.WH_PR_RUNNER == 'self-hosted') && fromJSON('["self-hosted","Linux"]') || 'ubuntu-latest' }}
-    timeout-minutes: 5
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Install uv
-        uses: astral-sh/setup-uv@v7
-        with:
-          enable-cache: true
-          # Self-hosted: keep ~/.cache/uv between jobs; no GitHub download, upload or prune.
-          restore-cache: ${{ runner.environment != 'self-hosted' }}
-          save-cache: ${{ runner.environment != 'self-hosted' }}
-      - name: Check skill-index coherence
+      # #3208 (epic #3058): binds the curated skill graph and the generated full
+      # index. BLOCKING checks: (a) curated skill basename exists in the tree;
+      # (c) the full index is freshly regenerable (no diff). (b) authored-but-
+      # backfilled is advisory (stderr only). Runs red in PR checks on drift;
+      # becomes merge-blocking once added to the protected-branch ruleset.
+      - name: Skill-Index Coherence
+        if: ${{ !cancelled() }}
         run: |
           set -o pipefail
           echo "## Skill-Index Coherence (#3208)" >> $GITHUB_STEP_SUMMARY
@@ -310,18 +258,8 @@ jobs:
           echo '```' >> $GITHUB_STEP_SUMMARY
           exit $rc
 
-  compliance-dashboard:
-    name: Compliance Dashboard
-    runs-on: ${{ (github.event.pull_request.head.repo.full_name == github.repository && vars.WH_PR_RUNNER == 'self-hosted') && fromJSON('["self-hosted","Linux"]') || 'ubuntu-latest' }}
-    timeout-minutes: 10
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Run compliance dashboard
+      - name: Compliance Dashboard (advisory)
+        if: ${{ !cancelled() }}
         continue-on-error: true  # advisory — does not block PRs
         run: |
           echo "## Compliance Dashboard" >> $GITHUB_STEP_SUMMARY

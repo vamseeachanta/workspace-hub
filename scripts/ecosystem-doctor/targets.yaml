@@ -23,6 +23,8 @@ fleet_sync_hours: 24
 report_hours: 2
 # scripts/enforcement/check-harness-file-size.sh line cap.
 harness_lines: 20
+# scripts/enforcement/check-harness-file-size.sh line cap for AGENTS.md.
+agents_md_lines: 60
 # scripts/enforcement/check-memory-index-size.sh warning threshold.
 index_warn_kib: 17
 # scripts/enforcement/check-memory-index-size.sh failure threshold.

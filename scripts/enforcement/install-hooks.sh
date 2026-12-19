@@ -259,19 +259,31 @@ fi
 # Blocks commits that stage oversized files under .claude/state/session-signals/
 # (mitigates the 103 MB cost-tracking.jsonl push failure class).
 if [[ -f "$PRE_COMMIT" ]]; then
-  if grep -q "check-state-file-size-precommit.sh" "$PRE_COMMIT" 2>/dev/null; then
+  # Wired means reachable: a copy below the terminal `exit 0` does not count (#2723).
+  if awk '/^exit 0$/ { exit } /check-state-file-size-precommit\.sh/ { found = 1; exit } END { exit !found }' "$PRE_COMMIT"; then
     log "OK: state-file size guard already wired into pre-commit"
   else
     if [[ "$DRY_RUN" == "1" ]]; then
       log "DRY-RUN: Would wire state-file size guard into pre-commit"
     else
-      cat >> "$PRE_COMMIT" <<'EOF'
+      # Insert before the terminal `exit 0`: a block appended after it never runs (#2723).
+      _guard="$(mktemp)"; _hook="$(mktemp)"
+      cat > "$_guard" <<'EOF'
 
 # ── State-file size guard (#2070) ──────────────────────────────────────
 if [[ -f "${REPO_ROOT}/.claude/hooks/check-state-file-size-precommit.sh" ]]; then
   bash "${REPO_ROOT}/.claude/hooks/check-state-file-size-precommit.sh" || exit 1
 fi
+
 EOF
+      awk -v guard="$_guard" '
+        function emit(  line) { while ((getline line < guard) > 0) print line; done = 1 }
+        /^exit 0$/ && !done { emit() }
+        { print }
+        END { if (!done) emit() }
+      ' "$PRE_COMMIT" > "$_hook"
+      cat "$_hook" > "$PRE_COMMIT"
+      rm -f "$_guard" "$_hook"
       log "OK: Wired state-file size guard into pre-commit"
     fi
   fi

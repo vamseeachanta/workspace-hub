@@ -22,7 +22,6 @@
 | `repo-workspace-hub-intel` | `repo-workspace-hub-data` | doc-intel + nightly researchers = ingestion/research |
 | `repo-workspace-hub-cron` | `repo-workspace-hub-ops` | cron/scheduling = ops infrastructure |
 | `repo-digitalmodel-mooring` | `repo-digitalmodel-subsea` | mooring is subsea-adjacent; no closer domain |
-| `repo-achantas-data-krishna` | `repo-achantas-data-devakrishna` | direct rename (old slug convention) |
 | `repo-readiness` | `repo-workspace-hub-ops` | readiness cron posts to a workspace-hub ops issue |
 
 **Exact `ecosystem.yaml` edits** (12 `spans_boards:` lines across cards `eco:hermes-canonical-memory`, `eco:cross-review-gates`, `eco:doc-intel-operating-model`, `eco:krishna-typing-rotation`, `eco:goal-catalog-d7`, `eco:daily-readiness-cron`, `eco:solver-queue-production`, `eco:nightly-researchers`, `eco:hermes-installation-codex-quota`, `eco:ai-harness-evaluations`, `eco:claude-design-adoption`, `eco:mooring-knowledge-seeds`): apply the slug remaps above. Full old→new line pairs are in the session record.
@@ -48,7 +47,7 @@
 - `repo-worldenergydata` (0 cards): GTM-readiness gate (wraps wed#364/#363), marketing-pipeline epic (wed#423), data-quality gate, revenue-first roadmap, worldenergydata-wiki corpus.
 - `repo-digitalmodel` (legacy WRK cards): CI/test-debt epic (wh#2628), catenary canonicalization (wh#2686/#2694), solver-queue multi-machine, calc-citation coverage (wh#2685), sweep→product consolidation.
 
-**Empty-parent disposition:** DELETE boards `repo-hobbies` + `repo-llm-wiki-mkt-a` (no software/children; content repos). SEED `repo-achantas-data` (2: data policy + devaKrishna milestones), `repo-assethold` (1: product phase), `repo-llm-wiki` (2: private-corpus rollout wh#2774 + sibling-routing wh#2778), `repo-sabithaandkrishnaestates` (1: annual closeout gate), `repo-worldenergydata` (5, above).
+**Empty-parent disposition:** DELETE boards `repo-hobbies` + `repo-llm-wiki-mkt-a` (no software/children; content repos). SEED `repo-achantas-data` (2: data policy + family milestones), `repo-assethold` (1: product phase), `repo-llm-wiki` (2: private-corpus rollout wh#2774 + sibling-routing wh#2778), `repo-sabithaandkrishnaestates` (1: annual closeout gate), `repo-worldenergydata` (5, above).
 
 ---
 

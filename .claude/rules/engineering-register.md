@@ -56,7 +56,7 @@ separately as R5. "Not obviously correct" admits something is unproven, which is
 what the register asks for; the first version of R1.2 flagged that admission
 while passing the bare assertion "X is correct". The remedy for R5 differs from
 R1.2: supply the criterion, do not delete the word. (Raised by a peer session
-against `llm-wiki-risersintl`, where three of four `obviously` findings were the
+against a client wiki, where three of four `obviously` findings were the
 negated form.)
 
 The unsupported-adjective rule accepts a criterion **named**, **cited**, or

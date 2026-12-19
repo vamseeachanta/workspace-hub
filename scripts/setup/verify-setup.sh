@@ -56,7 +56,8 @@ fi
 echo ""
 echo "--- Git hooks"
 HOOKS_SRC="${WORKSPACE_HUB}/scripts/hooks"
-HOOKS_DST="${WORKSPACE_HUB}/.git/hooks"
+# Ask Git: in a linked worktree .git is a file, and core.hooksPath may redirect (#3435).
+HOOKS_DST="$(git -C "$WORKSPACE_HUB" rev-parse --path-format=absolute --git-path hooks)"
 for hook in pre-commit post-merge post-rewrite post-commit; do
   src="${HOOKS_SRC}/${hook}"
   dst="${HOOKS_DST}/${hook}"

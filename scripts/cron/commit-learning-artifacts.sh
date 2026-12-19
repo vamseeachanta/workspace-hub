@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # commit-learning-artifacts.sh — Git-add + commit all learning state that gitignore allows
 #
-# Called at the end of comprehensive-learning-nightly.sh to ensure
-# corrections, patterns, insights, and cross-agent state survive machine loss.
+# Called at the end of comprehensive-learning-nightly.sh to ensure insights,
+# candidates and cross-agent state survive machine loss. Raw agent logs are not
+# committed anywhere central (docs/governance/agent-learnings.md).
 #
 # Usage: bash scripts/cron/commit-learning-artifacts.sh [--dry-run]
 # Cron:  Called by comprehensive-learning-nightly.sh (last step)
@@ -402,12 +403,11 @@ CLAUDE_MEM_WED="${HOME}/.claude/projects/-mnt-local-analysis-workspace-hub-world
 if [[ -d "$CLAUDE_MEM_WED" ]]; then
   copy_claude_private_file "$CLAUDE_MEM_WED/MEMORY.md" worldenergydata-MEMORY.md || fail_closed
 fi
-# Codex state (#1781) — private snapshot repo only. history.jsonl is raw prompt
-# history and must not be staged in this public repository.
+# Codex state (#1781) — private snapshot repo only. Its prompt history and session index
+# are raw logs: they stay on this machine and are not copied anywhere central
+# (docs/governance/agent-learnings.md).
 if [[ -d "${HOME}/.codex" ]]; then
   stage_private_snapshot_file "${HOME}/.codex/rules/default.rules" config/agents/codex/state-snapshots/default.rules || fail_closed
-  stage_private_snapshot_file "${HOME}/.codex/history.jsonl" config/agents/codex/state-snapshots/history.jsonl || fail_closed
-  stage_private_snapshot_file "${HOME}/.codex/session_index.jsonl" config/agents/codex/state-snapshots/session_index.jsonl || fail_closed
 fi
 
 # Gemini state (#1781) — private snapshot repo only.
@@ -441,9 +441,8 @@ PII_REDACTOR="${WORKSPACE_HUB}/scripts/legal/redact-client-pii.py"
 if [[ -f "$PII_MAP" && -f "$PII_REDACTOR" ]]; then
   log "Codename-redacting client identifiers from learning state..."
   uv run python "$PII_REDACTOR" --map "$PII_MAP" --root "$WORKSPACE_HUB" \
-    .claude/state/corrections .claude/state/patterns .claude/state/reflect-history \
     .claude/state/cc-insights .claude/state/candidates .claude/state/graduation .claude/state/trends \
-    .claude/state/session-signals .claude/state/skill-eval-results \
+    .claude/state/skill-eval-results \
     2>&1 || log "WARNING: client redaction had errors"
 else
   log "WARNING: PII codename map not found ($PII_MAP) — skipping optional client codename redaction"
@@ -452,16 +451,16 @@ fi
 # ── Stage learning artifacts ──────────────────────────────────────────
 log "Staging learning artifacts..."
 
-# .claude/state/ directories (already excepted in .gitignore)
+# .claude/state/ directories (already excepted in .gitignore). The raw agent logs
+# (corrections, patterns, reflect-history, session-signals) are not staged: they stay on
+# the machine that wrote them, and the nightly run shares what it learns through
+# learnings/agent-learnings.md in the private snapshot repository
+# (docs/governance/agent-learnings.md).
 STATE_DIRS=(
-  .claude/state/corrections/
-  .claude/state/patterns/
-  .claude/state/reflect-history/
   .claude/state/cc-insights/
   .claude/state/candidates/
   .claude/state/graduation/
   .claude/state/trends/
-  .claude/state/session-signals/
   .claude/state/skill-eval-results/
 )
 
