@@ -8,6 +8,13 @@ GitHub issues and `manifest.yaml`. Only `boards/ecosystem.yaml` (authored) is
 tracked. The Hermes runtime (`~/.hermes/kanban.db`)
 is per-machine local; this directory replays into it deterministically.
 
+**Public repositories only (workspace-hub#3770).** This repository is public.
+The reconciler reads a repository's issues only when it is listed in
+`public-repos.yaml` *and* GitHub reports it `public` at fetch time; anything
+else is treated as private, is not read, and its cards are dropped from the
+boards. Tracked files here (manifest, domains, gaps, ecosystem cards) name
+listed repositories only; `tests/test_kanban_public_scope.py` fails otherwise.
+
 ## Layout
 
 ```
@@ -15,6 +22,7 @@ is per-machine local; this directory replays into it deterministically.
 ├── SCHEMA.yaml          contract for board YAML (read this first)
 ├── README.md            this file
 ├── manifest.yaml        top-level index of all boards (slug → file)
+├── public-repos.yaml    allowlist of repositories confirmed public (#3770)
 ├── boards/              one YAML per board (tier-0 + tier-1 + tier-2)
 │   ├── ecosystem.yaml                       tier-0 master
 │   ├── repo-digitalmodel.yaml               tier-1 repo board

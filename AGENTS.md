@@ -1,5 +1,5 @@
 # Workspace Hub
-> Shared identity and authority: config/agents/SHARED_SOUL.md; provider runtimes inherit this contract.
+> Standing rules: the 10 rules in fleet-ops harness/AGENTS.md. Shared identity and authority: config/agents/SHARED_SOUL.md; provider runtimes inherit this contract.
 ## Retrieval and planning
 - Consult docs/ and existing code; track meaningful work with GitHub issues and proportionate plans.
 - Newsletter articles, their review copies, LinkedIn drafts and website pages: read fleet-ops docs/newsletter-playbook.md before touching any of them.
