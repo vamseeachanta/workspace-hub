@@ -1,103 +1,15 @@
-"""TDD tests for naval architecture promoted constants and known textbook values.
+"""Known textbook values for naval architecture formulas.
 
-Verifies that the doc-intelligence pipeline extracted and promoted correct
-engineering data by comparing against well-known textbook reference values.
+The pipeline-output, promoted-artifact and query tests that used to live here
+read the doc-intelligence indexes and manifests, which left this repository with
+the llm-wiki spin-out; they were retired (#4616). What remains checks formulas
+against well-known textbook reference values.
 """
 
 import math
-import json
-from pathlib import Path
-
-import pytest
-
-REPO_ROOT = Path(__file__).resolve().parents[3]
-INDEX_DIR = REPO_ROOT / "data" / "doc-intelligence"
-
-
-def _load_jsonl(name: str) -> list[dict]:
-    """Load a JSONL index file."""
-    path = INDEX_DIR / name
-    if not path.exists():
-        return []
-    records = []
-    with open(path) as f:
-        for line in f:
-            line = line.strip()
-            if line:
-                records.append(json.loads(line))
-    return records
-
-
-def _naval_records(name: str) -> list[dict]:
-    """Filter JSONL records to naval-architecture domain."""
-    return [r for r in _load_jsonl(name) if r.get("domain") == "naval-architecture"]
-
 
 # ---------------------------------------------------------------------------
-# Pipeline validation: indexes are non-empty
-# ---------------------------------------------------------------------------
 
-class TestPipelineOutputs:
-    """Verify that extraction + classification produced non-empty indexes."""
-
-    def test_manifests_count(self):
-        manifest_dir = INDEX_DIR / "manifests" / "naval-architecture"
-        manifests = list(manifest_dir.glob("*.manifest.yaml"))
-        assert len(manifests) == 145, f"Expected 145 manifests, got {len(manifests)}"
-
-    def test_constants_index_non_empty(self):
-        records = _naval_records("constants.jsonl")
-        assert len(records) > 50, f"Expected >50 constants, got {len(records)}"
-
-    def test_equations_index_non_empty(self):
-        records = _naval_records("equations.jsonl")
-        assert len(records) > 20, f"Expected >20 equations, got {len(records)}"
-
-    def test_requirements_index_non_empty(self):
-        records = _naval_records("requirements.jsonl")
-        assert len(records) > 100, f"Expected >100 requirements, got {len(records)}"
-
-    def test_definitions_index_non_empty(self):
-        records = _naval_records("definitions.jsonl")
-        assert len(records) > 10, f"Expected >10 definitions, got {len(records)}"
-
-    def test_procedures_index_non_empty(self):
-        records = _naval_records("procedures.jsonl")
-        assert len(records) > 10, f"Expected >10 procedures, got {len(records)}"
-
-    def test_tables_csv_count(self):
-        tables_dir = REPO_ROOT / "data" / "standards" / "promoted" / "naval-architecture"
-        csvs = list(tables_dir.glob("*.csv"))
-        assert len(csvs) > 100, f"Expected >100 promoted CSVs, got {len(csvs)}"
-
-
-# ---------------------------------------------------------------------------
-# Promoted artifacts exist
-# ---------------------------------------------------------------------------
-
-class TestPromotedArtifacts:
-    """Verify promoted code files were generated."""
-
-    def test_constants_py_exists(self):
-        path = REPO_ROOT / "digitalmodel" / "src" / "digitalmodel" / "naval_architecture" / "constants.py"
-        assert path.exists(), f"constants.py not found at {path}"
-
-    def test_requirements_py_exists(self):
-        path = REPO_ROOT / "data" / "standards" / "promoted" / "naval-architecture" / "requirements.py"
-        assert path.exists(), f"requirements.py not found at {path}"
-
-    def test_glossary_yaml_exists(self):
-        path = REPO_ROOT / "data" / "standards" / "promoted" / "naval-architecture" / "glossary.yaml"
-        assert path.exists(), f"glossary.yaml not found at {path}"
-
-    def test_constants_py_importable(self):
-        path = REPO_ROOT / "digitalmodel" / "src" / "digitalmodel" / "naval_architecture" / "constants.py"
-        source = path.read_text()
-        assert len(source) > 100, "constants.py is too small"
-        assert "content-hash:" in source, "Missing content hash header"
-
-
-# ---------------------------------------------------------------------------
 # Known textbook values — these are engineering reference checks
 # ---------------------------------------------------------------------------
 
@@ -157,35 +69,3 @@ class TestKnownTextbookValues:
         """Typical container ship block coefficient: 0.60-0.70."""
         cb_typical = 0.65
         assert 0.55 <= cb_typical <= 0.75
-
-
-# ---------------------------------------------------------------------------
-# Query validation — verify pipeline queries return results
-# ---------------------------------------------------------------------------
-
-class TestQueryResults:
-    """Verify that queries against the built indexes return relevant results."""
-
-    def test_query_resistance_equations(self):
-        records = _naval_records("equations.jsonl")
-        resistance = [r for r in records if "resistance" in r.get("text", "").lower()]
-        assert len(resistance) > 0, "No resistance equations found"
-
-    def test_query_stability_procedures(self):
-        records = _naval_records("procedures.jsonl")
-        stability = [r for r in records if "stability" in r.get("text", "").lower()]
-        assert len(stability) > 0, "No stability procedures found"
-
-    def test_query_metacentric_definitions(self):
-        records = _naval_records("definitions.jsonl")
-        meta = [
-            r for r in records
-            if "metacentric" in r.get("text", "").lower()
-            or "metacentric" in r.get("title", "").lower()
-        ]
-        assert len(meta) > 0, "No metacentric definitions found"
-
-    def test_query_seawater_constants(self):
-        records = _naval_records("constants.jsonl")
-        sw = [r for r in records if "seawater" in r.get("text", "").lower()]
-        assert len(sw) > 0, "No seawater constants found"
