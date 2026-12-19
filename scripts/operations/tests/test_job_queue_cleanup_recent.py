@@ -195,7 +195,6 @@ def gnu_timeout_available():
     return "GNU coreutils" in version.partition("\n")[0]
 
 
-@pytest.mark.nightly  # 17 s per case: waits out the real probe timeout
 @pytest.mark.parametrize("dry_run", [False, True])
 def test_stalled_remote_probe_is_bounded_and_next_entry_runs(tmp_path, monkeypatch, dry_run):
     # The stalled probe ignores SIGTERM, so only `timeout --kill-after` SIGKILL
@@ -229,12 +228,15 @@ exec {shlex.quote(real_git)} "$@"
 ''')
     (tools / "git").chmod(int("755", 8))
     monkeypatch.setenv("PATH", str(tools) + os.pathsep + os.environ["PATH"])
+    # The production bound is 15 s (pinned by test_remote_probe_default_bound_is_15_s);
+    # 1 s proves the same TERM-then-KILL escalation without waiting it out (#4631).
+    monkeypatch.setenv("JOB_QUEUE_REMOTE_PROBE_TIMEOUT", "1s")
     started = time.monotonic()
     result = run(["bash", str(SCRIPT_DIR / "run-job.sh"), "cleanup-recent", "all",
                   "none", str(config), *(["--dry-run"] if dry_run else [])],
                  check=False, timeout=25)
     assert result.returncode == 0, result.stderr
-    assert time.monotonic() - started < 25
+    assert time.monotonic() - started < 12  # 1 s + 2 s kill-after, far below the 60 s stall
     assert "head is not on its remote branch" in (result.stdout if dry_run else
                                                 (queue / "logs" / "kept-worktrees.tsv").read_text())
     assert "retry cleanup: next" in result.stdout
@@ -358,6 +360,13 @@ public class SleepingBash {
     assert "reason=no-queue-file" in log
     assert "action=cleanup-pass rc=" not in log
     assert wt.exists() and retry_path(queue).exists()
+
+
+def test_remote_probe_default_bound_is_15_s():
+    """The stalled-probe test shortens the bound; production keeps 15 s with a 2 s kill-after."""
+    text = (SCRIPT_DIR / "run-job.sh").read_text(encoding="utf-8")
+    assert 'timeout --kill-after=2s "${JOB_QUEUE_REMOTE_PROBE_TIMEOUT:-15s}"' in text
+    assert text.count("JOB_QUEUE_REMOTE_PROBE_TIMEOUT") == 1
 
 
 @pytest.mark.parametrize("probe", [

@@ -52,6 +52,30 @@ def test_one_failing_shard_fails_the_family_and_order_is_stable(runner, tmp_path
     assert out.index("::group::fam [1/2]") < out.index("::group::fam [2/2]") < out.index("::group::other")
 
 
+def test_bytecode_is_cached_in_scratch_not_the_tree(runner, tmp_path, monkeypatch):
+    """Every pytest process and Python subprocess reuses compiled bytecode (#4631).
+
+    The tree stays free of __pycache__; the cache lives under the scratch folder.
+    """
+    monkeypatch.setenv("PYTHONDONTWRITEBYTECODE", "1")  # an inherited opt-out is overridden
+    root = tmp_path / "repo"
+    root.mkdir()
+    (root / "pyproject.toml").write_text("[tool.pytest.ini_options]\n", encoding="utf-8")
+    (root / "helper.py").write_text("VALUE = 1\n", encoding="utf-8")
+    (root / "test_uses_helper.py").write_text(
+        "import os, sys\nsys.path.insert(0, os.path.dirname(__file__))\nimport helper\n\n"
+        "def test_it():\n    assert helper.VALUE == 1\n"
+        "    assert os.environ['PYTHONPYCACHEPREFIX']\n"
+        "    assert 'PYTHONDONTWRITEBYTECODE' not in os.environ\n", encoding="utf-8")
+    scratch = tmp_path / "scratch"
+    rows = runner.run(root, {"fam": ["test_uses_helper.py"]}, scratch, None, [])
+    assert [row["ok"] for row in rows] == [True]
+    assert not list(root.rglob("__pycache__"))
+    cached = list((scratch / "pycache").rglob("*.pyc"))
+    assert {"helper", "test_uses_helper"} <= {path.name.split(".")[0] for path in cached}
+    assert any(path.parent.name == "_pytest" for path in cached)  # libraries too
+
+
 def _git(root, *args):
     subprocess.run(["git", "-c", "user.name=T", "-c", "user.email=t@example.invalid", *args],
                    cwd=root, check=True, capture_output=True)
@@ -128,3 +152,46 @@ def test_deferred_marker_is_registered_and_never_used_for_a_whole_file(marker):
     listed = subprocess.run(["git", "grep", "-lF", f"pytestmark = pytest.mark.{marker}", "--", "*.py"],
                             cwd=ROOT, capture_output=True, text=True, check=False).stdout.split()
     assert [path for path in listed if path != "tests/ci/test_hub_family_run.py"] == []
+
+
+def test_split_balances_shards_by_recorded_seconds(runner):
+    families = {"tests/a": ["a1", "a2", "a3", "a4"]}
+    seconds = {"a1": 10.0, "a4": 8.0}
+    units = runner.split(families, {"tests/a": 2}, seconds)
+    # Heaviest file first into the lightest shard; each shard keeps inventory order.
+    assert units == [("tests/a [1/2]", ["a1"]), ("tests/a [2/2]", ["a2", "a3", "a4"])]
+    assert sorted(path for _, paths in units for path in paths) == families["tests/a"]
+
+
+def test_longest_units_start_first(runner):
+    planned = [("light", ["l1", "l2", "l3"], []), ("heavy", ["h1"], []), ("new", ["n1", "n2"], [])]
+    # The heavy one-file unit starts first; unrecorded files fall back to file count.
+    assert runner.start_order(planned, {"h1": 60.0}) == [1, 0, 2]
+    assert runner.start_order(planned, {}) == [0, 2, 1]
+
+
+def test_recorded_seconds_round_trip(runner, tmp_path):
+    root = tmp_path / "repo"
+    root.mkdir()
+    (root / "pyproject.toml").write_text("[tool.pytest.ini_options]\n", encoding="utf-8")
+    (root / "sub").mkdir()
+    (root / "sub/test_slow.py").write_text(
+        "import time\n\ndef test_a():\n    time.sleep(0.6)\n\ndef test_b():\n    pass\n",
+        encoding="utf-8")
+    (root / "test_fast.py").write_text("def test_it():\n    pass\n", encoding="utf-8")
+    junit = tmp_path / "junit"
+    runner.run(root, {"fam": ["sub/test_slow.py", "test_fast.py"]}, tmp_path / "scratch",
+               junit, runner.RECORD_ARGS)
+    seconds = runner.recorded_seconds(junit)
+    assert set(seconds) == {"sub/test_slow.py", "test_fast.py"}
+    assert seconds["sub/test_slow.py"] >= 0.6
+    out = tmp_path / "durations.json"
+    runner.write_durations(out, seconds)
+    assert runner.load_durations(out) == {"sub/test_slow.py": round(seconds["sub/test_slow.py"], 1)}
+    assert runner.load_durations(tmp_path / "absent.json") == {}
+
+
+def test_committed_durations_are_positive_seconds(runner):
+    seconds = runner.load_durations(ROOT / runner.DURATIONS)
+    assert seconds, "config/ci/hub-test-durations.json is missing or empty"
+    assert all(path.endswith(".py") and value > 0 for path, value in seconds.items())
