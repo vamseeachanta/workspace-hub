@@ -90,7 +90,7 @@ rules:
   # ...
 
   # ---- Extract to repos ----
-  "familydollar.com":               "sabithaandkrishnaestates/data/tenant"
+  "tenant.example":               "sabithaandkrishnaestates/data/tenant"
   "client-a.com":          "client-a/data/client"
   "engineeredcustomsolutions.com":  "aceengineer-admin/data/client-ecs"
   "sandsig.com":                    "assethold/data/cre-listings"
@@ -386,8 +386,8 @@ threads:
 
   - thread_id: "18f3a2c..."
     account: "skestates"
-    subject: "Family Dollar Store #30150 Maintenance"
-    sender: "familydollar.com"
+    subject: "Store Maintenance"
+    sender: "tenant.example"
     state: "completed"
     extracted_to: "sabithaandkrishnaestates/data/tenant/"
     extracted_date: "2026-04-05"

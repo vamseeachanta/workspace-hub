@@ -43,7 +43,7 @@ Comprehensive guide to directly filing corporate federal and state tax returns w
 | CCH Axcess (Wolters Kluwer) | Full | Enterprise-grade, multi-firm | ~$1,000+ |
 | UltraTax CS (Thomson Reuters) | Full | Enterprise-grade | ~$1,000+ |
 
-**Recommendation for SKEstates Inc:** For a first-time filer with a simple NNN property return, **FreeTaxUSA Business** or **TaxAct Business** are the best value. Both support Form 1120, 8825, 4562, Schedule K, and M-1 reconciliation.
+**Recommendation:** For a first-time filer with a simple NNN property return, **FreeTaxUSA Business** or **TaxAct Business** are the best value. Both support Form 1120, 8825, 4562, Schedule K, and M-1 reconciliation.
 
 ---
 
@@ -53,7 +53,7 @@ Comprehensive guide to directly filing corporate federal and state tax returns w
 
 1. **Gather all documents:**
    - EIN confirmation letter (CP 575 or 147C)
-   - Form 1099-MISC from Family Dollar
+   - Form 1099-MISC from the tenant
    - Bank statements for all months
    - Property purchase documents (HUD Settlement Statement)
    - Property tax bills and receipts
@@ -116,7 +116,7 @@ Comprehensive guide to directly filing corporate federal and state tax returns w
 4. Log in or create account (first-time requires creation)
 5. Select "No-Tax-Due Report"
 6. Enter:
-   - EIN: 39-2384131
+   - EIN: (from the private estate repository)
    - Total Revenue (from Form 1120, Line 1a through 6)
    - Entity type: Corporation
 7. Review and submit
@@ -191,7 +191,7 @@ Comprehensive guide to directly filing corporate federal and state tax returns w
 2. **Missing Form 8825** — required for all rental real estate income
 3. **Depreciation errors** — most common error on NNN returns
 4. **Not reporting reimbursements** — they are taxable income
-5. **Wrong tax year** — first-year short period (May 27 to Dec 31, 2025 for SKEstates)
+5. **Wrong tax year** — first-year short period
 6. **Missing M-1** — required when total assets or gross receipts > $250,000
 7. **Not signing** — must be signed by authorized officer
 8. **Not including state filing** — TX franchise tax due May 15

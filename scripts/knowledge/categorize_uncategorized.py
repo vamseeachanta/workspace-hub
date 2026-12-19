@@ -28,7 +28,7 @@ def _repo_root():
 RULES = [
     # ── Personal / household ──
     (r"(sink faucet|stove repair|garage clean|reorganize storage|piping rock|"
-     r"upload videos|smart watch|krishna adhd|family dollar|1099)", "personal", "household"),
+     r"upload videos|smart watch|1099)", "personal", "household"),
     (r"personal habit", "personal", "development"),
 
     # ── Engineering: hydrodynamics / diffraction / hull ──

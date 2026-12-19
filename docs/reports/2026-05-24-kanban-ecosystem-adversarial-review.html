@@ -81,7 +81,7 @@
 <h2>Structural findings (the board review you asked for)</h2>
 
 <h3><span class="tag t-high">High</span> 1 — Source-of-truth inversion: 528 durable tasks exist only in per-machine SQLite</h3>
-<p>The gateway <code>auto-decomposer</code> minted real child tasks never written back to YAML. Nine boards diverged (+528 total): travel 58→175, aceengineer-strategy 20→114, ecosystem 20→105, devakrishna 17→84, aceengineer-admin 16→80, household 12→44, finance 10→37, family-planning 7→34, aceengineer-website 5→20. These children carry <code>idempotency_key=NULL</code> → git-invisible, absent on every other machine, and <b>duplicate on reload</b>. This directly contradicts the tier-0 #1 theme (<em>consolidate memory into Hermes as canonical store</em>) and the repo's "memory is in the repo" principle.</p>
+<p>The gateway <code>auto-decomposer</code> minted real child tasks never written back to YAML. Nine boards diverged (+528 total): travel 58→175, aceengineer-strategy 20→114, ecosystem 20→105, aceengineer-admin 16→80, household 12→44, finance 10→37, family-planning 7→34, aceengineer-website 5→20. These children carry <code>idempotency_key=NULL</code> → git-invisible, absent on every other machine, and <b>duplicate on reload</b>. This directly contradicts the tier-0 #1 theme (<em>consolidate memory into Hermes as canonical store</em>) and the repo's "memory is in the repo" principle.</p>
 
 <h3><span class="tag t-high">High</span> 2 — Mission-inverted backlog: the tooling repo owns 57% of all cards</h3>
 <table>

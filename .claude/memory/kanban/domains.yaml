@@ -122,7 +122,6 @@ repos:
   vamseeachanta/achantas-data:
     board: repo-achantas-data
     domains:
-      - {name: devakrishna,     status: existing}
       - {name: family-planning, status: existing}
       - {name: finance,         status: existing}
       - {name: household,       status: existing}

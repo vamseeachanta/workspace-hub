@@ -110,7 +110,7 @@ VIP domains requiring immediate attention: `ril.com`, `lng-agroup.com`, `install
 
 | Category | Handling | Extraction Target |
 |---|---|---|
-| Tenant (Family Dollar, Dollar Tree) | Read/assist, extract issue/resolution/dates, star important threads, notify Telegram `Family - Finance` | sabithaandkrishnaestates/data/tenant/ |
+| Tenant | Read/assist, extract issue/resolution/dates, star important threads, notify Telegram `Family - Finance` | sabithaandkrishnaestates/data/tenant/ |
 | Insurance (Marsh, Crown Insurance, Insureon) | Read/assist, extract policy/claim/premium data, star important threads, notify Telegram `Family - Finance` | sabithaandkrishnaestates/data/insurance/ |
 | HOA (FS Residential) | Read/assist, extract dues/violations/dates, star important threads, notify Telegram `Family - Finance` | sabithaandkrishnaestates/data/hoa/ |
 | Vendors (PHFM, CLH, GDS, Partner ESI) | Read/assist, extract invoices/work orders, star important threads, notify Telegram `Family - Finance` | sabithaandkrishnaestates/data/vendor/ |
@@ -119,7 +119,7 @@ VIP domains requiring immediate attention: `ril.com`, `lng-agroup.com`, `install
 
 Retention: keep forever. `skestates` is never a local purge candidate and is never in Gmail archive/delete scope.
 
-VIP domains requiring immediate attention: `familydollar.com`, `dollartree.com`, `marsh.com`
+VIP domains requiring immediate attention: the tenant and insurance domains in the private overlay
 
 ### 2.4 Other Assist-Only Aliases
 
@@ -280,7 +280,7 @@ Labels are created lazily via the Gmail API when first needed. Label operations 
 `scripts/email/email-routing.yaml` currently maps sender domains to raw archive paths:
 
 ```yaml
-"familydollar.com": "sabithaandkrishnaestates/docs/email/tenant"
+"tenant.example": "sabithaandkrishnaestates/docs/email/tenant"
 "sandsig.com":      "assethold/data/sandsig-cre-listings/email"
 ```
 
@@ -478,7 +478,7 @@ The daily digest (gmail-digest.py) should include a "Learning Backlog" section:
   Extraction failures:
     - sandsig.com: 2 messages failed CRE template (missing cap_rate)
   Reactivated threads (consider longer grace):
-    - Thread "Family Dollar HVAC" reactivated 3 times
+    - Thread "Store HVAC" reactivated 3 times
 ```
 
 ### 9.3 Template Improvement Cycle

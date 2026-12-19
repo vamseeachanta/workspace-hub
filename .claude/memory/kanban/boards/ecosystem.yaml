@@ -110,29 +110,6 @@ cards:
     spans_repos: [workspace-hub, digitalmodel]
     spans_boards: [repo-workspace-hub-intel, repo-workspace-hub-governance]
 
-  - idempotency_key: eco:devakrishna-tennis-track
-    title: "devaKrishna serious-track tennis development (Green Ball, Lobster Elite IV)"
-    source: ecosystem_theme
-    initial_status: triage
-    priority: 1
-    body_excerpt: |
-      Per project_devakrishna_tennis_development: 9y5mo, Green Ball division,
-      movement phase; Lobster Elite Grand IV + green-dot balls; Houston venue TBD.
-      Developmental pace: 5+ yr generalization horizon; calibrate 6-24mo per milestone.
-    spans_repos: [achantas-data]
-    spans_boards: [repo-achantas-data-devakrishna]
-
-  - idempotency_key: eco:krishna-typing-rotation
-    title: "Krishna typing tools rotation — functional > lesson-tree"
-    source: ecosystem_theme
-    initial_status: triage
-    priority: 0
-    body_excerpt: |
-      Per project_krishna_typing_tools: typing.com stall 2026-05-12;
-      rotate TypingClub / Dance Mat / Keybr; functional > lesson-tree.
-    spans_repos: [achantas-data]
-    spans_boards: [repo-achantas-data-krishna]
-
   - idempotency_key: eco:goal-catalog-d7
     title: "/goal catalog rollout: D7 brain/hands model + weekly picklist"
     source: ecosystem_theme

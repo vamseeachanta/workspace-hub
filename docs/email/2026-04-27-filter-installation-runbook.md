@@ -81,10 +81,8 @@ After installing filters and running "Apply to existing conversations":
 ## What stays in the inbox (expected residue)
 
 After the sweep, the inbox should contain only:
-- Live conversations (e.g., Sabitha tax + property thread, client-a group).
-- Job-application status updates (e.g., Anthropic STEM Fellow, GC Squared Naval Architect).
+- Live conversations.
 - Calendar invitations and reminders.
-- Soccer-style local social coordination (Selim Ozkul / Memorial Outdoor).
 - Genuinely actionable mail from people, not bots.
 
 This residue is the queue [#2017](https://github.com/vamseeachanta/workspace-hub/issues/2017) operates on. Filters do not handle the queue itself — that work continues through [#2024](https://github.com/vamseeachanta/workspace-hub/issues/2024) ([extract-and-act pipeline](https://github.com/vamseeachanta/workspace-hub/issues/2024)) and [#2026](https://github.com/vamseeachanta/workspace-hub/issues/2026) (state tracking).

@@ -106,7 +106,7 @@ from pathlib import Path
 # For tax documents:
 save_dir = Path("/mnt/local-analysis/workspace-hub/sabithaandkrishnaestates/docs/tax")
 save_dir.mkdir(parents=True, exist_ok=True)
-save_path = save_dir / f"2024-2026-fd30150-payment-analysis.xlsx"
+save_path = save_dir / f"2024-2026-payment-analysis.xlsx"
 with open(save_path, "wb") as f:
     f.write(attachment_data)
 
@@ -120,7 +120,7 @@ save_dir.mkdir(parents=True, exist_ok=True)
 ```bash
 cd /mnt/local-analysis/workspace-hub/sabithaandkrishnaestates
 git add docs/tax/ data/payments/
-git commit -m "docs(tax): add FD 2024-2026 payment analysis from Family Dollar response
+git commit -m "docs(tax): add 2024-2026 payment analysis from tenant response
 Ref: #1992, 1099-MISC discrepancy thread"
 git push origin main
 ```

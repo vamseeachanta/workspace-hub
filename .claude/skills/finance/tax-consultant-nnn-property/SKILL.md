@@ -17,18 +17,13 @@ capabilities:
 requires: []
 trigger: manual
 context:
-  entity: SKEstates Inc (Sabitha and Krishna Estates Inc)
-  ein: "39-2384131"
-  property: "15645 Westpark Drive, Houston TX 77082 (Family Dollar #30150)"
-  tenant: "Family Dollar Stores of Texas, LLC"
-  lease_type: "Modified Triple-Net (NNN)"
-  tax_year_reference: "2025 (filed 2026)"
+  entity_facts: kept in the owner's private estate repository
 ---
 
 # Tax Consultant: NNN Commercial Property (C-Corp)
 
 > Practical tax reference for a C-Corp owning a NNN commercial property.
-> Primary context: SKEstates Inc / Family Dollar, Houston TX.
+> Entity facts (tax ID, property, tenant, lease, basis) are private: read them from the owner's private estate repository.
 > All guidance applies broadly to any C-Corp NNN landlord.
 
 ## Quick Reference: Annual Tax Calendar
@@ -61,51 +56,37 @@ context:
 
 ---
 
-## Entity Facts (SKEstates Inc)
+## Entity Facts
 
-| Field | Value |
-|-------|-------|
-| Entity | Sabitha and Krishna Estates Inc (dba SKEstates Inc) |
-| EIN | 39-2384131 |
-| Tax Form | Form 1120 (C-Corp) |
-| Fed Tax Rate | 21% flat |
-| State | Texas (no state income tax) |
-| Tax Year | Calendar year (Jan 1 - Dec 31) |
-| Property | 15645 Westpark Drive, Houston TX 77082 |
-| Tenant | Family Dollar Stores of Texas, LLC (Store #30150) |
-| Lease Type | Modified Triple-Net (NNN) |
-| Monthly Rent | $10,141.67 |
-| Annual Rent | $121,700.04 |
-| Building Basis | $1,089,534 (placed in service Sept 2025) |
-| Land Basis | ~$380,466 (non-depreciable) |
-| Purchase Price | ~$1,470,000 (Sept 22, 2025 closing) |
-| 2025 NOL | ~$105,932 (from cost segregation) |
-| Lender | aceengineer (related party, 0% interest, §267 scrutiny applies) |
+Not stored here. Read the entity name, tax ID, property, tenant, lease terms, basis and loan
+facts from the owner's private estate repository. Do not copy them into this public one.
 
 ---
 
-## 2025 Tax Year Summary
+## Illustrative Tax Year Summary
+
+Round illustrative figures for a building basis of $1,000,000.
 
 | Line Item | Amount |
 |-----------|--------|
-| Gross rental income (1099 reported) | $50,085.60 |
-| Reimbursement income (taxes, insurance, HOA) | ~$19,659+ |
-| Total gross receipts | ~$50,085+ |
-| Property tax deduction | $29,194.58 |
-| Insurance deduction | ~$10,135.92 |
-| Depreciation (cost segregation) | $132,606 |
-| Depreciation (standard, no cost seg) | $8,161 |
-| NOL created (cost segregation path) | ~$105,932 |
+| Gross rental income (1099 reported) | $45,970 |
+| Reimbursement income (taxes, insurance, HOA) | ~$18,043+ |
+| Total gross receipts | ~$45,969+ |
+| Property tax deduction | $26,795 |
+| Insurance deduction | ~$9,303 |
+| Depreciation (cost segregation) | $121,709 |
+| Depreciation (standard, no cost seg) | $7,490 |
+| NOL created (cost segregation path) | ~$97,227 |
 | Federal tax (cost seg path) | $0 |
-| Federal tax (standard path) | $4,938 |
+| Federal tax (standard path) | $4,532 |
 | Texas franchise tax | $0 (below threshold) |
 
 ---
 
-## Key Strategic Decisions Made (2025)
+## Key Strategic Decisions (example)
 
 1. Cost segregation -- YES (self-prepared, conservative benchmarks)
-2. File April 15, 2026 -- no extension needed
+2. File by April 15 -- no extension needed
 3. Keep C-Corp -- no S-Corp election (21% flat rate favorable for accumulation)
 4. NOL stays in entity -- cannot pass to shareholders or lenders
 5. No bad debt deduction -- related-party loan to solvent performing entity
@@ -114,7 +95,7 @@ context:
 
 ## Pitfalls and IRS Red Flags
 
-1. Related-party loan (§267) -- 0% interest to/from aceengineer draws scrutiny; document as legitimate
+1. Related-party loan (§267) -- 0% interest to or from a related company draws scrutiny; document as legitimate
 2. Self-prepared cost segregation -- keep methodology doc with IRS citations; use conservative benchmarks (<=30% reclassification)
 3. Depreciation recapture on sale -- §1250 unrecaptured gain taxed at 25% on accelerated portion
 4. NOL 80% limitation -- cannot use more than 80% of taxable income to offset via NOL (TCJA §172)

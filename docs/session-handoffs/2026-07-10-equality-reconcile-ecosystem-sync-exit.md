@@ -75,7 +75,7 @@ Genuine local-only WIP was preserved via 5 parallel agents (each new branch, no 
 | Repo | Branch(es) | Action |
 |---|---|---|
 | workspace-hub | 2 autostashes | → local `stash-archive/2026-07-10-autostash-{0,1}` |
-| sabithaandkrishnaestates | `family-dollar-deal-documentation` (+21) | pushed to origin |
+| sabithaandkrishnaestates | a documentation branch (+21) | pushed to origin |
 | teamresumes | `sub-agents-enhancement` (+12) | pushed to origin |
 | investments | `202506` (+85), `buffet-negotiation-agent` (+88) | pushed to origin (HTTPS via gh token; SSH hung on silent enumerate) |
 | **achantas-data** | `2024` (+172) | **backed up (local + off-box) → branch deleted** |

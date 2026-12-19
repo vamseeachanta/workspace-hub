@@ -25,7 +25,7 @@ Per-account style profiles that agents use when drafting email replies and outre
 |---|---|---|
 | Engineering clients, colleagues, recruiters | ace | `ace-style.yaml` |
 | Family, friends, personal business | personal | `personal-style.yaml` |
-| Tenants (Family Dollar, Dollar Tree) | skestates | `skestates-style.yaml` |
+| Tenants | skestates | `skestates-style.yaml` |
 | Vendors (property maintenance, pest, HVAC) | skestates | `skestates-style.yaml` |
 | Insurance, HOA, tax/CPA (property) | skestates | `skestates-style.yaml` |
 | Banks, personal finance, taxes (personal) | personal | `personal-style.yaml` |
