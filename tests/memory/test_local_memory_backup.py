@@ -318,11 +318,18 @@ def test_cli_explicit_paths(source, tmp_path):
     assert contents(target) == ORIGINAL
 
 
-@pytest.mark.parametrize("command", ["snapshot", "restore", "list"])
-def test_cli_requires_explicit_paths(tmp_path, command):
+@pytest.mark.parametrize(("command", "options"), [
+    ("snapshot", ["--source", "--snapshot"]),
+    ("restore", ["--snapshot", "--target"]),
+    ("list", ["--snapshots-dir"]),
+])
+def test_cli_requires_explicit_paths(tmp_path, command, options):
     result = run_cli(command)
-    assert result.returncode != 0
-    assert "required" in result.stderr
+    assert result.returncode == 2
+    # The fixed diagnostic repeats no input; the usage line names each required option.
+    assert "error: invalid arguments" in result.stderr
+    # Whole words: argparse wraps the line and puts brackets on optional arguments.
+    assert set(options) <= set(result.stderr.split())
 
 
 @pytest.mark.parametrize("kind", ["missing", "file"])
