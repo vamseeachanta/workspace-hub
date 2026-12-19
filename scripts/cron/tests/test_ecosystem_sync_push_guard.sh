@@ -1,39 +1,37 @@
 #!/usr/bin/env bash
 # test_ecosystem_sync_push_guard.sh — Tests for .claude/cron/ecosystem-sync.sh
 #
-# The script is a registered direct-main exemption
-# (.claude/rules/merge-authorization.md): it may push only
-# .claude/state/ecosystem-sync/last-sync.yaml and docs/sync-reports/ to main.
-# These tests check that the script enforces that path restriction.
+# The script publishes through a pull request (#3985): it never moves main, it
+# leaves the caller's checkout alone, it keeps at most one pull request open,
+# and the branch may hold only .claude/state/ecosystem-sync/last-sync.yaml and
+# docs/sync-reports/.
 #
 # Every push goes to a local bare repository in a temp dir; nothing reaches a
-# real remote. `uv` (and `flock` where absent) are replaced by PATH stubs.
+# real remote. `uv`, `gh` (and `flock` where absent) are replaced by PATH stubs.
+# The `gh` stub runs the script's own --jq filter, so `jq` is required.
 # Run: bash scripts/cron/tests/test_ecosystem_sync_push_guard.sh
-#
-# Issue: #3985
 
 set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SYNC_SCRIPT="$(cd "$SCRIPT_DIR/../../.." && pwd)/.claude/cron/ecosystem-sync.sh"
+STATE=".claude/state/ecosystem-sync/last-sync.yaml"
 
 # Isolate fixture git processes from any caller repository binding.
 unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR GIT_INDEX_FILE
+
+command -v jq >/dev/null || { echo "jq is required" >&2; exit 2; }
 
 PASSES=0
 FAILS=0
 pass() { PASSES=$((PASSES + 1)); echo "  PASS: $1"; }
 fail() { FAILS=$((FAILS + 1)); echo "  FAIL: $1"; }
-
 assert_eq() {
     if [[ "$2" == "$3" ]]; then pass "$1"; else fail "$1 (expected '$2', got '$3')"; fi
 }
-assert_ne() {
-    if [[ "$2" != "$3" ]]; then pass "$1"; else fail "$1 (got '$3')"; fi
-}
 
-# Creates <tmp>/remote.git (bare) and <tmp>/local (clone carrying the script),
-# plus <tmp>/bin with a stub `uv`. Prints <tmp>.
+# Creates <tmp>/remote.git (bare), <tmp>/local (clone carrying the script) and
+# <tmp>/bin with the stubs. Prints <tmp>.
 setup_fixture() {
     local tmp
     tmp="$(mktemp -d)"
@@ -45,28 +43,27 @@ setup_fixture() {
         git config user.name "test"
         git config core.autocrlf false
         git checkout --quiet -B main
-        mkdir -p .claude/cron .claude/state/ecosystem-sync docs/sync-reports
+        mkdir -p .claude/cron "$(dirname "$STATE")" docs/sync-reports
         cp "$SYNC_SCRIPT" .claude/cron/ecosystem-sync.sh
-        echo "last_sync: never" > .claude/state/ecosystem-sync/last-sync.yaml
+        echo "last_sync: never" > "$STATE"
         echo "initial" > README.md
         printf 'logs/\n' > .gitignore
         git add -A
         git commit --quiet -m "fixture"
         git push --quiet origin main 2>/dev/null
     )
-
     mkdir -p "$tmp/bin"
-    # Stub uv: emulates run.py writing state + a report. Options via env:
-    #   STUB_UV_RC=<n>              exit code
-    #   STUB_ADVANCE_REMOTE=1       push an unrelated commit to the remote mid-run
-    #   STUB_REPORT_NAME=<path>     report path below docs/sync-reports/
+    # Stub uv: emulates run.py appending to the state and writing a report.
+    #   STUB_UV_RC=<n> exit code; STUB_REPORT_NAME=<name> report file name
+    #   STUB_NO_OUTPUT=1 write nothing; STUB_ADVANCE_MAIN=1 main moves mid-run
     cat > "$tmp/bin/uv" <<'STUB'
 #!/usr/bin/env bash
-echo "last_sync: $(date -u +%FT%TZ)" > .claude/state/ecosystem-sync/last-sync.yaml
-report="${STUB_REPORT_NAME:-digest.md}"
-mkdir -p "docs/sync-reports/$(dirname "$report")"
-echo "# digest" > "docs/sync-reports/$report"
-if [[ "${STUB_ADVANCE_REMOTE:-0}" == "1" ]]; then
+if [[ "${STUB_NO_OUTPUT:-0}" != "1" ]]; then
+    echo "run: ${STUB_REPORT_NAME:-digest.md}" >> .claude/state/ecosystem-sync/last-sync.yaml
+    mkdir -p docs/sync-reports
+    echo "# digest" > "docs/sync-reports/${STUB_REPORT_NAME:-digest.md}"
+fi
+if [[ "${STUB_ADVANCE_MAIN:-0}" == "1" ]]; then
     other="$(mktemp -d)"
     git clone --quiet "$(git config --get remote.origin.url)" "$other/c" 2>/dev/null
     (cd "$other/c" && git -c user.email=o@example.invalid -c user.name=o \
@@ -75,33 +72,23 @@ if [[ "${STUB_ADVANCE_REMOTE:-0}" == "1" ]]; then
 fi
 exit "${STUB_UV_RC:-0}"
 STUB
-    chmod +x "$tmp/bin/uv"
-    real_git="$(command -v git)"
-    cat > "$tmp/bin/git" <<STUB
+    # Stub gh: `pr list` filters prs.json, `pr create` records its --head.
+    cat > "$tmp/bin/gh" <<STUB
 #!/usr/bin/env bash
-if [[ "\${STUB_COMMIT_BEFORE_PUSH:-0}" == "1" && "\${1:-}" == "push" ]]; then
-    marker=".claude/state/ecosystem-sync/pre-push-extra.yaml"
-    echo "extra: \$(date -u +%FT%TZ)" > "\$marker"
-    "$real_git" add "\$marker"
-    "$real_git" commit --quiet -m "extra local sync state before push"
-    unset STUB_COMMIT_BEFORE_PUSH
-fi
-exec "$real_git" "\$@"
+case "\$1 \$2" in
+"pr list")
+    [[ "\${STUB_GH_LIST_RC:-0}" == "0" ]] || exit "\$STUB_GH_LIST_RC"
+    while [[ \$# -gt 0 ]]; do [[ "\$1" == "--jq" ]] && filter="\$2"; shift; done
+    jq -r "\$filter" "$tmp/prs.json" | tr -d '\r' ;;
+"pr create")
+    [[ "\${STUB_GH_CREATE_RC:-0}" == "0" ]] || exit "\$STUB_GH_CREATE_RC"
+    while [[ \$# -gt 0 ]]; do [[ "\$1" == "--head" ]] && echo "\$2" >> "$tmp/created"; shift; done ;;
+*) exit 64 ;;
+esac
 STUB
-    chmod +x "$tmp/bin/git"
-    real_mktemp="$(command -v mktemp)"
-    cat > "$tmp/bin/mktemp" <<STUB
-#!/usr/bin/env bash
-if [[ "\${STUB_MKTEMP_FULL:-0}" == "1" ]]; then
-    path="$tmp/write-fails-\$\$-\$RANDOM"
-    : > "\$path"
-    chmod 000 "\$path"
-    echo "\$path"
-else
-    exec "$real_mktemp" "\$@"
-fi
-STUB
-    chmod +x "$tmp/bin/mktemp"
+    echo '[]' > "$tmp/prs.json"
+    : > "$tmp/created"
+    chmod +x "$tmp/bin/uv" "$tmp/bin/gh"
     if ! command -v flock >/dev/null 2>&1; then
         printf '#!/usr/bin/env bash\nexit 0\n' > "$tmp/bin/flock"
         chmod +x "$tmp/bin/flock"
@@ -118,193 +105,111 @@ run_sync() {
     )
 }
 
-remote_head() { git --git-dir="$1/remote.git" rev-parse main; }
-remote_files() { git --git-dir="$1/remote.git" ls-tree -r --name-only main | sort | tr '\n' ' '; }
-
-echo "=== allowed paths are committed and pushed ==="
-T="$(setup_fixture)"
-before="$(remote_head "$T")"
-run_sync "$T"; rc=$?
-assert_eq "exit code 0" "0" "$rc"
-assert_ne "remote main advanced" "$before" "$(remote_head "$T")"
-changed="$(git --git-dir="$T/remote.git" diff --name-only "$before" main | sort | tr '\n' ' ')"
-assert_eq "pushed commit touches only allowed paths" \
-    ".claude/state/ecosystem-sync/last-sync.yaml docs/sync-reports/digest.md " "$changed"
-rm -rf "$T"
-
-echo "=== pre-staged file outside the allowlist blocks commit and push ==="
-T="$(setup_fixture)"
-before="$(remote_head "$T")"
-local_before="$(git -C "$T/local" rev-parse HEAD)"
-echo "secret-ish" > "$T/local/unrelated.txt"
-git -C "$T/local" add unrelated.txt
-run_sync "$T"; rc=$?
-assert_eq "exit code 6" "6" "$rc"
-assert_eq "remote main unchanged" "$before" "$(remote_head "$T")"
-assert_eq "no local commit created" "$local_before" "$(git -C "$T/local" rev-parse HEAD)"
-assert_eq "foreign file remains staged, not committed" "unrelated.txt" \
-    "$(git -C "$T/local" diff --cached --name-only -- unrelated.txt)"
-rm -rf "$T"
-
-echo "=== unpushed local commit outside the allowlist blocks push ==="
-T="$(setup_fixture)"
-before="$(remote_head "$T")"
-(
-    cd "$T/local" || exit 1
-    # Reach the run with an unpushed foreign commit already on main (the
-    # script's ff-only pull leaves it in place).
-    echo "change" >> README.md
-    git commit --quiet -am "unrelated local work"
-)
-run_sync "$T"; rc=$?
-assert_eq "exit code 6" "6" "$rc"
-assert_eq "remote main unchanged" "$before" "$(remote_head "$T")"
-assert_eq "remote tree unchanged" ".claude/cron/ecosystem-sync.sh .claude/state/ecosystem-sync/last-sync.yaml .gitignore README.md " \
-    "$(remote_files "$T")"
-rm -rf "$T"
-
-echo "=== foreign path added then reverted in unpushed commits still blocks push ==="
-T="$(setup_fixture)"
-before="$(remote_head "$T")"
-(
-    cd "$T/local" || exit 1
-    echo "x" > scripts.txt && git add scripts.txt && git commit --quiet -m "add"
-    git rm --quiet scripts.txt && git commit --quiet -m "revert"
-)
-run_sync "$T"; rc=$?
-assert_eq "exit code 6" "6" "$rc"
-assert_eq "remote main unchanged" "$before" "$(remote_head "$T")"
-rm -rf "$T"
-
-echo "=== temp-file write failure blocks mixed outgoing commit ==="
-T="$(setup_fixture)"
-before="$(remote_head "$T")"
-(
-    cd "$T/local" || exit 1
-    mkdir -p config docs/sync-reports
-    echo "foreign" > config/foreign.yaml
-    echo "allowed" > docs/sync-reports/mixed.md
-    git add config/foreign.yaml docs/sync-reports/mixed.md
-    git commit --quiet -m "mixed outgoing paths"
-)
-STUB_MKTEMP_FULL=1 run_sync "$T"; rc=$?
-assert_eq "exit code 6" "6" "$rc"
-assert_eq "remote main unchanged" "$before" "$(remote_head "$T")"
-rm -rf "$T"
-
-echo "=== path filter propagates disallowed-path write failure ==="
-STATE_FILE=".claude/state/ecosystem-sync/last-sync.yaml"
-REPORT_DIR="docs/sync-reports/"
-source <(sed -n '/^outside_allowlist_z()/,/^}/p' "$SYNC_SCRIPT")
-printf 'config/foreign.yaml\0docs/sync-reports/allowed.md\0' | outside_allowlist_z > /dev/full
-rc=$?
-assert_eq "write failure returns nonzero" "1" "$rc"
-
-echo "=== merge commit in outgoing range blocks push ==="
-T="$(setup_fixture)"
-(
-    cd "$T/local" || exit 1
-    other="$(mktemp -d)"
-    git clone --quiet "$(git config --get remote.origin.url)" "$other/c" 2>/dev/null
+# MSYS_NO_PATHCONV: Git Bash on Windows would rewrite a <branch>:<path> argument.
+remote() { (cd "$1/remote.git" && MSYS_NO_PATHCONV=1 git "${@:2}"); }
+main_head() { remote "$1" rev-parse main; }
+sync_branches() { remote "$1" for-each-ref --format='%(refname:short)' 'refs/heads/chore/ecosystem-sync-*'; }
+branch_files() { remote "$1" diff --name-only "main...$2" | sort | tr '\n' ' '; }
+# The caller's branch, commit, index, files and worktree list.
+checkout_state() {
+    git -C "$1/local" rev-parse --abbrev-ref HEAD HEAD
+    git -C "$1/local" status --porcelain
+    git -C "$1/local" worktree list --porcelain | grep -c '^worktree '
+}
+open_pr() { echo "[{\"headRefName\":\"$2\",\"isCrossRepository\":${3:-false}}]" > "$1/prs.json"; }
+# Pushes branch $2 to the remote with file $3 added on top of main.
+push_branch() {
     (
-        cd "$other/c" || exit 1
-        git config user.email "remote@example.invalid"
-        git config user.name "remote"
-        echo "remote update" >> README.md
-        git commit --quiet -am "remote readme update"
-        git push --quiet origin main 2>/dev/null
+        cd "$1/local" || exit 1
+        git checkout --quiet -b tmp-branch
+        mkdir -p "$(dirname "$3")"
+        echo "earlier" >> "$3"
+        git add -- "$3"
+        git commit --quiet -m "earlier"
+        git push --quiet origin "tmp-branch:refs/heads/$2" 2>/dev/null
+        git checkout --quiet main
+        git branch --quiet -D tmp-branch
     )
-    rm -rf "$other"
-    git fetch --quiet origin main
-    echo "local report" > docs/sync-reports/local.md
-    git add docs/sync-reports/local.md
-    git commit --quiet -m "allowed local report"
-    git merge --quiet -s ours origin/main -m "merge origin/main with local report"
-)
-before="$(remote_head "$T")"
+}
+
+echo "=== output goes to a branch and a pull request; main and the checkout stay ==="
+T="$(setup_fixture)"
+before="$(main_head "$T")"
+# Work in progress in the caller's checkout must neither block nor ride along.
+echo "wip" > "$T/local/unrelated.txt"
+git -C "$T/local" add unrelated.txt
+echo "dirty" >> "$T/local/README.md"
+state_before="$(checkout_state "$T")"
+run_sync "$T"; rc=$?
+branch="$(sync_branches "$T")"
+assert_eq "exit code 0" "0" "$rc"
+assert_eq "remote main unchanged" "$before" "$(main_head "$T")"
+assert_eq "the pull request head is the one pushed branch" "$branch" "$(cat "$T/created")"
+assert_eq "branch holds only sync output" "$STATE docs/sync-reports/digest.md " "$(branch_files "$T" "$branch")"
+assert_eq "caller's checkout untouched, worktree removed" "$state_before" "$(checkout_state "$T")"
+
+echo "=== an open sync pull request is extended, not duplicated ==="
+open_pr "$T" "$branch"
+first="$(remote "$T" rev-parse "$branch")"
+STUB_REPORT_NAME="second.md" run_sync "$T"; rc=$?
+assert_eq "exit code 0" "0" "$rc"
+assert_eq "still one sync branch" "$branch" "$(sync_branches "$T")"
+assert_eq "still one pull request" "1" "$(wc -l < "$T/created" | tr -d ' ')"
+assert_eq "the new commit sits on the earlier one" "$first" "$(remote "$T" rev-parse "$branch~1")"
+assert_eq "the run started from the unmerged state" "last_sync: never|run: digest.md|run: second.md" \
+    "$(remote "$T" show "$branch:$STATE" | paste -sd '|')"
+assert_eq "remote main unchanged" "$before" "$(main_head "$T")"
+rm -rf "$T"
+
+echo "=== unpushed local commits never reach the remote ==="
+T="$(setup_fixture)"
+before="$(main_head "$T")"
+echo "change" >> "$T/local/README.md"
+git -C "$T/local" commit --quiet -am "unrelated local work"
+run_sync "$T"; rc=$?
+branch="$(sync_branches "$T")"
+assert_eq "exit code 0" "0" "$rc"
+assert_eq "remote main unchanged" "$before" "$(main_head "$T")"
+assert_eq "branch holds only sync output" "$STATE docs/sync-reports/digest.md " "$(branch_files "$T" "$branch")"
+rm -rf "$T"
+
+echo "=== main moving during the run does not matter ==="
+T="$(setup_fixture)"
+STUB_ADVANCE_MAIN=1 run_sync "$T"; rc=$?
+assert_eq "exit code 0" "0" "$rc"
+assert_eq "main ends at the other machine's commit" "other machine" "$(remote "$T" log -1 --format=%s main)"
+rm -rf "$T"
+
+echo "=== a fork or an unrelated pull request is not extended ==="
+T="$(setup_fixture)"
+echo '[{"headRefName":"chore/ecosystem-sync-fork","isCrossRepository":true},{"headRefName":"fix/other","isCrossRepository":false}]' > "$T/prs.json"
+run_sync "$T"; rc=$?
+assert_eq "exit code 0" "0" "$rc"
+assert_eq "a new pull request is opened" "$(sync_branches "$T")" "$(cat "$T/created")"
+rm -rf "$T"
+
+echo "=== a foreign file on the open branch blocks the push ==="
+T="$(setup_fixture)"
+push_branch "$T" "chore/ecosystem-sync-old" "scripts/helper.sh"
+open_pr "$T" "chore/ecosystem-sync-old"
+old="$(remote "$T" rev-parse chore/ecosystem-sync-old)"
 run_sync "$T"; rc=$?
 assert_eq "exit code 6" "6" "$rc"
-assert_eq "remote main unchanged" "$before" "$(remote_head "$T")"
+assert_eq "branch unchanged" "$old" "$(remote "$T" rev-parse chore/ecosystem-sync-old)"
 rm -rf "$T"
 
-echo "=== missing origin/main blocks instead of failing open ==="
+echo "=== nothing is published when there is nothing new, or the run fails ==="
 T="$(setup_fixture)"
-before="$(remote_head "$T")"
-(
-    cd "$T/local" || exit 1
-    git config remote.origin.fetch "+refs/heads/not-main:refs/remotes/origin/not-main"
-    git update-ref -d refs/remotes/origin/main
-)
-run_sync "$T"; rc=$?
-assert_eq "exit code 6" "6" "$rc"
-assert_eq "remote main unchanged" "$before" "$(remote_head "$T")"
-rm -rf "$T"
-
-echo "=== staged rename from outside into report dir blocks before commit ==="
-T="$(setup_fixture)"
-before="$(remote_head "$T")"
-local_before="$(git -C "$T/local" rev-parse HEAD)"
-(
-    cd "$T/local" || exit 1
-    mkdir -p scripts
-    echo "helper" > scripts/helper.sh
-    git add scripts/helper.sh
-    git commit --quiet -m "add helper"
-    git push --quiet origin main 2>/dev/null
-    git mv scripts/helper.sh docs/sync-reports/helper.sh
-)
-before="$(remote_head "$T")"
-local_before="$(git -C "$T/local" rev-parse HEAD)"
-run_sync "$T"; rc=$?
-assert_eq "exit code 6" "6" "$rc"
-assert_eq "remote main unchanged" "$before" "$(remote_head "$T")"
-assert_eq "no local commit created" "$local_before" "$(git -C "$T/local" rev-parse HEAD)"
-rm -rf "$T"
-
-echo "=== report paths with spaces and newlines are accepted ==="
-T="$(setup_fixture)"
-before="$(remote_head "$T")"
-odd_name=$'space dir/report with space\nand newline.md'
-STUB_REPORT_NAME="$odd_name" run_sync "$T"; rc=$?
-assert_eq "exit code 0" "0" "$rc"
-assert_ne "remote main advanced" "$before" "$(remote_head "$T")"
-git --git-dir="$T/remote.git" cat-file -e "main:docs/sync-reports/$odd_name"
-assert_eq "odd report path was pushed" "0" "$?"
-rm -rf "$T"
-
-echo "=== rejected push rebases and re-pushes only allowed paths ==="
-T="$(setup_fixture)"
-STUB_ADVANCE_REMOTE=1 run_sync "$T"; rc=$?
-assert_eq "exit code 0" "0" "$rc"
-assert_eq "remote main is the sync commit on top of the other machine's commit" \
-    "other machine" "$(git --git-dir="$T/remote.git" log -1 --format=%s main~1)"
-changed="$(git --git-dir="$T/remote.git" diff --name-only main~1 main | sort | tr '\n' ' ')"
-assert_eq "sync commit touches only allowed paths" \
-    ".claude/state/ecosystem-sync/last-sync.yaml docs/sync-reports/digest.md " "$changed"
-rm -rf "$T"
-
-echo "=== concurrent local commit after guard cannot ride along with push ==="
-T="$(setup_fixture)"
-before="$(remote_head "$T")"
-STUB_COMMIT_BEFORE_PUSH=1 run_sync "$T"; rc=$?
-validated_oid="$(git -C "$T/local" rev-parse main~1)"
-extra_oid="$(git -C "$T/local" rev-parse main)"
-assert_eq "exit code 0" "0" "$rc"
-assert_ne "extra commit exists locally" "$validated_oid" "$extra_oid"
-assert_eq "remote main is guarded oid" "$validated_oid" "$(remote_head "$T")"
-assert_eq "remote excludes extra local commit" "1" \
-    "$(git -C "$T/local" merge-base --is-ancestor "$extra_oid" "$(remote_head "$T")"; echo "$?")"
-assert_eq "remote changed only by validated sync commit" \
-    ".claude/state/ecosystem-sync/last-sync.yaml docs/sync-reports/digest.md " \
-    "$(git --git-dir="$T/remote.git" diff --name-only "$before" main | sort | tr '\n' ' ')"
-rm -rf "$T"
-
-echo "=== failed sync run neither commits nor pushes ==="
-T="$(setup_fixture)"
-before="$(remote_head "$T")"
+STUB_NO_OUTPUT=1 run_sync "$T"; rc=$?
+assert_eq "no output: exit code 0" "0" "$rc"
 STUB_UV_RC=2 run_sync "$T"; rc=$?
-assert_eq "exit code propagates run.py failure" "2" "$rc"
-assert_eq "remote main unchanged" "$before" "$(remote_head "$T")"
+assert_eq "failed run: its exit code" "2" "$rc"
+STUB_GH_LIST_RC=1 run_sync "$T"; rc=$?
+assert_eq "pull requests cannot be listed: exit code 3" "3" "$rc"
+assert_eq "no branch pushed" "" "$(sync_branches "$T")"
+STUB_GH_CREATE_RC=1 run_sync "$T"; rc=$?
+assert_eq "pull request not created: exit code 8" "8" "$rc"
+assert_eq "no worktree left behind" "1" "$(git -C "$T/local" worktree list | wc -l | tr -d ' ')"
 rm -rf "$T"
 
 echo ""
