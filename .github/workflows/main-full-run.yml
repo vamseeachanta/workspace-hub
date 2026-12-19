@@ -67,7 +67,8 @@ jobs:
           --json "$RUNNER_TEMP/full-run-families.json"
 
       # Former baseline-check.yml step kept verbatim in intent: these modules
-      # are also exercised without the tests/conftest.py bootstrap.
+      # are also exercised without the tests/conftest.py bootstrap. The step
+      # above already ran the nightly-marked tests; they are not repeated here.
       - name: Run no-conftest regression set
         if: always()
         run: |
@@ -78,7 +79,7 @@ jobs:
             scripts/operations/tests/test_job_queue_cleanup_recent.py \
             scripts/operations/tests/test_job_queue_environment.py \
             tests/enforcement/test_check_codex_model_pin.py \
-            -q --tb=short --noconftest -p no:cacheprovider
+            -q --tb=short --noconftest -p no:cacheprovider -m "not nightly"
 
       - name: Upload test results
         if: always()

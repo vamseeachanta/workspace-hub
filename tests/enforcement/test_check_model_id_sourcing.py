@@ -260,8 +260,8 @@ def test_workflow_preserves_model_guard_pipeline_exit_status():
     with open(WORKFLOW, encoding="utf-8") as handle:
         workflow = handle.read()
 
-    start = workflow.index("  model-id-sourcing:")
-    end = workflow.index("  compliance-dashboard:", start)
+    start = workflow.index("- name: Model-ID Sourcing Guard")
+    end = workflow.index("- name: Skill-Index Coherence", start)
     section = workflow[start:end]
 
     assert "set -o pipefail" in section or "PIPESTATUS[0]" in section

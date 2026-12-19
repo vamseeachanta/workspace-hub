@@ -77,6 +77,13 @@ PRIMITIVE_PATTERNS = {
     ),  # scheduler-mutation-forensic
 }
 PRIMITIVES = set(PRIMITIVE_PATTERNS)
+# Every pattern above can only match a line holding one of these literals, so
+# lines without one skip the regexes. A pattern added above needs its literal
+# here (test_every_primitive_pattern_requires_a_prefilter_literal).
+PRIMITIVE_LITERALS = (
+    b"crontab", b"write_unit", b"remove_unit", b".config/systemd/user",
+    b"SYSTEMD_USER_DIR", b"systemctl", b"-ScheduledTask",
+)
 class GitTransportError(RuntimeError):
     pass
 def _s(path: bytes) -> str:
@@ -145,7 +152,10 @@ def discover_mutation_surfaces(records: dict[bytes, bytes]) -> Discovery:
         path = _s(raw)
         found: set[str] = set()
         literal_lines = forensic_literal_lines(body) if raw in FORENSIC else set()
-        for line_number, line in enumerate(body.splitlines(), 1):
+        candidates = any(literal in body for literal in PRIMITIVE_LITERALS)
+        for line_number, line in enumerate(body.splitlines() if candidates else (), 1):
+            if not any(literal in line for literal in PRIMITIVE_LITERALS):
+                continue
             forensic_literal = (
                 raw in FORENSIC
                 and SENTINEL in line

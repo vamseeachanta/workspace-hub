@@ -6,13 +6,14 @@ import copy
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 import yaml
-from scheduler_contract_fixtures import checkout_records
+from scheduler_contract_fixtures import checkout_records, index_records
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CHECKER = REPO_ROOT / "scripts/enforcement/check-scheduler-mutation-surfaces.py"
@@ -53,7 +54,7 @@ def test_current_mutation_inventory_is_registered():
     assert CHECKER.is_file(), "checker must exist"
     assert REGISTRY.is_file(), "registry must exist"
     checker = load_checker()
-    records = checker.read_index_records(REPO_ROOT)
+    records = index_records(checker, REPO_ROOT)
     discovered = checker.discover_mutation_surfaces(records)
     registry = yaml.safe_load(REGISTRY.read_bytes())
     result = checker.validate_registry(registry, discovered, records)
@@ -78,7 +79,7 @@ def test_cli_reports_machine_readable_failures_and_success(monkeypatch, capsys):
 @pytest.mark.parametrize("registry", [None, 7, ["not", "a", "mapping"]])
 def test_cli_reports_malformed_yaml_root_as_json(monkeypatch, capsys, registry):
     checker = load_checker()
-    records = checker.read_index_records(REPO_ROOT)
+    records = index_records(checker, REPO_ROOT)
     records[checker.REGISTRY] = yaml.safe_dump(registry).encode()
     monkeypatch.setattr(checker, "read_index_records", lambda _root: records)
     assert checker.main(["--json"]) == 1
@@ -99,7 +100,7 @@ def test_cli_reports_malformed_yaml_root_as_json(monkeypatch, capsys, registry):
 )
 def test_unregistered_mutation_surface_fails(path, body, kind):
     checker = load_checker()
-    records = checker.read_index_records(REPO_ROOT)
+    records = index_records(checker, REPO_ROOT)
     records[path] = body
     discovered = checker.discover_mutation_surfaces(records)
     registry = yaml.safe_load(REGISTRY.read_bytes())
@@ -230,6 +231,43 @@ def test_discovery_covers_every_declared_primitive():
         "scripts/c.sh": {"systemd-user-enable-disable"},
         "scripts/d.ps1": {"windows-task-set"},
     }
+
+
+PRIMITIVE_WITNESSES = {  # one matching line per pattern, in pattern order
+    "crontab-replace": [b"x | crontab -", b"['crontab', '-']", b"'crontab -'"],  # scheduler-mutation-forensic
+    "systemd-user-unit-write": [b"write_unit x", b"cat > ~/.config/systemd/user/x"],  # scheduler-mutation-forensic
+    "systemd-user-enable-disable": [b"systemctl --user enable x"],  # scheduler-mutation-forensic
+    "windows-task-set": [b"Set-ScheduledTask -TaskName X"],  # scheduler-mutation-forensic
+    "windows-task-unregister-register": [b"Register-ScheduledTask -TaskName X"],  # scheduler-mutation-forensic
+}
+
+
+def test_every_primitive_pattern_requires_a_prefilter_literal():
+    """The literal prefilter may skip a line only if no pattern can match it."""
+    checker = load_checker()
+    assert set(PRIMITIVE_WITNESSES) == set(checker.PRIMITIVE_PATTERNS)
+    for primitive, patterns in checker.PRIMITIVE_PATTERNS.items():
+        assert len(patterns) == len(PRIMITIVE_WITNESSES[primitive])
+        for pattern, line in zip(patterns, PRIMITIVE_WITNESSES[primitive]):
+            assert re.search(pattern, line)
+            found = checker.discover_mutation_surfaces({b"scripts/x.sh": b"true\n" + line + b"\n"})
+            assert primitive in found.primitives["scripts/x.sh"]
+
+
+def test_prefiltered_discovery_equals_the_unfiltered_scan():
+    """Same primitives as testing every pattern on every line of every tracked script."""
+    checker = load_checker()
+    records = {path: body for path, body in index_records(checker, REPO_ROOT).items()
+               if path.startswith(b"scripts/") and path.endswith((b".sh", b".py", b".ps1"))
+               and path not in checker.FORENSIC}
+    expected = {}
+    for path, body in records.items():
+        lines = checker._code(body).splitlines()
+        hits = {name for name, patterns in checker.PRIMITIVE_PATTERNS.items()
+                if any(re.search(pattern, line) for pattern in patterns for line in lines)}
+        if hits:
+            expected[path.decode()] = hits
+    assert checker.discover_mutation_surfaces(records).primitives == expected
 
 
 def test_config_sources_are_tracked_connected_and_corrected():

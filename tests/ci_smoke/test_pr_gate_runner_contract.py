@@ -143,6 +143,54 @@ def test_enforcement_gate_is_pull_request_only():
     assert set(document["on"]) == {"pull_request"}
 
 
+# One hosted runner per check left a PR waiting for twelve slots (2026-12-18).
+# Each former job is now a step; it still blocks, and still runs after a failure.
+BLOCKING_POLICY_STEPS = {
+    "Smoke — workspace_hub importable (PEP 420 + PYTHONPATH=src)": "test_workspace_hub_importable.py",
+    "Stage Prompt Drift Guard": "stage_prompt_drift_check.py",
+    "Brand-Token Drift Guard (#3402)": "check-brand-token-drift.py",
+    "Review Evidence Check": "require-review-on-push.sh",
+    "Plan Approval Check": "require-plan-approval.sh",
+    "Marker-Label Parity Check": "check-marker-label-parity.sh",
+    "Retired Queue Path Check": "check-retired-queue-paths.py",
+    "Model-ID Sourcing Guard (advisory)": "check-model-id-sourcing.sh",
+    "Skill-Index Coherence": "check-skill-index-coherence.py",
+}
+
+
+def test_enforcement_gate_keeps_every_policy_check_in_one_job():
+    document = yaml.safe_load((ROOT / ".github/workflows/enforcement-gate.yml").read_text(encoding="utf-8"))
+    assert list(document["jobs"]) == ["scheduler-mutation-surfaces", "pr-policy"]
+    job = document["jobs"]["pr-policy"]
+    assert "continue-on-error" not in job and "if" not in job
+    steps = {step["name"]: step for step in job["steps"]}
+    for name, script in BLOCKING_POLICY_STEPS.items():
+        assert script in steps[name]["run"], name
+        assert steps[name]["if"] == "${{ !cancelled() }}", name
+        assert "continue-on-error" not in steps[name], name
+    advisory = {name for name, step in steps.items() if step.get("continue-on-error")}
+    assert advisory == {"Compliance Dashboard (advisory)"}
+
+
+def test_public_surface_guard_blocks_on_the_scan_only():
+    document = yaml.safe_load((ROOT / ".github/workflows/public-surface-guard.yml").read_text(encoding="utf-8"))
+    assert list(document["jobs"]) == ["blocking-public-surface"]
+    job = document["jobs"]["blocking-public-surface"]
+    assert "continue-on-error" not in job
+    steps = {step["name"]: step for step in job["steps"]}
+    assert not steps["Scan PR added lines"].get("continue-on-error") and "if" not in steps["Scan PR added lines"]
+    for name in ("Warn about client identifiers", "Post or update warning comment"):
+        assert steps[name]["continue-on-error"] is True
+        assert "!cancelled()" in steps[name]["if"]
+
+
+@pytest.mark.parametrize("filename", ["enforcement-gate.yml", "public-surface-guard.yml"])
+def test_a_newer_push_replaces_the_older_run(filename):
+    document = yaml.safe_load((ROOT / ".github/workflows" / filename).read_text(encoding="utf-8"))
+    assert document["concurrency"]["cancel-in-progress"] is True
+    assert "github.event.pull_request.number" in document["concurrency"]["group"]
+
+
 @pytest.mark.parametrize("token", [None, "", "self-hosted"])
 @pytest.mark.parametrize("event,repository,head,expected", [
     ("pull_request", HUB, HUB, "switch"),
