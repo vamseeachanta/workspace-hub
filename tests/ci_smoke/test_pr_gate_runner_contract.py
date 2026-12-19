@@ -151,7 +151,6 @@ BLOCKING_POLICY_STEPS = {
     "Brand-Token Drift Guard (#3402)": "check-brand-token-drift.py",
     "Review Evidence Check": "require-review-on-push.sh",
     "Plan Approval Check": "require-plan-approval.sh",
-    "Marker-Label Parity Check": "check-marker-label-parity.sh",
     "Retired Queue Path Check": "check-retired-queue-paths.py",
     "Model-ID Sourcing Guard (advisory)": "check-model-id-sourcing.sh",
     "Skill-Index Coherence": "check-skill-index-coherence.py",
@@ -169,7 +168,11 @@ def test_enforcement_gate_keeps_every_policy_check_in_one_job():
         assert steps[name]["if"] == "${{ !cancelled() }}", name
         assert "continue-on-error" not in steps[name], name
     advisory = {name for name, step in steps.items() if step.get("continue-on-error")}
-    assert advisory == {"Compliance Dashboard (advisory)"}
+    # Marker-Label Parity enforces the retired plan-approval label: advisory (#4645).
+    assert advisory == {"Compliance Dashboard (advisory)", "Marker-Label Parity Check"}
+    parity = steps["Marker-Label Parity Check"]
+    assert "check-marker-label-parity.sh" in parity["run"]
+    assert parity["if"] == "${{ !cancelled() }}"
 
 
 def test_public_surface_guard_blocks_on_the_scan_only():
