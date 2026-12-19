@@ -1,20 +1,20 @@
 # AI account usage (fleet)
 
-Generated 2026-12-19T03:13:56+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
+Generated 2026-12-19T04:14:41+00:00 by fleet-collector collect_account_usage_fleet. Percentages are USED; headroom = 100 - weekly used. Source of truth: `config/ai-tools/account-usage-latest.json`.
 
 ## Recommendation
 
-- **claude**: `claude-owner` (38.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, gpu-claw
-- **codex**: `codex-owner` (4.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, fleet-collector, gpu-claw -- every codex account is below 10% weekly headroom; defer marathons
+- **claude**: `claude-owner` (35.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, gpu-claw
+- **codex**: `codex-owner` (3.0% weekly headroom) on ace-linux-1, ace-linux-2, ace-win-2, fleet-collector, gpu-claw -- every codex account is below 10% weekly headroom; defer marathons
 
 ## Accounts
 
 | account | provider | holder | 5h used | week used | headroom | resets | sampled on | source | status | probed at |
 |---|---|---|---|---|---|---|---|---|---|---|
-| claude-owner | claude | owner |  | 62% | 38% | 2026-12-19T14:00:00+00:00 | ace-win-2 | oauth-api | ok | 2026-12-19T03:13:47+00:00 |
-| claude-professional | claude | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-19T03:13:50+00:00 |
-| codex-owner | codex | owner |  | 96% | 4% | 2026-12-19T04:52:20+00:00 | fleet-collector | app-server-live | ok | 2026-12-19T03:13:53+00:00 |
-| codex-professional | codex | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-19T03:13:50+00:00 |
+| claude-owner | claude | owner |  | 65% | 35% | 2026-12-19T14:00:00+00:00 | ace-win-2 | oauth-api | ok | 2026-12-19T04:14:32+00:00 |
+| claude-professional | claude | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-19T04:14:35+00:00 |
+| codex-owner | codex | owner |  | 97% | 3% | 2026-12-19T04:52:21+00:00 | fleet-collector | app-server-live | ok | 2026-12-19T04:14:38+00:00 |
+| codex-professional | codex | colleague |  |  |  |  |  | unavailable | unreachable | 2026-12-19T04:14:35+00:00 |
 | gemini-maintainer | gemini | maintainer |  |  |  |  |  | agy-run-count | not-reported | not probed |
 
 ## Counted only (quota not exposed)
