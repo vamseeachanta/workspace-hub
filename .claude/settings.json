@@ -20,11 +20,6 @@
             "type": "command",
             "command": "bash .claude/hooks/session-governor-check.sh",
             "timeout": 10
-          },
-          {
-            "type": "command",
-            "command": "bash .claude/hooks/session-logger.sh pre",
-            "timeout": 5
           }
         ]
       },
@@ -47,16 +42,6 @@
             "timeout": 10
           }
         ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash .claude/hooks/cross-review-gate.sh",
-            "timeout": 15
-          }
-        ]
       }
     ],
     "PostToolUse": [
@@ -66,16 +51,6 @@
           {
             "type": "command",
             "command": "bash .claude/hooks/error-loop-tracker.sh",
-            "timeout": 5
-          }
-        ]
-      },
-      {
-        "matcher": "Bash|Read|Write|Edit|MultiEdit|Glob|Grep|Agent|Task|Skill",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash .claude/hooks/session-logger.sh post",
             "timeout": 5
           }
         ]
@@ -91,19 +66,6 @@
         ]
       }
     ],
-    "Stop": [
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash -c 'SCRIPT=\"${WORKSPACE_HUB:-$(git rev-parse --show-superproject-working-tree 2>/dev/null | grep . || git rev-parse --show-toplevel)}/.claude/hooks/consume-signals.sh\"; [ -f \"$SCRIPT\" ] && bash \"$SCRIPT\" 2>/dev/null || true'",
-            "timeout": 10,
-            "statusMessage": "Capturing session signals"
-          }
-        ]
-      }
-    ],
     "SessionStart": [
       {
         "hooks": [
@@ -112,17 +74,6 @@
             "command": "bash \"${WORKSPACE_HUB:-$(git rev-parse --show-toplevel)}/.claude/hooks/session-review-page.sh\" start 2>/dev/null || true",
             "timeout": 5,
             "statusMessage": "Session-review base ref"
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"${WORKSPACE_HUB:-$(git rev-parse --show-toplevel)}/.claude/hooks/ecosystem-data-nudge.sh\" 2>/dev/null || true",
-            "timeout": 5
           }
         ]
       }

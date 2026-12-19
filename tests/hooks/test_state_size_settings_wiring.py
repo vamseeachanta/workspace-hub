@@ -32,13 +32,9 @@ def test_git_state_size_checkers_are_not_registered_as_provider_hooks(manifest):
                 assert "check-state-file-size-precommit.sh" not in command
 
 
-def test_native_review_hook_uses_tool_name_matcher():
-    """The retained native review hook declares Bash, not a shell command."""
+def test_cross_review_gate_is_not_registered():
+    """cross-review-gate.sh is unwired (#4645): review is advisory and merges go on green checks."""
     settings = json.loads((ROOT / ".claude/settings.json").read_text())
-    registrations = [
-        entry for entry in settings["hooks"]["PreToolUse"]
-        if any("cross-review-gate.sh" in hook.get("command", "")
-               for hook in entry["hooks"])
-    ]
-    assert len(registrations) == 1
-    assert registrations[0]["matcher"] == "Bash"
+    commands = [hook.get("command", "") for event in settings["hooks"].values()
+                for entry in event for hook in entry["hooks"]]
+    assert not any("cross-review-gate.sh" in command for command in commands)
