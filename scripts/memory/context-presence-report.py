@@ -8,9 +8,11 @@ This is the baseline metric for `repos_scoped_memory` in the flywheel scorecard.
 Usage: context-presence-report.py [--root /mnt/local-analysis]
 """
 from __future__ import annotations
-import argparse
 import pathlib
 import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from lib.safe_cli import SafeArgumentParser  # noqa: E402
 
 
 def scan(root: pathlib.Path) -> dict:
@@ -24,7 +26,7 @@ def scan(root: pathlib.Path) -> dict:
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser()
+    ap = SafeArgumentParser(prog="context-presence-report.py")
     ap.add_argument("--root", default="/mnt/local-analysis")
     args = ap.parse_args(argv)
     root = pathlib.Path(args.root)

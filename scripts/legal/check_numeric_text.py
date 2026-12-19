@@ -40,7 +40,6 @@ Exit status: 0 no change, 1 numeric change, 3 usage or git error.
 
 from __future__ import annotations
 
-import argparse
 import collections
 import csv
 import io
@@ -49,8 +48,12 @@ import math
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lib.safe_cli import SafeArgumentParser  # noqa: E402
 
 DATA_EXT = (".json", ".yaml", ".yml", ".csv")
 #: A number standing on its own in text: not inside a word or a path.
@@ -325,7 +328,7 @@ def main() -> int:
             stream.reconfigure(encoding="utf-8", errors="replace")
         except (AttributeError, ValueError):
             pass
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = SafeArgumentParser(prog="check_numeric_text.py", description=__doc__.split("\n\n")[0])
     ap.add_argument("base")
     ap.add_argument("head")
     ap.add_argument("pathspec", nargs="*")

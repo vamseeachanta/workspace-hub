@@ -21,3 +21,8 @@ class SafeArgumentParser(argparse.ArgumentParser):
         self.print_usage(sys.stderr)
         # Python 3.11 argparse: invalid arguments conventionally exit with 2.
         self.exit(2, f'{self.prog}: error: invalid arguments\n')
+
+    def static_error(self, message):
+        """Exit with usage, status 2 and a fixed diagnostic that holds no caller input."""
+        self.print_usage(sys.stderr)
+        self.exit(2, f'{self.prog}: error: {message}\n')

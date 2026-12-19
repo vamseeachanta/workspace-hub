@@ -12,12 +12,14 @@ Usage:
 """
 from __future__ import annotations
 
-import argparse
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_topics_index import _parse_frontmatter, _classify, INDEX_NAME  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lib.safe_cli import SafeArgumentParser  # noqa: E402
 
 
 def recall(topics_dir, keywords, cls=None, limit=20):
@@ -41,7 +43,7 @@ def recall(topics_dir, keywords, cls=None, limit=20):
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = SafeArgumentParser(prog="recall.py", description=__doc__)
     ap.add_argument("query", nargs="*", help="keyword(s)")
     ap.add_argument("--kw", action="append", default=[], help="keyword (repeatable)")
     ap.add_argument("--class", dest="cls", default=None, help="filter by class (feedback/project/...)")

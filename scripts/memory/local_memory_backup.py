@@ -36,6 +36,9 @@ import re
 import stat
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lib.safe_cli import SafeArgumentParser  # noqa: E402
+
 
 def _path(value: Path | str) -> Path:
     """Reject symlinks before normalizing, including a symlink followed by '..'."""
@@ -186,7 +189,10 @@ def restore(snapshot_path: Path | str, target: Path | str) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = SafeArgumentParser(
+        prog="local_memory_backup.py", description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     commands = parser.add_subparsers(dest="command", required=True)
     create = commands.add_parser("snapshot")
     create.add_argument("--source", required=True, type=Path)

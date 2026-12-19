@@ -27,6 +27,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lib.safe_cli import SafeArgumentParser  # noqa: E402
+
 # ── Constants (mirrors compact-memory.py) ────────────────────────────────────
 
 MEMORY_MD_LIMIT = 180
@@ -235,7 +238,8 @@ def run_compare(args: argparse.Namespace) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(
+    parser = SafeArgumentParser(
+        prog="eval-memory-quality.py",
         description="Evaluate memory quality metrics (read-only)."
     )
     parser.add_argument("--memory-root", help="Path to memory directory")
@@ -261,7 +265,7 @@ def main() -> int:
         return run_compare(args)
 
     if not args.memory_root:
-        parser.error("--memory-root is required unless --compare is used")
+        parser.static_error("--memory-root is required unless --compare is used")
 
     return run_eval(args)
 

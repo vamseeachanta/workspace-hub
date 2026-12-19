@@ -1037,6 +1037,7 @@
       "tests/security/test_integer_validation_boundaries.py",
       "tests/security/test_nested_integer_validation_boundaries.py",
       "tests/security/test_seal_constants.py",
+      "tests/security/test_sensitive_cli_privacy.py",
       "tests/security/test_skill_unicode_scan.py"
     ],
     "tests/semiconductor": [
@@ -1215,7 +1216,7 @@
       "tests/worktree_guard/test_worktree_guard_cli.py"
     ]
   },
-  "file_count": 1008,
+  "file_count": 1009,
   "pattern": "test_*.py",
   "schema_version": 1
 }
