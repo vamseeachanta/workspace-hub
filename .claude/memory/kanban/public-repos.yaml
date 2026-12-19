@@ -1,0 +1,23 @@
+# Repositories whose GitHub issues the kanban reconciler may read, and which
+# tracked kanban files in this PUBLIC repository may reference (workspace-hub#3770).
+#
+# Fail closed: a repository not listed here is treated as private and is never
+# read. scripts/kanban/reconcile.py also asks GitHub for each listed
+# repository's visibility before every fetch and withholds anything that is not
+# "public", so a listed repository that later turns private is still withheld.
+#
+# Add a repository only after confirming it is public:
+#   gh api repos/<owner>/<name> --jq .visibility      # must print: public
+# tests/test_kanban_public_scope.py fails when a tracked kanban file refers to a
+# repository that is not listed here.
+#
+# Basis for the entries below: each was readable without credentials on
+# 2026-12-19; repositories that were not readable were removed from the tree.
+public_repos:
+  - vamseeachanta/aceengineer-website
+  - vamseeachanta/assetutilities
+  - vamseeachanta/digitalmodel
+  - vamseeachanta/kaggle-rogii-2026
+  - vamseeachanta/workspace-hub
+  - vamseeachanta/worldenergydata
+  - vamseeachanta/worldenergydata-wiki

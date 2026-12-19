@@ -35,6 +35,8 @@ def read_yaml(path: Path) -> dict:
 
 def seed_kanban(root: Path) -> Path:
     kanban = root / ".claude/memory/kanban"
+    # Public-repository allowlist (#3770); without it nothing is read.
+    write_yaml(kanban / "public-repos.yaml", {"public_repos": ["vamseeachanta/workspace-hub"]})
     write_yaml(
         kanban / "manifest.yaml",
         {
@@ -750,6 +752,10 @@ def seed_two_repo_kanban(root: Path) -> Path:
     """Manifest with two repo-tier boards — one resolvable, one renamed away."""
     kanban = root / ".claude/memory/kanban"
     write_yaml(
+        kanban / "public-repos.yaml",
+        {"public_repos": ["vamseeachanta/workspace-hub", "vamseeachanta/gone-repo"]},
+    )
+    write_yaml(
         kanban / "manifest.yaml",
         {
             "manifest": {
@@ -865,6 +871,7 @@ def test_main_exits_zero_and_prints_skip_summary(
         return [issue(2802, "fresh issue")]
 
     monkeypatch.setattr(reconcile, "fetch_repo_issues", fake_fetch)
+    monkeypatch.setattr(reconcile, "repo_visibility", lambda repo, **_kw: "public")
 
     rc = reconcile.main(["--kanban-root", str(kanban)])
 
