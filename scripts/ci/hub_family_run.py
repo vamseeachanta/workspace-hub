@@ -122,6 +122,7 @@ def run(root: Path, families: dict[str, list[str]], scratch: Path, junit_dir: Pa
         # example coordination/pyproject.toml) cannot move rootdir away from the
         # root conftest.py that applies the quarantine, and node ids stay repo-relative.
         cmd = [sys.executable, "-m", "pytest", "-q", "-rfE", "-p", "no:cacheprovider",
+               "--durations=5", "--durations-min=1",
                "-c", str(root / "pyproject.toml"), "--rootdir", str(root),
                "--basetemp", str(scratch / slug), *selection, *extra]
         if junit_dir is not None:
@@ -142,8 +143,12 @@ def run(root: Path, families: dict[str, list[str]], scratch: Path, junit_dir: Pa
                else without_nightly(units, changed))
     rows = []
     with ThreadPoolExecutor(max_workers=max(jobs, 1)) as pool:
-        # map() yields in submission order, so the log reads the same at any --jobs.
-        for row, output in pool.map(run_unit, planned):
+        # Units with the most files start first, so a long one does not run alone at
+        # the end. Results are read in plan order: the log reads the same at any --jobs.
+        futures = {index: pool.submit(run_unit, planned[index])
+                   for index in sorted(range(len(planned)), key=lambda i: -len(planned[i][1]))}
+        for index in range(len(planned)):
+            row, output = futures[index].result()
             print(f"::group::{row['family']} ({row['files']} files)", flush=True)
             print(output, end="", flush=True)
             print("::endgroup::", flush=True)
