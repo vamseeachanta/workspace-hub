@@ -12,7 +12,8 @@ export GIT_CONFIG_GLOBAL=/dev/null
 SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SELF_DIR/../.." && pwd -P)"
 REGISTRY="${REGISTRY_PATH:-${WIKI_SIBLING_REGISTRY_PATH:-}}"
-YQ_BIN="${YQ_BIN:-yq}"
+REGISTRY_PYTHON="${REGISTRY_PYTHON:-python3}"
+READER="${SELF_DIR}/client_wiki_registry_read.py"
 UV_BIN="${UV_BIN:-uv}"
 
 if [[ -z "$REGISTRY" ]]; then
@@ -30,7 +31,8 @@ fi
 
 REGISTRY_SOURCE="$REGISTRY"
 REGISTRY_SNAPSHOT="$(mktemp)"
-trap 'rm -f "$REGISTRY_SNAPSHOT"' EXIT
+ENTRIES_FILE="$(mktemp)"
+trap 'rm -f "$REGISTRY_SNAPSHOT" "$ENTRIES_FILE"' EXIT
 if ! cp -- "$REGISTRY_SOURCE" "$REGISTRY_SNAPSHOT"; then
   echo >&2 "FAIL: registry snapshot could not be created"
   exit 1
@@ -50,47 +52,46 @@ resolve_tool() {
   printf '%s\n' "$resolved"
 }
 
-YQ_PATH="$(resolve_tool "$YQ_BIN" || true)"
-if [[ -z "$YQ_PATH" ]]; then
-  echo >&2 "FAIL: yq v4+ is required"
-  exit 2
-fi
-YQ_VERSION="$($YQ_PATH --version 2>/dev/null || true)"
-if [[ ! "$YQ_VERSION" =~ version[[:space:]]+v?4\. ]]; then
-  echo >&2 "FAIL: yq major version 4 is required"
+# YAML is read with PyYAML (dev group) rather than a host yq, so the checker
+# behaves the same on every host (#4615). REGISTRY_PYTHON names an
+# interpreter that has PyYAML; the reader exits 2 when it is missing.
+PYTHON_PATH="$(resolve_tool "$REGISTRY_PYTHON" || true)"
+if [[ -z "$PYTHON_PATH" ]]; then
+  echo >&2 "FAIL: python3 with PyYAML is required to read the registry (set REGISTRY_PYTHON)"
   exit 2
 fi
 
-yq_value() {
-  "$YQ_PATH" -r "$1" "$REGISTRY"
+read_registry() {
+  "$PYTHON_PATH" -I "$READER" "$1" "$REGISTRY"
 }
 
-if ! VERSION_TAG="$(yq_value '.registry_version | tag')" \
-  || ! VERSION="$(yq_value '.registry_version')" \
-  || ! RELOCATED_TAG="$(yq_value '.relocated | tag')" \
-  || ! RELOCATED="$(yq_value '.relocated // false')" \
-  || ! WIKIS_TAG="$(yq_value '.wikis | tag')" \
-  || ! WIKIS_LEN="$(yq_value '.wikis | length')" \
-  || ! TOP_KEYS="$($YQ_PATH -o=json -I=0 'keys | sort' "$REGISTRY")"; then
+set +e
+CLASS="$(read_registry classify)"
+CLASS_RC=$?
+set -e
+if [[ $CLASS_RC -eq 1 ]]; then
   echo >&2 "FAIL: registry is malformed YAML"
   exit 1
+elif [[ $CLASS_RC -ne 0 ]]; then
+  echo >&2 "FAIL: registry reader failed (exit $CLASS_RC)"
+  exit 2
 fi
 
-EXACT_STUB=0
-if [[ "$VERSION_TAG" == "!!str" && "$VERSION" == "0.2" \
-  && "$RELOCATED_TAG" == "!!bool" && "$RELOCATED" == "true" \
-  && "$WIKIS_TAG" == "!!seq" && "$WIKIS_LEN" == "0" \
-  && "$TOP_KEYS" == '["registry_version","relocated","wikis"]' ]]; then
-  EXACT_STUB=1
-fi
-if [[ $EXACT_STUB -eq 1 ]]; then
-  echo "INFO: registry at $REGISTRY_SOURCE is the exact relocated public stub — skipping validation."
-  exit 0
-fi
-if [[ "$RELOCATED" == "true" || "$WIKIS_TAG" != "!!seq" || "$WIKIS_LEN" == "0" ]]; then
-  echo >&2 "FAIL: malformed public stub or empty authoritative registry"
-  exit 1
-fi
+case "$CLASS" in
+  stub)
+    echo "INFO: registry at $REGISTRY_SOURCE is the exact relocated public stub — skipping validation."
+    exit 0
+    ;;
+  malformed-stub)
+    echo >&2 "FAIL: malformed public stub or empty authoritative registry"
+    exit 1
+    ;;
+  entries) ;;
+  *)
+    echo >&2 "FAIL: registry reader returned an unknown classification"
+    exit 2
+    ;;
+esac
 
 UV_PATH="$(resolve_tool "$UV_BIN" || true)"
 if [[ -z "$UV_PATH" ]]; then
@@ -198,20 +199,35 @@ check_raw_root() {
   return 0
 }
 
-if ! INDICES="$(yq_value '.wikis | keys | .[]')"; then
-  echo >&2 "FAIL: yq failed while reading validated registry entries"
+set +e
+read_registry entries > "$ENTRIES_FILE"
+ENTRIES_RC=$?
+set -e
+if [[ $ENTRIES_RC -ne 0 ]]; then
+  echo >&2 "FAIL: registry reader failed while reading validated registry entries (exit $ENTRIES_RC)"
   exit 2
 fi
-while IFS= read -r index; do
-  [[ -n "$index" ]] || continue
-  if ! SHORT="$(yq_value ".wikis[$index].short_name // \"\"")" \
-    || ! REPO="$(yq_value ".wikis[$index].repo // \"\"")" \
-    || ! POSTURE="$(yq_value ".wikis[$index].posture // \"\"")" \
-    || ! STATUS="$(yq_value ".wikis[$index].status // \"\"")" \
-    || ! CLONE="$(yq_value ".wikis[$index].local_working_clone // \"\"")"; then
-    echo >&2 "FAIL: yq failed while reading validated registry fields"
+
+next_field() {
+  IFS= read -r -d '' "$1" <&3
+}
+
+exec 3< "$ENTRIES_FILE"
+while next_field index; do
+  if ! next_field SHORT || ! next_field REPO || ! next_field POSTURE \
+    || ! next_field STATUS || ! next_field CLONE || ! next_field ROOT_COUNT \
+    || [[ ! "$ROOT_COUNT" =~ ^[0-9]+$ ]]; then
+    echo >&2 "FAIL: registry reader returned a truncated entry record"
     exit 2
   fi
+  ROOTS=()
+  for ((i = 0; i < ROOT_COUNT; i++)); do
+    if ! next_field root; then
+      echo >&2 "FAIL: registry reader returned a truncated raw-root list"
+      exit 2
+    fi
+    ROOTS+=("$root")
+  done
   if [[ -z "$SHORT" || -z "$REPO" || "$POSTURE" != "client-private" || -z "$STATUS" ]]; then
     echo >&2 "FAIL: entry index=$index missing required identity/posture/status"
     FAILED=1
@@ -235,16 +251,13 @@ while IFS= read -r index; do
   elif [[ $CLONE_RC -ne 0 ]]; then
     FAILED=1
   fi
-  if ! ROOTS="$(yq_value ".wikis[$index].raw_roots[]")"; then
-    echo >&2 "FAIL: yq failed while reading validated raw roots"
-    exit 2
-  fi
-  while IFS= read -r root; do
+  for root in ${ROOTS[@]+"${ROOTS[@]}"}; do
     [[ -n "$root" ]] || continue
     if ! check_raw_root "$SHORT" "$root"; then
       FAILED=1
     fi
-  done <<< "$ROOTS"
-done <<< "$INDICES"
+  done
+done
+exec 3<&-
 
 exit "$FAILED"
