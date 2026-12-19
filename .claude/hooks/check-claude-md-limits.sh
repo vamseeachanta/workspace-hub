@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
-# check-claude-md-limits.sh — Pre-commit: enforce 20-line limit on harness files
-# Rule: CLAUDE.md, MEMORY.md, AGENTS.md, GEMINI.md must not exceed 20 lines.
+# check-claude-md-limits.sh — Pre-commit: enforce line limits on harness files
+# Rule: AGENTS.md must not exceed 60 lines; CLAUDE.md, MEMORY.md and GEMINI.md
+# must not exceed 20 lines (.claude/rules/coding-style.md).
 # Checks only staged files to avoid blocking unrelated commits.
 set -uo pipefail
 
 LIMIT=20
+AGENTS_LIMIT=60
 HARNESS_PATTERN='(^|/)?(CLAUDE|MEMORY|AGENTS|GEMINI)\.md$'
 
 # Get staged harness files
@@ -22,8 +24,10 @@ while IFS= read -r file; do
     [[ -z "$file" ]] && continue
     # Count lines in the staged version (not working tree)
     LINES=$(git show ":${file}" 2>/dev/null | wc -l)
-    if (( LINES > LIMIT )); then
-        echo "BLOCKED: ${file} has ${LINES} lines (limit: ${LIMIT}). Migrate excess to a skill or doc."
+    CAP=$LIMIT
+    [[ "$(basename "$file")" == "AGENTS.md" ]] && CAP=$AGENTS_LIMIT
+    if (( LINES > CAP )); then
+        echo "BLOCKED: ${file} has ${LINES} lines (limit: ${CAP}). Migrate excess to a skill or doc."
         FAIL=1
     fi
 done <<< "$STAGED"

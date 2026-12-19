@@ -180,25 +180,34 @@ def test_non_contradiction_with_control_plane_contract_uses_concrete_assertions(
 
 # Audited thin-adapter line-limit compliance ---------------------------------
 
-def _line_limit_from_policy() -> int:
-    """Source the limit from .claude/rules/coding-style.md so the test tracks policy."""
+def _line_limit_from_policy(name: str) -> int:
+    """Source the limit for one harness file from .claude/rules/coding-style.md.
+
+    The rule states a cap per file name ("AGENTS.md must not exceed 60 lines",
+    "MEMORY.md and GEMINI.md must not exceed 20 lines"), so the test tracks policy.
+    """
     text = _read(CODING_STYLE)
-    # Match the limit itself, not the harness-filename list — the old regex pinned
-    # the exact wording and broke when CLAUDE.md was retired from that sentence.
-    m = re.search(r"must not exceed\s+(\d+)\s+lines", text)
-    assert m, "coding-style.md must define the agent-harness line limit"
-    return int(m.group(1))
+    for m in re.finditer(r"([A-Z]+\.md(?:(?:,\s*|\s+and\s+)[A-Z]+\.md)*)\s+must not exceed\s+(\d+)\s+lines", text):
+        if name in re.findall(r"[A-Z]+\.md", m.group(1)):
+            return int(m.group(2))
+    raise AssertionError(f"coding-style.md must define the line limit for {name}")
 
 
 def test_audited_thin_adapters_remain_within_line_limits():
-    limit = _line_limit_from_policy()
     # CLAUDE_MD dropped 2026-08-01 — the harness surface is retired.
     for path in (GEMINI_MD, AGENTS):
+        limit = _line_limit_from_policy(path.name)
         lines = path.read_text(encoding="utf-8").splitlines()
         assert len(lines) <= limit, (
             f"{path.name} has {len(lines)} lines (limit {limit} from "
             ".claude/rules/coding-style.md). Migrate excess to a skill or doc."
         )
+
+
+def test_policy_states_agents_and_adapter_line_limits():
+    assert _line_limit_from_policy("AGENTS.md") == 60
+    assert _line_limit_from_policy("GEMINI.md") == 20
+    assert _line_limit_from_policy("MEMORY.md") == 20
 
 
 def test_playbook_does_not_overclaim_codex_tree_line_limit():

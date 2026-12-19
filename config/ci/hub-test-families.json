@@ -1127,12 +1127,6 @@
     "tests/strategic": [
       "tests/strategic/test_strategic_score.py"
     ],
-    "tests/subsea": [
-      "tests/subsea/pipeline/test_free_span_f105.py",
-      "tests/subsea/pipeline/test_free_span_matlab_regression.py",
-      "tests/subsea/pipeline/test_wave_velocity.py",
-      "tests/subsea/pipeline/test_weibull_current.py"
-    ],
     "tests/sync": [
       "tests/sync/test_check_gitlinks.py",
       "tests/sync/test_sync_cadence_helper.py"
@@ -1166,7 +1160,6 @@
       "tests/unit/test_config_loader_duplicates.py",
       "tests/unit/test_config_manager.py",
       "tests/unit/test_execute_gate_variations.py",
-      "tests/unit/test_generate_html_review.py",
       "tests/unit/test_infer_category.py",
       "tests/unit/test_knowledge_graph.py",
       "tests/unit/test_maritime_seeds.py",
@@ -1176,8 +1169,7 @@
       "tests/unit/test_solver_qualification.py",
       "tests/unit/test_solvers_registry.py",
       "tests/unit/test_specs_index.py",
-      "tests/unit/test_update_stage_evidence.py",
-      "tests/unit/test_verify_gate_evidence.py"
+      "tests/unit/test_update_stage_evidence.py"
     ],
     "tests/upkeep": [
       "tests/upkeep/test_health_check_cron_counts.py"
@@ -1230,7 +1222,7 @@
       "tests/worktree_guard/test_worktree_guard_cli.py"
     ]
   },
-  "file_count": 1021,
+  "file_count": 1015,
   "pattern": "test_*.py",
   "schema_version": 1
 }
