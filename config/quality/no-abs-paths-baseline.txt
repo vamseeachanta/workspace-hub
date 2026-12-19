@@ -487,7 +487,6 @@ scripts/operations/relocate-to-bulk.sh:222
 scripts/operations/relocate-to-bulk.sh:235
 scripts/operations/relocate-to-bulk.sh:24
 scripts/operations/relocate-to-bulk.sh:26
-scripts/operations/sanitize-machine-names.sh:10
 scripts/operations/screenshot-to-claude.sh:11
 scripts/operations/system/dev-env-check.sh:156
 scripts/operations/system/install_openfoam_v13.sh:137

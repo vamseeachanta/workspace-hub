@@ -31,7 +31,7 @@ Linux ace-linux-2 6.17.0-22-generic #22~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Thu M
 Name resolution / ping:
 
 ```text
-192.168.1.103   ace-linux-2
+<host-address>   ace-linux-2
 1 packet transmitted, 1 received, 0% packet loss
 ```
 

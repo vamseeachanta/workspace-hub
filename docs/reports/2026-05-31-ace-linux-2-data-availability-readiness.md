@@ -1,7 +1,7 @@
 # ace-linux-2 — data availability readiness probe (2026-05-31)
 
-**Host:** `ace-linux-2` (192.168.1.103) — dev-secondary / overflow + CFD execution box
-**Data server:** `ace-linux-1` (192.168.1.100) — dev-primary control plane
+**Host:** `ace-linux-2` (<host-address>) — dev-secondary / overflow + CFD execution box
+**Data server:** `ace-linux-1` (<host-address>) — dev-primary control plane
 **Scope:** full storage topology for ace-linux-2 — every local disk plus the ace-linux-1 data shares (`//ace-linux-1/mnt/ace` and others) — mounted, reachable, and read/write-correct. Companion to the full pre-delegation readiness gate in `.agents/skills/coordination/workstation-aware-provider-orchestration/SKILL.md`.
 
 ## Verdict
@@ -35,7 +35,7 @@ Config source: `/etc/fstab`. Local NTFS disks: `nofail,uid=1000,gid=1000` (ntfs-
 ## Checks run
 
 - **Local disks:** `lsblk` + `df -hT` enumerate `sdb1` (`/`, ext4 OS SSD), `sda2` (`/mnt/local-analysis`, ntfs-3g), `sdc2` (`/mnt/dde`, ntfs3). `/mnt/dde` touch+rm probe → writable; `du` confirms 1.6T `documents/` + OrcaFlex/O&G archives.
-- **Reachability:** `ping ace-linux-1` OK (192.168.1.100); `getent hosts ace-linux-1` resolves.
+- **Reachability:** `ping ace-linux-1` OK (<host-address>); `getent hosts ace-linux-1` resolves.
 - **NFS contents:** `/mnt/remote/ace-linux-1/ace/` lists 53 entries incl. `mkt-a-codes/`, `mkt-a/`, `client-c/`, `digitalmodel/`, `lng-a/`, `investments/`, `OGManufacturing/`, `assets.json` (1.2 GB), `capytaine/`, `HAMS/`, `MoorDyn/`, `MoorPy/`, `gmsh/`.
 - **NFS writable:** touch+rm probe in share root succeeded → **writable** (rw, sec=sys).
 - **sshfs contents:** `/mnt/remote/ace-linux-1/local-analysis/` lists the live ace-linux-1 workspace (workspace-hub, digitalmodel, worldenergydata, assethold, assetutilities, etc.) plus session-summary HTML and agent-worktrees.

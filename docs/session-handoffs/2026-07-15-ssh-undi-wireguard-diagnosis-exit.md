@@ -3,7 +3,7 @@
 ## Active task
 
 Restore SSH connectivity from `ace-linux-1` to
-`undi@192.168.184.142` through the NetworkManager WireGuard connection
+`undi@<host-address>` through the NetworkManager WireGuard connection
 `Undi`.
 
 ## Outcome
@@ -16,11 +16,11 @@ handshake.
 
 ## Evidence
 
-- `ssh -o BatchMode=yes -o ConnectTimeout=8 undi@192.168.184.142 true`
+- `ssh -o BatchMode=yes -o ConnectTimeout=8 undi@<host-address> true`
   exited `255` with `Connection timed out` before receiving an SSH banner.
-- `ip route get 192.168.184.142` selected interface `Undi` with source
-  `10.200.253.11`.
-- The route `192.168.184.0/24` is installed through `Undi` with metric `50`.
+- `ip route get <host-address>` selected interface `Undi` with source
+  `<host-address>`.
+- The route `<host-address>/24` is installed through `Undi` with metric `50`.
 - ICMP to the target and TCP probes to ports 22, 80, and 443 received no
   response.
 - `sudo wg show Undi` reported no `latest handshake`, `0 B received`, and
