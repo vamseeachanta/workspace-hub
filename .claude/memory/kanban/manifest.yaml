@@ -1,13 +1,13 @@
 manifest:
   generated_at: '2026-05-22'
   source_machine: ace-linux-1
-  total_boards: 88
-  total_cards: 1270
-  total_gaps: 75
+  total_boards: 83
+  total_cards: 1235
+  total_gaps: 35
   tier_counts:
-    domain: 79
+    domain: 76
     ecosystem: 1
-    repo: 8
+    repo: 6
   boards:
   - slug: ecosystem
     tier: ecosystem
@@ -16,7 +16,7 @@ manifest:
     parent_slug: null
     workspace_path: /mnt/local-analysis/workspace-hub
     file: boards/ecosystem.yaml
-    card_count: 20
+    card_count: 12
   - slug: repo-aceengineer-website
     tier: repo
     repo: vamseeachanta/aceengineer-website
@@ -25,18 +25,6 @@ manifest:
     workspace_path: /mnt/local-analysis/aceengineer-website
     file: boards/repo-aceengineer-website.yaml
     card_count: 5
-  - slug: repo-assethold
-    tier: repo
-    repo: vamseeachanta/assethold
-    domain: null
-    parent_slug: null
-    workspace_path: /mnt/local-analysis/assethold
-    file: boards/repo-assethold.yaml
-    card_count: 0
-    children:
-    - repo-assethold-infra
-    - repo-assethold-models
-    - repo-assethold-reports
   - slug: repo-assetutilities
     tier: repo
     repo: vamseeachanta/assetutilities
@@ -74,14 +62,6 @@ manifest:
     - repo-digitalmodel-subsea-pipelines
     - repo-digitalmodel-subsea-risers
     - repo-digitalmodel-gtm
-  - slug: repo-hobbies
-    tier: repo
-    repo: vamseeachanta/hobbies
-    domain: null
-    parent_slug: null
-    workspace_path: /mnt/local-analysis/hobbies
-    file: boards/repo-hobbies.yaml
-    card_count: 0
   - slug: repo-kaggle-rogii-2026
     tier: repo
     repo: vamseeachanta/kaggle-rogii-2026
@@ -164,30 +144,6 @@ manifest:
     - repo-worldenergydata-reports
     - repo-worldenergydata-bsee
     - repo-worldenergydata-hse
-  - slug: repo-assethold-infra
-    tier: domain
-    repo: vamseeachanta/assethold
-    domain: infra
-    parent_slug: repo-assethold
-    workspace_path: /mnt/local-analysis/assethold
-    file: boards/repo-assethold-infra.yaml
-    card_count: 7
-  - slug: repo-assethold-models
-    tier: domain
-    repo: vamseeachanta/assethold
-    domain: models
-    parent_slug: repo-assethold
-    workspace_path: /mnt/local-analysis/assethold
-    file: boards/repo-assethold-models.yaml
-    card_count: 14
-  - slug: repo-assethold-reports
-    tier: domain
-    repo: vamseeachanta/assethold
-    domain: reports
-    parent_slug: repo-assethold
-    workspace_path: /mnt/local-analysis/assethold
-    file: boards/repo-assethold-reports.yaml
-    card_count: 6
   - slug: repo-digitalmodel-codes
     tier: domain
     repo: vamseeachanta/digitalmodel
@@ -797,18 +753,9 @@ manifest:
     file: boards/repo-worldenergydata-hse.yaml
     card_count: 0
   gap_files:
-  - file: gaps/aceengineer-admin.yaml
-    repo_stem: aceengineer-admin
-    gap_count: 3
-  - file: gaps/aceengineer-strategy.yaml
-    repo_stem: aceengineer-strategy
-    gap_count: 3
   - file: gaps/aceengineer-website.yaml
     repo_stem: aceengineer-website
     gap_count: 2
-  - file: gaps/assethold.yaml
-    repo_stem: assethold
-    gap_count: 5
   - file: gaps/assetutilities.yaml
     repo_stem: assetutilities
     gap_count: 4
@@ -818,12 +765,6 @@ manifest:
   - file: gaps/kaggle-rogii-2026.yaml
     repo_stem: kaggle-rogii-2026
     gap_count: 3
-  - file: gaps/llm-wiki-mkt-a.yaml
-    repo_stem: llm-wiki-mkt-a
-    gap_count: 3
-  - file: gaps/llm-wiki.yaml
-    repo_stem: llm-wiki
-    gap_count: 7
   - file: gaps/workspace-hub.yaml
     repo_stem: workspace-hub
     gap_count: 10

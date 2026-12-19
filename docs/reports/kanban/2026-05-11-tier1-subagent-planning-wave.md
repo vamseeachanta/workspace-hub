@@ -200,67 +200,11 @@ Planning-only wave over the tier-1 Kanban boards generated from live GitHub issu
 
 ### llm-wiki
 
-16. **Knowledge-management decisions / review slice**
-    - Issues:
-      - [#26 Batch Pack 4 promotion](https://github.com/vamseeachanta/llm-wiki/issues/26)
-      - [#25 Batch Pack 1 promotion](https://github.com/vamseeachanta/llm-wiki/issues/25)
-      - [#42 LNG-projects standards routing](https://github.com/vamseeachanta/llm-wiki/issues/42)
-      - [#40 reservoir literature ingest](https://github.com/vamseeachanta/llm-wiki/issues/40)
-    - Recommended sequence:
-      1. LNG-projects standards routing rule;
-      2. reservoir literature ingest template;
-      3. Batch Pack 4 promotion checklist;
-      4. Batch Pack 1 legacy normalization.
-
-17. **Engineering / extraction execution slice**
-    - Issues:
-      - [#11 OCR ace-linux-1 scanned PDFs](https://github.com/vamseeachanta/llm-wiki/issues/11)
-      - [#10 OCR ace-linux-2 scanned PDFs](https://github.com/vamseeachanta/llm-wiki/issues/10)
-      - [#9 deep extraction ace-linux-2 machine-readable PDFs](https://github.com/vamseeachanta/llm-wiki/issues/9)
-      - [#8 deep extraction ace-linux-1 machine-readable PDFs](https://github.com/vamseeachanta/llm-wiki/issues/8)
-    - Recommended sequence:
-      1. machine-readable extraction contract on ace-linux-1;
-      2. OCR contract on ace-linux-1;
-      3. ace-linux-2 readiness checks;
-      4. ace-linux-2 extraction/OCR only after readiness.
-
-18. **Standards / source acquisition slice**
-    - Issues:
-      - [#12 ABS CP Guidance Notes acquisition](https://github.com/vamseeachanta/llm-wiki/issues/12)
-      - [#7 batch LLM summaries](https://github.com/vamseeachanta/llm-wiki/issues/7)
-      - [#6 research briefs equations/examples enrichment](https://github.com/vamseeachanta/llm-wiki/issues/6)
-      - [#5 chart image extraction from PDFs](https://github.com/vamseeachanta/llm-wiki/issues/5)
-    - Highest-value first actions:
-      - official source target list;
-      - summary contract and 3-document pilot;
-      - enrichment value rubric;
-      - chart taxonomy and benchmark set.
+Planning detail for this non-public repository is withheld from this public report (workspace-hub#3770).
 
 ### assethold
 
-19. **Finance-portfolio slice**
-    - Issues:
-      - [#46 duplicate path_utils helper](https://github.com/vamseeachanta/assethold/issues/46)
-      - [#45 auxiliary agent-os lint cleanup](https://github.com/vamseeachanta/assethold/issues/45)
-      - [#33 architecture documentation](https://github.com/vamseeachanta/assethold/issues/33)
-      - [#27 portfolio benchmark vs SPY](https://github.com/vamseeachanta/assethold/issues/27)
-    - Highest-value first actions:
-      - inventory all `path_utils` definitions/references;
-      - capture lint failures by pattern;
-      - outline current modules/data flow;
-      - write benchmark assumptions spec.
-
-20. **Engineering slice**
-    - Issues:
-      - [#44 render-charts default dir decision](https://github.com/vamseeachanta/assethold/issues/44)
-      - [#43 insider_tracker wiring](https://github.com/vamseeachanta/assethold/issues/43)
-      - [#42 cache_ttl_hours config](https://github.com/vamseeachanta/assethold/issues/42)
-      - [#40 pre-market/after-hours support](https://github.com/vamseeachanta/assethold/issues/40)
-    - Recommended sequence:
-      1. cache TTL config;
-      2. render chart default dir;
-      3. insider tracker integration;
-      4. pre-market/after-hours support.
+Planning detail for this non-public repository is withheld from this public report (workspace-hub#3770).
 
 ### aceengineer-website
 
@@ -278,25 +222,7 @@ Planning-only wave over the tier-1 Kanban boards generated from live GitHub issu
 
 ### aceengineer-strategy
 
-22. **GTM core decisions slice**
-    - Issues:
-      - [#2 wedge confirmation](https://github.com/vamseeachanta/aceengineer-strategy/issues/2)
-      - [#3 ICP confirmation](https://github.com/vamseeachanta/aceengineer-strategy/issues/3)
-      - [#4 standards LLM-wiki industrialization](https://github.com/vamseeachanta/aceengineer-strategy/issues/4)
-      - [#5 mooring quick-screen calculator](https://github.com/vamseeachanta/aceengineer-strategy/issues/5)
-    - Recommended sequence:
-      1. wedge thesis;
-      2. primary ICP card;
-      3. standards industrialization framing note;
-      4. calculator concept brief.
-
-23. **Shell/offshore outreach cluster slice**
-    - Issues:
-      - [#20 Shell interventions outreach cluster](https://github.com/vamseeachanta/aceengineer-strategy/issues/20)
-      - [#18 offshore intervention/riser automation outreach](https://github.com/vamseeachanta/aceengineer-strategy/issues/18)
-      - [#17 outreach issue](https://github.com/vamseeachanta/aceengineer-strategy/issues/17)
-      - [#16 outreach issue](https://github.com/vamseeachanta/aceengineer-strategy/issues/16)
-    - Planning rule: keep #20 as cluster anchor; only draft contact-level outreach after shared message spine, proof points, objection set, and CTA ladder are approved.
+Planning detail for this non-public repository is withheld from this public report (workspace-hub#3770).
 
 ## Failed / Timed-Out Dispatches
 
@@ -310,8 +236,6 @@ Replacement planning slices were dispatched with shorter prompts and explicit `t
 ## Cross-Repo Action Priorities
 
 1. **Decision packets first**
-   - `aceengineer-strategy` wedge/ICP.
-   - `llm-wiki` routing/promotion rules.
    - `workspace-hub` governance/approval-state truth tables.
 
 2. **Readiness matrices before implementation**
@@ -320,13 +244,11 @@ Replacement planning slices were dispatched with shorter prompts and explicit `t
 
 3. **Semantic contracts before code**
    - `digitalmodel` OrcaFlex/OrcaWave/CALM semantic proof tables.
-   - `llm-wiki` OCR/extraction/summary schemas.
    - `assetutilities` YAML variable/split contracts.
 
 4. **Artifact hygiene before client-facing delivery**
    - `digitalmodel` PDF package contract and generated-evidence taxonomy.
    - `aceengineer-website` copy/asset/CTA terminology sheet.
-   - `assethold` benchmark assumptions and data-validity labels.
 
 ## Next Recommended Step
 
