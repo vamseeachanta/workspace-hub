@@ -8,11 +8,11 @@
 - One issue per PR. Write or update the tests the change touches, and run the fast check below before opening the PR.
 - Never merge: open the PR and stop; the merge is made under .claude/rules/merge-authorization.md. If the issue turns out to need an owner decision, credentials, paid services or installs, comment on it, remove `agent-ready` and take the next one.
 - Fast check before every PR (under 3 minutes; 54 s on 4 cores on 19 Dec 2026; the same steps as the PR Fast Gate): `uv sync --frozen --group dev && uv run --no-project --with ruff==0.8.6 python -I scripts/ci/lint_changed.py --base origin/main --head HEAD && uv run python -I scripts/ci/hub_family_run.py --select-base origin/main --head HEAD --scratch "$(mktemp -d)" --jobs 4`
-> Standing rules: the 10 rules in fleet-ops harness/AGENTS.md. Shared identity and authority: config/agents/SHARED_SOUL.md; provider runtimes inherit this contract.
+> Standing rules: the 10 rules in fleet-ops harness/AGENTS.md, and nothing else. config/agents/SHARED_SOUL.md and the SOUL runtimes are reference only; they are not loaded or deployed.
 ## Retrieval and planning
 - Consult docs/ and existing code; track meaningful work with GitHub issues and proportionate plans.
 - Newsletter articles, their review copies, LinkedIn drafts and website pages: read fleet-ops docs/newsletter-playbook.md before touching any of them.
-- Authority routing: docs/standards/HARD-STOP-POLICY.md and config/agents/SHARED_SOUL.md; guide: docs/plans/README.md; readiness: docs/standards/MODEL_RELEASE_READINESS_CONTRACT.md and docs/standards/MODEL_RELEASE_UPGRADE_PLAYBOOK.md; smoke schema/interface: docs/standards/MODEL_RELEASE_SMOKE_RUNNER_CONTRACT.md.
+- Authority routing: docs/standards/HARD-STOP-POLICY.md; guide: docs/plans/README.md; readiness: docs/standards/MODEL_RELEASE_READINESS_CONTRACT.md and docs/standards/MODEL_RELEASE_UPGRADE_PLAYBOOK.md; smoke schema/interface: docs/standards/MODEL_RELEASE_SMOKE_RUNNER_CONTRACT.md.
 ## Required controls
 - The user's task request authorizes implementation within scope; no separate plan approval is required, including substantial work.
 - Verify standing authorization or task scope. The team decides irreversible steps: log the step on fleet-ops #577 before running it, back up first, keep the machine reachable, and never put tokens or secrets anywhere. Client-facing emails and messages, and spending money, stay with the owner.

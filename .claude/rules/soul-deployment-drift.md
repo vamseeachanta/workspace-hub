@@ -1,4 +1,9 @@
-# Soul Deployment Drift — Universal
+# Soul Deployment Drift — RETIRED 19 Dec 2026 (#4645)
+
+The SOUL runtimes are reference only and are no longer deployed, so
+`check-soul-deployment-drift.sh` now reports "retired" and exits 0. What a
+machine loads is the 10 rules from fleet-ops `harness/AGENTS.md`, checked daily by
+fleet-ops `harness/machine_check.sh`. The text below is the historical record.
 
 A machine must load what `origin/main` holds, not merely what its checkout
 contains. Committed and pushed is not the same as in force.

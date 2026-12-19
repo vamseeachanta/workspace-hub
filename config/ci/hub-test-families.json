@@ -183,8 +183,7 @@
     "tests/agents": [
       "tests/agents/test_audit_agents_routing.py",
       "tests/agents/test_codex_brief.py",
-      "tests/agents/test_mcp_materialize.py",
-      "tests/agents/test_soul_link_failures.py"
+      "tests/agents/test_mcp_materialize.py"
     ],
     "tests/ai": [
       "tests/ai/test_approve_provider_plan.py",
@@ -1217,7 +1216,7 @@
       "tests/worktree_guard/test_worktree_guard_cli.py"
     ]
   },
-  "file_count": 1010,
+  "file_count": 1009,
   "pattern": "test_*.py",
   "schema_version": 1
 }
