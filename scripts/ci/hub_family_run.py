@@ -182,7 +182,10 @@ def run(root: Path, families: dict[str, list[str]], scratch: Path, junit_dir: Pa
     scratch.mkdir(parents=True, exist_ok=True)
     if junit_dir is not None:
         junit_dir.mkdir(parents=True, exist_ok=True)
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    # Compiled bytecode is cached once under scratch and reused by every pytest
+    # process and Python subprocess; the tree still gets no __pycache__ (#4631).
+    env = dict(os.environ, PYTHONPYCACHEPREFIX=str(scratch / "pycache"))
+    env.pop("PYTHONDONTWRITEBYTECODE", None)
 
     def run_unit(unit: tuple[str, list[str], list[str]]) -> tuple[dict, str]:
         family, paths, selection = unit
