@@ -72,7 +72,7 @@ Not modified by this session. No state changes.
 
 ### CLEAN
 - llm-wiki working tree (no leftover scratch in repo).
-- No PDF copies committed (raw vendor-licensed PDFs remained at `/mnt/ace/mkt-a-codes/` per `.claude/rules/codes-standards-data-routing.md`).
+- No PDF copies committed (raw vendor-licensed PDFs remained at `/mnt/ace/mkt-a-codes/` per `docs/rules/codes-standards-data-routing.md`).
 - No legal-deny-list violations.
 - No commits touched the parallel proj-a staged file.
 - 10 commits used atomic pathspec form (no sweep-contamination per `feedback_retry_loop_sweep_contamination`).
@@ -93,7 +93,7 @@ Full list in the morning HTML report (`docs/sessions/overnight-2026-05-23-workst
 
 1. **Page quality acceptance** — read 1–2 pages of each length-class (longest is `dnvgl-st-n001` at 358 lines; shortest is `api-bull-2int-met` at 154 lines). If accepted, `cd /mnt/local-analysis/llm-wiki && git push origin main`.
 2. **Legacy frontmatter migration sweep** — existing ~276 wiki pages still carry pre-flip `extraction_policy: metadata-only` + `raw_copy_allowed: false`. Worth a `chore(wiki): migrate legacy pre-2026-05-20 frontmatter` follow-on.
-3. **`ocr_note` frontmatter field promotion** — added defensively on 2 OCR-derived pages; worth documenting as a frontmatter convention in `.claude/rules/codes-standards-data-routing.md`.
+3. **`ocr_note` frontmatter field promotion** — added defensively on 2 OCR-derived pages; worth documenting as a frontmatter convention in `docs/rules/codes-standards-data-routing.md`.
 4. **Workstream B/C/D scope decision** — go through proper planning gates (per session-start push-back) or drop. Quota headroom comfortable (~78–82% weekly Max pool remaining).
 5. **Workspace-hub divergence reconciliation** — manual `git pull --rebase origin main` from clean state once Hermes fleet quiets.
 6. **`.codex/` + `.gemini/` gitignore** — small commit on llm-wiki.
@@ -122,8 +122,8 @@ This session took NO external-visible actions beyond what was explicitly authori
 ## Cross-references
 
 - Morning HTML report: `/mnt/local-analysis/workspace-hub/docs/sessions/overnight-2026-05-23-workstream-A-llm-wiki.html`
-- Standards routing rule: `.claude/rules/codes-standards-data-routing.md`
-- Wiki sibling routing rule: `.claude/rules/wiki-sibling-routing.md`
-- Calc citation contract: `.claude/rules/calc-citation-contract.md`
+- Standards routing rule: `docs/rules/codes-standards-data-routing.md`
+- Wiki sibling routing rule: `docs/rules/wiki-sibling-routing.md`
+- Calc citation contract: `docs/rules/calc-citation-contract.md`
 - New memory: `~/.claude/projects/-mnt-local-analysis-workspace-hub/memory/feedback_chained_git_op_under_heavy_load.md`
 - Related issues: [#2774](https://github.com/vamseeachanta/workspace-hub/issues/2774) (private llm-wiki corpus-ingest program — this is one tranche of execution), [#2760](https://github.com/vamseeachanta/workspace-hub/issues/2760) (proj-a — preserved staged file context), [#2778](https://github.com/vamseeachanta/workspace-hub/issues/2778) (wiki-sibling-routing rule that landed mid-session)

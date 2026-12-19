@@ -143,7 +143,7 @@ done
 #
 # Delegated rather than inlined so this onboarding script does not itself
 # become a scheduler mutation surface under
-# .claude/rules/scheduler-mutation-safety.md. A failure is a warning: the box
+# docs/rules/scheduler-mutation-safety.md. A failure is a warning: the box
 # still gets working tmux config, it just falls back to attach-only saves.
 # Invoked via `bash`, not executed: a checkout can lose the exec bit (Windows
 # carries none, and this file was committed 100644 by mistake). Guarding on -x

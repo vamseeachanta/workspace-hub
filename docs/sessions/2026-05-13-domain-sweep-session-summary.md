@@ -104,7 +104,7 @@ Both plans are now `status:plan-approved`:
 | feedback | `feedback_silent_verdict_flip_defect_class` |
 | feedback | `feedback_r3_inline_loop_break_pattern` |
 | (correction) | `project_mooring_failures_knowledge` path drift fix |
-| (correction) | `.claude/rules/calc-citation-contract.md` B1 amendment + #2685 cross-ref |
+| (correction) | `docs/rules/calc-citation-contract.md` B1 amendment + #2685 cross-ref |
 
 ---
 

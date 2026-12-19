@@ -14,14 +14,14 @@ sources:
   - .claude/rules/engineering-register.md
   - config/agents/SHARED_SOUL.md (section "Engineering register")
   - scripts/enforcement/check-engineering-register.py
-  - .claude/rules/report-audience-and-surface.md
-  - .claude/rules/calc-citation-contract.md
-  - .claude/rules/codes-standards-data-routing.md
-  - .claude/rules/mechanism-before-publication.md
-  - .claude/rules/reproducibility-is-not-correctness.md
-  - .claude/rules/svg-pdf-portability.md
-  - .claude/rules/human-decision-boards.md
-  - .claude/rules/wiki-sibling-routing.md
+  - docs/rules/report-audience-and-surface.md
+  - docs/rules/calc-citation-contract.md
+  - docs/rules/codes-standards-data-routing.md
+  - docs/rules/mechanism-before-publication.md
+  - docs/rules/reproducibility-is-not-correctness.md
+  - docs/rules/svg-pdf-portability.md
+  - docs/rules/human-decision-boards.md
+  - docs/rules/wiki-sibling-routing.md
   - .claude/skills/development/report-claim-discipline/SKILL.md
   - docs/standards/FINAL_REPORT_VERIFICATION.md
   - docs/standards/review-and-communication-standard.md
@@ -51,7 +51,7 @@ standard:
 
 common:
   surfaces:
-    rule: .claude/rules/report-audience-and-surface.md
+    rule: docs/rules/report-audience-and-surface.md
     rows:
       internal: client identifiers, cost models, host names and candid tooling defects allowed
       client_deliverable: client identifiers REQUIRED; cost models, host names, tooling defects never
@@ -68,10 +68,10 @@ common:
       modelling error is not inside that band
     distinct_null_markers: ["-", "n/a", "TBD", "Not Evaluated", "0"]
     modality: should / is recommended = advice; shall / must = requirement
-    mechanism_claims: .claude/rules/mechanism-before-publication.md (read the source and the existing output; label hypotheses)
-    comparator_classes: .claude/rules/reproducibility-is-not-correctness.md (closed-form, measured, cross-solver, conservation, archived-run, none)
+    mechanism_claims: docs/rules/mechanism-before-publication.md (read the source and the existing output; label hypotheses)
+    comparator_classes: docs/rules/reproducibility-is-not-correctness.md (closed-form, measured, cross-solver, conservation, archived-run, none)
   citation_contract:
-    rule: .claude/rules/calc-citation-contract.md
+    rule: docs/rules/calc-citation-contract.md
     schema: docs/standards/calc-output-citation.md
     implementation: digitalmodel src/digitalmodel/citations/schema.py
     sidecar_fields: [code_id, publisher, revision, section, source_sibling, source_project]
@@ -79,7 +79,7 @@ common:
     reference_groups: model and data (with hashes); solver and programs (with versions); standards and methods (publisher, designation, revision, clause)
     no_invented: revision or URL; write TBA instead
   standards_quoting:
-    rule: .claude/rules/codes-standards-data-routing.md (maintainer ruling 28 Oct 2026)
+    rule: docs/rules/codes-standards-data-routing.md (maintainer ruling 28 Oct 2026)
     internal: no gates; read, quote and use full text, tables, figures and data sets
     outward: >-
       quote the clauses, equations, criteria and table values used, citing standard, edition and
@@ -87,7 +87,7 @@ common:
       digitising uncertainty stated; never the original PDFs or whole sections on public surfaces
     regulators: every job checks and cites the applicable CFR and other national regulators
   pdf_svg_portability:
-    rule: .claude/rules/svg-pdf-portability.md
+    rule: docs/rules/svg-pdf-portability.md
     avoid: ["<pattern>", "clip-path / <clipPath>", "<filter>", "<mask>", "<foreignObject>"]
     verify:
       - pdftocairo -png -r 200 out.pdf check
@@ -102,8 +102,8 @@ common:
     final_bundle: docs/standards/FINAL_REPORT_VERIFICATION.md (audience, artifact digests, identifier decision, rights, secret evidence, reviewer/date/verdict)
     retired: legal-sanity-scan and automatic identifier gates (issue 3936)
   approval_path:
-    repository_text: branch -> PR -> merge on green required checks (.claude/rules/merge-authorization.md)
-    owner_only: client-facing emails and messages, spending money, items the owner holds (AGENTS.md; .claude/rules/human-decision-boards.md)
+    repository_text: branch -> PR -> merge on green required checks (docs/rules/merge-authorization.md)
+    owner_only: client-facing emails and messages, spending money, items the owner holds (AGENTS.md; docs/rules/human-decision-boards.md)
     outward_publication: the owner approves and presses Publish; agents save drafts only (detail in private_detail)
     decisions: local HTML decision board with the recommendation marked; act only on saved JSON or an explicit owner instruction
 

@@ -9,9 +9,9 @@ owner: workspace-hub standards (rule owner); page families are run by the fleet-
 private_detail: fleet-ops docs/knowledge-maps/html-reviews.yaml (private repository; access limited to the team)
 verified_at: "2026-11-27T15:54:25Z"
 sources:
-  - .claude/rules/human-decision-boards.md
+  - docs/rules/human-decision-boards.md
   - docs/standards/review-and-communication-standard.md §3 (page types, review loop, tooling, location, verification)
-  - .claude/rules/report-audience-and-surface.md
+  - docs/rules/report-audience-and-surface.md
   - docs/standards/FINAL_REPORT_VERIFICATION.md
   - tools/html-review/README.md and make_review_copy.py (canonical comment-layer injector, issue 3920)
   - fleet-ops intake and dashboard builders (private; summarised as patterns only)
@@ -20,9 +20,9 @@ refresh: >-
   Revisit when a rule or standard listed under `standard` changes, when the comment-layer injector changes its save
   model, or when the private map records a new page-family type.
 standard:
-  - .claude/rules/human-decision-boards.md
+  - docs/rules/human-decision-boards.md
   - docs/standards/review-and-communication-standard.md
-  - .claude/rules/report-audience-and-surface.md
+  - docs/rules/report-audience-and-surface.md
   - docs/standards/FINAL_REPORT_VERIFICATION.md
 entries:
   page_family_types:

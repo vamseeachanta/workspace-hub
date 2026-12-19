@@ -12,9 +12,9 @@ team access cannot open that file.
 
 Governing texts:
 
-- `.claude/rules/human-decision-boards.md`
+- `docs/rules/human-decision-boards.md`
 - `docs/standards/review-and-communication-standard.md` §3
-- `.claude/rules/report-audience-and-surface.md`
+- `docs/rules/report-audience-and-surface.md`
 - `docs/standards/FINAL_REPORT_VERIFICATION.md`
 
 ## 1. Page-family types

@@ -34,7 +34,7 @@ Estimated wall-clock: 2-3 hours for a focused session with perforating reference
 
 - `superpowers:using-superpowers` (auto-loads at session start)
 - Read `.claude/skills/coordination/issue-planning-mode/SKILL.md` (mandatory for any issue work; but DO NOT re-plan — gate already cleared)
-- Honor `.claude/rules/calc-citation-contract.md` if perforation-skin or similar standards-derived formulas appear (live pilot at `digitalmodel/src/digitalmodel/orcaflex/mooring_design.py:check_mbl_with_safety_factor`)
+- Honor `docs/rules/calc-citation-contract.md` if perforation-skin or similar standards-derived formulas appear (live pilot at `digitalmodel/src/digitalmodel/orcaflex/mooring_design.py:check_mbl_with_safety_factor`)
 
 ## Hard constraints (anti-patterns to avoid)
 

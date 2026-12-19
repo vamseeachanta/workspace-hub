@@ -45,7 +45,7 @@ API RP 2SK critical finding: mean wave drift forces and low-frequency vessel mot
 - **Pilot caller**: `digitalmodel.orcaflex.mooring_design.MooringLineDesign.check_mbl_with_safety_factor`
 - **Citation infrastructure**: `digitalmodel.citations.registry.get_mooring_safety_factor`
 - **Test fixture twin**: `digitalmodel/tests/citations/fixtures/knowledge/wikis/engineering/wiki/standards/dnv-os-e301.md`
-- **Governance**: [`docs/standards/calc-output-citation.md`](../../../../../docs/standards/calc-output-citation.md), [`.claude/rules/calc-citation-contract.md`](../../../../../.claude/rules/calc-citation-contract.md)
+- **Governance**: [`docs/standards/calc-output-citation.md`](../../../../../docs/standards/calc-output-citation.md), [`docs/rules/calc-citation-contract.md`](../../../../../docs/rules/calc-citation-contract.md)
 - **Related standard**: OCIMF MEG4 (mooring equipment guidelines)
 - **Related standard**: DNV-RP-C205 (environmental conditions)
 

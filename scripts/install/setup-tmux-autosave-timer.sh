@@ -5,7 +5,7 @@
 # ── Why this is a separate script ────────────────────────────────────────
 #
 # Writing and enabling a systemd unit is a scheduler mutation, governed by
-# .claude/rules/scheduler-mutation-safety.md and registered in
+# docs/rules/scheduler-mutation-safety.md and registered in
 # config/scheduled-tasks/mutation-surfaces.yaml under the scheduler identity
 # `local-user-systemd-tmux-autosave`.
 #

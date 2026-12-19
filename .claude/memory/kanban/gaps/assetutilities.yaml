@@ -35,4 +35,4 @@ cards:
   needs_issue: true
   priority: 0
   body_excerpt: Thin Citation helper that digitalmodel/assethold can import; aligns
-    with .claude/rules/calc-citation-contract.md.
+    with docs/rules/calc-citation-contract.md.

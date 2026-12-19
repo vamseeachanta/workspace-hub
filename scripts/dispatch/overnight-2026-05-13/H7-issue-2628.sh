@@ -14,7 +14,7 @@ LOG="$LOG_DIR/${SESSION}-issue-${ISSUE}.log"
 
 PROMPT='Run /goal on issue #2628 (digitalmodel domain-divided CI architecture).
 
-FIRST: fetch the /goal catalog and rule per .claude/rules/goal-invocation.md.
+FIRST: fetch the /goal catalog and rule per docs/rules/goal-invocation.md.
 
 Catalog match: Tier 1 #11 CI/CD pipeline triage [bidirectional]. Replaces maxfail-masking pattern noted in feedback_qg_maxfail_undercounts (pytest --maxfail=20 was masking true failure count of 244+).
 

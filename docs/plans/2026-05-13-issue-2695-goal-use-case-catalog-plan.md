@@ -10,7 +10,7 @@
 
 **Goal:** Wire the `/goal` use-case catalog (issue #2695, design doc commit `752222f11`) into the Claude runtime via a thin rule, fix the stale `.claude/rules/README.md` index, audit Codex/Hermes dispatch templates for catalog-issue injection points, and post the bootstrap weekly picklist comment using the v2 three-role template.
 
-**Architecture:** Doc-only governance addition. One new rule file modeled on `.claude/rules/calc-citation-contract.md` (19 lines, prose + numbered steps + escape valves). One README index repair. One audit task (read-only) for dispatch templates. Two GitHub comments (bootstrap weekly + close-out). No code changes, no test infrastructure, no runtime behavior change beyond rule-discovery by Claude on next session.
+**Architecture:** Doc-only governance addition. One new rule file modeled on `docs/rules/calc-citation-contract.md` (19 lines, prose + numbered steps + escape valves). One README index repair. One audit task (read-only) for dispatch templates. Two GitHub comments (bootstrap weekly + close-out). No code changes, no test infrastructure, no runtime behavior change beyond rule-discovery by Claude on next session.
 
 **Tech Stack:** Markdown rule files, `gh` CLI for issue comments, standard `git` for commits.
 
@@ -19,7 +19,7 @@
 ## Resource Intelligence Summary
 
 ### Existing repo code
-- Found: `.claude/rules/calc-citation-contract.md` (19 lines) — the canonical pattern for a rule file (frontmatter-style `**When ...**` + `**Why:**` + `**How to apply:**` numbered list + `**Do NOT apply when:**` escape valves). New rule will mirror this shape.
+- Found: `docs/rules/calc-citation-contract.md` (19 lines) — the canonical pattern for a rule file (frontmatter-style `**When ...**` + `**Why:**` + `**How to apply:**` numbered list + `**Do NOT apply when:**` escape valves). New rule will mirror this shape.
 - Found: `.claude/rules/coding-style.md`, `.claude/rules/patterns.md` — other auto-loaded rules; their content does not need to change.
 - Found: `.claude/rules/README.md` (2 lines) — index is stale; lists only `coding-style.md, patterns.md` despite `calc-citation-contract.md` existing. Plan repairs this.
 - Found: `scripts/ai/task-dispatcher.py`, `scripts/operations/workstation-dispatch.sh`, `scripts/coordination/routing/lib/agent_dispatcher.sh` — dispatch scripts that may or may not need catalog-issue-# awareness. Plan adds an audit task to determine scope before editing.
@@ -34,13 +34,13 @@ No relevant wiki pages — this is a harness governance plan.
 ### Documents consulted
 - `docs/plans/_template-issue-plan.md` — Resource Intel evidence-contract format, Artifact Map shape.
 - `docs/plans/README.md` — workspace-hub planning workflow (Resource Intel → Reproduce → Plan → Adversarial Review → status:plan-approved → Implement).
-- `.claude/rules/calc-citation-contract.md` — canonical rule-file format being mirrored.
+- `docs/rules/calc-citation-contract.md` — canonical rule-file format being mirrored.
 - [Hermes Agent provider docs](https://hermes-agent.nousresearch.com/docs/integrations/providers) — three-quota-pool model encoded in D7.
 - [Anthropic: Scaling Managed Agents](https://www.anthropic.com/engineering/managed-agents) — brain/hands architectural pattern.
 - Memory: `feedback_never_offer_to_self_label_plan_approved`, `feedback_multi_agent_commit_serialization`, `feedback_always_adversarial_review_scale_depth`, `feedback_gh_issue_comment`, `feedback_inline_gh_issue_url`.
 
 ### Gaps identified
-- No existing rule file enforces `/goal` invocation discipline — proposed: `.claude/rules/goal-invocation.md`.
+- No existing rule file enforces `/goal` invocation discipline — proposed: `docs/rules/goal-invocation.md`.
 - `.claude/rules/README.md` does not list `calc-citation-contract.md` — index has drifted; plan repairs.
 - No bootstrap weekly picklist comment exists on #2695 — plan creates the first one.
 - Dispatch-template catalog-# awareness: unknown until audit task runs (Task 3).
@@ -54,10 +54,10 @@ No relevant wiki pages — this is a harness governance plan.
 
 **File existence** (`ls` 2026-05-13T19:00Z):
 - EXISTS: `.claude/rules/README.md` (2 lines, stale)
-- EXISTS: `.claude/rules/calc-citation-contract.md` (19 lines, canonical pattern)
+- EXISTS: `docs/rules/calc-citation-contract.md` (19 lines, canonical pattern)
 - EXISTS: `.claude/rules/coding-style.md`, `.claude/rules/patterns.md`
 - EXISTS: `docs/governance/2026-05-13-goal-use-case-catalog-design.md` (commit `752222f11`)
-- MISSING (this plan creates): `.claude/rules/goal-invocation.md`
+- MISSING (this plan creates): `docs/rules/goal-invocation.md`
 
 **Line excerpts** — current `.claude/rules/README.md`:
 ```
@@ -66,7 +66,7 @@ Universal constraints only. Stage-specific rules live in micro-skills (`.claude/
 ```
 (Note: missing `calc-citation-contract.md` from the index — Task 2 fixes.)
 
-**Gap proofs** (`ls .claude/rules/goal-invocation.md 2>&1`):
+**Gap proofs** (`ls docs/rules/goal-invocation.md 2>&1`):
 - "No such file or directory" → confirms the rule file does not yet exist.
 
 **Reproduction proofs:** N/A — governance/doc-only issue. Skip-allowed per template; no runtime failure being repaired.
@@ -80,7 +80,7 @@ Universal constraints only. Stage-specific rules live in micro-skills (`.claude/
 | This plan | `docs/plans/2026-05-13-issue-2695-goal-use-case-catalog-plan.md` |
 | Catalog issue | https://github.com/vamseeachanta/workspace-hub/issues/2695 |
 | Design doc | `docs/governance/2026-05-13-goal-use-case-catalog-design.md` (commit `752222f11`) |
-| Rule (new) | `.claude/rules/goal-invocation.md` |
+| Rule (new) | `docs/rules/goal-invocation.md` |
 | Rule index | `.claude/rules/README.md` |
 | Plan review — Claude | `scripts/review/results/2026-05-13-plan-2695-claude-r3.md` (single-author r3, verdict MINOR — landed at this commit) |
 | Hermes upgrade follow-up | https://github.com/vamseeachanta/workspace-hub/issues/2696 |
@@ -91,23 +91,23 @@ Universal constraints only. Stage-specific rules live in micro-skills (`.claude/
 
 > **Marker convention (per T1 review Round 2):** Markers like `<fill: ...>`, `[Fill in ...]`, and `<CLAUDE: fill in SHA ...>` are deliberate **runtime-substitution slots** — fill them in at execution time from the cited source (Task N Step M output, or live `gh`/`git` query). They are **NOT** placeholder bugs and do not indicate incomplete planning. The `[ ]` checkbox markers are TodoList-style tracking checkboxes and are flipped to `[x]` as each step completes.
 
-### Task 1: Create `.claude/rules/goal-invocation.md`
+### Task 1: Create `docs/rules/goal-invocation.md`
 
 **Files:**
-- Create: `.claude/rules/goal-invocation.md`
-- Reference: `.claude/rules/calc-citation-contract.md` (pattern model)
+- Create: `docs/rules/goal-invocation.md`
+- Reference: `docs/rules/calc-citation-contract.md` (pattern model)
 
 - [ ] **Step 1: Verify gap (file does not yet exist)**
 
 Run:
 ```bash
-ls .claude/rules/goal-invocation.md 2>&1
+ls docs/rules/goal-invocation.md 2>&1
 ```
-Expected output: `ls: cannot access '.claude/rules/goal-invocation.md': No such file or directory`
+Expected output: `ls: cannot access 'docs/rules/goal-invocation.md': No such file or directory`
 
 - [ ] **Step 2: Write the rule file**
 
-Create `.claude/rules/goal-invocation.md` with exact contents:
+Create `docs/rules/goal-invocation.md` with exact contents:
 
 ```markdown
 # /goal invocation contract — agent rule
@@ -151,16 +151,16 @@ Create `.claude/rules/goal-invocation.md` with exact contents:
 
 Run:
 ```bash
-wc -l .claude/rules/goal-invocation.md
-grep -c "Step 4.5" .claude/rules/goal-invocation.md
-grep -c "2695" .claude/rules/goal-invocation.md
+wc -l docs/rules/goal-invocation.md
+grep -c "Step 4.5" docs/rules/goal-invocation.md
+grep -c "2695" docs/rules/goal-invocation.md
 ```
 Expected: ~30 lines (header + body + escape valves), grep counts ≥1 for "Step 4.5", ≥3 for "2695" (header + step 1 + pilot reference).
 
 - [ ] **Step 4: Commit**
 
 ```bash
-git add .claude/rules/goal-invocation.md
+git add docs/rules/goal-invocation.md
 git commit -m "feat(rules): add /goal invocation contract per #2695
 
 Thin rule (~30 lines) modeled on calc-citation-contract.md. Tells
@@ -355,7 +355,7 @@ gh issue view 2695 --repo vamseeachanta/workspace-hub --json body --jq '.body' >
 ```
 
 Then edit `/tmp/2695-final-body.md` to flip these specific checkboxes to `[x]`:
-- `[ ] .claude/rules/goal-invocation.md references this issue # AND includes Step 4.5` → `[x]`
+- `[ ] docs/rules/goal-invocation.md references this issue # AND includes Step 4.5` → `[x]`
 - `[ ] .claude/rules/README.md lists the new rule` → `[x]`
 - `[ ] Bootstrap weekly comment posted` → `[x]`
 - `[ ] Design doc updated with D7` → `[x]` (already done in commit `752222f11`)
@@ -377,7 +377,7 @@ gh issue comment 2695 --repo vamseeachanta/workspace-hub --body "$(cat <<'EOF'
 
 **Implementation complete per Step G of design doc.** Summary:
 
-- \`.claude/rules/goal-invocation.md\` added (commit: <CLAUDE: fill in SHA from Task 1 Step 4>)
+- \`docs/rules/goal-invocation.md\` added (commit: <CLAUDE: fill in SHA from Task 1 Step 4>)
 - \`.claude/rules/README.md\` repaired + new rule listed (commit: <SHA from Task 2 Step 4>)
 - Dispatch-template audit: <Verdict A/B/C from Task 3>
 - Bootstrap weekly comment posted (Task 4 — first picklist)

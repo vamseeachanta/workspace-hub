@@ -131,7 +131,7 @@ Not applicable — harness/self-improvement automation, no engineering standard 
 
 ### LLM Wiki pages consulted
 None — workspace-hub-internal harness artifact; explicitly out of scope of
-`.claude/rules/wiki-sibling-routing.md` ("Do not apply when … workspace-hub-internal artifact").
+`docs/rules/wiki-sibling-routing.md` ("Do not apply when … workspace-hub-internal artifact").
 
 ### Documents consulted
 - Issue #3254 body — "detect-drift.sh logs to drift-summary.yaml but repeats don't create

@@ -46,7 +46,7 @@
 - `docs/standards/CONTROL_PLANE_CONTRACT.md` defines `AGENTS.md` as the canonical entry point and provider directories as adapters, not alternate sources of truth.
 - `config/agents/claude/SOUL.runtime.md`, `config/agents/codex/AGENTS.runtime.md`, `config/agents/codex/MEMORY.runtime.md`, and `config/agents/hermes/SOUL.runtime.md` are the repo-tracked runtime surfaces the predicates can inspect safely.
 - `scripts/agents/install-soul-runtime.sh` defines intended local runtime symlink targets for Hermes and Codex.
-- `.claude/rules/completeness-before-close.md` defines the opt-in closeout completeness gate for issues carrying `gate:completeness`.
+- `docs/rules/completeness-before-close.md` defines the opt-in closeout completeness gate for issues carrying `gate:completeness`.
 - `.claude/rules/security.md` is referenced by the runtime hard gates, but is absent in this checkout; implementation must still enforce secrets-safe behavior through tests and `scripts/legal/legal-sanity-scan.sh`.
 - `.claude/memory/agents.md` currently says ace-linux-2 lacks `digitalmodel` and `worldenergydata`; the 2026-06-10 SSH probe showed those checkouts now exist under `/mnt/local-analysis`, so the matrix must report stale machine memory rather than trust that file blindly.
 
@@ -87,7 +87,7 @@
 - EXISTS: `config/agents/codex/MEMORY.runtime.md`
 - EXISTS: `config/agents/hermes/SOUL.runtime.md`
 - EXISTS: `.claude/rules/`
-- EXISTS: `.claude/rules/completeness-before-close.md`
+- EXISTS: `docs/rules/completeness-before-close.md`
 - EXISTS: `.claude/memory/agents.md`
 - MISSING: `.claude/rules/security.md`
 - MISSING (new): `scripts/readiness/provider_harness_parity.py`
@@ -96,11 +96,11 @@
 Direct file-existence proof:
 
 ```text
-$ ls -ld AGENTS.md docs/standards docs/standards/CONTROL_PLANE_CONTRACT.md .claude/rules .claude/rules/completeness-before-close.md .claude/rules/security.md .claude/skills/coordination/issue-planning-mode/SKILL.md .claude/memory/agents.md
+$ ls -ld AGENTS.md docs/standards docs/standards/CONTROL_PLANE_CONTRACT.md .claude/rules docs/rules/completeness-before-close.md .claude/rules/security.md .claude/skills/coordination/issue-planning-mode/SKILL.md .claude/memory/agents.md
 ls: cannot access '.claude/rules/security.md': No such file or directory
 .claude/memory/agents.md
 .claude/rules
-.claude/rules/completeness-before-close.md
+docs/rules/completeness-before-close.md
 .claude/skills/coordination/issue-planning-mode/SKILL.md
 AGENTS.md
 docs/standards
@@ -116,7 +116,7 @@ docs/standards/CONTROL_PLANE_CONTRACT.md
 Provider-specific configuration lives in dedicated directories. These are **adapters**, not alternatives to `AGENTS.md`.
 ```
 
-`.claude/rules/completeness-before-close.md` defines the closeout gate for `gate:completeness` issues:
+`docs/rules/completeness-before-close.md` defines the closeout gate for `gate:completeness` issues:
 
 ```markdown
 When closing an issue that OPTED IN (carries the `gate:completeness` label) and reached `status:plan-approved`, a test-/evidence-based completeness score (0-100%) must be computed...
@@ -161,7 +161,7 @@ exit=1
 
 N/A - #2889 is a harness measurement enhancement, not a reported runtime failure. The live ace-linux-2 probe was captured in https://github.com/vamseeachanta/workspace-hub/issues/2889#issuecomment-4673336469 and will be converted into fixture cases, not treated as an implementation failure to reproduce.
 
-Distinct source count: 18 ([#2889](https://github.com/vamseeachanta/workspace-hub/issues/2889), [#2887](https://github.com/vamseeachanta/workspace-hub/issues/2887), [#2894](https://github.com/vamseeachanta/workspace-hub/issues/2894), [#2755](https://github.com/vamseeachanta/workspace-hub/issues/2755), [#2841](https://github.com/vamseeachanta/workspace-hub/issues/2841), `collect-equality.sh`, `collect-equality.ps1`, `build-equality-matrix.py`, `harness-config.yaml`, `test_collect_equality.py`, `test_collect_equality_ps1_schema.py`, `test_build_equality_matrix.py`, `AGENTS.md`, `docs/standards/CONTROL_PLANE_CONTRACT.md`, `config/agents/SHARED_SOUL.md`, provider runtime files under `config/agents/`, `.claude/rules/completeness-before-close.md`, `.claude/memory/agents.md`).
+Distinct source count: 18 ([#2889](https://github.com/vamseeachanta/workspace-hub/issues/2889), [#2887](https://github.com/vamseeachanta/workspace-hub/issues/2887), [#2894](https://github.com/vamseeachanta/workspace-hub/issues/2894), [#2755](https://github.com/vamseeachanta/workspace-hub/issues/2755), [#2841](https://github.com/vamseeachanta/workspace-hub/issues/2841), `collect-equality.sh`, `collect-equality.ps1`, `build-equality-matrix.py`, `harness-config.yaml`, `test_collect_equality.py`, `test_collect_equality_ps1_schema.py`, `test_build_equality_matrix.py`, `AGENTS.md`, `docs/standards/CONTROL_PLANE_CONTRACT.md`, `config/agents/SHARED_SOUL.md`, provider runtime files under `config/agents/`, `docs/rules/completeness-before-close.md`, `.claude/memory/agents.md`).
 
 ---
 
@@ -445,7 +445,7 @@ Revisions made based on r1/r2/r3 review:
 - Added four-active-machine row/cell testing requirement.
 - Added measured-path allowlist update requirement for provider runtime/adapter inputs.
 - Removed Gemini from v1 row scope.
-- Reconciled Gemini r1/r2 file-existence retrieval against direct local evidence: `CONTROL_PLANE_CONTRACT.md`, `.claude/rules/`, `.claude/rules/completeness-before-close.md`, `AGENTS.md`, and `.claude/memory/agents.md` exist; only `.claude/rules/security.md` is missing.
+- Reconciled Gemini r1/r2 file-existence retrieval against direct local evidence: `CONTROL_PLANE_CONTRACT.md`, `.claude/rules/`, `docs/rules/completeness-before-close.md`, `AGENTS.md`, and `.claude/memory/agents.md` exist; only `.claude/rules/security.md` is missing.
 - Corrected r1 review artifact paths to the non-empty `*-r1-*` files and added the disagreement artifact.
 - Replaced the provider-loop pseudocode with a post-loop return.
 - Integrated provider-row verdict logic into the existing `verdict_for()` precedence path instead of creating a parallel precedence function.

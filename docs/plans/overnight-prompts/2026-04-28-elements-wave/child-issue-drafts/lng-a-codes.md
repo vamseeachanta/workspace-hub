@@ -37,7 +37,7 @@ The lng-a codes drop is dominated by licensed publisher families: API (2.5 GB), 
 ## Allowed paths (read-only)
 
 - `/mnt/ace/lng-a/codes/**` — directory listings only; no file content reads
-- `.claude/rules/calc-citation-contract.md`
+- `docs/rules/calc-citation-contract.md`
 - `docs/standards/calc-output-citation.md`
 - `knowledge/wikis/engineering-standards/**` — reference layout
 

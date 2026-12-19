@@ -32,7 +32,7 @@
 | Control-plane contract | done | `docs/standards/CONTROL_PLANE_CONTRACT.md` (cited in #2399 plan) |
 | AI review routing policy | done | `docs/standards/AI_REVIEW_ROUTING_POLICY.md` (cited in #2399 plan) |
 | Model-release readiness contract | in-flight under #2399 (plan still `draft`) | `docs/plans/2026-04-20-issue-2399-next-model-release-readiness-contract.md` |
-| Calc-citation contract | done | `.claude/rules/calc-citation-contract.md` — not directly relevant to this plan; cited as governance precedent |
+| Calc-citation contract | done | `docs/rules/calc-citation-contract.md` — not directly relevant to this plan; cited as governance precedent |
 | Universal coding-style + patterns rules | done | `.claude/rules/coding-style.md`, `patterns.md` |
 
 ### LLM Wiki pages consulted

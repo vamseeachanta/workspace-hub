@@ -23,7 +23,7 @@
 - Gap: no `knowledge-base/promotion-candidates.yaml` ledger exists. `ls knowledge-base/` shows only `index.jsonl`, `wrk-completions.jsonl`, `wrk-completions.jsonl.lock` — confirming there is no candidate-queue artifact today.
 
 ### Standards
-Not applicable. `cat:data-pipeline, cat:harness, domain:knowledge-management` — no engineering standards exercised, no calc constants emitted, so `.claude/rules/calc-citation-contract.md` does not apply. `.claude/rules/coding-style.md` (relative paths via `${REPO_ROOT}` or `git rev-parse --show-toplevel`, no hardcoded absolute paths) and `.claude/rules/patterns.md` (Level-2 script enforcement) do apply.
+Not applicable. `cat:data-pipeline, cat:harness, domain:knowledge-management` — no engineering standards exercised, no calc constants emitted, so `docs/rules/calc-citation-contract.md` does not apply. `.claude/rules/coding-style.md` (relative paths via `${REPO_ROOT}` or `git rev-parse --show-toplevel`, no hardcoded absolute paths) and `.claude/rules/patterns.md` (Level-2 script enforcement) do apply.
 
 ### LLM Wiki pages consulted
 - No marine-engineering, naval-architecture, or maritime-law wiki page is consumed at queue-generation time. This queue *targets* wiki pages for a future promotion pass; it does not read them. The cross-link to existing wiki indexes happens later, at promotion time, governed by #2236 post-closure workflow.

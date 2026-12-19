@@ -167,7 +167,7 @@ within rounding for design purposes but still indefensible at audit.
 | Smooth/rough coefficient split | YES (Table 3-3) | NO (single `DEFAULT_CL`) |
 | Safety class factor (Table 4-1) | YES (`GAMMA_SC_NORMAL = 1.1`, parameterised) | Caller-supplied (`safety_factor` argument) |
 | `manifest.yaml` machine-readable trace | YES | NO |
-| Citation contract (`.claude/rules/calc-citation-contract.md`) | None yet (zero pipeline-domain modules emit citations; pending mooring pilot fix #2685) | None |
+| Citation contract (`docs/rules/calc-citation-contract.md`) | None yet (zero pipeline-domain modules emit citations; pending mooring pilot fix #2685) | None |
 
 **Impl 1 is the standards-faithful implementation. Impl 2 is functionally a subset of Impl 1's
 generalized method, mislabelled, missing the rough-pipe variant, missing the absolute method,

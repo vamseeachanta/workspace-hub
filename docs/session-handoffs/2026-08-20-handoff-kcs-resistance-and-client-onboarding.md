@@ -160,7 +160,7 @@ disk.
 
 The owner asked to sync the model into `llm-wiki-<client>`. That repo is **PRIVATE**
 (verified), which is the correct tier for client content per
-`.claude/rules/wiki-sibling-routing.md` (`visibility: private-client-llm-wiki`,
+`docs/rules/wiki-sibling-routing.md` (`visibility: private-client-llm-wiki`,
 `client:` required).
 
 **But `/mnt/ace` is a public SMB share** (memory: `reference_mnt_ace_is_public_smb_share`

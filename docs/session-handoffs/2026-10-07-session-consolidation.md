@@ -80,7 +80,7 @@ Landed after 2026-10-08:
 
 | PR | Content |
 |---|---|
-| workspace-hub #3978 | `.claude/rules/workstation-hygiene.md`; `scripts/operations/workstation-hygiene.sh` (report-first; SAFE / DIRTY / UNPUSHED / LOCKED / IN USE; `--apply` removes SAFE items under `--root` only); Codex soul delta item 5 (worktrees, not clones); runbook `docs/runbooks/workstation-design-apply.md` with the per-machine prompt |
+| workspace-hub #3978 | `docs/rules/workstation-hygiene.md`; `scripts/operations/workstation-hygiene.sh` (report-first; SAFE / DIRTY / UNPUSHED / LOCKED / IN USE; `--apply` removes SAFE items under `--root` only); Codex soul delta item 5 (worktrees, not clones); runbook `docs/runbooks/workstation-design-apply.md` with the per-machine prompt |
 | workspace-hub #4018 | `scripts/operations/rollout-claude-permissions.sh` (owner-run; unions canonical rules into each host, per-host backup, dry run by default; content-compare fix by the fleet PM session) |
 | workspace-hub #4022 | Canonical `config/agents/claude/settings.json`: the 37 deny rules moved from a top-level `deny` key (never read by Claude Code) to `permissions.deny`; allow rules added for `merge-when-clean.sh` and `codex exec` |
 

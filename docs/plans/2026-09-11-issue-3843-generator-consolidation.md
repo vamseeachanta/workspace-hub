@@ -54,7 +54,7 @@ No relevant wiki pages.
 - `scripts/review/results/2026-09-11-plan-3843-claude.md` — r1, 2 MAJOR.
 - `scripts/review/results/2026-09-11-plan-3843-codex.md` — r2, 5 MAJOR.
 - Orcina webhelp, *Variation models* — `BaseFile` clears all existing data then loads and accepts binary or text; `IncludeFile` acts incrementally and is text-only.
-- `.claude/rules/reproducibility-is-not-correctness.md` — governs the comparator for the writer.
+- `docs/rules/reproducibility-is-not-correctness.md` — governs the comparator for the writer.
 
 ### Gaps identified
 
@@ -178,7 +178,7 @@ r1 and r2 both found that "the variation model and the flat includefile set prod
 
 An independent implementation exists in the tree: `template_generator._generate_reference` at `:380-418`. It is a separate codebase and it is **not** being deleted by this plan.
 
-**Goldens are captured from it and committed**, and the ported writer is asserted against those goldens. Under `.claude/rules/reproducibility-is-not-correctness.md` the comparator class is `cross-solver` — an independent implementation — not `archived-run`. The provenance record states the producing module, the commit it was captured at, and that it is a second implementation of the same vendor-documented format rather than the vendor itself.
+**Goldens are captured from it and committed**, and the ported writer is asserted against those goldens. Under `docs/rules/reproducibility-is-not-correctness.md` the comparator class is `cross-solver` — an independent implementation — not `archived-run`. The provenance record states the producing module, the commit it was captured at, and that it is a second implementation of the same vendor-documented format rather than the vendor itself.
 
 The residual limitation is stated rather than hidden: agreement between two in-house implementations is weaker than agreement with OrcaFlex. A licensed equivalence check is named as a follow-on and is **not** claimed here.
 

@@ -14,8 +14,8 @@
 
 ### Existing repo code
 
-- **Found:** `.claude/rules/codes-standards-data-routing.md` (180+ lines) — covers vendor-licensed standards data → private `llm-wiki`, public-domain federal data → `worldenergydata-wiki`. **Does NOT name the per-client sibling pattern** — that gap is precisely what #2778 fills.
-- **Found:** `.claude/rules/calc-citation-contract.md` — defines `Citation` sidecar emission for standards-derived constants; pilot LIVE at digitalmodel#2685. **Gap:** sidecar schema has no `source_sibling:` field, so a citation can't tell whether it originated from `llm-wiki` or `llm-wiki-<client>`.
+- **Found:** `docs/rules/codes-standards-data-routing.md` (180+ lines) — covers vendor-licensed standards data → private `llm-wiki`, public-domain federal data → `worldenergydata-wiki`. **Does NOT name the per-client sibling pattern** — that gap is precisely what #2778 fills.
+- **Found:** `docs/rules/calc-citation-contract.md` — defines `Citation` sidecar emission for standards-derived constants; pilot LIVE at digitalmodel#2685. **Gap:** sidecar schema has no `source_sibling:` field, so a citation can't tell whether it originated from `llm-wiki` or `llm-wiki-<client>`.
 - **Found:** `.claude/skills/research/llm-wiki-public-private-routing/SKILL.md` (Skill D) — encodes the 2026-05-20 user routing directive (exact client results → private; abstracted → public; public-availability exception for verified-public project names). This skill defines the abstraction-gate decision tree the new rule will reference.
 - **Found:** `.claude/skills/coordination/client-llm-wiki-factory/SKILL.md` v1.0.0 — 13-step operator checklist for bootstrapping `llm-wiki-<client>` repos. Already uses suffix-form naming. Plan must update its checklist to instantiate the new `projects/<slug>/` skeleton automatically.
 - **Found:** `config/client-wikis.yml` — registry with 6 client entries (`mkt-a` bootstrapped 2026-05-18; `client-b`, `client-c`, `lng-a`, `client-a`, `client-d` planned). Plan extends the schema to declare project-nesting layout per client.
@@ -45,7 +45,7 @@ Not applicable for plan drafting — this issue defines the routing contract tha
 
 What does not exist today and this plan creates:
 
-1. **No canonical rule file** for sibling-routing. `.claude/rules/codes-standards-data-routing.md` covers public/private routing for standards data only; per-client sibling routing has no rule. → **New file:** `.claude/rules/wiki-sibling-routing.md`.
+1. **No canonical rule file** for sibling-routing. `docs/rules/codes-standards-data-routing.md` covers public/private routing for standards data only; per-client sibling routing has no rule. → **New file:** `docs/rules/wiki-sibling-routing.md`.
 2. **No frontmatter validator** for `visibility:` / `client:` / `project:` consistency on staged wiki content. → **New script:** `scripts/enforcement/check-wiki-sibling-frontmatter.sh`.
 3. **No `private-client-llm-wiki` visibility tier** in the frontmatter schema. Current tiers: `private-llm-wiki`, `public-federal-data`. → **Schema extension** documented in the new rule + validated by the enforcement script.
 4. **No `client:` (required) or `project:` (optional) fields** in `docs/plans/_template-issue-plan.md`. → **Template modification**.
@@ -70,8 +70,8 @@ What does not exist today and this plan creates:
 - EXISTS: `vamseeachanta/worldenergydata-wiki` — public sibling for federal public-domain data (covered by codes-standards-data-routing.md §6, out of scope for #2778)
 
 **File existence** (`ls -la` 2026-05-22, in worktree):
-- EXISTS: `.claude/rules/codes-standards-data-routing.md`
-- EXISTS: `.claude/rules/calc-citation-contract.md`
+- EXISTS: `docs/rules/codes-standards-data-routing.md`
+- EXISTS: `docs/rules/calc-citation-contract.md`
 - EXISTS: `.claude/rules/README.md`
 - EXISTS: `.claude/skills/research/llm-wiki-public-private-routing/SKILL.md`
 - EXISTS: `.claude/skills/coordination/client-llm-wiki-factory/SKILL.md`
@@ -83,7 +83,7 @@ What does not exist today and this plan creates:
 - EXISTS: `tests/readiness/test_sibling_agents_contract.py`, `test_sibling_sso_repair_dry_run.py`, `test_sync_agent_configs_pyyaml_fallback.py` (#2775 landing)
 - EXISTS: `docs/plans/_template-issue-plan.md`
 - EXISTS: `docs/plans/README.md` (the index — plan adds this row)
-- MISSING (new — this plan creates): `.claude/rules/wiki-sibling-routing.md`
+- MISSING (new — this plan creates): `docs/rules/wiki-sibling-routing.md`
 - MISSING (new — this plan creates): `scripts/enforcement/check-wiki-sibling-frontmatter.sh`
 - MISSING (new — this plan creates): `templates/client-llm-wiki/projects/_template-project/`
 - MISSING (new — this plan creates): `tests/enforcement/test_check_wiki_sibling_frontmatter.sh`
@@ -91,7 +91,7 @@ What does not exist today and this plan creates:
 - MISSING (new — this plan creates): `tests/contract/test_citation_sidecar_schema_extensions.py`
 
 **Gap proofs**:
-- `ls .claude/rules/wiki-sibling-routing.md 2>&1` → "No such file or directory" → confirms the new rule does not yet exist.
+- `ls docs/rules/wiki-sibling-routing.md 2>&1` → "No such file or directory" → confirms the new rule does not yet exist.
 - `grep -r "source_sibling" .claude/rules/ 2>&1 | wc -l` → 0 → confirms the citation contract has no sibling field today.
 - `grep -r "client:" docs/plans/_template-issue-plan.md 2>&1 | wc -l` → 0 (only `<repo>` placeholder appears) → confirms the planning template has no `client:` field today.
 - `ls templates/client-llm-wiki/projects/ 2>&1` → "No such file or directory" → confirms the project-folder skeleton does not exist today.
@@ -113,13 +113,13 @@ What does not exist today and this plan creates:
 | Artifact | Path |
 |---|---|
 | This plan | `docs/plans/2026-05-22-issue-2778-wiki-sibling-routing-contract.md` |
-| New rule | `.claude/rules/wiki-sibling-routing.md` |
+| New rule | `docs/rules/wiki-sibling-routing.md` |
 | Rule index update | `.claude/rules/README.md` |
 | New enforcement script | `scripts/enforcement/check-wiki-sibling-frontmatter.sh` |
 | Enforcement-script TDD tests | `tests/enforcement/test_check_wiki_sibling_frontmatter.sh` |
 | Planning template modification | `docs/plans/_template-issue-plan.md` |
 | Planning template TDD test | `tests/contract/test_planning_template_required_fields.py` |
-| Citation contract modification | `.claude/rules/calc-citation-contract.md` |
+| Citation contract modification | `docs/rules/calc-citation-contract.md` |
 | Citation sidecar TDD test | `tests/contract/test_citation_sidecar_schema_extensions.py` |
 | Project-folder template skeleton | `templates/client-llm-wiki/projects/_template-project/{raw,extracted,methodology,results}/.gitkeep` |
 | Project-folder README | `templates/client-llm-wiki/projects/_template-project/README.md` |
@@ -142,7 +142,7 @@ A workspace-hub-enforced wiki-sibling routing contract that (a) names the `llm-w
 
 ## Pseudocode
 
-### Rule file (`.claude/rules/wiki-sibling-routing.md`)
+### Rule file (`docs/rules/wiki-sibling-routing.md`)
 
 Structure (mirrors existing rule files):
 ```
@@ -345,7 +345,7 @@ Add frontmatter or section near the top:
 
 Plus a one-paragraph block under "Resource Intelligence Summary" reminding planners that wiki-targeting work routes via `wiki-sibling-routing.md`.
 
-### Citation contract change (`.claude/rules/calc-citation-contract.md`)
+### Citation contract change (`docs/rules/calc-citation-contract.md`)
 
 Extend sidecar emission schema:
 ```yaml
@@ -366,14 +366,14 @@ Update `digitalmodel/src/digitalmodel/citations/schema.py` (sidecar dataclass) t
 
 | Action | Path | Reason |
 |---|---|---|
-| Create | `.claude/rules/wiki-sibling-routing.md` | the canonical rule (per #2778 AC) |
+| Create | `docs/rules/wiki-sibling-routing.md` | the canonical rule (per #2778 AC) |
 | Update | `.claude/rules/README.md` | index the new rule |
 | Create | `scripts/enforcement/check-wiki-sibling-frontmatter.py` | Level-2 enforcement (Python 3 + PyYAML, matching `scripts/readiness/check-sibling-sso-flow.py` precedent from #2775) — r2-F1 fix |
 | Create | `scripts/enforcement/check-wiki-sibling-frontmatter.sh` | 4-line `.sh` wrapper that `exec`s the `.py` (lets hook callers invoke by `.sh` name) |
 | Create | `tests/enforcement/test_check_wiki_sibling_frontmatter.py` | TDD coverage for the enforcement script (Python pytest, matching #2775 test pattern) |
 | Modify | `docs/plans/_template-issue-plan.md` | add `client:` (required) and `project:` (optional) fields |
 | Create | `tests/contract/test_planning_template_required_fields.py` | TDD coverage that template carries the new fields |
-| Modify | `.claude/rules/calc-citation-contract.md` | add `source_sibling:` (required) and `source_project:` (optional) sidecar fields |
+| Modify | `docs/rules/calc-citation-contract.md` | add `source_sibling:` (required) and `source_project:` (optional) sidecar fields |
 | Create | `tests/contract/test_citation_sidecar_schema_extensions.py` | TDD coverage that sidecar schema includes the new fields |
 | Create | `templates/client-llm-wiki/projects/_template-project/README.md` | per-project skeleton README |
 | Create | `templates/client-llm-wiki/projects/_template-project/{raw,extracted,methodology,results}/.gitkeep` | per-project subdirectory skeletons |
@@ -425,7 +425,7 @@ All tests must FAIL before implementation begins (red→green→refactor TDD). I
 
 Per #2778 issue body, plus corrections for OBE items:
 
-- [ ] Rule documented at `.claude/rules/wiki-sibling-routing.md` with When-To-Apply / Do-Not-Apply blocks and the suffix-form locked. **(per #2778 AC #1)**
+- [ ] Rule documented at `docs/rules/wiki-sibling-routing.md` with When-To-Apply / Do-Not-Apply blocks and the suffix-form locked. **(per #2778 AC #1)**
 - [ ] ~~#2744 updated to use `llm-wiki-mkt-a` (suffix) BEFORE any repo creation~~ → **REPLACED:** verify suffix-form `vamseeachanta/llm-wiki-mkt-a` exists and is registered as `bootstrapped` (already true at plan time, evidence above); post comment on #2744 confirming OBE; add new #2744 AC for project-nesting layout to be applied to `llm-wiki-mkt-a` after this plan's templates land. **(corrects #2778 AC #2)**
 - [ ] Planning template captures `client:` (required) and `project:` (optional) context. **(per #2778 AC #3)**
 - [ ] Citation contract updated to include `source_sibling:` and optional `source_project:` in sidecar schema. **(per #2778 AC #4)**

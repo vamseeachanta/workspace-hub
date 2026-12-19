@@ -29,7 +29,7 @@
 - **Codex remains the default implementation worker** for bounded coding, tests, and refactors.
 - Plans get a second-provider review by default.
 - Code and deliverable artifacts get a second-provider review before completion by default.
-- **Reviews are advisory.** No review verdict is a merge gate: PRs merge on green required checks (`.claude/rules/merge-authorization.md`). Real bugs a review finds still get fixed.
+- **Reviews are advisory.** No review verdict is a merge gate: PRs merge on green required checks (`docs/rules/merge-authorization.md`). Real bugs a review finds still get fixed.
 
 ## Optional Review Reduction Rules
 

@@ -11,7 +11,7 @@ def read(path: Path) -> str:
 
 def test_2543_lng_a_codes_source_pages_exist():
     # Metadata-only, raw_copy_allowed and no-raw-text asserts retired by the
-    # owner's 28 Oct 2026 ruling (.claude/rules/codes-standards-data-routing.md).
+    # owner's 28 Oct 2026 ruling (docs/rules/codes-standards-data-routing.md).
     pages = [
         ENG_STD / "sources/lng_a-codes-specs-faceted-index.md",
         ENG_STD / "sources/lng_a-techstreet-drop.md",

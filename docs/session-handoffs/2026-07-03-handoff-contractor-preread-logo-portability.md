@@ -8,7 +8,7 @@ Finalized the contractor-a client pre-read, diagnosed + institutionalized an SVG
 |----|------|------|-------|
 | #148 | aceengineer-strategy | contractor-a pre-read: moored-bollard logo + finalized copy (byline, per-step flywheel, anchor value line) | `gh pr merge 148 --squash --delete-branch --repo vamseeachanta/aceengineer-strategy` |
 | #149 | aceengineer-strategy | Flatten non-portable `<pattern>` in 2 Deckhand vote rope SVGs (PDF-portable) | `gh pr merge 149 --squash --delete-branch --repo vamseeachanta/aceengineer-strategy` |
-| #3376 | workspace-hub | New `.claude/rules/svg-pdf-portability.md` (+ README) | `gh pr merge 3376 --squash --delete-branch --repo vamseeachanta/workspace-hub` |
+| #3376 | workspace-hub | New `docs/rules/svg-pdf-portability.md` (+ README) | `gh pr merge 3376 --squash --delete-branch --repo vamseeachanta/workspace-hub` |
 | #1352 | digitalmodel | Mooring-bollard + laid-rope mark (parallel session; closes #1351) | `gh pr merge 1352 --squash --delete-branch --repo vamseeachanta/digitalmodel` |
 
 ## The bug (now a rule)

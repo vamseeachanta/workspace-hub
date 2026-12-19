@@ -50,7 +50,7 @@
 - `gh issue view 2522` — OPEN; body explicitly: "This issue does not block #2227 closure. #2227 closes only when OCIMF Phase 1 Branch A lands on origin/main."
 - `docs/plans/2026-04-12-issue-2227-ocimf-tandem-csa-z276-wiki-promotion.md` (v5) — defines the Branch A contract this plan executes; this plan's deliverable surface (page + frontmatter + MEG4 cross-link + index bump + log entry + ≤10-line MEG4 update) is identical to v5 §Files-to-Change Branch A.
 - `docs/reports/mkt-a-wiki-unblock-2245-handoff.yaml` — gate-input file. Top-level `ready_for_2227: false`; per-target OCIMF entry `ready_for_2227: true`; CSA entries `ready_for_2227: false` with blocker explicitly noting "intentionally split to #2522".
-- `.claude/rules/calc-citation-contract.md` — #2471 frontmatter contract (`code_id`, `publisher`, `revision` required for standards-derived constants); applies to standards-page frontmatter even when no calc consumer exists yet (forward-adopt).
+- `docs/rules/calc-citation-contract.md` — #2471 frontmatter contract (`code_id`, `publisher`, `revision` required for standards-derived constants); applies to standards-page frontmatter even when no calc consumer exists yet (forward-adopt).
 
 ### Gaps identified
 

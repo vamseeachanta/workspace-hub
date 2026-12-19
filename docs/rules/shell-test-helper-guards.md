@@ -66,7 +66,7 @@ review-enforced.
 `if ! declare -F f; then f() {...}; fi` — the checker already treats both as defined. A
 single-mode script with no selector and no substitution-based assertions needs only item 2.
 
-**Enforcement gradient** (per [`patterns.md`](patterns.md)): Level 2 script now. Promote to a
+**Enforcement gradient** (per [`patterns.md`](../../.claude/rules/patterns.md)): Level 2 script now. Promote to a
 pre-commit hook on staged `*/tests/*.sh` once it has run clean across sibling repositories.
 
 **Related:** [`reproducibility-is-not-correctness.md`](reproducibility-is-not-correctness.md)

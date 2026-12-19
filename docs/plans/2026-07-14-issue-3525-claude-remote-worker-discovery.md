@@ -18,7 +18,7 @@
 - `config/workstations/registry.yaml` identifies `ace-win-2` as a canonical role alias, records Windows, `ssh: null`, Claude/Codex/Gemini availability, and `telegram_hermes.dispatch_enabled: false`. The discovery will treat that registry state as local policy evidence, not as proof of an Anthropic product capability.
 - `docs/ops/telegram-hermes-multimachine-control-plane.md` keeps Windows hosts desktop/status-only and requires a separately approved dispatch plan before unattended work. The discovery will preserve that fail-closed posture.
 - `docs/ops/windows-macos-dispatch-parity.md` documents a coordinator-routed, outbound pull-worker architecture with leases and no inbound per-host bot. The discovery will use it as the smallest existing workspace fallback precedent, while independently testing whether an official Anthropic feature supersedes it.
-- `config/scheduled-tasks/schedule-tasks.yaml` and `.claude/rules/scheduler-mutation-safety.md` establish that scheduler registry evidence does not authorize live Windows Task Scheduler mutation. The discovery will inspect documentation and source only; it will not enumerate or change live scheduled tasks.
+- `config/scheduled-tasks/schedule-tasks.yaml` and `docs/rules/scheduler-mutation-safety.md` establish that scheduler registry evidence does not authorize live Windows Task Scheduler mutation. The discovery will inspect documentation and source only; it will not enumerate or change live scheduled tasks.
 - `docs/plans/2026-06-18-issue-3207-agy-headless-dispatch.md` records a prior headless-dispatch design and its risks around unattended permission bypass, argv limits, live quota use, and isolated working directories. The discovery will treat these as threat-model inputs, not as a reusable Claude solution.
 - `docs/plans/2026-05-20-issue-2756-licensed-win-1-solver-status-lane-baseline.md` records the prior decision to keep a licensed Windows host manual/status-only until Windows dispatch parity is proven. The discovery will test whether current supported Anthropic capabilities change that conclusion for ace-win-2.
 
@@ -27,7 +27,7 @@
 | Standard or policy | Status | Source |
 |---|---|---|
 | Issue planning and explicit user approval | active | `.claude/skills/coordination/issue-planning-mode/SKILL.md` |
-| Scheduler mutation safety | active; discovery must remain non-mutating | `.claude/rules/scheduler-mutation-safety.md` |
+| Scheduler mutation safety | active; discovery must remain non-mutating | `docs/rules/scheduler-mutation-safety.md` |
 | Secrets via environment/local secret stores only | active | `docs/ops/telegram-hermes-multimachine-control-plane.md` |
 | Legal/client-identifier scan | required before commit | `scripts/legal/legal-sanity-scan.sh` |
 

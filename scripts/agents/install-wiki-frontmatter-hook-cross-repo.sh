@@ -11,7 +11,7 @@
 #      content under a tracked path makes drift auditable).
 #   2. Vendors a copy of config/client-wikis.yml to
 #      `.workspace-hub/client-wikis.yml` (the script's default registry
-#      resolution path; see .claude/rules/wiki-sibling-routing.md).
+#      resolution path; see docs/rules/wiki-sibling-routing.md).
 #   3. Adds `.workspace-hub/` to the wiki repo's .gitignore if not already
 #      present (r2-F7 fix from plan adversarial review).
 #   4. Wires the check into the wiki repo's pre-commit hook (idempotent —
@@ -25,7 +25,7 @@
 # keeps concerns clean. The cross-repo installer pattern (vendoring, dirty-skip,
 # idempotent wiring) is preserved verbatim from #2722.
 #
-# Manual re-sync procedure (per .claude/rules/wiki-sibling-routing.md):
+# Manual re-sync procedure (per docs/rules/wiki-sibling-routing.md):
 #   git -C workspace-hub pull && \
 #   bash scripts/agents/install-wiki-frontmatter-hook-cross-repo.sh
 

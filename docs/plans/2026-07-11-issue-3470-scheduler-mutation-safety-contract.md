@@ -93,7 +93,7 @@ Distinct sources consulted: issue body, #3347 plan, current mutation code, cron 
 | Enforcement script | `scripts/enforcement/check-scheduler-mutation-surfaces.py` |
 | Enforcement tests | `tests/enforcement/test_scheduler_mutation_surfaces.py` |
 | Automatic gate | `.github/workflows/enforcement-gate.yml` |
-| Durable policy | `.claude/rules/scheduler-mutation-safety.md` |
+| Durable policy | `docs/rules/scheduler-mutation-safety.md` |
 | Operator documentation | `docs/ops/scheduled-tasks.md` |
 | Review artifacts | `scripts/review/results/2026-07-11-plan-3470-*.md` |
 
@@ -194,7 +194,7 @@ The included record set will be the union of all registered direct/transitive pa
 | Create | `config/scheduled-tasks/mutation-surfaces.yaml` | Record the exact reviewed mutation inventory, local target identity, guarantees, and disposition. |
 | Create | `scripts/enforcement/check-scheduler-mutation-surfaces.py` | Fail closed on unregistered mutators or invalid safety metadata. |
 | Create | `tests/enforcement/test_scheduler_mutation_surfaces.py` | Drive implementation with discovery, schema, adversarial near-match, and drift tests. |
-| Create | `.claude/rules/scheduler-mutation-safety.md` | Make semantic ownership, local-target binding, and transaction requirements durable. |
+| Create | `docs/rules/scheduler-mutation-safety.md` | Make semantic ownership, local-target binding, and transaction requirements durable. |
 | Create | `docs/reports/2026-07-11-issue-3470-scheduler-mutation-safety.html` | Publish the human-readable audit and migration matrix. |
 | Modify | `.github/workflows/enforcement-gate.yml` | Invoke the checker automatically and verify the committed HTML is current. |
 | Modify | `docs/ops/scheduled-tasks.md` | Link the registry/check and explain scheduler identities and audit-only usage. |

@@ -17,7 +17,7 @@
 | Published aggregate | `config/ai-tools/account-usage-latest.json`, `docs/reports/ai-account-usage.md` | What every machine and agent reads. Hourly, commit-if-changed, `[skip ci]`. |
 | Cron wrapper | `scripts/fleet/account-usage-cron.sh` | ff-only pull, collect, commit only the two files, push with one rebase retry. Never resets or discards. |
 | Installer (collector VM) | `scripts/fleet/install-fleet-collector-cron.sh` | Checks PyYAML, origin push, ssh BatchMode reachability per host; installs the marked crontab line `7 * * * *`; `--run` does a first pass. |
-| Routing rule | `.claude/rules/model-routing.md` | "Account headroom" paragraph: read the recommendation before marathons/dispatch, label `machine:<host>`. |
+| Routing rule | `docs/rules/model-routing.md` | "Account headroom" paragraph: read the recommendation before marathons/dispatch, label `machine:<host>`. |
 | Codex 0.157 fix | `scripts/ai/assessment/query-codex-usage.sh` | Weekly window is now `primary` with `windowDurationMins 10080`, `secondary` null; classify by window length. The old jq rejected every payload, so the statusline had been falling back to "manual" (0%). |
 
 ### Why per account, not per machine

@@ -137,14 +137,14 @@ No `src/` non-test callers need migration. The orchestrator (2) and `common/pipe
 7. **Audit `DNVWallThickness._resolve_design_factors`** — defaults are hard-coded
    (`gamma_m=1.15`, `gamma_sc=1.046`, `alpha_u=0.96`, `alpha_fab=1.0`, `alpha_mpt=0.75`,
    `alpha_spt=1.0`, `ovality=0.005`). These are DNV-OS-F101 numerics; need to verify which
-   edition (2017, 2021) and emit a `Citation` per `.claude/rules/calc-citation-contract.md`.
+   edition (2017, 2021) and emit a `Citation` per `docs/rules/calc-citation-contract.md`.
    The class uses `_extract_year_from_code()` to read the year from the specification-code string,
    but the defaults don't change by year — silent edition-drift hazard, mirroring the cathodic-
    protection cluster in #2694.
 
 ### Phase 5: Calc-citation follow-up
 
-8. Per `.claude/rules/calc-citation-contract.md`, none of the 5 files emit `Citation` instances
+8. Per `docs/rules/calc-citation-contract.md`, none of the 5 files emit `Citation` instances
    despite using DNV-OS-F101, API RP 1111, API STD 2RD, API RP 16Q, API TR 5C3, 30 CFR Part 250,
    ASME B31.4/.8 constants. Once consolidated on (4), wiki citations should be wired in for at
    least the DNV partial-safety factors and the API RP 1111 strain-based design transition.

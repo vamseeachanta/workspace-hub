@@ -109,7 +109,7 @@ to *what is shipped*.
 > *Proof:* `docs/gtm/fowt-engineering-scope.md`,
 > `digitalmodel/src/digitalmodel/orcaflex/mooring_design.py` (with
 > DNV-OS-E301 citation pilot per
-> `.claude/rules/calc-citation-contract.md`),
+> `docs/rules/calc-citation-contract.md`),
 > `digitalmodel/src/digitalmodel/orcawave/`.
 
 ### 1.7 Engineering rigor — citation-bound, multi-AI cross-reviewed
@@ -122,7 +122,7 @@ to *what is shipped*.
 > Engineering enforcement lives in scripts and hooks, not in slides.
 >
 > *Proof:* `docs/methodology/published/` (4 publication-ready
-> methodology docs), `.claude/rules/calc-citation-contract.md`,
+> methodology docs), `docs/rules/calc-citation-contract.md`,
 > `digitalmodel/src/digitalmodel/citations/schema.py`.
 
 ---

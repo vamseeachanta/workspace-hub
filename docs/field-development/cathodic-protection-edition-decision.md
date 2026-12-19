@@ -276,7 +276,7 @@ Either is reportable as a calc-defensibility defect at a DNV class survey.
 
 ### Proposed phased plan (deferred to a separate plan PR; this doc is investigation only)
 
-> All four phases must comply with `.claude/rules/calc-citation-contract.md`. Edition selection must
+> All four phases must comply with `docs/rules/calc-citation-contract.md`. Edition selection must
 > emit a `Citation` instance per #2685 once that pilot lands.
 
 - **Phase α (1 PR, low-risk):** Surface explicit `edition: Literal["2017", "2021"] = "2021"` parameter

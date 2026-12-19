@@ -10,7 +10,7 @@ owner: owner (rulings); team keeps the map current
 verified_at: "2026-11-27T15:45:00Z"
 private_detail: fleet-ops docs/knowledge-maps/ai-seats.yaml (private repository)
 sources:
-  - .claude/rules/model-routing.md (lane table, account-headroom paragraph)
+  - docs/rules/model-routing.md (lane table, account-headroom paragraph)
   - config/ai-tools/ai-accounts.yaml (seat ids, holder roles, routing policy block)
   - scripts/fleet/account-usage-cron.sh (hourly collector)
   - scripts/fleet/collect_account_usage_fleet.py (fan-out and aggregate)
@@ -35,8 +35,8 @@ refresh:
     read_agy_record: "git -C <fleet-ops> show origin/intake/ledger:dashboard/agy-account-usage.json"
     cli_presence: "claude --version; codex --version; codex login status; agy --version"
 standard:
-  rule: .claude/rules/model-routing.md
-  also: [.claude/rules/merge-authorization.md, .claude/rules/workstation-hygiene.md, .claude/rules/licensed-solver-dispatch.md]
+  rule: docs/rules/model-routing.md
+  also: [docs/rules/merge-authorization.md, docs/rules/workstation-hygiene.md, docs/rules/licensed-solver-dispatch.md]
   identity_rule: >
     Seats are named by config id only. Identity is a fingerprint (first 12 hex
     of SHA-256 of the lowercased login email) printed by the probe; no address,

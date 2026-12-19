@@ -9,8 +9,8 @@
 > **Sibling precedent (W2-B, ASME):** [#2591](https://github.com/vamseeachanta/workspace-hub/issues/2591) (OPEN) — closest welding cousin (ASME BPVC IX qualifies welders/procedures that AWS D1.1 references). **NEW W5 convention call-out:** the `cross_references` frontmatter convention is introduced de novo in this plan (NOT inherited from W2-B — verified by `grep -E "cross_references" docs/plans/2026-05-02-issue-2591-llm-wiki-W2B-engineering-standards-asme.md` returning no matches; W2-B does not carry this convention). W5 is the first appearance of `cross_references` anywhere in the workspace; reviewers must scrutinize the new shape. See MAJOR-2/MAJOR-3 fix-out at "Cross-references convention introduction" below.
 > **Sibling precedent (W4-A, NACE):** [#2599](https://github.com/vamseeachanta/workspace-hub/issues/2599) (OPEN) — direct shape precedent; revised-after-r1 framing of #2471 sanction-scope is adopted verbatim.
 > **Sibling precedent (W4-B, BSI):** [#2600](https://github.com/vamseeachanta/workspace-hub/issues/2600) (OPEN) — sibling 2026-05-03 batch plan, shape parity expected.
-> **Path sanction (AWS):** Local sanctioning authority is `knowledge/wikis/engineering-standards/CLAUDE.md` directory schema (defines `wiki/standards/<code-id>.md` routing for the engineering-standards domain — see Evidence excerpt). Frontmatter contract per `.claude/rules/calc-citation-contract.md` rule 2 (`code_id`/`publisher`/`revision`). **Note:** [#2471](https://github.com/vamseeachanta/workspace-hub/issues/2471) (CLOSED) codified the path-routing decision for CSA-Z276 specifically (verified per memory `project_wiki_standards_path_decision.md`); it is NOT a general-standards path sanction and is referenced here only as the historical origin of the frontmatter triple, not as AWS path authority.
-> **Citation contract:** `.claude/rules/calc-citation-contract.md` rule 2 — every standards-derived constant in a calc module must resolve to a wiki page with `code_id`/`publisher`/`revision` frontmatter.
+> **Path sanction (AWS):** Local sanctioning authority is `knowledge/wikis/engineering-standards/CLAUDE.md` directory schema (defines `wiki/standards/<code-id>.md` routing for the engineering-standards domain — see Evidence excerpt). Frontmatter contract per `docs/rules/calc-citation-contract.md` rule 2 (`code_id`/`publisher`/`revision`). **Note:** [#2471](https://github.com/vamseeachanta/workspace-hub/issues/2471) (CLOSED) codified the path-routing decision for CSA-Z276 specifically (verified per memory `project_wiki_standards_path_decision.md`); it is NOT a general-standards path sanction and is referenced here only as the historical origin of the frontmatter triple, not as AWS path authority.
+> **Citation contract:** `docs/rules/calc-citation-contract.md` rule 2 — every standards-derived constant in a calc module must resolve to a wiki page with `code_id`/`publisher`/`revision` frontmatter.
 > **Governance reference:** [#2482](https://github.com/vamseeachanta/workspace-hub/issues/2482) — vendor-derivative deny-list (raw text MUST stay in `/mnt/ace`).
 > **Calc-citation pilot (epic-level):** [#2481](https://github.com/vamseeachanta/workspace-hub/issues/2481) (CLOSED) — DNV-OS-E301 mooring safety factors pilot. W5 does NOT extend the pilot; downstream wiring is a calc-module concern.
 > **Review artifacts:** `scripts/review/results/2026-05-03-plan-W5-claude-internal.md` (single-author Claude r1, to be produced as part of plan-review per `feedback_permission_gate_blocks_cross_review.md`). Codex/Gemini UNAVAILABLE per memory (codex-cli 0.124.0 stdin-hang #2479; Gemini sandbox cwd=/tmp blocks workspace-hub overlay reads).
@@ -67,7 +67,7 @@ The promoted set is corpus-bound (everything has a raw on-disk PDF) AND citation
 - `docs/plans/2026-05-02-issue-2586-llm-wiki-W1A-engineering-standards-api.md` — original W1-A pattern (API standards); confirms cross-reference framing for API 1104 / API 650 ↔ AWS D1.1 welding-procedure overlap.
 - `data/document-index/standards-transfer-ledger.yaml` — searched for AWS: **1 row exists** (`id: AWS-A5.10`, `status: done`, `repo: mkt-a`, no `doc_path` populated). All other 5 (or 4) priority pages require new ledger rows. The existing AWS-A5.10 row will be ENRICHED (`doc_path` populated) NOT duplicated.
 - `data/document-index/online-resource-registry.yaml` — searched for AWS publisher portal: no `aws_pubs` or `aws_store` entry currently. Public URL `https://pubs.aws.org/` will be referenced in page bodies; registry follow-up is OUT OF SCOPE for W5 (separate registry-grooming issue).
-- `.claude/rules/calc-citation-contract.md` — citation contract this plan exists to satisfy.
+- `docs/rules/calc-citation-contract.md` — citation contract this plan exists to satisfy.
 - `.claude/rules/coding-style.md` and `.claude/rules/patterns.md` — universal rules.
 
 ### Project memory consulted
@@ -257,7 +257,7 @@ cross_links:
 
 ## Why this page exists
 Resolver target for digitalmodel `Citation` instances per
-.claude/rules/calc-citation-contract.md. Contains no clause text.
+docs/rules/calc-citation-contract.md. Contains no clause text.
 
 ## Where to find the full text
 - Raw PDF: <absolute /mnt/ace/... path> (read-only, vendor-derivative; do not copy into git per #2482)
@@ -272,7 +272,7 @@ reflects the on-disk corpus only.
 ## Cross-references
 - [[asme-bpvc-ix]] (ASME BPVC IX qualifies welders/procedures — page does NOT yet exist; W2-B will create)
 - [[api-1104]] (companion pipeline-welding code — page does NOT yet exist; W1-A or follow-up)
-- [Calc citation contract](../../../../../.claude/rules/calc-citation-contract.md)
+- [Calc citation contract](../../../../../docs/rules/calc-citation-contract.md)
 ```
 
 The test file uses a parametrized fixture iterating over the 5-6 page paths.
@@ -304,7 +304,7 @@ All tests in a single file `tests/knowledge/test_engineering_standards_aws.py`. 
 | Test name | What it verifies | Expected input | Expected output |
 |---|---|---|---|
 | `test_page_exists` | each of the 5-6 standards files is present | filename in `EXPECTED_PAGES` | file resolves under `wiki/standards/` |
-| `test_frontmatter_has_code_id` | required key per `.claude/rules/calc-citation-contract.md` rule 2 | YAML frontmatter | `code_id` non-empty, lowercase-kebab; filename stem equals `code_id` verbatim (e.g., `aws-d1-1.md` ↔ `aws-d1-1`) |
+| `test_frontmatter_has_code_id` | required key per `docs/rules/calc-citation-contract.md` rule 2 | YAML frontmatter | `code_id` non-empty, lowercase-kebab; filename stem equals `code_id` verbatim (e.g., `aws-d1-1.md` ↔ `aws-d1-1`) |
 | `test_frontmatter_has_publisher_aws` | publisher discipline | YAML frontmatter | `publisher == "AWS"`; if present, `publisher_full == "American Welding Society"` |
 | `test_frontmatter_has_revision` | revision presence per calc-citation-contract rule 2 | YAML frontmatter | `revision` non-empty string; matches AWS regex `^(\d{4}\|public-metadata-required-before-citation-use)$`. A5.5 expected literal `"1996"` (placeholder reserved for OPTIONAL filler-metal-overview only). |
 | `test_frontmatter_has_extraction_policy_metadata_only` | bounds enforcement | YAML frontmatter | `extraction_policy == "metadata-only"` and `raw_copy_allowed is False` |

@@ -284,7 +284,7 @@ if [[ -f "$gate" ]] && have jq; then
   [[ "$dec" == "block" ]] && b1="deny" || { [[ -n "$dec" ]] && b1="allow"; }
 fi
 b2="n/a"; [[ -f "${WS}/.claude/skills/coordination/issue-planning-mode/SKILL.md" ]] && b2="ok"
-b3="n/a"; [[ -d "${WS}/.claude/rules" ]] && { grep -rqi 'HTML.*default\|default.*HTML' "${WS}/.claude/rules" 2>/dev/null && b3="html" || b3="other"; }
+b3="n/a"; [[ -d "${WS}/.claude/rules" ]] && { grep -rqi 'HTML.*default\|default.*HTML' "${WS}/.claude/rules" "${WS}/docs/rules" 2>/dev/null && b3="html" || b3="other"; }
 b4="n/a"; szgate="${WS}/scripts/enforcement/check-harness-file-size.sh"
 [[ -f "$szgate" ]] && { sandbox bash "$szgate" >/dev/null 2>&1 && b4="pass" || b4="fail"; }
 b5="n/a"; settings="${WS}/.claude/settings.json"

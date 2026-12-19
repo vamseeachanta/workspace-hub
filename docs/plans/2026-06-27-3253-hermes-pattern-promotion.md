@@ -110,7 +110,7 @@ the detector pure-core/inject-notify pattern. **It adds NO matrix dimension** (j
 Not applicable — harness/self-improvement infrastructure, no engineering standard involved.
 
 ### LLM Wiki pages consulted
-No relevant wiki pages — harness-internal change, out of scope of `.claude/rules/wiki-sibling-routing.md`
+No relevant wiki pages — harness-internal change, out of scope of `docs/rules/wiki-sibling-routing.md`
 ("Do not apply when … workspace-hub-internal artifact").
 
 ### Documents consulted

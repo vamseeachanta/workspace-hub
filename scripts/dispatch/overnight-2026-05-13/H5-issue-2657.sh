@@ -14,7 +14,7 @@ LOG="$LOG_DIR/${SESSION}-issue-${ISSUE}.log"
 
 PROMPT='Run /goal on issue #2657 (Hermes llm-wiki spinout path drift remediation).
 
-FIRST: fetch the /goal catalog and rule per .claude/rules/goal-invocation.md.
+FIRST: fetch the /goal catalog and rule per docs/rules/goal-invocation.md.
 
 Catalog match: Tier 2 #27 knowledge wiki coverage expansion [bidirectional] — path-drift fix supports wiki operations.
 

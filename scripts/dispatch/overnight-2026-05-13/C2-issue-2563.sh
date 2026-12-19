@@ -13,7 +13,7 @@ LOG="$LOG_DIR/${SESSION}-issue-${ISSUE}.log"
 
 PROMPT='Run /goal on issue #2563 (Telegram mobile access for Hermes AI control).
 
-FIRST: fetch the /goal catalog and rule per .claude/rules/goal-invocation.md.
+FIRST: fetch the /goal catalog and rule per docs/rules/goal-invocation.md.
 
 Catalog match: Tier 1 #18 error handling standardization [execution-heavy] — closest fit; messaging-integration patterns inherit the standardization shape.
 

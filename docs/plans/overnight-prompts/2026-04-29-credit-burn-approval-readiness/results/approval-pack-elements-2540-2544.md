@@ -36,7 +36,7 @@
 | LNG terminal A / mkt-a confidentiality | mkt-a project IP, FST-1/FST-2 docs, Capricorn/Taurus subdirs | Addendum L322–L342: split approval — pointer/scout subset is metadata-only; document abstracts/quotes deferred to a separate post-scout plan; row-level clearance schema mandated; DEMOLITION/CAPRICORN/TAURUS excluded | OK at plan level; extraction tranche stays blocked pending clearance |
 | Standards copyright | API/ASME/DNV/ISO licensing | #2543 addendum (already executed): metadata-only; no clauses, no figures; revision/source/date frontmatter required from public publisher | OK — already executed cleanly (b0dac4608) |
 | Training material IP | lng-a University internal authoring | #2542 addendum (already executed): per-artifact IP screen, authored summaries only, no slide/notes/figure copying, no OCR | OK — already executed cleanly (b0dac4608) |
-| llm-wiki vendor-derivative deny-list (`.claude/rules/calc-citation-contract.md` rule 7) | `knowledge/wikis/*/wiki/sources/` cannot host standards excerpts | Addenda explicitly route standards content to `engineering-standards/wiki/standards/` per #2471 schema; `sources/*` pages remain pointer-only | OK |
+| llm-wiki vendor-derivative deny-list (`docs/rules/calc-citation-contract.md` rule 7) | `knowledge/wikis/*/wiki/sources/` cannot host standards excerpts | Addenda explicitly route standards content to `engineering-standards/wiki/standards/` per #2471 schema; `sources/*` pages remain pointer-only | OK |
 | #2534 retention boundary | Source/staging deletion before 2026-05-28 | All four addenda explicitly carve cleanup out of scope | OK |
 
 ## Ready-now command/comment pack

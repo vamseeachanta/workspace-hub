@@ -109,7 +109,7 @@ record will live in `workspace-hub/docs/standards/`, not the wiki.
 - `#3290` (parent epic, Theme C contract convergence), `#3281` (Deterministic Workflow API epic), `#3284`
   (discovery manifest — downstream consumer of this schema), `#3282` (ResultEnvelope), `#3283` (golden harness,
   **deferred to Wave 2** per D6), `#3067` (UV-contract doc) — all OPEN.
-- `.claude/rules/calc-citation-contract.md` — the request/response provenance fields will eventually wire to
+- `docs/rules/calc-citation-contract.md` — the request/response provenance fields will eventually wire to
   the Citation sidecar shape (#3282 deliverable); this plan only **reserves** the optional schema slots, it does
   not implement provenance.
 

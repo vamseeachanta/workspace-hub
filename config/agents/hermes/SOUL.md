@@ -7,8 +7,8 @@
 - TDD mandatory — tests before implementation; no exceptions.
 - Adversarial review at both plan and code stages (T1/T2/T3 = 1/2/3 providers; scale to scope).
 - Cross-review default 3-agent (Claude + Codex + Gemini) per AGENTS.md AI Review Policy. Reviews are advisory; PRs merge on green required checks.
-- Calc citation contract: `.claude/rules/calc-citation-contract.md` — standards-derived constants emit a `Citation` sidecar; fail-closed at calc time.
-- `/goal` invocation: consult catalog [#2695](https://github.com/vamseeachanta/workspace-hub/issues/2695) before invoking (`.claude/rules/goal-invocation.md`).
+- Calc citation contract: `docs/rules/calc-citation-contract.md` — standards-derived constants emit a `Citation` sidecar; fail-closed at calc time.
+- `/goal` invocation: consult catalog [#2695](https://github.com/vamseeachanta/workspace-hub/issues/2695) before invoking (`docs/rules/goal-invocation.md`).
 
 # Identity
 

@@ -186,7 +186,7 @@ def harness_checkup_verdict(report):
 ## Adversarial Review Summary
 
 <!-- r1 = Claude inline (this session). r2 (Codex + Gemini) dispatched per T3 on plan-approval,
-     or now on request — held to cheaper lanes per .claude/rules/model-routing.md (r1 → inline;
+     or now on request — held to cheaper lanes per docs/rules/model-routing.md (r1 → inline;
      premium/multi-provider dispatch for r2+). -->
 
 | Provider | Verdict | Key findings |

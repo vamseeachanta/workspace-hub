@@ -1,6 +1,6 @@
 # Human decisions on local HTML decision boards — agent rule
 
-**The team decides everything else; the owner decides only client-facing emails and messages, spending money, and items he is already holding. When one of those has more than one card of context it goes on a local HTML decision board with the recommendation marked. A single short question may be asked in chat.**
+**The team decides everything else. The owner decides only rule 4 items of the 10 rules (money and purchases, messages sent in his name, sign-ins and credentials, installing new software) and real changes of direction (rule 9). Ask one question with a recommendation. Use a local HTML decision board, with the recommendation marked, only when the owner asks for one or several such decisions are pending at once.**
 
 **Why:** the owner decides at their own pace with sources and trade-offs side by side.
 Questions asked in chat lose their context, get answered piecemeal, and leave no record.

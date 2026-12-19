@@ -22,7 +22,7 @@ All four paths are within the Allowed-writes list from the Terminal 2 prompt. No
   - 4 lng-a-authored embedded calculations (`Embedded Charts/`)
   - 5 lng-a-authored Lunch and Learn PDFs (`ADMIN-FORM-02 - * Lunch and Learn ...`)
   - 1 syllabus snapshot from `Superceeded/` for taxonomy validation
-- **Vendor-derivative deny-list applied** to every file under `*/References/` (API 16D/17D/17E/17G/17H/17I, BS EN ISO 13628-5, IEC 60502-1/2, FMC, Duco, OTC, Subsea Engineering Handbook). These are routed citation-only via `wiki/standards/<code-id>.md` per `.claude/rules/calc-citation-contract.md` and #2482.
+- **Vendor-derivative deny-list applied** to every file under `*/References/` (API 16D/17D/17E/17G/17H/17I, BS EN ISO 13628-5, IEC 60502-1/2, FMC, Duco, OTC, Subsea Engineering Handbook). These are routed citation-only via `wiki/standards/<code-id>.md` per `docs/rules/calc-citation-contract.md` and #2482.
 - **Client-IP packs deferred** (SONANGOL, ENI, DSME, Stat/IFP, Operator Training/Azurite). Plan recommends a separate IP-screening child issue rather than tranche-1 inclusion.
 - **Calc-citation precondition recorded**: at least `wiki/standards/api-17e.md` must be created with #2471 frontmatter before the `umbilical-tube-sizing-api-17e` concept page is emitted; conditional on `api-17g.md` or `api-16d.md` for the accumulator-sizing calc.
 - **De-duplication strategy explicit**: `draft presentations/...` siblings hash-verified before extraction to avoid double-ingest.

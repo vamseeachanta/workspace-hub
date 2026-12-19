@@ -26,10 +26,10 @@ generic "client delivery team" type in this public file.
 | Nobody | Handling passwords, tokens, card or bank details; force-push; client names in public repositories |
 
 Table 1. Decision rights. Sources: `AGENTS.md`, `config/agents/SHARED_SOUL.md`
-(Authorization), `.claude/rules/merge-authorization.md`.
+(Authorization), `docs/rules/merge-authorization.md`.
 
 Owner decisions that need more than one line go on a local HTML decision board
-with the recommendation marked (`.claude/rules/human-decision-boards.md`). A
+with the recommendation marked (`docs/rules/human-decision-boards.md`). A
 card left undecided is not consent.
 
 ## Role types

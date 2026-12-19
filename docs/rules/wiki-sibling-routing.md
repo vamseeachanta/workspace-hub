@@ -29,7 +29,7 @@
    - `generic → worldenergydata-wiki`: full URL allowed (both public/private boundaries permit it).
    - `client → worldenergydata-wiki`: full URL allowed.
 
-6. **Sanitized ↔ unsanitized referencing.** Client wikis hold full-fidelity unsanitized content. Generic wiki holds sanitized derivatives safe for cross-client reuse. **Client → generic:** when a client project relies on a sanitized concept/standard/methodology (e.g., OCIMF MEG3/MEG4 Annex A), the client wiki **references** the generic wiki slug — does NOT re-derive locally. **Generic ← client:** only via the abstraction gate (Skill D: [`research/llm-wiki-public-private-routing`](../skills/research/llm-wiki-public-private-routing/SKILL.md)). Once promoted to generic, the client wiki references it instead of holding a local copy.
+6. **Sanitized ↔ unsanitized referencing.** Client wikis hold full-fidelity unsanitized content. Generic wiki holds sanitized derivatives safe for cross-client reuse. **Client → generic:** when a client project relies on a sanitized concept/standard/methodology (e.g., OCIMF MEG3/MEG4 Annex A), the client wiki **references** the generic wiki slug — does NOT re-derive locally. **Generic ← client:** only via the abstraction gate (Skill D: [`research/llm-wiki-public-private-routing`](../../.claude/skills/research/llm-wiki-public-private-routing/SKILL.md)). Once promoted to generic, the client wiki references it instead of holding a local copy.
 
 ## Do not apply when
 
@@ -72,9 +72,9 @@ Re-sync procedure (manual): `git -C workspace-hub pull && scripts/agents/install
 
 - [`codes-standards-data-routing.md`](codes-standards-data-routing.md) — vendor-licensed standards data routing (private llm-wiki) + public-domain federal-data routing (worldenergydata-wiki §6).
 - [`calc-citation-contract.md`](calc-citation-contract.md) — sidecar emission schema (extended for `source_sibling:` + `source_project:` per this rule's Output Layer).
-- [`research/llm-wiki-public-private-routing`](../skills/research/llm-wiki-public-private-routing/SKILL.md) (Skill D) — abstraction-gate decision tree for content promotion from client wikis to generic.
-- [`coordination/client-llm-wiki-factory`](../skills/coordination/client-llm-wiki-factory/SKILL.md) — operator checklist for bootstrapping new `llm-wiki-<client>` repos; updated to instantiate `projects/_template-project/` skeleton at Step 5b.
-- [`coordination/issue-planning-mode`](../skills/coordination/issue-planning-mode/SKILL.md) — references the `Client:`/`Project:` planning-template fields added per this rule.
+- [`research/llm-wiki-public-private-routing`](../../.claude/skills/research/llm-wiki-public-private-routing/SKILL.md) (Skill D) — abstraction-gate decision tree for content promotion from client wikis to generic.
+- [`coordination/client-llm-wiki-factory`](../../.claude/skills/coordination/client-llm-wiki-factory/SKILL.md) — operator checklist for bootstrapping new `llm-wiki-<client>` repos; updated to instantiate `projects/_template-project/` skeleton at Step 5b.
+- [`coordination/issue-planning-mode`](../../.claude/skills/coordination/issue-planning-mode/SKILL.md) — references the `Client:`/`Project:` planning-template fields added per this rule.
 
 ## Related issues
 

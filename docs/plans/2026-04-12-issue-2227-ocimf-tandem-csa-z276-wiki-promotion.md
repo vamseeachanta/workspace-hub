@@ -43,7 +43,7 @@
 - `docs/plans/2026-04-16-issue-2207-standards-codes-provenance-reuse-contract.md` — CLOSED; defines the reuse contract this plan consumes.
 - `docs/plans/2026-04-23-issue-2471-standards-wiki-path-sanction.md` (on `plan/issue-2471-standards-wiki-path-sanction`) — Phase 2 prereq (codification of `wiki/standards/` schema + lint + gitignore re-include).
 - `docs/reports/mkt-a-wiki-unblock-2245-handoff.yaml` — authoritative per-target blocker evidence.
-- `.claude/rules/calc-citation-contract.md` — mandates `code_id`/`publisher`/`revision` frontmatter on standards pages so downstream calc modules can emit Citations against them.
+- `docs/rules/calc-citation-contract.md` — mandates `code_id`/`publisher`/`revision` frontmatter on standards pages so downstream calc modules can emit Citations against them.
 - `feedback_issue_2460_approval_binding.md` — approval markers must be revision-bound (SHA + review artifact paths + storage surface), not mutable file-path refs; v5 closure path is locked per this rule.
 - Issue #2227 comment thread (2026-04-12 → 2026-04-23): #2244 triage routed broader CSA/API breadth to #2283/#2284/#2285/#2286/#2287; rollback 2026-04-21 15:07 moved label → `status:plan-review`.
 
@@ -84,7 +84,7 @@ CSA pages are NOT a Branch A or Branch B deliverable for #2227 anymore — they 
 ## Scope Boundaries
 
 ### In scope now (Branch A path, Phase 1, only if content sub-gate passes)
-- Create `knowledge/wikis/engineering/wiki/standards/ocimf-tandem-mooring.md` (git-tracked location). Frontmatter MUST include forward-adopted #2471 fields: `code_id: OCIMF-TANDEM-MOORING`, `publisher: OCIMF`, `revision: <as-recorded-in-ledger>` so downstream calc modules per `.claude/rules/calc-citation-contract.md` can resolve citations against this page once they need to.
+- Create `knowledge/wikis/engineering/wiki/standards/ocimf-tandem-mooring.md` (git-tracked location). Frontmatter MUST include forward-adopted #2471 fields: `code_id: OCIMF-TANDEM-MOORING`, `publisher: OCIMF`, `revision: <as-recorded-in-ledger>` so downstream calc modules per `docs/rules/calc-citation-contract.md` can resolve citations against this page once they need to.
 - Narrowly grounded update to `knowledge/wikis/engineering/wiki/standards/ocimf-meg4.md` citing tandem-mooring cross-reference from ledger notes only (≤ 10 added lines per T7).
 - Append promotion entry to `knowledge/wikis/engineering/wiki/log.md`; add row to `knowledge/wikis/engineering/wiki/index.md` under `## Standards`.
 - Commit `tests/knowledge/test_ocimf_tandem_promotion.py` with all listed tests, and conditional skip logic per T-skip rules (see §TDD).
@@ -225,7 +225,7 @@ Targets:
 - knowledge/wikis/marine-engineering/wiki/standards/csa-z276-1-20.md
 - knowledge/wikis/marine-engineering/wiki/standards/csa-z276-18.md
 
-Frontmatter contract (from #2471 + .claude/rules/calc-citation-contract.md):
+Frontmatter contract (from #2471 + docs/rules/calc-citation-contract.md):
 - code_id, publisher, revision (REQUIRED)
 
 Prereqs:
@@ -342,7 +342,7 @@ All tests will live at `tests/knowledge/test_ocimf_tandem_promotion.py` (new fil
 - [ ] `uv run scripts/knowledge/llm_wiki.py lint --wiki engineering` exits 0 or warning-only.
 - [ ] Parent issue #2216 receives an implementation summary comment.
 - [ ] No CSA pages created in this issue.
-- [ ] Page frontmatter carries `code_id`/`publisher`/`revision` (or documented #2471 alias) per `.claude/rules/calc-citation-contract.md`.
+- [ ] Page frontmatter carries `code_id`/`publisher`/`revision` (or documented #2471 alias) per `docs/rules/calc-citation-contract.md`.
 
 ### Branch B (CONTENT_SUB_GATE == FAIL — current state)
 - [ ] T1 passes (gate evaluation correctness — always-PASS by design; PASS does NOT mean the live gate result is PASS).

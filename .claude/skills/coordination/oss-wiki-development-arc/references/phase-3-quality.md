@@ -66,7 +66,7 @@ Every page has the expected frontmatter fields populated correctly:
 - `code_id` (if applicable — standards/codes pages)
 - `publisher`
 - `revision`
-- (project-specific fields per `.claude/rules/calc-citation-contract.md`)
+- (project-specific fields per `docs/rules/calc-citation-contract.md`)
 
 A "consistency violation" is a missing required field, a malformed value, or a value-pattern that doesn't match the project's frontmatter schema.
 

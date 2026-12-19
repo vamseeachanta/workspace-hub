@@ -24,7 +24,7 @@
 - Gap: no wiki page currently carries a canonical `sha256:` `doc_key` in its frontmatter (verified: `grep -rln 'doc_key' knowledge/wikis/` returns empty for page bodies).
 
 ### Standards
-Not applicable — this is a doc-intelligence data-pipeline concern. No standards-derived constants are emitted, so `.claude/rules/calc-citation-contract.md` does not bind. The plan does, however, honor the rule's deny-list: pages under `knowledge/wikis/*/wiki/sources/` are vendor-derivative; the reverse lookup will cite them in `wiki_refs` when their frontmatter cites a canonical `doc_key`, but the runbook will document that cleaner traceability comes from `wiki/standards/` and `wiki/concepts/` pages once #2360 ships `doc_key` into the L3 required-set.
+Not applicable — this is a doc-intelligence data-pipeline concern. No standards-derived constants are emitted, so `docs/rules/calc-citation-contract.md` does not bind. The plan does, however, honor the rule's deny-list: pages under `knowledge/wikis/*/wiki/sources/` are vendor-derivative; the reverse lookup will cite them in `wiki_refs` when their frontmatter cites a canonical `doc_key`, but the runbook will document that cleaner traceability comes from `wiki/standards/` and `wiki/concepts/` pages once #2360 ships `doc_key` into the L3 required-set.
 
 ### LLM Wiki pages consulted
 - `knowledge/wikis/engineering/CLAUDE.md` — engineering wiki frontmatter authority. Required: `{title, tags, added, last_updated}`. Recommended: `sources` (slug list, e.g., `[dnv-rp-b401]`). No `doc_key` today.
@@ -130,7 +130,7 @@ A reverse-lookup path from `doc_key` → citing wiki pages, comprising:
 2. Hooks in `scripts/knowledge/llm_wiki.py` that invoke the emitter on add / update / delete of wiki pages.
 3. A `wiki_refs_reverse_lookup.py` CLI (mirroring `doc-key-lookup.py`'s shape) returning citing wiki pages for a given `doc_key` with deterministic exit codes.
 4. A bounded `backfill_wiki_refs.py` tool that walks existing wiki pages with `--domains` and `--limit` flags and emits a report.
-5. A runbook `docs/document-intelligence/wiki-refs-reverse-lookup.md` documenting the L3→L2 materialization rule, the `#2360`/#2362 upstream dependencies, the slug-style-out-of-scope carve-out, and the sources-deny-list per `.claude/rules/calc-citation-contract.md`.
+5. A runbook `docs/document-intelligence/wiki-refs-reverse-lookup.md` documenting the L3→L2 materialization rule, the `#2360`/#2362 upstream dependencies, the slug-style-out-of-scope carve-out, and the sources-deny-list per `docs/rules/calc-citation-contract.md`.
 
 ---
 
@@ -290,7 +290,7 @@ Mirroring the issue body's given/when/then style:
 - [ ] **Given** a wiki page that adds, edits, or removes a canonical `doc_key`, **when** `llm_wiki.py` ingest/update/delete runs, **then** the L2 sidecar is updated to reflect the new citation set; covered by `test_emit_*` tests.
 - [ ] **Given** the current 19k-page marine-engineering wiki, **when** an operator invokes the bounded backfill `uv run scripts/knowledge/backfill_wiki_refs.py --domains marine-engineering --limit 500`, **then** at most 500 pages are processed, a report is written to `docs/reports/wiki-refs-backfill-<date>.md`, and the operation completes in under one wall-clock minute on the reference machine; full-domain sweep requires `--limit 0`.
 - [ ] **Given** the issue's "at least one L2 surface stores `wiki_refs` in a durable/queryable way" requirement, **then** `data/document-index/wiki-refs-index.jsonl` is created and stores the back-link list keyed by `doc_key`. Secondary projection to `standards-transfer-ledger.yaml` rows is exercised by tests for `doc_key`-bearing rows; current-state ledger rows without `doc_key` are documented as a #2362 follow-on.
-- [ ] **Given** the runbook requirement, **then** `docs/document-intelligence/wiki-refs-reverse-lookup.md` documents (a) the L3→L2 back-link rule, (b) the slug-style carve-out, (c) the sources-deny-list per `.claude/rules/calc-citation-contract.md`, (d) the #2360 / #2362 upstream dependencies, and (e) the operational runbook for backfill cadence.
+- [ ] **Given** the runbook requirement, **then** `docs/document-intelligence/wiki-refs-reverse-lookup.md` documents (a) the L3→L2 back-link rule, (b) the slug-style carve-out, (c) the sources-deny-list per `docs/rules/calc-citation-contract.md`, (d) the #2360 / #2362 upstream dependencies, and (e) the operational runbook for backfill cadence.
 - [ ] All new tests pass: `uv run pytest scripts/knowledge/tests/test_wiki_refs.py -v`.
 - [ ] No regression: `uv run pytest scripts/knowledge/tests/ -v` passes.
 - [ ] Review artifacts present at `scripts/review/results/2026-04-26-plan-2363-{claude,codex,gemini}.md` with non-`MAJOR` final verdicts.
@@ -332,7 +332,7 @@ Revisions made vs. prior plan (`2026-04-23-issue-2363-wiki-refs-reverse-lookup.m
 
 - **Risk: "Plan describes proposed work as committed artifacts."** Per memory `feedback_plan_past_tense_artifact_claims.md`, this plan is written in future tense throughout. Verification: re-read the plan and confirm there are no claims like "the emitter has been added" or "the sidecar contains" — the plan only describes what *will* exist.
 
-- **Risk: "Sources-deny-list violation."** Pages under `knowledge/wikis/*/wiki/sources/` are vendor-derivative per `.claude/rules/calc-citation-contract.md`. The emitter does NOT discriminate by path — it materializes any wiki page that cites a canonical `doc_key`. The runbook documents that **consumers** of the reverse lookup should prefer `wiki/standards/*` and `wiki/concepts/*` pages for citation traceability, since `wiki/sources/*` pages are derivative summaries. The deny-list is a citation-emission rule (digitalmodel calc modules), not a back-link-materialization rule; conflating the two would silently drop legitimate L3→L2 evidence.
+- **Risk: "Sources-deny-list violation."** Pages under `knowledge/wikis/*/wiki/sources/` are vendor-derivative per `docs/rules/calc-citation-contract.md`. The emitter does NOT discriminate by path — it materializes any wiki page that cites a canonical `doc_key`. The runbook documents that **consumers** of the reverse lookup should prefer `wiki/standards/*` and `wiki/concepts/*` pages for citation traceability, since `wiki/sources/*` pages are derivative summaries. The deny-list is a citation-emission rule (digitalmodel calc modules), not a back-link-materialization rule; conflating the two would silently drop legitimate L3→L2 evidence.
 
 - **Risk: "Mock vs. live invocation divergence."** Per memory `feedback_mock_vs_live_invocation_divergence.md`. The TDD fixtures use synthetic wiki pages and a synthetic mini-`index.jsonl`. Before plan-approval close-out, run a live invocation: pick one engineering-wiki page, manually add a `doc_key: sha256:<known-hex>` line, run `llm_wiki.py update` on it, verify the sidecar mutates as expected, then revert. Capture the live shell session in the runbook.
 

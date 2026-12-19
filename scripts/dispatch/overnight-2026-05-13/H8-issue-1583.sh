@@ -14,7 +14,7 @@ LOG="$LOG_DIR/${SESSION}-issue-${ISSUE}.log"
 
 PROMPT='Run /goal on issue #1583 (Hermes config parity via repo ecosystem templates).
 
-FIRST: fetch the /goal catalog and rule per .claude/rules/goal-invocation.md.
+FIRST: fetch the /goal catalog and rule per docs/rules/goal-invocation.md.
 
 Catalog match: Tier 2 #29 cross-machine config parity [execution-heavy] — template + apply mechanical work, ideal Codex hand.
 

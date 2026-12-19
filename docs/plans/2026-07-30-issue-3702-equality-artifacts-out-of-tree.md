@@ -31,7 +31,7 @@ Not applicable — harness/infrastructure issue, no engineering standard involve
 
 ### LLM Wiki pages consulted
 
-No relevant wiki pages — this is workspace-hub-internal harness work, explicitly out of scope of `.claude/rules/wiki-sibling-routing.md` ("workspace-hub-internal artifact (rule, skill, doc, hook script)").
+No relevant wiki pages — this is workspace-hub-internal harness work, explicitly out of scope of `docs/rules/wiki-sibling-routing.md` ("workspace-hub-internal artifact (rule, skill, doc, hook script)").
 
 ### Documents consulted
 

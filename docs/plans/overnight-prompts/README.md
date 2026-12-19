@@ -28,7 +28,7 @@ Older waves use a flat `terminal-N-*.md` layout. New waves should use the struct
 - **Zero write-overlap across streams.** Each stream declares allowed/forbidden paths; the wave README maps the contention surface.
 - **Boundary files** (e.g., `docs/plans/README.md`, wiki indexes, wiki logs, `.gitignore`) are out of scope for overnight workers unless the corresponding issue is `status:plan-approved`.
 - **No raw bulk copy.** No `/mnt/ace` writes. No raw files into wiki `raw/` or git.
-- **Citation contract** ([#2471](https://github.com/vamseeachanta/workspace-hub/issues/2471), [#2482](https://github.com/vamseeachanta/workspace-hub/issues/2482), `.claude/rules/calc-citation-contract.md`) applies to any standards-page proposal.
+- **Citation contract** ([#2471](https://github.com/vamseeachanta/workspace-hub/issues/2471), [#2482](https://github.com/vamseeachanta/workspace-hub/issues/2482), `docs/rules/calc-citation-contract.md`) applies to any standards-page proposal.
 
 ## Waves
 

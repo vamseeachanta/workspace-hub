@@ -23,7 +23,7 @@ Vendor-licensed engineering codes and standards data lives in the **private** `v
 - Public-domain codes (US CFR, NOAA, NIST, IMO post-release circulars) may stay public if a public sibling wiki exists — verify public-domain status; when in doubt, route private
 - Methodology/convention/interpretive content (not directly reproducing standard text) can live in public surfaces if a public sibling exists; currently inside private llm-wiki under `methodology/`
 
-Pilot: OCIMF MEG3/MEG4 Annex A landed 2026-05-20 under `wikis/marine-engineering/wiki/datasets/ocimf-meg4-annex-a/` (3 CSVs covering Annex A figures A5-A19) + verbatim §A1/§A2 convention text in the standards pages. Rule codified at [[codes-standards-data-routing-rule]] in `.claude/rules/codes-standards-data-routing.md`.
+Pilot: OCIMF MEG3/MEG4 Annex A landed 2026-05-20 under `wikis/marine-engineering/wiki/datasets/ocimf-meg4-annex-a/` (3 CSVs covering Annex A figures A5-A19) + verbatim §A1/§A2 convention text in the standards pages. Rule codified at [[codes-standards-data-routing-rule]] in `docs/rules/codes-standards-data-routing.md`.
 
 **Supersedes / amends:**
 - [[offrepo_intel_routing]] — partial supersede: `/mnt/ace/` still holds the source PDFs; derived data now in private wiki rather than off-repo only

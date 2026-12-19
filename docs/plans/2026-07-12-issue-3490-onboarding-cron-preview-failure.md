@@ -24,9 +24,9 @@
 
 | Contract | Status | Source |
 |---|---|---|
-| Transitive scheduler modes must declare exact arguments and exit behavior | Enforced; dry-run debt is explicit | `.claude/rules/scheduler-mutation-safety.md`, `config/scheduled-tasks/mutation-surfaces.yaml` |
+| Transitive scheduler modes must declare exact arguments and exit behavior | Enforced; dry-run debt is explicit | `docs/rules/scheduler-mutation-safety.md`, `config/scheduled-tasks/mutation-surfaces.yaml` |
 | Issue lifecycle and TDD | Required | `.claude/skills/coordination/issue-planning-mode/SKILL.md` |
-| Completeness before closure | Required after approval | `.claude/rules/completeness-before-close.md` |
+| Completeness before closure | Required after approval | `docs/rules/completeness-before-close.md` |
 
 No engineering standard or domain wiki applies to this infrastructure-only wrapper change.
 

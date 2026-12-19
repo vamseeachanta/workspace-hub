@@ -9,8 +9,8 @@
 > **Sibling precedent (DNV, W2-A):** [#2590](https://github.com/vamseeachanta/workspace-hub/issues/2590) — same bounded-summary contract, applied to DNV
 > **Sibling precedent (OCIMF Tandem):** [#2227](https://github.com/vamseeachanta/workspace-hub/issues/2227) (CLOSED) — bounded preview test pattern (`tests/knowledge/test_ocimf_tandem_no_raw_pdf_text.py`) that this plan extends
 > **Audit dependency surfaced (W1-C):** [#2588](https://github.com/vamseeachanta/workspace-hub/issues/2588) — engineering wiki gap audit; r1 review's MAJOR-3 fix replaced an unverifiable "SUT taxonomy" with the **ISO 19900-series taxonomy** as the audit's verifiable priority anchor. Promoting the 19900-series summary pages directly strengthens that audit's grounding (the audit cites part numbers; this plan creates the pages those part numbers resolve to).
-> **Path sanction (engineering-standards):** Local sanctioning authority is `knowledge/wikis/engineering-standards/CLAUDE.md` directory schema (defines `wiki/standards/<code-id>.md` routing for engineering-standards domain). Frontmatter contract per `.claude/rules/calc-citation-contract.md` rule 2 (`code_id`/`publisher`/`revision`). In-progress organizational precedent: W1-A plan #2586 (API) and W2-A plan #2590 (DNV). **Note:** [#2471](https://github.com/vamseeachanta/workspace-hub/issues/2471) (CLOSED) codified the path-routing decision **for CSA-Z276 specifically** (verified per memory `project_wiki_standards_path_decision.md`); it is NOT a general-standards path sanction and is cited here only as the historical origin of the frontmatter triple, not as ISO path authority.
-> **Citation contract:** `.claude/rules/calc-citation-contract.md` rule 2 — every standards-derived constant in a calc module must resolve to a wiki page with `code_id`/`publisher`/`revision` frontmatter
+> **Path sanction (engineering-standards):** Local sanctioning authority is `knowledge/wikis/engineering-standards/CLAUDE.md` directory schema (defines `wiki/standards/<code-id>.md` routing for engineering-standards domain). Frontmatter contract per `docs/rules/calc-citation-contract.md` rule 2 (`code_id`/`publisher`/`revision`). In-progress organizational precedent: W1-A plan #2586 (API) and W2-A plan #2590 (DNV). **Note:** [#2471](https://github.com/vamseeachanta/workspace-hub/issues/2471) (CLOSED) codified the path-routing decision **for CSA-Z276 specifically** (verified per memory `project_wiki_standards_path_decision.md`); it is NOT a general-standards path sanction and is cited here only as the historical origin of the frontmatter triple, not as ISO path authority.
+> **Citation contract:** `docs/rules/calc-citation-contract.md` rule 2 — every standards-derived constant in a calc module must resolve to a wiki page with `code_id`/`publisher`/`revision` frontmatter
 > **Governance reference:** [#2482](https://github.com/vamseeachanta/workspace-hub/issues/2482) — vendor-derivative deny-list (raw text MUST stay in `/mnt/ace`)
 > **Calc-citation pilot:** [#2481](https://github.com/vamseeachanta/workspace-hub/issues/2481) (CLOSED) — DNV-OS-E301 mooring safety factors prose-level pilot
 > **Review artifact:** `scripts/review/results/2026-05-02-plan-W3B-claude-internal.md` (draft; single-author Claude review acceptable per memory `feedback_permission_gate_blocks_cross_review.md` when Codex/Gemini are unavailable per `feedback_codex_cli_0_124_upstream_regression.md` and `feedback_gemini_sandbox_overlay_blindness.md`)
@@ -59,12 +59,12 @@
 - `docs/plans/2026-05-02-issue-2588-llm-wiki-W1C-engineering-gap-audit.md` — the audit that **made the 19900-series taxonomy a verifiable anchor**. The W1-C r1 review MAJOR-3 fix replaced an unverifiable "SUT taxonomy" with the explicit ISO 19900-series part list. This W3-B plan creates the pages those part numbers resolve to, closing the audit's "rationales must cite a verifiable anchor" loop.
 - `docs/plans/2026-05-02-issue-2559-ocimf-tandem-wiki-source-promotion.md` — bounded preview pattern (#2227 closure); the no-raw-text-bleed test pattern at `tests/knowledge/test_ocimf_tandem_no_raw_pdf_text.py` is the model this plan extends.
 - `data/document-index/standards-transfer-ledger.yaml` — present-tense state: contains zero rows for any ISO 19900-series code (verified via `grep -i "ISO 199"` returning only one prose-context match in another row's `notes` field). This plan introduces 8 new ledger rows.
-- `.claude/rules/calc-citation-contract.md` — the citation contract this plan exists to satisfy. After this plan lands, downstream calc modules in `digitalmodel/src/digitalmodel/marine_ops/...` and `digitalmodel/src/digitalmodel/orcaflex/...` can resolve `Citation(code_id="iso-19901-7", ...)` and `Citation(code_id="iso-19902", ...)` against the new pages.
+- `docs/rules/calc-citation-contract.md` — the citation contract this plan exists to satisfy. After this plan lands, downstream calc modules in `digitalmodel/src/digitalmodel/marine_ops/...` and `digitalmodel/src/digitalmodel/orcaflex/...` can resolve `Citation(code_id="iso-19901-7", ...)` and `Citation(code_id="iso-19902", ...)` against the new pages.
 
 ### Project memory consulted
 
 - `feedback_plan_past_tense_artifact_claims.md` — this plan describes proposed work in future tense; no work has been performed.
-- `project_wiki_standards_path_decision.md` — explicitly states **#2471 is CSA-Z276-only** (verified 2026-04-25). Path sanction for ISO derives from `engineering-standards/CLAUDE.md` schema + `.claude/rules/calc-citation-contract.md` rule 2 + W1-A/W2-A in-progress organizational precedent.
+- `project_wiki_standards_path_decision.md` — explicitly states **#2471 is CSA-Z276-only** (verified 2026-04-25). Path sanction for ISO derives from `engineering-standards/CLAUDE.md` schema + `docs/rules/calc-citation-contract.md` rule 2 + W1-A/W2-A in-progress organizational precedent.
 - `feedback_naive_secret_scan_false_positive_cascade.md` — relevant because the test suite below uses regex denylists; this plan keeps phrase lists narrowly scoped to ISO-specific copyright/cover-page strings (see Risks).
 - `feedback_permission_gate_blocks_cross_review.md` — single-author Claude review is acceptable when Codex/Gemini sandboxes are unavailable.
 - `feedback_codex_cli_0_124_upstream_regression.md` — codex-cli 0.124.0 stdin-hang #2479 blocks Codex review.
@@ -214,7 +214,7 @@ raw_copy_allowed: false
 
 ## Why this page exists
 Resolver target for digitalmodel `Citation` instances per
-.claude/rules/calc-citation-contract.md. Contains no clause text.
+docs/rules/calc-citation-contract.md. Contains no clause text.
 
 ## Where to find the full text
 - Canonical (ISO portal): <URL>
@@ -226,7 +226,7 @@ Resolver target for digitalmodel `Citation` instances per
 ## Cross-references
 - [[iso-19900]] (umbrella; cross-cite from each part)
 - [[api-rp-2sk]] (W1-A peer when ISO 19901-7 is co-cited)
-- [Calc citation contract](../../../../../.claude/rules/calc-citation-contract.md)
+- [Calc citation contract](../../../../../docs/rules/calc-citation-contract.md)
 ```
 
 The test file uses a parametrized fixture iterating over the 9 page paths. Citation-resolver test imports the actual `_read_frontmatter` helper from `digitalmodel/src/digitalmodel/citations/schema.py` per the W2-A P2-5 fix (NOT constructor-only validation).
@@ -261,7 +261,7 @@ All tests in `tests/knowledge/test_engineering_standards_iso_19900_series_pages.
 | Test name | What it verifies | Expected input | Expected output |
 |---|---|---|---|
 | `test_page_exists` | each of 9 standards files is present | filename in `EXPECTED_PAGES` | file resolves under `wiki/standards/` |
-| `test_frontmatter_has_code_id` | required key per `.claude/rules/calc-citation-contract.md` rule 2 | YAML frontmatter | `code_id` non-empty, **lowercase-kebab** matching engineering-standards CLAUDE.md schema + W1-A + W2-A; filename stem equals `code_id` verbatim (e.g., `iso-19901-7.md` ↔ `iso-19901-7`) |
+| `test_frontmatter_has_code_id` | required key per `docs/rules/calc-citation-contract.md` rule 2 | YAML frontmatter | `code_id` non-empty, **lowercase-kebab** matching engineering-standards CLAUDE.md schema + W1-A + W2-A; filename stem equals `code_id` verbatim (e.g., `iso-19901-7.md` ↔ `iso-19901-7`) |
 | `test_frontmatter_has_publisher_iso` | publisher discipline | YAML frontmatter | `publisher == "ISO"` |
 | `test_frontmatter_has_revision` | revision presence (per .claude rule 2) | YAML frontmatter | `revision` non-empty string; matches regex `^(\d{4}\|public-metadata-required-before-citation-use)$` (no edition-suffix needed for ISO; simple year is canonical) |
 | `test_frontmatter_has_extraction_policy_metadata_only` | bounds enforcement | YAML frontmatter | `extraction_policy == "metadata-only"` and `raw_copy_allowed is False` |

@@ -64,7 +64,7 @@ Notes to Table 2:
   written by scheduled jobs and agent sessions. They were carried through the
   fast-forward and not committed.
 - `m2` in the `worldenergydata` and `assetutilities` cells for ace-win-1 is the
-  intentional link residue described in `.claude/rules/windows-junction-restore-safety.md`.
+  intentional link residue described in `docs/rules/windows-junction-restore-safety.md`.
   It is not uncommitted work.
 - `u` counts are as `git status` reports them: an untracked directory counts once.
 - ace-linux-2 holds a second hub checkout under `~/ws`; it is `current` with no

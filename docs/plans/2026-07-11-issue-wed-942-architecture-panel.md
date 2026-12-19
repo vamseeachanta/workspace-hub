@@ -42,7 +42,7 @@ Ran `render_layout` on real concepts (heredoc under `/tmp/venv-942`):
 | Big Foot (facts-only, degenerate) | name + water_depth only | 2689 | 1 | none | no | no |
 
 "bad tokens" = any of `<pattern` / `clip-path` / `clipPath` / `<filter` / `<mask` / `url(#` — **zero
-found** in every output. This satisfies `.claude/rules/svg-pdf-portability.md`. The SVG contains no
+found** in every output. This satisfies `docs/rules/svg-pdf-portability.md`. The SVG contains no
 `<h1>` and no `nan`/`inf` literals.
 
 ### 2.2 The decision-critical concept count: **3 of 10**
@@ -178,7 +178,7 @@ NaN/inf (falling back to the placeholder), and a test will assert no `NaN`/`Infi
 ## 5. Gate constraints (must all hold)
 1. **Single `<h1>`** — panel headings are `<h2>`/`<h3>`/cardlet; `test_atlas_shell_pins` stays green.
 2. **SVG-PDF portability** — panel SVG stays free of `<pattern>`/clipPath/filter/mask (cite
-   `.claude/rules/svg-pdf-portability.md`); verify the one-pager PDF with `pdftocairo`, not Chrome.
+   `docs/rules/svg-pdf-portability.md`); verify the one-pager PDF with `pdftocairo`, not Chrome.
 3. **Identity gate** — the SVG is inlined as a **string** into the shared payload so sidecar == poster
    (`test_explorer_identity_with_posters`); never a file href.
 4. **Regenerate, don't hand-edit** — `field-atlas/index.html` via `build_field_atlas.py`; do NOT

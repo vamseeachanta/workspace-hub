@@ -26,7 +26,7 @@
 
 | Standard | Status | Source |
 |---|---|---|
-| Not applicable — this is a software/parser-symmetry issue, not a standards-derived calc | n/a | This issue does NOT introduce standards-derived numerical constants. The calc-citation contract (`.claude/rules/calc-citation-contract.md`) will not apply unless review surfaces a code-derived field that warrants citation. |
+| Not applicable — this is a software/parser-symmetry issue, not a standards-derived calc | n/a | This issue does NOT introduce standards-derived numerical constants. The calc-citation contract (`docs/rules/calc-citation-contract.md`) will not apply unless review surfaces a code-derived field that warrants citation. |
 
 ### LLM Wiki pages consulted
 

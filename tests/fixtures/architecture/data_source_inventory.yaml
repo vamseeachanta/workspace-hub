@@ -122,7 +122,7 @@ sources:
   forbidden_artifacts:
   - original PDFs or whole sections on public surfaces
   retention_rule: mounted source; copies may also sit in private Git or the ACE data store
-  publication_rule: 'Codes and standards follow the owner''s ruling of 28 Oct 2026 (`.claude/rules/codes-standards-data-routing.md`): no internal gates; outward work quotes with citations and reconstructs charts; only original PDFs and whole sections stay off public surfaces.'
+  publication_rule: 'Codes and standards follow the owner''s ruling of 28 Oct 2026 (`docs/rules/codes-standards-data-routing.md`): no internal gates; outward work quotes with citations and reconstructs charts; only original PDFs and whole sections stay off public surfaces.'
   provenance: mounted-source registry entry ace_standards_local plus per-domain source metadata
   license_posture: licensed_reference
   sensitivity: licensed_reference

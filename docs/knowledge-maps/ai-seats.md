@@ -2,7 +2,7 @@
 
 Map id `ai-seats`, schema `knowledge-map/1`, verified 2026-11-27T15:45Z.
 Data file: [`ai-seats.yaml`](ai-seats.yaml). Standard:
-[`.claude/rules/model-routing.md`](../../.claude/rules/model-routing.md).
+[`docs/rules/model-routing.md`](../../docs/rules/model-routing.md).
 
 This page is the generic layer. Measured usage, reset times, plan tiers, banked
 resets, the seat-to-host map and deviations are held in the private detail map:

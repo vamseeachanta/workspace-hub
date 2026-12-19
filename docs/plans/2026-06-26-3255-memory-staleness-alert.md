@@ -83,7 +83,7 @@ Not applicable — this is harness/infrastructure tooling, no engineering standa
 
 ### LLM Wiki pages consulted
 No relevant wiki pages — harness-internal change, out of scope of `wiki-sibling-routing.md`
-(`.claude/rules/wiki-sibling-routing.md` "Do not apply when … workspace-hub-internal artifact").
+(`docs/rules/wiki-sibling-routing.md` "Do not apply when … workspace-hub-internal artifact").
 
 ### Documents consulted
 - Epic #3248 body — gap #7 ("No memory-staleness alerting (the session-curation freshness pattern

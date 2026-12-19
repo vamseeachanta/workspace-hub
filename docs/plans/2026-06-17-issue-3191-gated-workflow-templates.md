@@ -30,7 +30,7 @@ None — workspace-hub-internal (`.claude/` out of scope of `wiki-sibling-routin
 ### Documents consulted
 - `AGENTS.md` (lines 5–7) — canonical gate chain + "Reviews: APPROVE|MINOR|MAJOR".
 - `config/agents/claude/SOUL.runtime.md` (Hard Gates 1–5) — tier→depth **T1=1 / T2=2 / T3=3 providers**; 3-agent default; never self-label plan-approved.
-- `.claude/rules/completeness-before-close.md` — opt-in `gate:completeness`; thresholds code 90 / evidence 80; owner-only verified label.
+- `docs/rules/completeness-before-close.md` — opt-in `gate:completeness`; thresholds code 90 / evidence 80; owner-only verified label.
 - `docs/standards/AI_REVIEW_ROUTING_POLICY.md` + `config/ai-tools/provider-routing-policy.yaml` — authoritative machine-readable router (reference it, don't re-encode).
 - `scripts/automation/validate_yaml.py` — existing validator, but enforces a `module/execution/inputs/outputs/logging` schema that NO workflow YAML matches → NOT a workflow validator (do not reuse).
 

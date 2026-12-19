@@ -14,7 +14,7 @@
 
 Bulk-ingest the 13 marine-engineering publishers from `/mnt/ace/mkt-a-codes/` into the private `vamseeachanta/llm-wiki` repo at the same fidelity demonstrated by the OCIMF MEG3/MEG4 Annex A pilot (llm-wiki commit `707af307`). "Ingest complete" for this epic means:
 
-1. Each publisher in scope has at least one canonical standards page under `wikis/marine-engineering/wiki/standards/<code-id>.md` with the required frontmatter (`code_id`, `publisher`, `revision`, `visibility: private-llm-wiki`, `sources:`) per [.claude/rules/codes-standards-data-routing.md](https://github.com/vamseeachanta/workspace-hub/blob/main/.claude/rules/codes-standards-data-routing.md).
+1. Each publisher in scope has at least one canonical standards page under `wikis/marine-engineering/wiki/standards/<code-id>.md` with the required frontmatter (`code_id`, `publisher`, `revision`, `visibility: private-llm-wiki`, `sources:`) per [docs/rules/codes-standards-data-routing.md](https://github.com/vamseeachanta/workspace-hub/blob/main/docs/rules/codes-standards-data-routing.md).
 2. Where the publisher PDFs contain digitizable tabular data (coefficient tables, scantling tables, equipment-number tables, sign-convention figures), that data lands as CSV (or YAML where appropriate) under `wikis/marine-engineering/wiki/datasets/<code-id>/` with a per-dataset `README.md`.
 3. Verbatim convention/clause text quoted with attribution where it anchors interpretive guidance (the MEG3/MEG4 §A2 pattern).
 4. Each publisher has at least one per-publisher subissue spawned off this epic with its own plan-review/plan-approved gate; publishers with multiple distinct standards have one subissue per standard (or per coherent standard-family).
@@ -52,8 +52,8 @@ Verified existing wiki coverage at `/mnt/local-analysis/llm-wiki/wikis/marine-en
 
 - [llm-wiki#103](https://github.com/vamseeachanta/llm-wiki/issues/103) issue body — defines publisher list and target wiki structure.
 - [workspace-hub#2774](https://github.com/vamseeachanta/workspace-hub/issues/2774) — umbrella corpus-ingest program; this epic is one of ~8 domain epics under it.
-- [.claude/rules/codes-standards-data-routing.md](https://github.com/vamseeachanta/workspace-hub/blob/main/.claude/rules/codes-standards-data-routing.md) — post-2026-05-20 routing rule; private llm-wiki is canonical target; PDFs stay at `/mnt/ace/`.
-- [.claude/rules/calc-citation-contract.md](https://github.com/vamseeachanta/workspace-hub/blob/main/.claude/rules/calc-citation-contract.md) — citation emission for standards-derived constants; wiki pages from this epic are the resolver targets.
+- [docs/rules/codes-standards-data-routing.md](https://github.com/vamseeachanta/workspace-hub/blob/main/docs/rules/codes-standards-data-routing.md) — post-2026-05-20 routing rule; private llm-wiki is canonical target; PDFs stay at `/mnt/ace/`.
+- [docs/rules/calc-citation-contract.md](https://github.com/vamseeachanta/workspace-hub/blob/main/docs/rules/calc-citation-contract.md) — citation emission for standards-derived constants; wiki pages from this epic are the resolver targets.
 - `docs/plans/2026-05-20-issue-616-ocimf-polar-vessel-force-overlay.md` (digitalmodel) — structural reference for plans that touch OCIMF-class data.
 - `docs/plans/2026-05-20-issue-2746-llm-wiki-mkt-a.md` (workspace-hub) — sibling plan in the same 2026-05-20 corpus-ingest wave.
 - `docs/plans/2026-05-20-issue-2768-epic-ocimf-meg3-meg4-closeout.md` — OCIMF closeout plan (downstream consumer of the OCIMF pilot).
@@ -75,7 +75,7 @@ Verified 2026-05-20 via `find /mnt/ace/mkt-a-codes/<publisher>/ -type f | wc -l`
 | **MSC** | 1 | Flat directory | NO — single PDF is a US Navy MSC (Military Sealift Command) general technical requirements doc, **not IMO MSC** | **MISLABELED in `/mnt/ace/`.** The folder named "MSC" is US Navy MSC, not IMO MSC. Real IMO MSC Resolutions/Circulars live under `/mnt/ace/mkt-a-codes/IMO/` (top-level PDFs and `Annex` subdirectories). Note this in the plan; treat "IMO MSC circulars" as IMO-folder content, not MSC-folder content. |
 | **IMCA** | 2 | Flat directory | LIMITED — workboat inspection template + Common Marine Inspection Document | THIN. May need supplemental sourcing from IMCA publication index for guidance documents (M-series, D-series). |
 | **SIGTTO** | 14 | Flat directory | YES — guidance documents (Quick Release Hooks, LNG rollover prevention, Purging Hard Arms, HM-fibre mooring lines, etc.); LSA Hand Book is a `.doc` file (not PDF) | Small but high-value. SIGTTO covers LNG/LPG operational guidance. |
-| **USCG** | 520 | 13 subdirectories (`ADA Rules`, `CFR`, `Load Lines`, `Manuals & Plans`, `Marine Safety Manual`, `Military Standards`, `MSC Guidelines`, `MTN`, `Nav Rules`, `NVIC's`, `Reports & Miscellaneous`, `Small Boat regulations`) + 2 top-level PDFs | YES — CFR cites are tabular, NVIC's have numerical tables, MSC Guidelines have stability and load-line tables | Large. **Routing nuance:** USCG NVICs post-2010 and CFR 33/46 are arguably public-domain per [routing rule §6](https://github.com/vamseeachanta/workspace-hub/blob/main/.claude/rules/codes-standards-data-routing.md); confirm visibility tier per-document during the USCG subissue plan rather than blanket private. |
+| **USCG** | 520 | 13 subdirectories (`ADA Rules`, `CFR`, `Load Lines`, `Manuals & Plans`, `Marine Safety Manual`, `Military Standards`, `MSC Guidelines`, `MTN`, `Nav Rules`, `NVIC's`, `Reports & Miscellaneous`, `Small Boat regulations`) + 2 top-level PDFs | YES — CFR cites are tabular, NVIC's have numerical tables, MSC Guidelines have stability and load-line tables | Large. **Routing nuance:** USCG NVICs post-2010 and CFR 33/46 are arguably public-domain per [routing rule §6](https://github.com/vamseeachanta/workspace-hub/blob/main/docs/rules/codes-standards-data-routing.md); confirm visibility tier per-document during the USCG subissue plan rather than blanket private. |
 | **Bahamas Maritime Auth** | 4 | Flat directory | LIMITED — 4 bulletins (Minimum Safe Manning, EU Passenger Registration, Ballast Water Mgmt, National Requirements 2016) | THIN. One publisher-overview page + minimal per-bulletin pages. |
 
 **Total files in scope:** ≈4,496 files across 13 publishers. Real "standards documents in scope" is much smaller (many of those files are session-of-rule TOCs, errata, indexes, datasheets); per-publisher inventory work in each Phase 1 subissue will collapse the file count to a standards count.
@@ -166,7 +166,7 @@ Publishers: **IMO** (priority — large, well-organized, contains SOLAS-adjacent
 
 ### Phase 4 — Industry guidance + flag-state (sequence: USCG marine portions → IMCA → Bahamas Maritime Auth)
 
-- **USCG**: large surface (520 files, 13 subdirs). Scope subissues by subdirectory: "USCG NVICs", "USCG CFR 33/46 marine portions", "USCG MSC Guidelines", "USCG Marine Safety Manual". **Visibility-tier nuance:** per [routing rule §6](https://github.com/vamseeachanta/workspace-hub/blob/main/.claude/rules/codes-standards-data-routing.md), some USCG content (federal regulations) may be public-domain; per-subissue plan decides visibility tier with the `visibility: private-llm-wiki` default and explicit public-domain confirmation needed to deviate.
+- **USCG**: large surface (520 files, 13 subdirs). Scope subissues by subdirectory: "USCG NVICs", "USCG CFR 33/46 marine portions", "USCG MSC Guidelines", "USCG Marine Safety Manual". **Visibility-tier nuance:** per [routing rule §6](https://github.com/vamseeachanta/workspace-hub/blob/main/docs/rules/codes-standards-data-routing.md), some USCG content (federal regulations) may be public-domain; per-subissue plan decides visibility tier with the `visibility: private-llm-wiki` default and explicit public-domain confirmation needed to deviate.
 - **IMCA** + **Bahamas Maritime Auth**: small surfaces; one publisher-overview page each + per-document standards pages with full acknowledgment that `/mnt/ace/` coverage is partial.
 
 ### Phase 5 — Cross-link audit and citation-resolver integration (after Phases 1–4)
@@ -275,8 +275,8 @@ These are defects the plan author has already considered and addressed inline so
 - OCIMF pilot reference (already shipped): [digitalmodel#616](https://github.com/vamseeachanta/digitalmodel/issues/616) — OCIMF polar overlay; downstream consumer of OCIMF pilot
 - OCIMF pilot landing: llm-wiki commit `707af307` — Annex A corpus + boundary drop
 - DNV-OS-E301 citation pilot (LIVE): [workspace-hub#2685](https://github.com/vamseeachanta/workspace-hub/issues/2685) — calc-citation contract pilot
-- Routing rule: [.claude/rules/codes-standards-data-routing.md](https://github.com/vamseeachanta/workspace-hub/blob/main/.claude/rules/codes-standards-data-routing.md)
-- Calc-citation contract: [.claude/rules/calc-citation-contract.md](https://github.com/vamseeachanta/workspace-hub/blob/main/.claude/rules/calc-citation-contract.md)
+- Routing rule: [docs/rules/codes-standards-data-routing.md](https://github.com/vamseeachanta/workspace-hub/blob/main/docs/rules/codes-standards-data-routing.md)
+- Calc-citation contract: [docs/rules/calc-citation-contract.md](https://github.com/vamseeachanta/workspace-hub/blob/main/docs/rules/calc-citation-contract.md)
 - Sibling plan (same 2026-05-20 wave): `docs/plans/2026-05-20-issue-2746-llm-wiki-mkt-a.md`
 - OCIMF closeout: `docs/plans/2026-05-20-issue-2768-epic-ocimf-meg3-meg4-closeout.md`
 - Structural reference plan: `digitalmodel/docs/plans/2026-05-20-issue-616-ocimf-polar-vessel-force-overlay.md`

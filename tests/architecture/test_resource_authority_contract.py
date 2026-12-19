@@ -239,7 +239,7 @@ def test_licensed_original_may_live_in_private_storage(residency):
 
 
 def test_licensed_derivative_may_route_into_public_git():
-    # Owner ruling 28 Oct 2026 (.claude/rules/codes-standards-data-routing.md):
+    # Owner ruling 28 Oct 2026 (docs/rules/codes-standards-data-routing.md):
     # cited quotes, values and reconstructed charts may go to public repositories.
     item = licensed_descriptor("licensed_standard_derivative", "public_git")
     validator().validate(item)
@@ -294,7 +294,7 @@ def test_policy_consumers_resolve_authority_and_remove_blanket_permissions():
                    "data/<dataset>/raw/", "SHA-256", "unknown", "not_applicable"]:
         assert phrase in contract
     paths = [ROOT / "docs/DATA_RESIDENCE_POLICY.md", ROOT / "docs/architecture/data-layer-contract.md",
-             ROOT / ".claude/rules/codes-standards-data-routing.md"]
+             ROOT / "docs/rules/codes-standards-data-routing.md"]
     for path in paths + [CONTRACT]:
         text = path.read_text(encoding="utf-8")
         if path != CONTRACT:
@@ -381,7 +381,7 @@ def test_explicit_md5_can_be_read_without_claiming_ready():
     "Every job checks which CFR applies and cites the section.",
 ])
 def test_standards_rule_records_maintainer_ruling(required):
-    rule = (ROOT / ".claude/rules/codes-standards-data-routing.md").read_text(encoding="utf-8")
+    rule = (ROOT / "docs/rules/codes-standards-data-routing.md").read_text(encoding="utf-8")
     section = rule.split("## Maintainer ruling (28 Oct 2026)", 1)[1].split("## Placement", 1)[0]
     assert required in section
     assert "metadata-only extraction remains metadata-only" not in rule

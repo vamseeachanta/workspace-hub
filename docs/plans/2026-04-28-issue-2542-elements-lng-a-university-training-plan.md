@@ -21,7 +21,7 @@ The first tranche will cover 18 artifacts grouped as:
 
 Each artifact will be converted to wiki text content (slide text + speaker notes for .pptx; text-layer extract for .pdf; structured table extract for .xls/.xlsx). Embedded vendor figures will not be copied into git/wiki raw folders; they will remain metadata-referenced from the source pages.
 
-For each lng-a-authored calculation that references a published standard (API 17E, API 17G, etc.), this plan will require the corresponding `wiki/standards/<code-id>.md` page to exist with #2471 frontmatter (`code_id`, `publisher`, `revision`) **before** the calc's wiki concept page is emitted. This satisfies the calc-output citation contract (`.claude/rules/calc-citation-contract.md`) and the #2481 fail-closed rule.
+For each lng-a-authored calculation that references a published standard (API 17E, API 17G, etc.), this plan will require the corresponding `wiki/standards/<code-id>.md` page to exist with #2471 frontmatter (`code_id`, `publisher`, `revision`) **before** the calc's wiki concept page is emitted. This satisfies the calc-output citation contract (`docs/rules/calc-citation-contract.md`) and the #2481 fail-closed rule.
 
 ### 1.2 Out of scope
 
@@ -59,7 +59,7 @@ For each lng-a-authored calculation that references a published standard (API 17
 |---|---|---|
 | LLM wiki CLI | `scripts/knowledge/llm_wiki.py` | `ingest`, `batch-ingest`, `status`, `lint` |
 | Citation schema | `digitalmodel/src/digitalmodel/citations/schema.py` | Calc-citation pilot per #2481 |
-| Calc-citation rule | `.claude/rules/calc-citation-contract.md` | Mandatory for calc concept pages |
+| Calc-citation rule | `docs/rules/calc-citation-contract.md` | Mandatory for calc concept pages |
 | Frontmatter contract | #2471 (referenced by `wiki/standards/<code-id>.md`) | `code_id`, `publisher`, `revision` |
 
 ### 2.3 Adjacent intel
@@ -227,7 +227,7 @@ Terminal 2 will not add either label.
 - Issue: workspace-hub#2542
 - Umbrella: workspace-hub#2540
 - Upstream: #2526 (ingest), #2534 (retention), #2535 (metadata index), #2536 (first-pass extraction)
-- Calc-citation contract: `.claude/rules/calc-citation-contract.md`
+- Calc-citation contract: `docs/rules/calc-citation-contract.md`
 - Citation schema pilot: `digitalmodel/src/digitalmodel/citations/schema.py`
 - Wiki schema: `knowledge/wikis/engineering/SCHEMA.md`
 - Wiki source classes: `knowledge/wikis/engineering/SOURCE_INVENTORY.md`

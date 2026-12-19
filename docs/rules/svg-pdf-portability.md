@@ -22,6 +22,6 @@
 
 **Do NOT apply when:** the SVG is strictly screen-only and will never be printed or embedded in a PDF (patterns/clips/filters are fine on the web). Chart/dataviz `clip-path` inside on-screen HTML dashboards is out of scope — but the moment that page is a PDF-default artifact, this rule applies. **Logos are always assumed PDF-bound.**
 
-**Enforcement gradient** (per [`patterns.md`](patterns.md)): Level 0 prose (this rule) now → target Level 2 script `scripts/enforcement/check-svg-pdf-portability.sh` that greps `assets/logo/**.svg` and artifact HTML for `<pattern`/`clip-path`/`<filter`/`<mask` and warns (exit 1 on logos). Promote to a pre-commit hook once proven.
+**Enforcement gradient** (per [`patterns.md`](../../.claude/rules/patterns.md)): Level 0 prose (this rule) now → target Level 2 script `scripts/enforcement/check-svg-pdf-portability.sh` that greps `assets/logo/**.svg` and artifact HTML for `<pattern`/`clip-path`/`<filter`/`<mask` and warns (exit 1 on logos). Promote to a pre-commit hook once proven.
 
-**Related:** [`feedback_html_default_artifact`] (HTML/PDF-default artifacts), [`patterns.md`](patterns.md) (enforcement gradient), [`coding-style.md`](coding-style.md) (edit safety). Memory: `feedback_svg_pdf_portability_no_patterns_clippaths`.
+**Related:** [`feedback_html_default_artifact`] (HTML/PDF-default artifacts), [`patterns.md`](../../.claude/rules/patterns.md) (enforcement gradient), [`coding-style.md`](../../.claude/rules/coding-style.md) (edit safety). Memory: `feedback_svg_pdf_portability_no_patterns_clippaths`.

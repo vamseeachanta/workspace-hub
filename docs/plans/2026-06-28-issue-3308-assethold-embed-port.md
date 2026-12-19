@@ -40,11 +40,11 @@
 
 ### Standards
 
-Not applicable — harness/library plumbing change inside assethold; no engineering standard or standards-derived constant involved. Per `.claude/rules/calc-citation-contract.md` "do NOT apply when … not a standard": **no `Citation` sidecar required**.
+Not applicable — harness/library plumbing change inside assethold; no engineering standard or standards-derived constant involved. Per `docs/rules/calc-citation-contract.md` "do NOT apply when … not a standard": **no `Citation` sidecar required**.
 
 ### LLM Wiki pages consulted
 
-No relevant wiki pages — internal engine plumbing, not domain knowledge. Client: N/A (no wiki content touched), so `.claude/rules/wiki-sibling-routing.md` does not apply.
+No relevant wiki pages — internal engine plumbing, not domain knowledge. Client: N/A (no wiki content touched), so `docs/rules/wiki-sibling-routing.md` does not apply.
 
 ### Documents consulted
 

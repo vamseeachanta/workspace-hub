@@ -6,7 +6,7 @@
 > **Issue:** https://github.com/vamseeachanta/workspace-hub/issues/2586
 > **Parent epic:** [#2540](https://github.com/vamseeachanta/workspace-hub/issues/2540) — overnight Elements corpus planning wave
 > **Sibling precedent:** [#2559](https://github.com/vamseeachanta/workspace-hub/issues/2559) (OCIMF Tandem) — bounded preview pattern this plan inherits
-> **Path sanction (API):** Local sanctioning authority is `knowledge/wikis/engineering-standards/CLAUDE.md` directory schema (defines `wiki/standards/<code-id>.md` routing for engineering-standards domain). Frontmatter contract per `.claude/rules/calc-citation-contract.md` rule 2 (`code_id`/`publisher`/`revision`). **Note:** [#2471](https://github.com/vamseeachanta/workspace-hub/issues/2471) (CLOSED) codified the path-routing decision **for CSA-Z276 specifically** (verified per memory `project_wiki_standards_path_decision.md`); it is NOT a general-standards path sanction and is cited here only as the historical origin of the frontmatter triple. **(Amended 2026-05-02 per W3-C erratum.)**
+> **Path sanction (API):** Local sanctioning authority is `knowledge/wikis/engineering-standards/CLAUDE.md` directory schema (defines `wiki/standards/<code-id>.md` routing for engineering-standards domain). Frontmatter contract per `docs/rules/calc-citation-contract.md` rule 2 (`code_id`/`publisher`/`revision`). **Note:** [#2471](https://github.com/vamseeachanta/workspace-hub/issues/2471) (CLOSED) codified the path-routing decision **for CSA-Z276 specifically** (verified per memory `project_wiki_standards_path_decision.md`); it is NOT a general-standards path sanction and is cited here only as the historical origin of the frontmatter triple. **(Amended 2026-05-02 per W3-C erratum.)**
 > **Governance reference:** [#2482](https://github.com/vamseeachanta/workspace-hub/issues/2482) — vendor-derivative deny-list (raw text MUST stay in `/mnt/ace`)
 > **Review artifacts:** scripts/review/results/2026-05-02-plan-API-W1-claude.md | …-codex.md | …-gemini.md (to be produced by main session)
 >
@@ -20,7 +20,7 @@
 
 - Found: `/mnt/local-analysis/workspace-hub/digitalmodel/src/digitalmodel/citations/schema.py` — `Citation` dataclass with fail-closed `CitationResolutionError` (per #2481 D2). This is the downstream consumer that will resolve the wiki pages this plan will create.
 - Found: `/mnt/local-analysis/workspace-hub/digitalmodel/src/digitalmodel/citations/registry.py` — companion resolver.
-- Found: `/mnt/local-analysis/workspace-hub/digitalmodel/src/digitalmodel/orcaflex/mooring_design.py` — prose-level pilot reference cited by `.claude/rules/calc-citation-contract.md` for **DNV-OS-E301** mooring safety factors (NOT API RP 2SK). The actual sole `Citation(...)` constructor in `digitalmodel/src/` lives at `digitalmodel/src/digitalmodel/citations/registry.py:52`; no Citation instance has yet been wired into `mooring_design.py`. The api-rp-2sk wiki page proposed below is therefore *future-needed* by calls that will be wired post-W1-A, not by a live caller today.
+- Found: `/mnt/local-analysis/workspace-hub/digitalmodel/src/digitalmodel/orcaflex/mooring_design.py` — prose-level pilot reference cited by `docs/rules/calc-citation-contract.md` for **DNV-OS-E301** mooring safety factors (NOT API RP 2SK). The actual sole `Citation(...)` constructor in `digitalmodel/src/` lives at `digitalmodel/src/digitalmodel/citations/registry.py:52`; no Citation instance has yet been wired into `mooring_design.py`. The api-rp-2sk wiki page proposed below is therefore *future-needed* by calls that will be wired post-W1-A, not by a live caller today.
 - Found: `/mnt/local-analysis/workspace-hub/digitalmodel/src/digitalmodel/marine_ops/marine_engineering/calm_buoy_fatigue.py` — references API RP 2SK S-N curves.
 - Found: `/mnt/local-analysis/workspace-hub/digitalmodel/src/digitalmodel/marine_ops/marine_engineering/mooring_analysis/component_database.py` — references API RP 2SK Section 6.2 / Table 1.
 - Gap: zero summary-promotion runner exists for the `/mnt/ace/O&G-Standards/API/` corpus; no wiki page yet exists for any of the 10 priority codes proposed below (the only existing API standards page is `wiki/standards/api-17e.md`, a metadata stub).
@@ -54,7 +54,7 @@
 - `/mnt/local-analysis/workspace-hub/docs/plans/2026-05-02-issue-2559-ocimf-tandem-wiki-source-promotion.md` — recent precedent for bounded preview-only promotion; this plan inherits the no-raw-text and frontmatter contracts.
 - `/mnt/local-analysis/workspace-hub/data/document-index/standards-transfer-ledger.yaml` — already contains canonical IDs for every priority code (`API-RP-2A-WSD`, `API-STD-2RD`, `API-RP-1111-3RD-ED`, `API-SPEC-17J-4RD-ED`, etc.); the wiki promotion will not invent new IDs.
 - `/mnt/local-analysis/workspace-hub/data/document-index/online-resource-registry.yaml` — does not currently list per-API-code entries (only generic `data_api` references); the new wiki pages may eventually be cross-linked to publisher portal URLs, but that is out of scope for W1-A.
-- `.claude/rules/calc-citation-contract.md` — the citation contract this plan exists to satisfy: every standards-derived constant in a calc module must resolve to a wiki page with `code_id`/`publisher`/`revision` frontmatter. Currently 9 of the 10 priority codes have no such page.
+- `docs/rules/calc-citation-contract.md` — the citation contract this plan exists to satisfy: every standards-derived constant in a calc module must resolve to a wiki page with `code_id`/`publisher`/`revision` frontmatter. Currently 9 of the 10 priority codes have no such page.
 - `.claude/skills/coordination/issue-planning-mode/SKILL.md` (referenced via project CLAUDE.md) — the issue-planning workflow this plan obeys.
 
 ### Project memory consulted
@@ -180,7 +180,7 @@ raw_copy_allowed: false
 
 ## Why this page exists
 Resolver target for digitalmodel `Citation` instances per
-.claude/rules/calc-citation-contract.md. Contains no clause text.
+docs/rules/calc-citation-contract.md. Contains no clause text.
 
 ## Where to find the full text
 - Raw PDF: <absolute /mnt/ace/... path> (read-only, vendor-derivative; do not copy into git per #2482)
@@ -189,7 +189,7 @@ Resolver target for digitalmodel `Citation` instances per
 
 ## Cross-references
 - [[api-17e]] (when applicable)
-- [Calc citation contract](../../../../../.claude/rules/calc-citation-contract.md)
+- [Calc citation contract](../../../../../docs/rules/calc-citation-contract.md)
 ```
 
 The test file will use a parametrized fixture iterating over the 10 page paths.

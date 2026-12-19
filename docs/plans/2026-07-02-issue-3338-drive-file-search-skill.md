@@ -50,7 +50,7 @@ No relevant wiki pages — harness infrastructure, not domain engineering knowle
   - Fixtures: `tests/data/drive_index_search/fixtures/` incl. `test-registry.yml` — the scripted smoke in this plan reuses them.
   - Open question flagged TO #3338: "result `meta` passthrough fields ... #3338 (skill) should confirm which fields it needs before v1 freeze" — answered in this plan (Pseudocode step 4: the skill requires only the top-level result fields; `meta` is optional garnish).
 - PR #3341 (OPEN, not merged) — adds `scripts/setup/canonical-drive-links.sh` + `docs/standards/canonical-drive-references.md`; neither file exists on this branch yet (evidence below). The skill's unreachable-drive guidance must cite the script path AND the PR, since a session may run before merge.
-- User-memory precedent (ecosystem Pages epic, `feedback` entries): "public repo ≠ safe to publish — every issue has exclude-list + leak-grep guard". workspace-hub is public; plans and issues quoting drive file names must pass the same de-id posture. In-repo anchor: the ecosystem-data-sources governance section cited above; enforcement precedent: `.claude/rules/wiki-sibling-routing.md` cross-client-leakage rules.
+- User-memory precedent (ecosystem Pages epic, `feedback` entries): "public repo ≠ safe to publish — every issue has exclude-list + leak-grep guard". workspace-hub is public; plans and issues quoting drive file names must pass the same de-id posture. In-repo anchor: the ecosystem-data-sources governance section cited above; enforcement precedent: `docs/rules/wiki-sibling-routing.md` cross-client-leakage rules.
 
 ### Gaps identified
 - No `.claude/skills/data/drive-file-search/` skill — SKILL.md, references file, and mock envelope fixture all built from scratch.

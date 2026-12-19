@@ -116,7 +116,7 @@ tests/
 1. Audit report (inline in commit message / plan comment) listing every shell harness checked, which defect class applies (conditional helper / exit-code suppression / neither), and what fix was applied.
 2. Patches to each affected harness: add `declare -F <fn> >/dev/null || { fail "<test>: helper undefined"; exit 1; }` before first use of any conditionally-defined function; make exit codes from command substitutions explicit where they are load-bearing.
 3. A new regression fixture `tests/test_shell_helper_guards.sh` that uses a synthetic harness to prove each defect class is caught.
-4. A new rule file `.claude/rules/shell-test-helper-guards.md` encoding the two invariants for future plan adversarial review.
+4. A new rule file `docs/rules/shell-test-helper-guards.md` encoding the two invariants for future plan adversarial review.
 
 ---
 
@@ -170,7 +170,7 @@ done
 | `scripts/scaffolding/tests/test_new_module.sh` | AUDIT + conditional fix | 1–3 lines if affected |
 | `scripts/test/test-*.sh` (3 files) | AUDIT + conditional fix | 1–3 lines each |
 | `tests/test_shell_helper_guards.sh` | CREATE — regression fixture | ~60 lines |
-| `.claude/rules/shell-test-helper-guards.md` | CREATE — invariant rule | ~30 lines |
+| `docs/rules/shell-test-helper-guards.md` | CREATE — invariant rule | ~30 lines |
 
 ---
 
@@ -192,7 +192,7 @@ All tests in `tests/test_shell_helper_guards.sh`:
 - No harness calls a conditionally-defined function without a preceding `declare -F <fn> >/dev/null || { fail ...; exit 1; }` guard.
 - Load-bearing command substitutions (`result=$(cmd)` where test logic depends on both exit code AND output) use explicit `|| { fail ...; exit 1; }` after the substitution.
 - `tests/test_shell_helper_guards.sh` has all 5 named tests passing.
-- `.claude/rules/shell-test-helper-guards.md` documents the two invariants with the canonical fix patterns.
+- `docs/rules/shell-test-helper-guards.md` documents the two invariants with the canonical fix patterns.
 - Running all audited harnesses' tests shows the same or improved pass counts compared to baseline (no regressions).
 
 ---

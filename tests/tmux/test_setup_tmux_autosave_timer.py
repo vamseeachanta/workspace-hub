@@ -1,7 +1,7 @@
 """Tests for scripts/install/setup-tmux-autosave-timer.sh (workspace-hub#3784).
 
 This installer writes and enables a systemd **user** timer, which makes it a
-scheduler mutation surface under .claude/rules/scheduler-mutation-safety.md.
+scheduler mutation surface under docs/rules/scheduler-mutation-safety.md.
 It is deliberately split out of scripts/setup/deploy-tmux.sh so that the
 general onboarding script does not itself become governed.
 
@@ -222,7 +222,7 @@ def test_installer_reports_failure_when_enable_fails(fake_home: Path) -> None:
 
 
 def test_installer_is_registered_as_a_mutation_surface() -> None:
-    """.claude/rules/scheduler-mutation-safety.md requires registry inclusion."""
+    """docs/rules/scheduler-mutation-safety.md requires registry inclusion."""
     assert "scripts/install/setup-tmux-autosave-timer.sh" in REGISTRY.read_text()
 
 

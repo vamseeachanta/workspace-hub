@@ -29,7 +29,7 @@ Execution mode for this issue will be `single-lane` implementation after approva
 | Standard | Status | Source |
 |---|---|---|
 | Issue planning workflow | active | `.claude/skills/coordination/issue-planning-mode/SKILL.md` |
-| Scheduler mutation safety | active | `.claude/rules/scheduler-mutation-safety.md` |
+| Scheduler mutation safety | active | `docs/rules/scheduler-mutation-safety.md` |
 | Mutation surface registry | active | `config/scheduled-tasks/mutation-surfaces.yaml` |
 | Parallel-first execution | active | `docs/standards/PARALLEL_FIRST_EXECUTION.md` |
 
@@ -43,7 +43,7 @@ Execution mode for this issue will be `single-lane` implementation after approva
 - GitHub issue `#3707` will define the success criterion: `daily-cleanup` will not become clockwork until #3708 will let the system crontab be regenerated safely.
 - `docs/plans/2026-07-30-issue-3707-cron-upkeep-clockwork.md` on branch `plan/3707-cron-upkeep-clockwork` will state that #3707 will consume the #3708 apply path and will not bypass it.
 - `/private/tmp/claude-501/-Users-krishna-Developer-ws/37e3e642-de6b-4825-b67e-872f62f6b3b9/scratchpad/ace1-cron.txt` will provide the ace-linux-1 live crontab snapshot and `cron-audit.py --json` output. No SSH or live crontab command will be used for this plan.
-- `.claude/rules/scheduler-mutation-safety.md` will require baseline snapshot, durable backup, pre-write compare-and-swap, exact post-write verification, compare-and-swap rollback under the declared lock, and explicit execution-host binding.
+- `docs/rules/scheduler-mutation-safety.md` will require baseline snapshot, durable backup, pre-write compare-and-swap, exact post-write verification, compare-and-swap rollback under the declared lock, and explicit execution-host binding.
 - `config/scheduled-tasks/mutation-surfaces.yaml` will already register `cron_apply.py` as the direct crontab owner and `setup-cron.sh` as a transitive entrypoint; Windows Task Scheduler writers will remain separate non-compliant surfaces and must not be pulled into the Linux cron fix.
 - Drive-index query `cron crontab reapply scheduler mutation` will return no relevant results and will report the configured drive indexes as unreachable or stale, so tracked repo evidence will remain authoritative.
 
@@ -71,7 +71,7 @@ Execution mode for this issue will be `single-lane` implementation after approva
 - `config/scheduled-tasks/schedule-tasks.yaml`
 - `config/scheduled-tasks/mutation-surfaces.yaml`
 - `config/workstations/harness-state-classes.yaml`
-- `.claude/rules/scheduler-mutation-safety.md`
+- `docs/rules/scheduler-mutation-safety.md`
 - `docs/plans/_template-issue-plan.md`
 - `docs/plans/2026-07-30-issue-3707-cron-upkeep-clockwork.md` on branch `plan/3707-cron-upkeep-clockwork`
 - captured ace1 evidence file under `/private/tmp/.../ace1-cron.txt`
@@ -256,7 +256,7 @@ The safe cutover will not reopen old whole-crontab replacement. It will expose o
 9. If write or verification will fail, it will attempt rollback only after a rollback CAS under the same lock; if current text no longer equals the observed failed state, rollback will abort fail-closed rather than overwrite a concurrent change.
 10. It will verify rollback restored `A` exactly, and it will report `rolled-back`, `rollback-aborted`, `rollback-failed`, or `rollback-indeterminate` distinctly.
 
-This will satisfy `.claude/rules/scheduler-mutation-safety.md` without weakening the audit. The llm-wiki corpus ingest line will remain `preserved_external` and will be copied verbatim outside the managed block.
+This will satisfy `docs/rules/scheduler-mutation-safety.md` without weakening the audit. The llm-wiki corpus ingest line will remain `preserved_external` and will be copied verbatim outside the managed block.
 
 ## Per-Box Reconciliation
 

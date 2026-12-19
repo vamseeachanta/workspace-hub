@@ -343,7 +343,7 @@ Bounded follow-up plan defining (a) which flexible-pipe cross-section properties
 - `test_standards_map_complete_per_required_standards`
 
 ### Standards-derived constants
-- If any layer thickness / strength / pressure rating is lifted directly from API/DNV, calc-citation contract per `.claude/rules/calc-citation-contract.md` applies.
+- If any layer thickness / strength / pressure rating is lifted directly from API/DNV, calc-citation contract per `docs/rules/calc-citation-contract.md` applies.
 
 ### Complexity: T2
 ```

@@ -177,7 +177,7 @@ Additional adjacent test directories observed (out of R5 scope, surfaced for R6)
 
 1. **Decide scope for `digitalmodel.hydrodynamics` package** — fold into this audit or spawn separate sweep.
 2. **Reconcile the two `motion_sickness_incidence` implementations** (orcawave/motion_statistics.py vs naval_architecture/seakeeping.py) — confirm whether one is a thin wrapper or a parallel implementation drift.
-3. **Add citations sidecar** for standards-derived constants per `.claude/rules/calc-citation-contract.md`: DNV-RP-H103 section refs in `installation_analysis.py`, DNV-RP-C205/F105 in `viv_screening.py`, ISO 2631-1 in `motion_statistics.py`.
+3. **Add citations sidecar** for standards-derived constants per `docs/rules/calc-citation-contract.md`: DNV-RP-H103 section refs in `installation_analysis.py`, DNV-RP-C205/F105 in `viv_screening.py`, ISO 2631-1 in `motion_statistics.py`.
 4. **Coordinate VIV module hand-off** with Domain 4 (VIV/Riser Dynamics) launch sequencing.
 5. **Validate DAF default `wave_period=10.0`** — convention citation or require explicit arg.
 

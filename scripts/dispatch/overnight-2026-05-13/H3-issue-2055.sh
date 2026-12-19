@@ -13,7 +13,7 @@ LOG="$LOG_DIR/${SESSION}-issue-${ISSUE}.log"
 
 PROMPT='Run /goal on issue #2055 (subsea cost benchmarking from SubseaIQ equipment counts).
 
-FIRST: fetch the /goal catalog and rule per .claude/rules/goal-invocation.md.
+FIRST: fetch the /goal catalog and rule per docs/rules/goal-invocation.md.
 
 Catalog match: Tier 1 #2 architecture cleanup [planning-heavy] — benchmarking architecture decisions.
 

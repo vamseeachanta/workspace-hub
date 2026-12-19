@@ -36,7 +36,7 @@ The owner’s “stick with facts” governs presentation. Requests to simplify 
 
 ## 3.1 When an HTML page is required
 
-Reports submitted for review, substantive plans, decision gates and human-review packs require a local HTML page. Every owner decision, single or batched, belongs on a decision board; chat identifies the page and new cards (owner instruction, 2026-10-07; rule `.claude/rules/human-decision-boards.md`). Only a factual question with no options may remain in chat.
+Reports submitted for review, substantive plans, decision gates and human-review packs require a local HTML page. Every owner decision, single or batched, belongs on a decision board; chat identifies the page and new cards (owner instruction, 2026-10-07; rule `docs/rules/human-decision-boards.md`). Only a factual question with no options may remain in chat.
 
 Every reviewable engineering result requires human review before acceptance or issue. A review copy is not an issued deliverable, and saving comments is not acceptance.
 
@@ -95,7 +95,7 @@ Public `workspace-hub` contains generic standards, reusable tools and synthetic 
 
 Private reports, project plans, handoffs, review comments and supplied particulars remain in the owning private repository. Authorized client editions may carry required document identifiers; hosted copies follow the existing redaction and destination rules.
 
-Publication requires authority for the destination and content. Local save, commit, publication, delivery and acknowledgement are distinct states. Codes and standards follow the owner's ruling of 28 Oct 2026 (`.claude/rules/codes-standards-data-routing.md`): no internal gates; outward work quotes with citations and reconstructs charts; only original PDFs and whole sections stay off public surfaces.
+Publication requires authority for the destination and content. Local save, commit, publication, delivery and acknowledgement are distinct states. Codes and standards follow the owner's ruling of 28 Oct 2026 (`docs/rules/codes-standards-data-routing.md`): no internal gates; outward work quotes with citations and reconstructs charts; only original PDFs and whole sections stay off public surfaces.
 
 ## 3.6 Verification before handing a page to the owner
 

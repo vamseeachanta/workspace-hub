@@ -14,7 +14,7 @@ LOG="$LOG_DIR/${SESSION}-issue-${ISSUE}.log"
 
 PROMPT='Run /goal on issue #2269 (openfoam ESI v2312 baseline workflow + validation).
 
-FIRST: fetch the /goal catalog and rule per .claude/rules/goal-invocation.md.
+FIRST: fetch the /goal catalog and rule per docs/rules/goal-invocation.md.
 
 Catalog match: Tier 2 #24 marine engineering recompute campaigns [execution-heavy] — openfoam baseline is a recompute-campaign analogue.
 

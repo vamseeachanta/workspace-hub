@@ -24,7 +24,7 @@ Every repository carries `docs/structure.yaml` and a rendered `docs/STRUCTURE.md
 
 Rule files: fleet-ops `intake/cleanup/MACHINE-CLEANUP-PROMPT.md` (Phase 1 item 4),
 fleet-ops `machine-manager/WORK-ARCHITECTURE.md` (principles 2 and 3),
-`.claude/rules/workstation-hygiene.md`, `docs/standards/DATA_PLACEMENT.md`.
+`docs/rules/workstation-hygiene.md`, `docs/standards/DATA_PLACEMENT.md`.
 The `W` guide is `config/workstations/ws-structure.yaml`.
 
 "Equal across machines" means `check-work-layout.py` exits 0 on every host and every registered

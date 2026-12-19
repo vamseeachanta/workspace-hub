@@ -70,7 +70,7 @@ Plan branches `plan/3709-…-v1..v6`, `plan/3711-…`, `plan/3711-…-v2`, `plan
 
 1. **Require `Run Tests`** — independently verified safe: green on all 18 open PR heads and latest `main`. Delivers real enforcement immediately, no prerequisites.
 2. **Set `LEGAL_SCAN_AUTH_CURRENT`** — absent from repo secrets; `legal-rule-authority-reusable.yml` maps it into `AUTH_ENVELOPE` and fails `test -n`. Blocks requiring `strict-scan / authority`.
-3. **Decide #3711's bundled rule amendment** to `.claude/rules/scheduler-mutation-safety.md` (branch-only; `origin/main` unchanged; confirmed not to conflict with #3712).
+3. **Decide #3711's bundled rule amendment** to `docs/rules/scheduler-mutation-safety.md` (branch-only; `origin/main` unchanged; confirmed not to conflict with #3712).
 4. **Decide #3709's framing** — accept S1 as a tripwire with documented residue, or keep hardening.
 5. **Windows boxes** at 18/27 — RDP-only, real config divergence, ace-win-2 evidence now 11+ days stale.
 

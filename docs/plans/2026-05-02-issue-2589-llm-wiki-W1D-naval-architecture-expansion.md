@@ -29,7 +29,7 @@ Wiki target tree: `knowledge/wikis/naval-architecture/wiki/` — 62 markdown fil
 
 ### Standards
 
-Standards-page production for naval-architecture is still bootstrapping. Per `.claude/rules/calc-citation-contract.md`, every standards-derived constant or formula in calc modules must cite a wiki standards page with `code_id`/`publisher`/`revision` frontmatter. Naval-arch wiki currently exposes 1 standards page (steering-gear/rudder-stock crosswalk per #2567). **No standards page promotion is in this plan's scope** — concept pages will reference standards bodies (IMO, ITTC, IACS, SNAME) by name + URL, leaving downstream codification to follow-up issues consistent with the #2471 sanctioned routing principle and #2566/#2568 in-flight precedent.
+Standards-page production for naval-architecture is still bootstrapping. Per `docs/rules/calc-citation-contract.md`, every standards-derived constant or formula in calc modules must cite a wiki standards page with `code_id`/`publisher`/`revision` frontmatter. Naval-arch wiki currently exposes 1 standards page (steering-gear/rudder-stock crosswalk per #2567). **No standards page promotion is in this plan's scope** — concept pages will reference standards bodies (IMO, ITTC, IACS, SNAME) by name + URL, leaving downstream codification to follow-up issues consistent with the #2471 sanctioned routing principle and #2566/#2568 in-flight precedent.
 
 | Standard | Status | Source |
 |---|---|---|
@@ -52,7 +52,7 @@ Standards-page production for naval-architecture is still bootstrapping. Per `.c
 ### Documents consulted
 
 - `docs/plans/_template-issue-plan.md` — followed structure verbatim; retrieval contract requires ≥3 distinct sources with embedded evidence.
-- `.claude/rules/calc-citation-contract.md` — concept pages do not emit `Citation` instances (citations are calc-module artifacts); standards-page promotion deferred to follow-ups.
+- `docs/rules/calc-citation-contract.md` — concept pages do not emit `Citation` instances (citations are calc-module artifacts); standards-page promotion deferred to follow-ups.
 - `.claude/rules/coding-style.md` — single-site edits only; verify each new file added to `index.md` does not delete an adjacent line.
 - Memory `feedback_plan_past_tense_artifact_claims.md` — this plan uses **future tense throughout** for all proposed pages.
 - Memory `project_wiki_standards_path_decision.md` — `wiki/standards/<code-id>.md` reserved for codified standards; this plan stays in `wiki/concepts/`.

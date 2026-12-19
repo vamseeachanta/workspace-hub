@@ -40,14 +40,14 @@ Config source: `/etc/fstab`. Local NTFS disks: `nofail,uid=1000,gid=1000` (ntfs-
 - **NFS writable:** touch+rm probe in share root succeeded → **writable** (rw, sec=sys).
 - **sshfs contents:** `/mnt/remote/ace-linux-1/local-analysis/` lists the live ace-linux-1 workspace (workspace-hub, digitalmodel, worldenergydata, assethold, assetutilities, etc.) plus session-summary HTML and agent-worktrees.
 - **Latency:** warm `ls` on both shares < 15 ms.
-- **Codes/standards corpus present:** `/mnt/remote/ace-linux-1/ace/mkt-a-codes/` resolves and contains ABS / API / ASCE / ASME / ASTM / ANSI / AISC / … vendor-code folders — the off-repo PDF source-of-truth referenced by `.claude/rules/codes-standards-data-routing.md`.
+- **Codes/standards corpus present:** `/mnt/remote/ace-linux-1/ace/mkt-a-codes/` resolves and contains ABS / API / ASCE / ASME / ASTM / ANSI / AISC / … vendor-code folders — the off-repo PDF source-of-truth referenced by `docs/rules/codes-standards-data-routing.md`.
 
 ## Caveats / action items
 
 1. **Path divergence — `/mnt/ace` does not exist on ace-linux-2 (low impact, no action needed).**
    On ace-linux-1 the corpus lives at `/mnt/ace/...`; on ace-linux-2 the same data is fully accessible at `/mnt/remote/ace-linux-1/ace/...`. There is no `/mnt/ace` symlink here, and **none is required** — the mount is directly usable.
    - The data is **not blocked**. Anything that takes a path argument, or that you point at the mount, works today.
-   - The calc-citation resolver does **not** dereference `/mnt/ace` — it reads wiki pages via `LLM_WIKI_PATH` / `knowledge/wikis/`. The `/mnt/ace/mkt-a-codes/<code>/` in `sources:` frontmatter (`.claude/rules/codes-standards-data-routing.md`) is a **provenance string**, never opened at runtime. No rule is actually broken on this box.
+   - The calc-citation resolver does **not** dereference `/mnt/ace` — it reads wiki pages via `LLM_WIKI_PATH` / `knowledge/wikis/`. The `/mnt/ace/mkt-a-codes/<code>/` in `sources:` frontmatter (`docs/rules/codes-standards-data-routing.md`) is a **provenance string**, never opened at runtime. No rule is actually broken on this box.
    - The only scenario a symlink helps: running an ace-linux-1-authored script that hardcodes the literal `/mnt/ace/...` string, *unmodified*, on ace-linux-2. ~91 ecosystem files mention `/mnt/ace`, but nearly all are kanban-board prose, not live code paths that execute here.
    **Recommendation: do NOT add the symlink pre-emptively (YAGNI).** If a concrete hardcoded-path script later fails on this host, `sudo ln -s /mnt/remote/ace-linux-1/ace /mnt/ace` is the one-line fix.
 

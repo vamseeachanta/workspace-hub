@@ -32,7 +32,7 @@ Key shape observations:
 
 ### Standards
 
-Maritime-law standards-tier page production is **bootstrapping from zero**. Per `.claude/rules/calc-citation-contract.md`, calc-module citations need wiki pages with `code_id`/`publisher`/`revision` frontmatter; maritime-law wiki has no such pages today. **Default routing per Open Question #1**: the plan introduces 4 new IMO/ILO pages under `wiki/concepts/` (since memory excludes maritime-law from the `wiki/standards/` routing principle), each carrying additive `code_id`/`publisher`/`consolidated_edition` frontmatter. **Note on `consolidated_edition` vs `revision`**: IMO conventions are amended via amendments adopted at MSC/MEPC sessions, not by publisher revisions; the field is therefore named `consolidated_edition` (or `revision: <consolidated-edition-year>` if the user picks the standards/ option). This is a maritime-law-specific frontmatter convention NOT covered by #2471's calc-citation contract — calc-module resolvability is deferred until amendment-set matching semantics are decided (separate issue).
+Maritime-law standards-tier page production is **bootstrapping from zero**. Per `docs/rules/calc-citation-contract.md`, calc-module citations need wiki pages with `code_id`/`publisher`/`revision` frontmatter; maritime-law wiki has no such pages today. **Default routing per Open Question #1**: the plan introduces 4 new IMO/ILO pages under `wiki/concepts/` (since memory excludes maritime-law from the `wiki/standards/` routing principle), each carrying additive `code_id`/`publisher`/`consolidated_edition` frontmatter. **Note on `consolidated_edition` vs `revision`**: IMO conventions are amended via amendments adopted at MSC/MEPC sessions, not by publisher revisions; the field is therefore named `consolidated_edition` (or `revision: <consolidated-edition-year>` if the user picks the standards/ option). This is a maritime-law-specific frontmatter convention NOT covered by #2471's calc-citation contract — calc-module resolvability is deferred until amendment-set matching semantics are decided (separate issue).
 
 | Standard | Status | Source |
 |---|---|---|
@@ -59,7 +59,7 @@ Maritime-law standards-tier page production is **bootstrapping from zero**. Per 
 
 - `docs/plans/_template-issue-plan.md` — followed structure verbatim; retrieval contract requires ≥3 distinct sources with embedded evidence.
 - `docs/plans/2026-05-02-issue-2589-llm-wiki-W1D-naval-architecture-expansion.md` — W1-D precedent; this plan mirrors its shape (10 new pages, frontmatter contract, see-also test, word-count cap, single index/log update). Differences: maritime-law remains all-`concepts/` per memory exclusion (default), with 4 IMO/ILO pages carrying additive standards-tier frontmatter (`code_id`/`publisher`/`consolidated_edition`); naval-arch was concepts-only.
-- `.claude/rules/calc-citation-contract.md` — concept pages do not emit `Citation` instances (citations are calc-module artifacts); the 4 new IMO/ILO pages WILL carry forward-adoptable `code_id`/`publisher`/`consolidated_edition` frontmatter, but are **explicitly NOT calc-resolvable in v1** (amendment-set matching semantics deferred to a separate issue — see Risks).
+- `docs/rules/calc-citation-contract.md` — concept pages do not emit `Citation` instances (citations are calc-module artifacts); the 4 new IMO/ILO pages WILL carry forward-adoptable `code_id`/`publisher`/`consolidated_edition` frontmatter, but are **explicitly NOT calc-resolvable in v1** (amendment-set matching semantics deferred to a separate issue — see Risks).
 - `.claude/rules/coding-style.md` — single-site edits; verify each new file added to `index.md` does not delete adjacent rows.
 - Memory `feedback_plan_past_tense_artifact_claims.md` — this plan uses **future tense throughout** for all proposed pages.
 - Memory `project_wiki_standards_path_decision.md` — `wiki/standards/<code-id>.md` is the sanctioned routing for codified standards in marine-engineering, engineering, naval-architecture. **Memory verbatim: "The principle applies to: marine-engineering, engineering, naval-architecture. Maritime-law, personal, health-reports are out of scope."** This plan therefore defaults to `concepts/` with additive frontmatter; `standards/` routing is only available as Open Question #1 option (a) pending explicit user override and a separate maritime-law sanction issue.
@@ -195,7 +195,7 @@ see_also:
   (8) WebSearch IMO active conventions list,
   (9) WebSearch Mandaraka-Sheppard chapter list,
   (10) WebSearch Schoenbaum chapter list,
-  (11) `.claude/rules/calc-citation-contract.md` + project memory `project_wiki_standards_path_decision.md`.
+  (11) `docs/rules/calc-citation-contract.md` + project memory `project_wiki_standards_path_decision.md`.
   Minimum 3 met (4× over). -->
 
 ---

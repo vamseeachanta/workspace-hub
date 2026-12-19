@@ -37,7 +37,7 @@ This plan will introduce the first concept directory under this wiki and bump `p
 
 ### Standards
 
-Standards-page production for lng-projects is **not yet bootstrapped**. The wiki has no `wiki/standards/` directory. Per `.claude/rules/calc-citation-contract.md`, a calc module emitting an LNG-derived constant would currently have nowhere to resolve a citation. **No standards page promotion is in this plan's scope** — concept pages will reference standards bodies (NFPA, EN, IGC code, SIGTTO, OCIMF, IACS, ABS, DNV, IMO) by NAME with a stable URL or a sibling source-page link, leaving downstream codification to follow-up issues.
+Standards-page production for lng-projects is **not yet bootstrapped**. The wiki has no `wiki/standards/` directory. Per `docs/rules/calc-citation-contract.md`, a calc module emitting an LNG-derived constant would currently have nowhere to resolve a citation. **No standards page promotion is in this plan's scope** — concept pages will reference standards bodies (NFPA, EN, IGC code, SIGTTO, OCIMF, IACS, ABS, DNV, IMO) by NAME with a stable URL or a sibling source-page link, leaving downstream codification to follow-up issues.
 
 | Standard | Status | Source |
 |---|---|---|
@@ -62,7 +62,7 @@ Standards-page production for lng-projects is **not yet bootstrapped**. The wiki
 
 - `docs/plans/_template-issue-plan.md` — followed structure verbatim; retrieval contract requires ≥3 distinct sources with embedded evidence.
 - `docs/plans/2026-05-02-issue-2589-llm-wiki-W1D-naval-architecture-expansion.md` — direct precedent (W1-D shape) — adopted: per-page authoring contract, frontmatter spec, ≥2 see_also requirement, ≤400-word cap, standards-NAME-only discipline (no enumerated thresholds/clauses), reservation-overlap regex tests, redundant-content tests, log entry append, seed-file source-of-truth pattern (where applicable).
-- `.claude/rules/calc-citation-contract.md` — concept pages do not emit `Citation` instances (citations are calc-module artifacts); standards-page promotion is deferred to a follow-up after user sanction (Open Question).
+- `docs/rules/calc-citation-contract.md` — concept pages do not emit `Citation` instances (citations are calc-module artifacts); standards-page promotion is deferred to a follow-up after user sanction (Open Question).
 - `.claude/rules/coding-style.md` — single-site edits only; verify each `index.md` insertion does not delete adjacent rows.
 - Memory `feedback_plan_past_tense_artifact_claims.md` — this plan uses **future tense throughout** for all proposed pages.
 - Memory `project_wiki_standards_path_decision.md` — `wiki/standards/<code-id>.md` routing principle is sanctioned **only** for the {marine-engineering, engineering, naval-architecture} trio; lng-projects is **NOT** on that list (verified 2026-05-03 — see Open Question). This plan stays inside `wiki/concepts/` and `wiki/entities/` only.

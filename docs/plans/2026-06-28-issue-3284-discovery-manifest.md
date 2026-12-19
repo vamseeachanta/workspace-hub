@@ -43,7 +43,7 @@ These cross-cutting epic decisions are SETTLED and are reflected throughout this
 
 ### Standards
 
-Not applicable — harness/aggregation tooling, not an engineering calculation. The calc-citation-contract (`.claude/rules/calc-citation-contract.md`) does not fire.
+Not applicable — harness/aggregation tooling, not an engineering calculation. The calc-citation-contract (`docs/rules/calc-citation-contract.md`) does not fire.
 
 ### LLM Wiki pages consulted
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Level 2 check: committed golden/baseline directories declare a comparator.
 
-Policy source: .claude/rules/reproducibility-is-not-correctness.md (2026),
+Policy source: docs/rules/reproducibility-is-not-correctness.md (2026),
 How to apply, comparator table; issue 3844 acceptance criteria. This validates
 metadata declarations only, never the correctness of the declared evidence.
 """

@@ -16,7 +16,7 @@
 
 - EXISTS: `scripts/enforcement/check-wiki-sibling-frontmatter.py` (297 lines) — `main()` at lines 224–292 resolves repo identity via `git rev-parse --show-toplevel` (line 239) and uses `Path(repo_root_str).name` (line 243) as the repo name. When a worktree is named `wt-wiki-cabledyn-3931`, `Path.name` returns `"wt-wiki-cabledyn-3931"`, which fails the `repo_name != "llm-wiki" and not repo_name.startswith("llm-wiki-")` guard (line 246), causing the script to exit 0 without validating any staged files. Conversely, a worktree named `llm-wiki-cabledyn` incorrectly derives `expected_client_slug = "cabledyn"` (line 251) from the worktree name rather than the actual remote repository identity.
 - EXISTS: `tests/enforcement/test_check_wiki_sibling_frontmatter.py` (19 test cases) — all existing tests use `_make_wiki_repo(tmp_path, name)` which names the test repo directory after the desired identity (e.g., `llm-wiki-mkt-a`). No test creates a repo where the checkout directory name differs from the remote origin slug. The fixture strategy at lines 42–63 creates hermetic git repos but sets no remote, so the `git remote get-url origin` path is not exercised.
-- EXISTS: `.claude/rules/wiki-sibling-routing.md` — Rule C: "client slug must match repo identity AND exist in registry". The rule states identity is derived from `basename(git rev-parse --show-toplevel)`, matching the current implementation — the rule itself needs no change, but the implementation must align with canonical remote identity rather than checkout basename.
+- EXISTS: `docs/rules/wiki-sibling-routing.md` — Rule C: "client slug must match repo identity AND exist in registry". The rule states identity is derived from `basename(git rev-parse --show-toplevel)`, matching the current implementation — the rule itself needs no change, but the implementation must align with canonical remote identity rather than checkout basename.
 - EXISTS: `scripts/agents/install-pre-commit-hook-cross-repo.sh` — installs the frontmatter check as a pre-commit hook in wiki repos. Worktree checkouts inherit this hook from the main repo, so the bug surfaces whenever a developer uses `git worktree add` with a non-canonical directory name.
 
 ### Standards
@@ -48,7 +48,7 @@ No relevant wiki pages — wiki frontmatter enforcement is a workspace-hub tooli
 **File existence** (`ls` 2026-10-07 from live clone):
 - EXISTS: `scripts/enforcement/check-wiki-sibling-frontmatter.py`
 - EXISTS: `tests/enforcement/test_check_wiki_sibling_frontmatter.py`
-- EXISTS: `.claude/rules/wiki-sibling-routing.md`
+- EXISTS: `docs/rules/wiki-sibling-routing.md`
 - EXISTS: `scripts/agents/install-pre-commit-hook-cross-repo.sh`
 
 **Line excerpts** (from live checkout):

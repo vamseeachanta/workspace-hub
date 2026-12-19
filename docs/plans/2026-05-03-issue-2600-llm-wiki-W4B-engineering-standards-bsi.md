@@ -9,8 +9,8 @@
 > **Sibling precedent (W2-A, DNV):** [#2590](https://github.com/vamseeachanta/workspace-hub/issues/2590) (OPEN) — adopts the corrected #2471 framing (engineering-standards/CLAUDE.md schema as path-sanction; #2471 is the historical origin of the frontmatter triple, not generalized standards-routing authority).
 > **Sibling precedent (W3-A, ABS):** [#2594](https://github.com/vamseeachanta/workspace-hub/issues/2594) (OPEN) — direct W3-A precedent on the engineering-standards wiki for a single-publisher bounded subset; W4-B inherits the test contract verbatim and adds a new `superseded_by` regression test specific to BSI's BS-EN-ISO adoption pattern.
 > **Sibling precedent (W3-B, ISO 19900-series):** [#2595](https://github.com/vamseeachanta/workspace-hub/issues/2595) (OPEN) — ISO offshore-engineering subset; W4-B's `superseded_by` pointers will frequently target ISO codes whose wiki pages do not yet exist (W3-B may close that gap; if not, W4-B's test must accept "publisher catalog pointer" form).
-> **Path sanction (BSI):** Local sanctioning authority is `knowledge/wikis/engineering-standards/CLAUDE.md` directory schema (defines `wiki/standards/<code-id>.md` routing for engineering-standards domain — see Evidence excerpt). Frontmatter contract per `.claude/rules/calc-citation-contract.md` rule 2 (`code_id`/`publisher`/`revision`). [#2471](https://github.com/vamseeachanta/workspace-hub/issues/2471) (CLOSED) is **CSA-Z276-only** per memory `project_wiki_standards_path_decision.md` (verified 2026-04-25); it is NOT generalized standards-path sanction. The W3-C erratum allowlist test at `tests/governance/test_2471_citation_scope.py` will catch any over-citation; W4-B's prose deliberately keeps every #2471 mention adjacent to a CSA-Z276 / over-citation / W3-C erratum / scope token to satisfy the allowlist.
-> **Citation contract:** `.claude/rules/calc-citation-contract.md` rule 2 — every standards-derived constant in a calc module must resolve to a wiki page with `code_id`/`publisher`/`revision` frontmatter.
+> **Path sanction (BSI):** Local sanctioning authority is `knowledge/wikis/engineering-standards/CLAUDE.md` directory schema (defines `wiki/standards/<code-id>.md` routing for engineering-standards domain — see Evidence excerpt). Frontmatter contract per `docs/rules/calc-citation-contract.md` rule 2 (`code_id`/`publisher`/`revision`). [#2471](https://github.com/vamseeachanta/workspace-hub/issues/2471) (CLOSED) is **CSA-Z276-only** per memory `project_wiki_standards_path_decision.md` (verified 2026-04-25); it is NOT generalized standards-path sanction. The W3-C erratum allowlist test at `tests/governance/test_2471_citation_scope.py` will catch any over-citation; W4-B's prose deliberately keeps every #2471 mention adjacent to a CSA-Z276 / over-citation / W3-C erratum / scope token to satisfy the allowlist.
+> **Citation contract:** `docs/rules/calc-citation-contract.md` rule 2 — every standards-derived constant in a calc module must resolve to a wiki page with `code_id`/`publisher`/`revision` frontmatter.
 > **Governance reference:** [#2482](https://github.com/vamseeachanta/workspace-hub/issues/2482) (CLOSED) — vendor-derivative deny-list (raw text MUST stay in `/mnt/ace`). [#2540](https://github.com/vamseeachanta/workspace-hub/issues/2540) — bulk-extraction prohibition.
 > **Calc-citation pilot (epic-level):** [#2481](https://github.com/vamseeachanta/workspace-hub/issues/2481) (CLOSED) — DNV-OS-E301 mooring safety factors prose-level pilot (W4-B does NOT extend the pilot to BS code; that is a downstream consumer concern).
 > **Review artifact (planned):** `scripts/review/results/2026-05-03-plan-W4B-claude-internal.md` (single-author Claude r1 to be produced as part of plan-review per `feedback_permission_gate_blocks_cross_review.md`). Codex/Gemini UNAVAILABLE per memory (codex-cli 0.124.0 stdin-hang #2479; Gemini sandbox cwd=/tmp).
@@ -56,7 +56,7 @@ This is **8** entries — all have a verifiable raw source under `/mnt/ace/O&G-S
 - `docs/plans/2026-05-02-issue-2590-llm-wiki-W2A-engineering-standards-dnv.md` — revised W2-A plan (post-erratum framing).
 - `docs/plans/2026-05-02-issue-2559-ocimf-tandem-wiki-source-promotion.md` — bounded preview pattern.
 - `data/document-index/standards-transfer-ledger.yaml` — contains exactly 1 BS row (`BS-7608`, structural fatigue, unrelated to the 13xxx offshore subset). All 8 priority BS documents introduced by this plan require new ledger rows.
-- `.claude/rules/calc-citation-contract.md` — citation contract this plan exists to satisfy.
+- `docs/rules/calc-citation-contract.md` — citation contract this plan exists to satisfy.
 - `tests/governance/test_2471_citation_scope.py` — W3-C erratum allowlist regression test; W4-B's prose stays within the allowlist.
 
 ### Project memory consulted
@@ -204,7 +204,7 @@ ledger_id: <"BS-EN-ISO-13628-2" | "BS-EN-ISO-13533" | ...>
 
 ## Why this page exists
 Resolver target for digitalmodel `Citation` instances per
-.claude/rules/calc-citation-contract.md. Contains no clause text.
+docs/rules/calc-citation-contract.md. Contains no clause text.
 The BS form is the BSI-published adoption of the ISO standard; cite
 the ISO `code_id` for technical equivalence, this BS page for UK
 jurisdictional / corrigendum traceability.
@@ -217,7 +217,7 @@ jurisdictional / corrigendum traceability.
 
 ## Cross-references
 - [[<iso-counterpart-page>]] (when the ISO wiki page lands via W3-B)
-- [Calc citation contract](../../../../../.claude/rules/calc-citation-contract.md)
+- [Calc citation contract](../../../../../docs/rules/calc-citation-contract.md)
 ```
 
 The test file will use a parametrized fixture iterating over the 8 page paths.
@@ -251,7 +251,7 @@ All tests in a single file `tests/knowledge/test_engineering_standards_bsi.py`. 
 | Test name | What it verifies | Expected input | Expected output |
 |---|---|---|---|
 | `test_page_exists` | each of the 8 standards files is present | filename in `EXPECTED_PAGES` | file resolves under `wiki/standards/` |
-| `test_frontmatter_has_code_id` | required key per `.claude/rules/calc-citation-contract.md` rule 2 | YAML frontmatter | `code_id` non-empty, lowercase-kebab; filename stem equals `code_id` verbatim |
+| `test_frontmatter_has_code_id` | required key per `docs/rules/calc-citation-contract.md` rule 2 | YAML frontmatter | `code_id` non-empty, lowercase-kebab; filename stem equals `code_id` verbatim |
 | `test_frontmatter_has_publisher_bsi` | publisher discipline | YAML frontmatter | `publisher == "BSI"`; if present, `publisher_full == "British Standards Institution"` |
 | `test_frontmatter_has_revision` | revision presence | YAML frontmatter | `revision` non-empty 4-digit-year string per W3-A revision-discipline (corrigenda enumerated separately in `revision_amendments_note`, NOT appended to `revision`) |
 | `test_frontmatter_has_extraction_policy_metadata_only` | bounds enforcement | YAML frontmatter | `extraction_policy == "metadata-only"` and `raw_copy_allowed is False` |

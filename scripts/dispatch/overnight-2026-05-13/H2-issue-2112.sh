@@ -13,7 +13,7 @@ LOG="$LOG_DIR/${SESSION}-issue-${ISSUE}.log"
 
 PROMPT='Run /goal on issue #2112 (SubseaIQ equipment counts backfill to unblock cost benchmarking).
 
-FIRST: fetch the /goal catalog and rule per .claude/rules/goal-invocation.md.
+FIRST: fetch the /goal catalog and rule per docs/rules/goal-invocation.md.
 
 Catalog match: Tier 1 #13 schema migration safety review [planning-heavy] — data backfill is essentially a one-shot schema-aware migration.
 

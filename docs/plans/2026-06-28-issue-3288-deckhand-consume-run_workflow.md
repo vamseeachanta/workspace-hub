@@ -47,7 +47,7 @@ This child **consumes** an upstream contract that has passed multi-round adversa
 This boundary is the single biggest correctness risk and is encoded as an explicit fallback + test, not papered over.
 
 ### Standards
-Not applicable — integration/harness glue, no engineering calculation. `provenance.standard_revisions` is an envelope field **produced upstream by #3282** and merely rendered here; #3288 introduces no standards-derived constant, so the calc-citation contract (`.claude/rules/calc-citation-contract.md`) does not fire.
+Not applicable — integration/harness glue, no engineering calculation. `provenance.standard_revisions` is an envelope field **produced upstream by #3282** and merely rendered here; #3288 introduces no standards-derived constant, so the calc-citation contract (`docs/rules/calc-citation-contract.md`) does not fire.
 
 ### LLM Wiki pages consulted
 None — control-plane integration, no domain knowledge added. `Client: N/A` confirmed.

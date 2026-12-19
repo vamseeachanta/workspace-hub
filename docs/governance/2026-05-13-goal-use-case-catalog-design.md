@@ -42,8 +42,8 @@ This catalog fixes both by:
 
 **v2 revision (2026-05-13):** Comment template now allocates work across **three explicit roles** instead of a single `runner:` field — planning brain (Claude main session), routing/hands (Hermes → Claude Code | Hermes → Codex | Claude main direct), and independent review. See D7.
 
-### D4. Thin rule at `.claude/rules/goal-invocation.md` enforces consultation
-**Decision:** ~40-line rule file. Modeled on `.claude/rules/calc-citation-contract.md`. Tells Claude to fetch issue #2695 body + latest comment before invoking `/goal`. Adds a post-invocation comment-back step to feed the next refresh.
+### D4. Thin rule at `docs/rules/goal-invocation.md` enforces consultation
+**Decision:** ~40-line rule file. Modeled on `docs/rules/calc-citation-contract.md`. Tells Claude to fetch issue #2695 body + latest comment before invoking `/goal`. Adds a post-invocation comment-back step to feed the next refresh.
 **Why:** A rule without enforcement is theatre. The rule lives in `.claude/rules/` (auto-loaded by Claude per CLAUDE.md) rather than in `docs/governance/` because Claude's the runtime that auto-loads. Codex and Hermes get the issue # in dispatch prompts and read directly — no `.claude/rules/` symmetry needed.
 **Escape valves:** The rule has explicit "Do NOT apply when" clauses for explicit user override and unreachable-issue cases. Without these, the rule would get bypassed with `--no-verify` weekly. Pattern adopted from `calc-citation-contract.md`.
 
@@ -87,7 +87,7 @@ Independent review (Codex direct / Gemini) is layer 4 and orthogonal — exists 
 | 1 | Catalog issue | [#2695](https://github.com/vamseeachanta/workspace-hub/issues/2695) | filed 2026-05-13 |
 | 2 | Design doc (this) | `docs/governance/2026-05-13-goal-use-case-catalog-design.md` | draft for user review |
 | 3 | Formal plan | `docs/plans/2026-05-13-issue-2695-goal-use-case-catalog-plan.md` | deferred to `writing-plans` skill |
-| 4 | Rule file | `.claude/rules/goal-invocation.md` | post-`status:plan-approved` implementation |
+| 4 | Rule file | `docs/rules/goal-invocation.md` | post-`status:plan-approved` implementation |
 | 5 | Rule index update | `.claude/rules/README.md` | post-`status:plan-approved` implementation |
 | 6 | First weekly comment | comment on #2695 | post-`status:plan-approved` implementation |
 
@@ -121,7 +121,7 @@ Following workspace-hub planning workflow:
 - Step E — Plan adversarial review at T1 (single-author r3 fits scope — doc-only change, small surface, no provider integration risk)
 - Step F — `status:plan-review` → user approves → `status:plan-approved`
 - Step G — Implementation:
-  - Add `.claude/rules/goal-invocation.md` **including Step 4.5 (brain/hands delegation surfacing per D7)**
+  - Add `docs/rules/goal-invocation.md` **including Step 4.5 (brain/hands delegation surfacing per D7)**
   - Edit `.claude/rules/README.md` to list it
   - Update Codex/Hermes dispatch prompt templates to include the catalog issue # (if any exist; verify scope first)
   - Post bootstrap weekly comment for week-of 2026-05-13 **using the v2 three-role template (per D7)**

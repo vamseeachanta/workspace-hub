@@ -24,7 +24,7 @@
 ## Non-obvious discoveries (preserved for the next operator)
 
 1. **FOWT crossover already partially executed in code:** `field_development/concept_selection.HostType` lists TLP/Spar/Semi; `structural/offshore_resilience/structural_health.py` ships FOWT sensor templates; OrcaFlex K01 5MW spar example exists; `web/digitaltwinfeed/FloatingWindTurbine/` web module exists.
-2. **Two existing dangling-citation references:** `structural_health.py` cites `DNV-ST-0126` and `API RP 2SIM` in its docstring with no resolvable wiki page — fail-closed under `.claude/rules/calc-citation-contract.md` D2. #574 resolves these.
+2. **Two existing dangling-citation references:** `structural_health.py` cites `DNV-ST-0126` and `API RP 2SIM` in its docstring with no resolvable wiki page — fail-closed under `docs/rules/calc-citation-contract.md` D2. #574 resolves these.
 3. **`scripts/data/llm-wiki/` is tooling, not content:** `ingest-orcina.py`, `resolve_wiki_path.py`, `search-wiki.py` only — no FOWT content lives there. All standards pages target `knowledge/wikis/engineering-standards/wiki/standards/`.
 4. **WebFetch worked on LinkedIn:** returned a comprehensive technical summary without needing to dismiss the sign-in dialog. Browser navigation was redundant; tab was closed without `read_page` being needed. Future LinkedIn recon: try WebFetch first, browser fallback only if WebFetch returns gated content.
 

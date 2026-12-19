@@ -26,7 +26,7 @@
 - Gap: no append/update flow that keeps the YAML seed in sync as new WRKs land. Today `capture-wrk-summary.sh` appends to JSONL only.
 
 ### Standards
-Not applicable. `cat:data-pipeline, cat:harness, domain:knowledge-management` — no engineering standards exercised, no calc constants emitted, so `.claude/rules/calc-citation-contract.md` does not apply. `.claude/rules/coding-style.md` (relative paths via `REPO_ROOT`/`git rev-parse --show-toplevel`) and `.claude/rules/patterns.md` (Level-2 script enforcement, where applicable) do apply.
+Not applicable. `cat:data-pipeline, cat:harness, domain:knowledge-management` — no engineering standards exercised, no calc constants emitted, so `docs/rules/calc-citation-contract.md` does not apply. `.claude/rules/coding-style.md` (relative paths via `REPO_ROOT`/`git rev-parse --show-toplevel`) and `.claude/rules/patterns.md` (Level-2 script enforcement, where applicable) do apply.
 
 ### LLM Wiki pages consulted
 - No marine-engineering, naval-architecture, or maritime-law wiki page is consumed by this plan. Wiki-candidate routing identifies *target* wiki pages by domain rule, not by reading existing wiki content. Cross-link to existing wiki indexes happens at promotion time, not at corpus-generation time.

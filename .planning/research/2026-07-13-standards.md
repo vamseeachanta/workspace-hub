@@ -34,7 +34,7 @@
 
 - [ ] **Create GitHub issue** — `workspace-hub#TBD`: "Standards research sync: ISO 24656:2022 marine CP, DNV-RP-F105 scope expansion (jumpers), ABS SHM Notation. Update PROJECT.md Market Position section with competitive thesis + proof artifacts."
 
-- [ ] **Audit** — Verify that `digitalmodel.cathodic_protection` module (if it exists; unclear from codebase overview) cites **ISO 24656:2022** (not older ISO 12473) for offshore wind / floating-structure designs. If not yet implemented, plan as a citation-contract compliance task (per `.claude/rules/calc-citation-contract.md`).
+- [ ] **Audit** — Verify that `digitalmodel.cathodic_protection` module (if it exists; unclear from codebase overview) cites **ISO 24656:2022** (not older ISO 12473) for offshore wind / floating-structure designs. If not yet implemented, plan as a citation-contract compliance task (per `docs/rules/calc-citation-contract.md`).
 
 - [ ] **Monitor** — SACS V12 cloud parallelization (Bentley) pricing announcements Q3/Q4 2026; OrcaFlex 2026-Q4 licensing/cloud updates. If OrcaFlex licensing shifts to cloud-only or cloud-primary, this changes v1.1 OrcaWave automation strategy (local API execution becomes a differentiator vs. cloud-lock competitors).
 

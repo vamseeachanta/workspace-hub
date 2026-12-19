@@ -16,10 +16,10 @@ sources:
   - config/agents/host-role-routing.yaml (coordinator, lane-runner, tool-runner, portable roles; lane caps)
   - config/ai-tools/ai-accounts.yaml (which seat class is signed in per registry label)
   - config/scheduled-tasks/schedule-tasks.yaml and mutation-surfaces.yaml (schedule register and mutator audit)
-  - .claude/rules/licensed-solver-dispatch.md (licence lanes, dispatch path, host envelope)
-  - .claude/rules/workstation-hygiene.md (10 % free rule, worktrees not clones)
-  - .claude/rules/soul-deployment-drift.md (provider contract files match origin/main)
-  - .claude/rules/scheduler-mutation-safety.md (scheduler changes)
+  - docs/rules/licensed-solver-dispatch.md (licence lanes, dispatch path, host envelope)
+  - docs/rules/workstation-hygiene.md (10 % free rule, worktrees not clones)
+  - docs/rules/soul-deployment-drift.md (provider contract files match origin/main)
+  - docs/rules/scheduler-mutation-safety.md (scheduler changes)
   - "fleet-ops (private): ECOSYSTEM.md part 4, machine-manager/WORK-ARCHITECTURE.md (cadence), machine-manager/CONSISTENCY.md (6-hourly run, fleet-ops PR 776, merged 27 Nov), intake/onboarding/fresh-machine/CHECKLIST.md, dashboard/machine-readiness.json"
   - live read-only probes of seven machines from the solver host, 2026-11-27 15:35-15:42Z (results in the private map)
 refresh:
@@ -45,12 +45,12 @@ refresh:
     hygiene: "scripts/operations/workstation-hygiene.sh   # report only"
     readiness_record: "git -C <fleet-ops> show origin/intake/ledger:dashboard/machine-readiness.json"
 standard:
-  rule: .claude/rules/workstation-hygiene.md
+  rule: docs/rules/workstation-hygiene.md
   also:
-    - .claude/rules/licensed-solver-dispatch.md
-    - .claude/rules/soul-deployment-drift.md
-    - .claude/rules/scheduler-mutation-safety.md
-    - .claude/rules/model-routing.md
+    - docs/rules/licensed-solver-dispatch.md
+    - docs/rules/soul-deployment-drift.md
+    - docs/rules/scheduler-mutation-safety.md
+    - docs/rules/model-routing.md
   naming_rule: >
     Public files name machines by host name or registry label only. The map
     from registry labels to host names, the accounts in use, and every

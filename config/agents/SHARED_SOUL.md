@@ -100,7 +100,7 @@ These gates apply to **all meaningful work** on this repo. Provider runtimes inh
 1. **Plan proportionately and verify task scope.** Flow: Issue → Resource Intel → Plan → Adversarial Review → Implement (TDD) → Cross-review → Close. Substantial plans use `docs/plans/_template-issue-plan.md`; the originating task request or standing authorization authorizes implementation without separate user plan approval. Skill: `.claude/skills/coordination/issue-planning-mode/SKILL.md` | Guide: `docs/plans/README.md` | Policy: [Hard-Stop Policy](../../docs/standards/HARD-STOP-POLICY.md).
 2. **TDD mandatory** — tests before implementation, for work inside the scope above.
 3. **Gate order**: Issue → Plan → Adversarial Review → verify authority appropriate to risk/scope → Implement → Cross-review → Close. Approval labels remain owner-controlled records; they are not a universal prerequisite for routine authorized work.
-4. **Adversarial review at BOTH stages**: plan AND code/artifact. Scale: T1 = 1 provider (simple, single-file), T2 = 2 providers (medium, multi-file or harness), T3 = 3 providers (large, cross-provider or systemic). Dial depth to scope. Reviews are advisory: fix the real bugs they find, but no review verdict is a merge gate. PRs merge on green required checks (`.claude/rules/merge-authorization.md`).
+4. **Adversarial review at BOTH stages**: plan AND code/artifact. Scale: T1 = 1 provider (simple, single-file), T2 = 2 providers (medium, multi-file or harness), T3 = 3 providers (large, cross-provider or systemic). Dial depth to scope. Reviews are advisory: fix the real bugs they find, but no review verdict is a merge gate. PRs merge on green required checks (`docs/rules/merge-authorization.md`).
 5. **Cross-review default 3-agent**: Claude + Codex + Agy (Antigravity, Gemini-backed; #3573) per AGENTS.md AI Review Policy (Claude orchestrates).
 6. **Security baseline**: input validation, parameterized queries, no hardcoded secrets; secrets via environment variables only; never hardcode API keys/tokens.
 
@@ -119,8 +119,8 @@ These rules fire on every action; violating them produces real incidents documen
 - **Adversarial review stance.** Every review prompt must force defect-hunting, not charitable reading. Default to non-APPROVE. (`feedback_adversarial_review_stance`)
 - **Multi-agent commit serialization.** Parallel agents race on git lock; use pathspec form `git commit -m "..." -- <file>` to avoid sweep contamination. (`feedback_multi_agent_commit_serialization`, `feedback_retry_loop_sweep_contamination`)
 - **Auto-sync may push silently.** On `[rejected]` push, check reflog before retrying. (`feedback_autosync_silent_pusher`, `feedback_reflog_as_ground_truth`)
-- **`/goal` invocation gate.** Consult catalog [#2695](https://github.com/vamseeachanta/workspace-hub/issues/2695) BEFORE invoking `/goal`, `planning-goal`, or `planning-code-goal` skill. Validate match; check weekly picklist; respect brain/hands routing. (`.claude/rules/goal-invocation.md`)
-- **Calc citation contract.** When emitting standards-derived constants in calc modules, emit a `Citation` sidecar per `.claude/rules/calc-citation-contract.md`. Fail-closed at calc time. Pilot LIVE at [#2685](https://github.com/vamseeachanta/workspace-hub/issues/2685).
+- **`/goal` invocation gate.** Consult catalog [#2695](https://github.com/vamseeachanta/workspace-hub/issues/2695) BEFORE invoking `/goal`, `planning-goal`, or `planning-code-goal` skill. Validate match; check weekly picklist; respect brain/hands routing. (`docs/rules/goal-invocation.md`)
+- **Calc citation contract.** When emitting standards-derived constants in calc modules, emit a `Citation` sidecar per `docs/rules/calc-citation-contract.md`. Fail-closed at calc time. Pilot LIVE at [#2685](https://github.com/vamseeachanta/workspace-hub/issues/2685).
 - **HTML default for rich artifacts.** Human-facing plans, specs, reports, PR-explainers default to HTML; harness/skill/rule files stay Markdown. (`feedback_html_default_artifact`, [#2663](https://github.com/vamseeachanta/workspace-hub/issues/2663))
 - **Plan future-tense only.** Plans must describe proposed work in future tense; past-tense "artifact already exists" claims trick reviewers. (`feedback_plan_past_tense_artifact_claims`)
 - **Subagent Write phantom hazard.** Subagents can report `Write` success while the file doesn't land; main session must `ls` before believing. (`feedback_subagent_write_phantom`)
@@ -201,7 +201,7 @@ not a copy. Add an explicit `.gitignore` exception so build-output rules cannot
 swallow evidence.
 
 Codes and standards we hold may be committed to private repositories (large files
-in the ACE data store) per `.claude/rules/codes-standards-data-routing.md` (owner
+in the ACE data store) per `docs/rules/codes-standards-data-routing.md` (owner
 ruling 28 Oct 2026); only public repositories and pages exclude original PDFs and
 whole sections.
 

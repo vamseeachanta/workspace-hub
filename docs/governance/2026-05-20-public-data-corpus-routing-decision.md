@@ -17,7 +17,7 @@ compass:
 > **Date:** 2026-05-20
 > **Decision authority:** user (vamsee), authorized via [worldenergydata#429](https://github.com/vamseeachanta/worldenergydata/issues/429) `status:plan-approved`
 > **Supersedes:** [`docs/governance/2026-05-14-service-provider-data-routing-and-bsee-ingest-design.md`](2026-05-14-service-provider-data-routing-and-bsee-ingest-design.md) D1 matrix row 5 ("regulator records → public llm-wiki" — broken by 2026-05-20 privacy flip)
-> **Routing rule update:** [`.claude/rules/codes-standards-data-routing.md`](../../.claude/rules/codes-standards-data-routing.md) §6
+> **Routing rule update:** [`docs/rules/codes-standards-data-routing.md`](../../docs/rules/codes-standards-data-routing.md) §6
 > **Plan:** [`docs/plans/2026-05-20-issue-429-worldenergydata-public-data-routing.md`](../plans/2026-05-20-issue-429-worldenergydata-public-data-routing.md)
 
 ## Decision
@@ -93,7 +93,7 @@ This decision is revisited if:
 ## Related
 
 - Plan: [`docs/plans/2026-05-20-issue-429-worldenergydata-public-data-routing.md`](../plans/2026-05-20-issue-429-worldenergydata-public-data-routing.md)
-- Routing rule (post-amendment): [`.claude/rules/codes-standards-data-routing.md`](../../.claude/rules/codes-standards-data-routing.md) §6
+- Routing rule (post-amendment): [`docs/rules/codes-standards-data-routing.md`](../../docs/rules/codes-standards-data-routing.md) §6
 - Origin issue: [`vamseeachanta/worldenergydata#429`](https://github.com/vamseeachanta/worldenergydata/issues/429)
 - Umbrella: [`vamseeachanta/workspace-hub#2774`](https://github.com/vamseeachanta/workspace-hub/issues/2774)
 - New repo: [`vamseeachanta/worldenergydata-wiki`](https://github.com/vamseeachanta/worldenergydata-wiki)

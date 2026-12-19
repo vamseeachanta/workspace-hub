@@ -27,6 +27,6 @@ The cost is not disk. It is that a stale branch is indistinguishable from an in-
 - The worktree is **locked**, or holds uncommitted work you have not archived and reviewed.
 - The branch carries commits **not** on `main` — verify by content before concluding it is stale (`feedback_narrow_grep_false_dead_before_deletion`).
 
-**Enforcement gradient** (per [`patterns.md`](patterns.md)): Level 0 prose now → Level 2 script `scripts/operations/merge-cleanup-sweep.sh` reporting merged branches (for the record) and stale worktrees, dry-run by default, refusing to touch dirty or locked worktrees. Promote once it has run clean a few times.
+**Enforcement gradient** (per [`patterns.md`](../../.claude/rules/patterns.md)): Level 0 prose now → Level 2 script `scripts/operations/merge-cleanup-sweep.sh` reporting merged branches (for the record) and stale worktrees, dry-run by default, refusing to touch dirty or locked worktrees. Promote once it has run clean a few times.
 
-**Related:** [`merge-authorization.md`](merge-authorization.md) (who may run the merge — this rule governs what follows it), [`patterns.md`](patterns.md). Memory: `feedback_delete_branch_closes_stacked_child_pr`, `feedback_squash_merge_breaks_stacked_prs`, `reference_squash_merge_reachability_false_orphan`, `feedback_keep_data_at_fingertips` (delete only regenerable cruft).
+**Related:** [`merge-authorization.md`](merge-authorization.md) (who may run the merge — this rule governs what follows it), [`patterns.md`](../../.claude/rules/patterns.md). Memory: `feedback_delete_branch_closes_stacked_child_pr`, `feedback_squash_merge_breaks_stacked_prs`, `reference_squash_merge_reachability_false_orphan`, `feedback_keep_data_at_fingertips` (delete only regenerable cruft).

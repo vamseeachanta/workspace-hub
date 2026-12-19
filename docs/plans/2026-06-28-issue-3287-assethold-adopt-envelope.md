@@ -50,7 +50,7 @@ The single **architectural decision this plan makes** — how assethold reuses t
 - **Shared `workflow_api` is greenfield (the #3282 dependency).** `ls /mnt/local-analysis/assetutilities/src/assetutilities/workflow_api` → **No such file or directory**. The contract import target does not exist yet; #3282 creates it.
 
 ### Standards
-Not applicable — harness/contract code, not an engineering calculation. **No `Citation` sidecar required** (per `.claude/rules/calc-citation-contract.md` "do NOT apply when … not a standard"): the portfolio computation uses no standards-derived constant. `provenance.standard_revisions` is left `[]`, matching #3282.
+Not applicable — harness/contract code, not an engineering calculation. **No `Citation` sidecar required** (per `docs/rules/calc-citation-contract.md` "do NOT apply when … not a standard"): the portfolio computation uses no standards-derived constant. `provenance.standard_revisions` is left `[]`, matching #3282.
 
 ### LLM Wiki pages consulted
 None — contract/infra work, no domain knowledge added. `Client: N/A`.

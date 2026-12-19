@@ -49,8 +49,8 @@ Not applicable for this plan's deliverables (Plan 4 deals with wiki content). Ho
 - `docs/governance/2026-05-22-canonical-anti-repetition-surface-design.md` (this plan's spec)
 - `docs/plans/_template-issue-plan.md` (template structure this plan follows)
 - `docs/plans/README.md` (workflow guide)
-- `.claude/rules/calc-citation-contract.md` (precedent for Tier-3 sidecar shape; #2685 pilot)
-- `.claude/rules/codes-standards-data-routing.md` (precedent for visibility tiers, sibling routing)
+- `docs/rules/calc-citation-contract.md` (precedent for Tier-3 sidecar shape; #2685 pilot)
+- `docs/rules/codes-standards-data-routing.md` (precedent for visibility tiers, sibling routing)
 - `.claude/rules/patterns.md` (enforcement gradient: prose → script → hook)
 - `.claude/rules/coding-style.md` (20-line cap on AGENTS.md/CLAUDE.md — Plan 2 concern, not Plan 1)
 - `scripts/enforcement/check-no-abs-paths.sh:1-50` (reference pattern for new check scripts)
@@ -352,8 +352,8 @@ version: 1
 last_updated: 2026-05-22
 issue: TBD
 ref_documents:
-  - .claude/rules/codes-standards-data-routing.md
-  - .claude/rules/wiki-sibling-routing.md    # produced by #2778; may not exist yet
+  - docs/rules/codes-standards-data-routing.md
+  - docs/rules/wiki-sibling-routing.md    # produced by #2778; may not exist yet
   - issues: [2778, 2744, 2731]
 
 # ─── Tier 1 ─── CONCEPT entries

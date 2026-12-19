@@ -21,7 +21,7 @@
 
 ### Standards
 - Standards-derived formulas are not introduced by #2566. The relevant quality standard is the repo calculation citation contract:
-  - `.claude/rules/calc-citation-contract.md`
+  - `docs/rules/calc-citation-contract.md`
   - `docs/standards/calc-output-citation.md`
 - Engineering references are indirectly validated through the existing #2564/#2565 provenance outputs rather than changed.
 

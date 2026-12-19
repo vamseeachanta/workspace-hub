@@ -18,14 +18,14 @@
 - `.github/workflows/enforcement-gate.yml` will supply PR enforcement jobs: `Scheduler Mutation Surface Guard`, `Stage Prompt Drift Guard`, `Review Evidence Check`, `Plan Approval Check`, `Marker-Label Parity Check`, `Model-ID Sourcing Guard`, `Skill-Index Coherence`, and `Compliance Dashboard`.
 - `.github/workflows/legal-rule-authority-gate.yml` and `.github/workflows/legal-rule-authority-reusable.yml` will supply `strict-scan` and `strict-scan / authority`; the reusable workflow will read `secrets.LEGAL_SCAN_AUTH_CURRENT` into `AUTH_ENVELOPE` and will fail closed when it is empty.
 - `.github/workflows/legal-client-pii-gate.yml`, `.github/workflows/claude-code-review.yml`, and `.github/workflows/skills-validation.yml` will add conditional PR checks.
-- `.claude/rules/scheduler-mutation-safety.md:10` will continue to describe a pre-merge scheduler check requirement, but GitHub will not enforce that requirement until the ruleset or branch protection names the check as required.
+- `docs/rules/scheduler-mutation-safety.md:10` will continue to describe a pre-merge scheduler check requirement, but GitHub will not enforce that requirement until the ruleset or branch protection names the check as required.
 
 ### Standards
 
 | Standard | Status | Source |
 |---|---|---|
 | Workspace planning gate | applies | `.claude/skills/coordination/issue-planning-mode/SKILL.md` requires issue -> resource intel -> plan -> adversarial review -> `status:plan-review` -> user approval before implementation. |
-| Scheduler mutation safety rule | applies, but rule/reality gap exists | `.claude/rules/scheduler-mutation-safety.md:10` says to run the checker and HTML report check before merging scheduler-related changes. |
+| Scheduler mutation safety rule | applies, but rule/reality gap exists | `docs/rules/scheduler-mutation-safety.md:10` says to run the checker and HTML report check before merging scheduler-related changes. |
 | Hard-stop planning workflow | applies | `CLAUDE.md` points agents to the mandatory planning workflow and says implementation will wait for user approval. |
 
 ### LLM Wiki pages consulted
@@ -44,7 +44,7 @@
 - No GitHub ruleset status-check requirement exists on `main`.
 - No classic branch protection object exists for `main`.
 - No repository secret named `LEGAL_SCAN_AUTH_CURRENT` is visible through `gh api repos/vamseeachanta/workspace-hub/actions/secrets`; the reusable workflow will consume that name as `AUTH_ENVELOPE`, so every in-repo PR that runs `strict-scan / authority` will fail before audit logic executes.
-- No tracked policy will accurately distinguish advisory checks from merge-blocking checks until the ruleset and/or `.claude/rules/scheduler-mutation-safety.md` will be reconciled.
+- No tracked policy will accurately distinguish advisory checks from merge-blocking checks until the ruleset and/or `docs/rules/scheduler-mutation-safety.md` will be reconciled.
 
 ### Evidence (embedded verification)
 
@@ -62,7 +62,7 @@
 - EXISTS: `.github/workflows/claude-code-review.yml`
 - EXISTS: `.github/workflows/claude.yml`
 - EXISTS: `.github/workflows/skills-validation.yml`
-- EXISTS: `.claude/rules/scheduler-mutation-safety.md`
+- EXISTS: `docs/rules/scheduler-mutation-safety.md`
 - EXISTS: `CLAUDE.md`
 - EXISTS: `docs/plans/_template-issue-plan.md`
 - EXISTS: `docs/plans/README.md`
@@ -171,7 +171,7 @@ results: one unrelated /mnt/dde/Literature/Engineering/Dnv-Rp-b401-Cathodic Prot
 | `Run Tests` | `.github/workflows/baseline-check.yml:27` | `uv sync --group dev`; `uv run python -m pytest tests/test_deduplication_fix.py -v --tb=short --noconftest`; `PYTHONPATH=src uv run python -m pytest tests/ci_smoke/ -v --tb=short`. | PR #3590: pass; PR #3583: pass; PR #3569: pass via `gh pr checks <PR> --repo vamseeachanta/workspace-hub`. | Required, first. It will provide the minimal test baseline for every PR. |
 | `Code Quality` | `.github/workflows/baseline-check.yml:73` | Attempts `ruff check .`, but `continue-on-error: true` and `|| echo` make this advisory. | PR #3590/#3583/#3569: pass via `gh pr checks`; workflow lines 91-100 show advisory behavior. | Do not require until the workflow becomes intentionally blocking. |
 | `Governance Checks` | `.github/workflows/baseline-check.yml:102` | Runs `scripts/operations/compliance/check_governance.sh --mode warn --scope changed --base-ref origin/main`; `continue-on-error: true`. | PR #3590/#3583/#3569: pass via `gh pr checks`; workflow lines 113-120 show warn mode. | Do not require; advisory by implementation. |
-| `Scheduler Mutation Surface Guard` | `.github/workflows/enforcement-gate.yml:14` | Runs scheduler registry check, cron identity inventory check, and scheduler HTML audit digest check. | PR #3590: pass; PR #3583/#3569/#3563/#3546/#3520: fail via `gh pr checks <PR>`. | Required after existing red PRs will be triaged or updated. It will make `.claude/rules/scheduler-mutation-safety.md:10` true. |
+| `Scheduler Mutation Surface Guard` | `.github/workflows/enforcement-gate.yml:14` | Runs scheduler registry check, cron identity inventory check, and scheduler HTML audit digest check. | PR #3590: pass; PR #3583/#3569/#3563/#3546/#3520: fail via `gh pr checks <PR>`. | Required after existing red PRs will be triaged or updated. It will make `docs/rules/scheduler-mutation-safety.md:10` true. |
 | `Stage Prompt Drift Guard` | `.github/workflows/enforcement-gate.yml:36` | Runs import smoke, stage prompt drift check with `--fail-on-issues`, and brand-token drift guard. | PR #3590/#3583/#3569: pass via `gh pr checks`. | Not in initial required set unless owners explicitly expand scope; separate policy issue can promote it later. |
 | `Review Evidence Check` | `.github/workflows/enforcement-gate.yml:99` | Runs `scripts/enforcement/require-review-on-push.sh HEAD "$MERGE_BASE"` with `REVIEW_GATE_STRICT=1`. | PR #3590/#3583/#3569: pass via `gh pr checks`. | Required after `Run Tests` and scheduler guard. |
 | `Plan Approval Check` | `.github/workflows/enforcement-gate.yml:146` | Runs `scripts/workflow/plan_approval_gate_check.py`, then `scripts/enforcement/require-plan-approval.sh --strict`; label-authority blocking depends on repo vars and admin prerequisites. | PR #3590/#3583/#3569: pass via `gh pr checks`; workflow lines 178-179 warn it should stay unset until required and protected-label prerequisites exist. | Required after label-authority prerequisites will be verified and after review evidence will already gate. |
@@ -223,7 +223,7 @@ The repo secrets API visible to this token will list `CLAUDE_CODE_OAUTH_TOKEN` a
 
 ## Rule/Reality Gap
 
-The rule at `.claude/rules/scheduler-mutation-safety.md:10` will need one of two owner-approved outcomes:
+The rule at `docs/rules/scheduler-mutation-safety.md:10` will need one of two owner-approved outcomes:
 
 - **Preferred:** the implementation will add `Scheduler Mutation Surface Guard` to the required status checks so the rule's pre-merge claim becomes true for PRs into `main`.
 - **Fallback:** if the owner chooses not to enforce scheduler checks in GitHub, a separate owner-approved rule amendment will change the rule from enforced pre-merge language to advisory/manual language.
@@ -265,7 +265,7 @@ Future implementation, after user approval, will be external-state only unless t
 | `branch_protection_gap_not_used_as_false_green` | Classic branch protection will not be assumed when it is absent. | Today: `gh api repos/vamseeachanta/workspace-hub/branches/main/protection --include` returns HTTP 404. | After implementation, either ruleset evidence will be authoritative or classic protection will return the configured required checks. |
 | `authority_secret_precondition_green_before_requirement` | `strict-scan / authority` will not become required while `LEGAL_SCAN_AUTH_CURRENT` is absent or empty. | Today: `gh api repos/vamseeachanta/workspace-hub/actions/secrets --jq '.secrets[] | .name' | rg 'LEGAL_SCAN_AUTH_CURRENT|AUTH_ENVELOPE|LEGAL|AUTH'` returns no `LEGAL_SCAN_AUTH_CURRENT`; `gh pr checks 3590` shows `strict-scan / authority fail`. | Before any required-check change, a rerun will show `strict-scan / authority` green or explicitly excluded. |
 | `run_tests_required_candidate_is_green` | `Run Tests` can safely become the first required check. | Today: `gh pr checks 3590`, `gh pr checks 3583`, and `gh pr checks 3569` show `Run Tests pass`. | No new failure relative to current PR checks; if stale PRs are updated, their `Run Tests` will pass before merge. |
-| `scheduler_guard_requirement_matches_rule` | The scheduler mutation rule's pre-merge claim will be enforced by GitHub. | Today: `.claude/rules/scheduler-mutation-safety.md:10` says to run the guard before merging, while `gh api rulesets/17369764` has no required status checks. `gh pr checks 3583` and `3569` show the guard can be red. | `Scheduler Mutation Surface Guard` will become required only after current red PRs are handled or intentionally excluded. |
+| `scheduler_guard_requirement_matches_rule` | The scheduler mutation rule's pre-merge claim will be enforced by GitHub. | Today: `docs/rules/scheduler-mutation-safety.md:10` says to run the guard before merging, while `gh api rulesets/17369764` has no required status checks. `gh pr checks 3583` and `3569` show the guard can be red. | `Scheduler Mutation Surface Guard` will become required only after current red PRs are handled or intentionally excluded. |
 | `review_evidence_required_candidate_is_green` | Adversarial review evidence will gate implementation commits. | Today: `gh pr checks 3590`, `3583`, and `3569` show `Review Evidence Check pass`. | Required ruleset includes `Review Evidence Check`; no new failures beyond existing gate behavior. |
 | `plan_approval_required_candidate_is_green_after_admin_prereqs` | Plan approval checks will not be required before label/owner prerequisite vars are verified. | Today: `gh pr checks 3590`, `3583`, and `3569` show `Plan Approval Check pass`; `.github/workflows/enforcement-gate.yml:178-179` says `PLAN_APPROVAL_GATE_ENABLED=1` should remain unset until the check is required and protected-label ruleset is live. | Required ruleset includes `Plan Approval Check` only after admin prerequisites are documented. |
 | `ace1_baseline_no_new_failures` | The rollout will not claim all local baseline suites are green. | Today-status from issue instruction: ace1 baseline is not green; `tests/enforcement` has 2 failed/417 passed and `tests/cron` has 284 passed/0 failed. Proving commands for implementation will be `uv run pytest tests/enforcement` and `uv run pytest tests/cron`. | Acceptance will be no new failures relative to that baseline, not universal green. |
@@ -281,7 +281,7 @@ Future implementation, after user approval, will be external-state only unless t
 - [ ] Ruleset or branch-protection evidence will show `Review Evidence Check` required after scheduler guard.
 - [ ] Ruleset or branch-protection evidence will show `Plan Approval Check` required after plan-approval admin prerequisites are verified.
 - [ ] Advisory checks will remain advisory unless a separate owner decision promotes them.
-- [ ] `.claude/rules/scheduler-mutation-safety.md:10` will either become true through required status checks or will be amended under explicit owner approval.
+- [ ] `docs/rules/scheduler-mutation-safety.md:10` will either become true through required status checks or will be amended under explicit owner approval.
 - [ ] Baseline verification will use no-new-failures semantics for ace1: `tests/enforcement` starts with 2 failed/417 passed; `tests/cron` starts with 284 passed/0 failed.
 
 ---

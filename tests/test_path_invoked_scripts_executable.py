@@ -56,7 +56,7 @@ PATH_INVOKED_SCRIPTS: dict[str, str] = {
     'scripts/review/validate-review-output.sh':
         'scripts/review/submit-to-codex.sh — "$VALIDATOR" "$rendered_file" (#3142)',
     'scripts/operations/merge-when-clean.sh':
-        '.claude/rules/merge-authorization.md rule 8 — mandatory path invocation (#3798)',
+        'docs/rules/merge-authorization.md rule 8 — mandatory path invocation (#3798)',
 
     # --- repo-wide audit of all 717 tracked-100644 *.sh files ---
     # Kept only where a real execution context (shell/CI/systemd/wrapper) or an
@@ -105,7 +105,7 @@ PATH_INVOKED_SCRIPTS: dict[str, str] = {
     'scripts/dispatch/overnight-2026-05-13/00-tonight-issue-2702-routing-audit.sh':
         'scripts/dispatch/overnight-2026-05-13/README.md:12 — ./00-tonight-issue-2702-routing-audit.sh',
     'scripts/enforcement/check-completeness-before-close.sh':
-        '.claude/rules/completeness-before-close.md:19 — scripts/enforcement/check-completeness-before-close.sh <issue>',
+        'docs/rules/completeness-before-close.md:19 — scripts/enforcement/check-completeness-before-close.sh <issue>',
     'scripts/enforcement/check-model-id-sourcing.sh':
         '.github/workflows/enforcement-gate.yml:275 — scripts/enforcement/check-model-id-sourcing.sh 2>&1 | tee /tmp/model-id.log',
     'scripts/enforcement/compliance-dashboard.sh':

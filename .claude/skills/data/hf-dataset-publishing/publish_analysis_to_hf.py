@@ -27,7 +27,7 @@ contract-managed algorithm-run ledger (workspace-hub#3433).
 
 License / public-vs-private routing
 ----------------------------------
-Per `.claude/rules/codes-standards-data-routing.md`:
+Per `docs/rules/codes-standards-data-routing.md`:
   - Public-domain federal data (BSEE/NOAA/USGS) -> public, license cc-by-4.0.
   - Vendor-licensed / private / client data -> NEVER public; private repo only with explicit
     owner sign-off.

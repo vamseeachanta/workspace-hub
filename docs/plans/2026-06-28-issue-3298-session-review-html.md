@@ -24,7 +24,7 @@
 Not applicable (harness/governance issue).
 
 ### LLM Wiki pages consulted
-No relevant wiki pages (workspace-hub-internal harness artifact; out of scope of wiki-sibling routing per `.claude/rules/wiki-sibling-routing.md` §"Do not apply when").
+No relevant wiki pages (workspace-hub-internal harness artifact; out of scope of wiki-sibling routing per `docs/rules/wiki-sibling-routing.md` §"Do not apply when").
 
 ### Documents consulted
 - Issue #3298 (this plan's source).

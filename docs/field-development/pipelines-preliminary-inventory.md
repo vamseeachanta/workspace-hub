@@ -153,7 +153,7 @@ Highlight: cathodic protection alone contributes ~500 test functions (`test_cath
 
 ## 2. Citation Contract Compliance Check
 
-Per `.claude/rules/calc-citation-contract.md` (pilot reference is **mooring**, not pipelines — but the contract applies domain-wide once pilot lands).
+Per `docs/rules/calc-citation-contract.md` (pilot reference is **mooring**, not pipelines — but the contract applies domain-wide once pilot lands).
 
 **Findings for Subsea Pipelines:**
 
@@ -274,7 +274,7 @@ Per §2 above: `grep -rn "from digitalmodel.citations\|import.*Citation" digital
 - File issue: "Pipeline buckling tests sparse — `thermal_buckling.py` has 0 dedicated tests; `lateral_buckling.py` and `upheaval_buckling.py` each have 1 smoke test; close the gap before any plan touches these modules." Severity MED.
 - File issue: "Plan citation-emission rollout for Subsea Pipelines — DNV-ST-F101 GAMMA_SC + DNV-RP-F109 C_D/C_L/C_M as v1 targets; contingent on mooring pilot fix #2685." Severity MED.
 - File issue: "Legacy file cleanup — `_v2/_fixed/_final/_legacy/_superseded/Draft1/Draft2/Rev1/Rev2/(Draft1).py` patterns across pipeline-adjacent code." Severity LOW.
-- Update `.claude/rules/calc-citation-contract.md` to acknowledge pipeline domain is OUT of scope until mooring pilot lands (already covered, but worth a forward-link from this doc).
+- Update `docs/rules/calc-citation-contract.md` to acknowledge pipeline domain is OUT of scope until mooring pilot lands (already covered, but worth a forward-link from this doc).
 
 ---
 

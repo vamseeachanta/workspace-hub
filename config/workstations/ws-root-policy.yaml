@@ -1,5 +1,5 @@
 # Canonical workspace-root layout policy shared across every workstation.
-# Enforced by scripts/workstations/ws_hygiene_audit.py and .claude/rules/workstation-hygiene.md.
+# Enforced by scripts/workstations/ws_hygiene_audit.py and docs/rules/workstation-hygiene.md.
 # Keep this file public-safe: no hostnames, mount paths, client names, or secrets.
 
 schema_version: 1

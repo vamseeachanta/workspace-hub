@@ -84,7 +84,7 @@ All paths absolute, repo root `/mnt/local-analysis/workspace-hub/`.
 **Explicitly out of scope (do not create):**
 - Any path under `knowledge/wikis/marine-engineering/wiki/standards/` (taxonomy + gitignore blocked; deferred to #2522)
 - Any CSA-Z276 page under any wiki (#2522)
-- `wiki/sources/` for OCIMF-TANDEM (vendor-derivative deny-list per `.claude/rules/calc-citation-contract.md` §7)
+- `wiki/sources/` for OCIMF-TANDEM (vendor-derivative deny-list per `docs/rules/calc-citation-contract.md` §7)
 
 ---
 
@@ -354,7 +354,7 @@ The auditor and worker lanes do not close issues per the operator constraint at 
 5. **Hermes/auto-sync race.** Per memories, Hermes "remove unrelated files" loops can revert direct-to-main commits. Worker should always operate on a feature branch in a worktree, never push direct to main.
 6. **T12 thinness.** With ~2 KB summary + ~1 KB preview as the only grounded source, hitting >200 words *with* technical evidence requires careful quoting. Don't pad with speculation — failing T12 is a worse outcome than a slightly tight body.
 7. **CSA scope creep.** CSA pages are explicitly out of scope here. Defer all CSA work to #2522 even if reviewers ask. T10 is the guardrail.
-8. **DRM/source-PDF deny-list.** Per `.claude/rules/calc-citation-contract.md` §7, do NOT cite the `wiki/sources/` mirror — cite the `standards/` page (this new one) and let any downstream calc citations point here.
+8. **DRM/source-PDF deny-list.** Per `docs/rules/calc-citation-contract.md` §7, do NOT cite the `wiki/sources/` mirror — cite the `standards/` page (this new one) and let any downstream calc citations point here.
 
 ---
 
@@ -386,7 +386,7 @@ The audit found NO Branch A implementation on main — the wiki page does not ex
 | Content gate inputs | `docs/reports/mkt-a-wiki-unblock-2245-handoff.yaml`, `data/document-index/summaries/sha256:5e5f...json` |
 | Existing MEG4 page (modify target) | `knowledge/wikis/engineering/wiki/standards/ocimf-meg4.md` |
 | Engineering wiki schema | `knowledge/wikis/engineering/CLAUDE.md` |
-| Citation-contract rule | `.claude/rules/calc-citation-contract.md` |
+| Citation-contract rule | `docs/rules/calc-citation-contract.md` |
 | Net-new page (create target) | `knowledge/wikis/engineering/wiki/standards/ocimf-tandem-mooring.md` |
 | Index (modify target) | `knowledge/wikis/engineering/wiki/index.md` |
 | Log (modify target) | `knowledge/wikis/engineering/wiki/log.md` |

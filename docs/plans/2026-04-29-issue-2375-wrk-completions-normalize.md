@@ -33,7 +33,7 @@
 - Gap: no `docs/document-intelligence/wrk-seed-policy.md` append-flow policy.
 
 ### Standards
-Not applicable. Labels `cat:data-pipeline`, `cat:harness`, `domain:knowledge-management` — no engineering standards exercised, no calc constants emitted. `.claude/rules/calc-citation-contract.md` does not apply. `.claude/rules/coding-style.md` (relative paths via `${REPO_ROOT}` / `git rev-parse --show-toplevel`) and `.claude/rules/patterns.md` (Level-2 script enforcement) do apply.
+Not applicable. Labels `cat:data-pipeline`, `cat:harness`, `domain:knowledge-management` — no engineering standards exercised, no calc constants emitted. `docs/rules/calc-citation-contract.md` does not apply. `.claude/rules/coding-style.md` (relative paths via `${REPO_ROOT}` / `git rev-parse --show-toplevel`) and `.claude/rules/patterns.md` (Level-2 script enforcement) do apply.
 
 ### LLM Wiki pages consulted
 - No wiki pages consumed by this plan. Wiki-candidate routing identifies *target* wiki domains by category rule, not by reading existing wiki content. Cross-linking happens at promotion time, not at normalization time.

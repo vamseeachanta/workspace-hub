@@ -4,7 +4,7 @@
 Validates YAML frontmatter on staged (pre-commit) or committed (CI) wiki content
 inside `llm-wiki` (generic) and `llm-wiki-<client>` (per-client) sibling repos.
 
-Contract reference: .claude/rules/wiki-sibling-routing.md (Rules A-E).
+Contract reference: docs/rules/wiki-sibling-routing.md (Rules A-E).
 Plan: docs/plans/2026-05-22-issue-2778-wiki-sibling-routing-contract.md.
 
 Repo-scope: bails early unless the canonical repository identity matches

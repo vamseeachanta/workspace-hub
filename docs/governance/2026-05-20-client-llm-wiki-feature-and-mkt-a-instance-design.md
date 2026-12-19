@@ -63,7 +63,7 @@ The spec MUST conform to:
 | [#2732](https://github.com/vamseeachanta/workspace-hub/issues/2732) classification | "Private client llm-wiki repo" class defined | This feature populates that class |
 | [#2727](https://github.com/vamseeachanta/workspace-hub/issues/2727) (closed) | Data layer boundary model | Raw → readable → private wiki → reviewed/sanitized → public is the only allowed flow |
 | `SHARED_SOUL.md` must-fire rules | Plan gate, TDD, legal-sanity scan, no self-approval, adversarial review | All apply to the implementation plan; this spec is pre-plan |
-| `.claude/rules/calc-citation-contract.md` | Citation sidecar for standards-derived constants | N/A this spec (no standards constants) but applies to any future calc that consumes private wiki content |
+| `docs/rules/calc-citation-contract.md` | Citation sidecar for standards-derived constants | N/A this spec (no standards constants) but applies to any future calc that consumes private wiki content |
 | `.claude/rules/coding-style.md` | No absolute paths in scripts | Checker script will use `$(git rev-parse --show-toplevel)` |
 | `.claude/rules/patterns.md` | Enforcement gradient | Registry checker starts at Level 2 (script); may promote to Level 3 (pre-commit hook) in a later issue |
 | `feedback_per_repo_metadata_is_firewall` | Firewall = LICENSE + .gitignore + per-repo `.claude/` + `.git/` | Template MUST include LICENSE selection (private, no public license) + .gitignore guarding raw paths + private-flavored `.claude/CLAUDE.md` if any |

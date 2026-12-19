@@ -25,7 +25,7 @@ Do NOT merge anything. Do NOT touch published-repo licensing/branding.
 ═══════════════════════════════════════════════════════════════════════════
 PHASE 0 — CONTRACT & SAFETY PREFLIGHT  (abort the run if any check fails)
 ═══════════════════════════════════════════════════════════════════════════
-1. Fetch the /goal catalog + weekly picklist (REQUIRED by .claude/rules/goal-invocation.md):
+1. Fetch the /goal catalog + weekly picklist (REQUIRED by docs/rules/goal-invocation.md):
      gh issue view 2695 --repo vamseeachanta/workspace-hub --json body
      gh issue view 2695 --repo vamseeachanta/workspace-hub --comments | tail -200
    - Confirm this entry (Deepening Sweep) is on this week's picklist and which RUNNER it is

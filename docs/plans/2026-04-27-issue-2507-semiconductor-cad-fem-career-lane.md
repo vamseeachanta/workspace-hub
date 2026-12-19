@@ -27,7 +27,7 @@
 
 | Source / standard family | Status | Finding |
 |---|---|---|
-| `data/document-index/standards-transfer-ledger.yaml` | not consulted at lane level | Standards-driven numeric work happens in #2511 (closed) and any future child; the umbrella does not introduce standards-derived constants and is therefore out of scope for the calc-citation contract (`.claude/rules/calc-citation-contract.md`). |
+| `data/document-index/standards-transfer-ledger.yaml` | not consulted at lane level | Standards-driven numeric work happens in #2511 (closed) and any future child; the umbrella does not introduce standards-derived constants and is therefore out of scope for the calc-citation contract (`docs/rules/calc-citation-contract.md`). |
 | JEDEC / IPC | restricted; not locally ingested | #2508 KB §"JEDEC/IPC access limitations" already encodes the lane-wide guardrail. The lane-status doc must reference (not restate) that section. |
 | Open PDK design-rule decks (Sky130, GF180MCU) | external, consumed by #2509 only | Not in lane-level scope. |
 

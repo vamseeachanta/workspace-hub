@@ -32,7 +32,7 @@ The 128-file `other` bucket is dominated by `.db` (Windows `Thumbs.db`), `.vob`/
 | B | lng-a-authored embedded calculations | `1.0?/Embedded Charts/` | lng-a-authored | **Highest** — methodology with formulas | Internal-only | Extract → `wiki/concepts/` (methodology) + tie to `wiki/standards/<code-id>.md` via calc-citation contract |
 | C | ADMIN-FORM-02 Lunch and Learn series | `ADMIN-FORM-02 - * Lunch and Learn, Part *.pdf` (root) | lng-a-authored | High — bite-sized knowledge units | Internal-only | Extract → `wiki/concepts/` |
 | D | Old/superseded versions of A/B/C | `*/Old Versions/`, `*/Old Revisions/`, `Superceeded/` (sic) | lng-a-authored | Medium (history only) | Internal-only | Skip in first tranche; index syllabus only |
-| E | Vendor reference standards | `*/References/{API,ISO,IEC,UMF-GN,*}*.pdf` | API, ISO, IEC, BS EN, FMC, Duco | High (already public) | **Vendor-derivative deny-list (#2482)** | **Do NOT extract.** Cite via `wiki/standards/<code-id>.md` per `.claude/rules/calc-citation-contract.md` |
+| E | Vendor reference standards | `*/References/{API,ISO,IEC,UMF-GN,*}*.pdf` | API, ISO, IEC, BS EN, FMC, Duco | High (already public) | **Vendor-derivative deny-list (#2482)** | **Do NOT extract.** Cite via `wiki/standards/<code-id>.md` per `docs/rules/calc-citation-contract.md` |
 | F | Client-delivered training packs | `DE Presentations/{SONANGOL,ENI,DSME,Operator}/`, `ENI Training/`, `Stat Presentations/` | lng-a-authored for client engagement | High but **client-IP-bound** | **High** — client confidentiality, may embed client-private data | Hold pending IP/legal review; do NOT extract in tranche 1 |
 | G | Project residue | `FieldLayout/`, `FreeSpan/`, `Flexible Pipe/`, `draft presentations/<project>/` | lng-a-authored project work | Low–Medium | Project-confidential possible | Hold; case-by-case after curriculum is wiki'd |
 | H | Draft / parallel staging | `draft presentations/...` mirroring root paths | lng-a-authored | Duplicate | n/a | De-duplicate against canonical sibling; do NOT extract a second time |
@@ -64,7 +64,7 @@ Four artifacts confirmed via TSV:
 | `1.02/Embedded Charts/Hydrostatic Pressure.xlsx` | 16,426 | Pressure-depth conversion table; formula-bearing |
 | `1.03/Embedded Charts/Subsea Accumulator Sizing, Simplified (V1.0).pdf` | 425,126 | Accumulator volume calc; calc-citation candidate (likely API 17G ref) |
 
-These are the strongest match for the **calc-output citation contract** (`.claude/rules/calc-citation-contract.md`). When converted to wiki concept pages, every standards-derived constant must emit a `Citation` resolving to a `wiki/standards/<code-id>.md` page. If the relevant standards page does not yet exist, the rule says forward-adopt the #2471 frontmatter and create the page first.
+These are the strongest match for the **calc-output citation contract** (`docs/rules/calc-citation-contract.md`). When converted to wiki concept pages, every standards-derived constant must emit a `Citation` resolving to a `wiki/standards/<code-id>.md` page. If the relevant standards page does not yet exist, the rule says forward-adopt the #2471 frontmatter and create the page first.
 
 ## Group C: ADMIN-FORM-02 Lunch and Learn series (root)
 
@@ -139,7 +139,7 @@ knowledge/wikis/engineering/wiki/
 
 The existing source page `wiki/sources/elements-lng-a-university.md` (catalog) stays as the parent metadata page; new sources cross-link to it via `parent: elements-lng-a-university` in frontmatter or a "See also" section.
 
-Concept pages reference the canonical `wiki/standards/<code-id>.md` for any standards-derived constant per `.claude/rules/calc-citation-contract.md`. If a referenced standards page does not yet exist (e.g., API 17E does not appear in the existing wiki/standards tree), the executing phase **must** create it with #2471 frontmatter before emitting the calc page — fail-closed per #2481 D2.
+Concept pages reference the canonical `wiki/standards/<code-id>.md` for any standards-derived constant per `docs/rules/calc-citation-contract.md`. If a referenced standards page does not yet exist (e.g., API 17E does not appear in the existing wiki/standards tree), the executing phase **must** create it with #2471 frontmatter before emitting the calc page — fail-closed per #2481 D2.
 
 ## Risks and uncertainties
 

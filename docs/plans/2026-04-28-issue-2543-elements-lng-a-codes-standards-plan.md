@@ -37,7 +37,7 @@
 - `docs/plans/overnight-prompts/2026-04-28-elements-wave/` — prompt pack governing this overnight wave; allowed/forbidden writes enforced.
 - `.planning/intel/elements-overnight-wave/lng-a-codes-standards-inventory-plan.md` — companion inventory plan (this terminal's deeper artifact).
 - `.planning/intel/elements-overnight-wave/lng-a-codes-standards-families.tsv` — family/license-risk matrix.
-- `.claude/rules/calc-citation-contract.md` — confirms `wiki/sources/*` are deny-list for calc citations; this plan deliberately does NOT route any calc citations into lng-a source pages.
+- `docs/rules/calc-citation-contract.md` — confirms `wiki/sources/*` are deny-list for calc citations; this plan deliberately does NOT route any calc citations into lng-a source pages.
 - Issue #2540 (umbrella), #2526 (parent ingest), #2534 (retention), #2535 (metadata indexing), #2536 (first-pass extraction), #2227 (OCIMF/CSA promotion), #2471 (CSA-Z276-only).
 
 ### Gaps identified
@@ -77,7 +77,7 @@ API (746), Perry's Chemical Engineers Handbook (311), DnV (149), ASME (130),
 DeepStar (113); subtotal 34,904 of 35,197 (residual ≈ 293).
 ```
 
-<!-- Distinct source count: issue body (1) + #2540 (2) + #2227 (3) + intel JSONL (4) + engineering-standards CLAUDE.md (5) + .claude/rules/calc-citation-contract.md (6). 6 ≥ 3. -->
+<!-- Distinct source count: issue body (1) + #2540 (2) + #2227 (3) + intel JSONL (4) + engineering-standards CLAUDE.md (5) + docs/rules/calc-citation-contract.md (6). 6 ≥ 3. -->
 
 ---
 

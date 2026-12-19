@@ -30,7 +30,7 @@
 # ---------------------------------------------------------------------------
 # CONSTRAINT — DO NOT "SIMPLIFY" THIS INTO `ssh host '<cmd>'`
 # ---------------------------------------------------------------------------
-# Per .claude/rules/licensed-solver-dispatch.md: Orcina products (OrcaFlex,
+# Per docs/rules/licensed-solver-dispatch.md: Orcina products (OrcaFlex,
 # OrcaWave) CANNOT complete a FlexNet license checkout under an SSH public-key
 # logon token. The token an SSH key logon produces lacks the credentials FlexNet
 # needs to reach the license service, so the solver fails the checkout — and it

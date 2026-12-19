@@ -15,7 +15,7 @@
 # removed; every other key is left alone. A timestamped backup is written before any change.
 #
 # Agents must not run this with --apply: permission changes are owner-only
-# (.claude/rules/workstation-hygiene.md item 6, merge-authorization.md).
+# (docs/rules/workstation-hygiene.md item 6, merge-authorization.md).
 set -uo pipefail
 
 APPLY=0; REF=main; TARGETS=(); NEXT_REF=0

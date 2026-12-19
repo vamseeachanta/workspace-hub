@@ -66,7 +66,7 @@ Pre-execution hooks (carried from r1 MINORs):
 
 ## Discipline notes worth re-reading next session
 
-- **Path B's calc-citation contract escape link** (caught at content-time): `permeability.md` originally linked to `../../../../.claude/rules/calc-citation-contract.md` which escapes the llm-wiki repo. Fixed inline before commit. Reinforces a general rule: in `wikis/*/` content, agent-context-tooling files (`.claude/rules/`, feedback memories) should be paraphrased inline or omitted, never path-linked across repo boundaries.
+- **Path B's calc-citation contract escape link** (caught at content-time): `permeability.md` originally linked to `../../../../docs/rules/calc-citation-contract.md` which escapes the llm-wiki repo. Fixed inline before commit. Reinforces a general rule: in `wikis/*/` content, agent-context-tooling files (`.claude/rules/`, feedback memories) should be paraphrased inline or omitted, never path-linked across repo boundaries.
 - **Path A's MAJOR-1 self-aware finding**: the subagent caught the plan literally quoting "don't punt to ambiguous middle" then punting. Validates `feedback_adversarial_review_stance` — adversarial framing surfaces contradictions that charitable reading misses.
 - **CWD inheritance**: bash session inherited `/mnt/local-analysis/workspace-hub/llm-wiki` cwd from an earlier tool call; commits landed in llm-wiki correctly but the surface was non-obvious. The `git -C <path>` form (or post-hoc `pwd` check) is the defense.
 

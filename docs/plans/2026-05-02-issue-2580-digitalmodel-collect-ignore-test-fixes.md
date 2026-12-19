@@ -68,7 +68,7 @@ If any step fails, stop and report the dependency state in #2580 instead of edit
 | Standard | Status | Source |
 |---|---|---|
 | Plan approval hard stop | applies | `docs/standards/HARD-STOP-POLICY.md` — implementation remains blocked until user approval. |
-| Engineering/code citation contract | relevant | `.claude/rules/calc-citation-contract.md` and the digitalmodel citation tests require fail-closed citation resolution. |
+| Engineering/code citation contract | relevant | `docs/rules/calc-citation-contract.md` and the digitalmodel citation tests require fail-closed citation resolution. |
 | TDD requirement | applies | Issue is test-remediation work; tests must be written/adjusted before implementation and fail before the production/test-fixture fix. |
 
 ### LLM Wiki pages consulted

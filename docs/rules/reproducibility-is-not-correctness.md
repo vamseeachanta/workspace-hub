@@ -91,11 +91,11 @@ would have produced it, falsely.
 only contract is its own shape, a snapshot test of formatting, a serialisation round-trip.
 Determinism is the whole requirement there, and a byte-match guard is the right tool.
 
-**Enforcement gradient** (per [`patterns.md`](patterns.md)): Level 0 prose now. Level 2
+**Enforcement gradient** (per [`patterns.md`](../../.claude/rules/patterns.md)): Level 0 prose now. Level 2
 candidate: a check that every committed golden directory carries a provenance record naming a
 comparator class, failing when the class is absent and warning when it is `archived-run` or
 `none`.
 
 **Related:** [`mechanism-before-publication.md`](mechanism-before-publication.md) — its mirror
 image. That rule is about publishing a cause you have not verified; this one is about trusting
-a measurement that verifies nothing. [`patterns.md`](patterns.md).
+a measurement that verifies nothing. [`patterns.md`](../../.claude/rules/patterns.md).

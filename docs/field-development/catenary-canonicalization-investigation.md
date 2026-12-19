@@ -113,7 +113,7 @@ both trivial path edits) + 1 stub test cleanup.
 5. **Leave alone** `subsea/mooring_analysis/catenary.py` (`CatenaryAnalyzer`) and
    `orcaflex/mooring_design.py::solve_catenary` — they solve distinct problems and carry their
    own standards citations + test coverage.
-6. **Calc citation follow-up**: per `.claude/rules/calc-citation-contract.md`, the canonical solver
+6. **Calc citation follow-up**: per `docs/rules/calc-citation-contract.md`, the canonical solver
    (6) lacks any explicit standards reference in its docstring; once consolidated, a wiki
    citation (DNV-OS-E301 / API RP 2SK) should be wired in.
 

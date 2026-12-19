@@ -363,7 +363,7 @@ labeled as such.
     execution, controller co-design, certification-grade coupled
     analysis).
   - `digitalmodel/src/digitalmodel/orcaflex/mooring_design.py` — DNV-OS-E301
-    safety-factor citation pilot (per `.claude/rules/calc-citation-contract.md`).
+    safety-factor citation pilot (per `docs/rules/calc-citation-contract.md`).
   - `digitalmodel/src/digitalmodel/orcawave/` — drift forces, hydro
     coefficients, motion statistics, RAO processing, vessel database,
     wave-spectrum modules.
@@ -423,7 +423,7 @@ labeled as such.
     - `multi-agent-parity-public.md`
     - `orchestrator-worker-public.md`
   - HTML companions at `docs/gtm/website-pages/`.
-  - Calc-citation contract: `.claude/rules/calc-citation-contract.md` +
+  - Calc-citation contract: `docs/rules/calc-citation-contract.md` +
     `digitalmodel/src/digitalmodel/citations/schema.py` pilot.
   - Cross-review evidence: precedent in `feedback_cross_provider_review_payoff.md`,
     `feedback_codex_sustained_major_loop.md` — Codex finds non-overlapping
@@ -934,7 +934,7 @@ client data.
 
 > **Sources used.** OC4-DeepCwind public reference geometry (NREL TR);
 > DNV-OS-E301 Position Mooring (cited via the calc-citation contract
-> at `.claude/rules/calc-citation-contract.md`); public floating-wind
+> at `docs/rules/calc-citation-contract.md`); public floating-wind
 > mooring guidance.
 >
 > **Not a client deliverable.** This is a methodology-anchoring

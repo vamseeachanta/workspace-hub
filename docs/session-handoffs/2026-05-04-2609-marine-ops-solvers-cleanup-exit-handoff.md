@@ -134,7 +134,7 @@ Constraints (memory rules):
   evidence per `feedback_subagent_write_phantom.md`.
 - Never `git add -A` or `git commit -a` in agent prompts; specific
   paths only per the contamination lesson above.
-- Per `.claude/rules/calc-citation-contract.md`, calc modules using
+- Per `docs/rules/calc-citation-contract.md`, calc modules using
   standards-derived constants need a wiki page citation target.
 ```
 

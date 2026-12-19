@@ -13,7 +13,7 @@ Navigation aid for this project's wiki content. **No strict frontmatter required
 
 ## Frontmatter convention (for content pages, not this README)
 
-Every `.md` file under this project that is content (not navigation) must carry frontmatter conforming to [`.claude/rules/wiki-sibling-routing.md`](../../../../../.claude/rules/wiki-sibling-routing.md):
+Every `.md` file under this project that is content (not navigation) must carry frontmatter conforming to [`docs/rules/wiki-sibling-routing.md`](../../../../../docs/rules/wiki-sibling-routing.md):
 
 ```yaml
 ---
