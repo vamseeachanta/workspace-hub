@@ -183,9 +183,9 @@ def test_evidence_traversal_rejected(runtime, tmp_path):
 
 def test_authored_rule_documents_staged_native_loader():
     rule = (ROOT / ".claude/rules/coding-style.md").read_text(encoding="utf-8")
-    assert "rules/workspace-soul.md" in rule
-    assert "LEGACY" in rule and "NATIVE_VERIFIED" in rule
-    assert "Never replace that link with a regular file" not in rule
+    # SOUL runtimes are reference only since 19 Dec 2026 (#4645).
+    assert "reference only" in rule and "not loaded or deployed" in rule
+    assert "rules/workspace-soul.md" not in rule
 
 
 def test_environment_switch_invalidates_native_receipt(runtime, tmp_path, monkeypatch):

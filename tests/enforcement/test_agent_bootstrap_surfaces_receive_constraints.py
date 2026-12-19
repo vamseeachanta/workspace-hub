@@ -81,12 +81,11 @@ def test_canonical_agents_md_contains_gate_keywords():
         )
 
 
-def test_canonical_agents_md_references_shared_soul():
-    """AGENTS.md must reference SHARED_SOUL.md as the cross-provider identity baseline (#2719)."""
+def test_canonical_agents_md_points_only_at_the_10_rules():
+    """AGENTS.md names the 10 rules as the standing set; SHARED_SOUL is reference only (#4645)."""
     body = CANONICAL_CONTRACT.read_text(encoding="utf-8")
-    assert "SHARED_SOUL.md" in body, (
-        "AGENTS.md must point at config/agents/SHARED_SOUL.md per #2719 Phase 6"
-    )
+    assert "the 10 rules in fleet-ops harness/AGENTS.md, and nothing else" in body
+    assert "not loaded or deployed" in body
 
 
 # ─── Tests: repo-root adapter files ─────────────────────────────────────────
@@ -109,17 +108,11 @@ def test_repo_root_adapter_points_at_canonical_contract(provider: str):
         )
 
 
-@pytest.mark.parametrize("provider", sorted(REPO_ROOT_ADAPTERS.keys()))
-def test_repo_root_adapter_points_at_soul_runtime(provider: str):
-    """Each repo-root adapter must reference its SOUL.runtime.md (or AGENTS.runtime.md for Codex)."""
-    body = REPO_ROOT_ADAPTERS[provider].read_text(encoding="utf-8")
-    if provider == "codex":
-        target = "AGENTS.runtime.md"
-    else:
-        target = "SOUL.runtime.md"
-    assert target in body, (
-        f"{provider} adapter file must reference {target} per #2719 Phase 6"
-    )
+def test_gemini_adapter_imports_no_soul_runtime():
+    """GEMINI.md points at AGENTS.md and auto-loads no SOUL runtime (#4645)."""
+    body = REPO_ROOT_ADAPTERS["gemini"].read_text(encoding="utf-8")
+    assert "@config/agents/" not in body
+    assert "SOUL" not in body
 
 
 # ─── Tests: SHARED_SOUL.md ──────────────────────────────────────────────────

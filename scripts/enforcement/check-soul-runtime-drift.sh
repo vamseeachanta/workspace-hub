@@ -111,31 +111,8 @@ check_one codex  SOUL.delta.md AGENTS.runtime.md
 check_one gemini SOUL.delta.md SOUL.runtime.md
 check_one agy SOUL.delta.md SOUL.runtime.md
 
-# ── Auto-load wiring check (workspace-hub#2725) ──
-# GEMINI.md must inline-import its per-provider runtime artifact via @file.md
-# import syntax (Gemini CLI @file.md). Without this, the Must-Fire Rules don't
-# reach Gemini sessions.
-#
-# CLAUDE.md was retired 2026-08-01 (#3743) — AGENTS.md is canonical and there is
-# no repository Claude auto-load file to verify. User-root symlinks are separate
-# installer/runtime checks; do NOT re-add a repository CLAUDE.md check here.
-check_autoload_wiring() {
-    local file="$1" expected="$2"
-    local full_path="${REPO_ROOT}/${file}"
-    if [[ ! -f "${full_path}" ]]; then
-        echo "DRIFT  ${file} — file missing; cannot verify auto-load wiring"
-        drift_count=$((drift_count + 1))
-        return 0
-    fi
-    if ! grep -Fxq "${expected}" "${full_path}"; then
-        echo "DRIFT  ${file} missing auto-load directive: ${expected}"
-        drift_count=$((drift_count + 1))
-    elif [[ "${QUIET}" -eq 0 ]]; then
-        echo "OK     ${file} auto-load wired"
-    fi
-}
-
-check_autoload_wiring GEMINI.md "@config/agents/gemini/SOUL.runtime.md"
+# No auto-load wiring check: the SOUL runtimes are reference only since
+# 19 Dec 2026 (#4645); GEMINI.md points at AGENTS.md and imports nothing.
 
 if [[ "${drift_count}" -gt 0 ]]; then
     echo

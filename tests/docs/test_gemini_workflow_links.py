@@ -26,7 +26,8 @@ def _assert_workflow_links(text: str) -> None:
     # Canonical destinations are declared by AGENTS.md, Retrieval and planning.
     assert "docs/plans/README.md" in targets, "Missing current onboarding link"
     assert "AGENTS.md" in targets, "Missing canonical instructions link"
-    assert "config/agents/SHARED_SOUL.md" in targets, "Missing authority link"
+    # SHARED_SOUL is reference only since 19 Dec 2026 (#4645); GEMINI.md must not route to it.
+    assert "config/agents/SHARED_SOUL.md" not in targets, "SHARED_SOUL is reference only"
     for target in targets:
         relative = Path(target)
         assert not relative.is_absolute(), f"Expected repository-relative link: {target}"
@@ -54,8 +55,7 @@ def test_workflow_link_regressions_are_rejected(extra_pointer: str, reason: str)
     # Synthetic guidance uses the destinations independently specified in AGENTS.md.
     text = (
         "- Current workflow surface: [guide](docs/plans/README.md)\n"
-        "- Gate evidence: [instructions](AGENTS.md), "
-        "[authority](config/agents/SHARED_SOUL.md), " + extra_pointer + "\n"
+        "- Gate evidence: [instructions](AGENTS.md), " + extra_pointer + "\n"
     )
     with pytest.raises(AssertionError, match=reason):
         _assert_workflow_links(text)

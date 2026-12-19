@@ -81,43 +81,10 @@ run() { # echo+run, honor dry-run
 echo "harness-install-doctor @ ${TS}  (repo: ${REPO_ROOT}, host: $(hostname), dry-run: ${DRY})"
 echo
 
-# ── 1. SOUL/AGENTS runtime symlinks (delegate to blessed installer) ──────────
-installer="${REPO_ROOT}/scripts/agents/install-soul-runtime.sh"
-if [[ -x "${installer}" || -f "${installer}" ]]; then
-    if [[ "${DRY}" == "1" ]]; then
-        record SKIP "soul-runtime-symlinks" "dry-run: would run install-soul-runtime.sh"
-    else
-        if out="$(bash "${installer}" 2>&1)"; then
-            summary="$(printf '%s\n' "${out}" | grep -i '^Summary:' || echo 'ran')"
-            # Exit 0 is NOT sufficient evidence of a repair (#3752). The installer
-            # returns 0 for every SKIP — missing source artifact, absent provider
-            # dir, wrong repo root — and only `failed` reaches its exit gate. So a
-            # run that linked NOTHING previously reported OK, making a silently
-            # broken box indistinguishable from a healthy one. Inspect the summary
-            # we already captured: if nothing was created AND nothing was already
-            # correct, the repair arm did not repair.
-            created="$(printf '%s\n' "${summary}" | sed -n 's/.*Summary: \([0-9]\{1,\}\) created.*/\1/p')"
-            unchanged="$(printf '%s\n' "${summary}" | sed -n 's/.*, \([0-9]\{1,\}\) unchanged.*/\1/p')"
-            if [[ -z "${created}" || -z "${unchanged}" ]]; then
-                # Summary absent or in an unexpected shape — do not assume success.
-                record NEEDS-ATTENTION "soul-runtime-symlinks" \
-                    "installer exited 0 but its summary was unparseable: ${summary}"
-                printf '%s\n' "${out}" | sed 's/^/      /'
-            elif (( created + unchanged == 0 )); then
-                record NEEDS-ATTENTION "soul-runtime-symlinks" \
-                    "no-op run — 0 created, 0 unchanged (${summary})"
-                printf '%s\n' "${out}" | sed 's/^/      /'
-            else
-                record OK "soul-runtime-symlinks" "${summary}"
-            fi
-        else
-            record NEEDS-ATTENTION "soul-runtime-symlinks" "install-soul-runtime.sh failed — see output"
-            printf '%s\n' "${out}" | sed 's/^/      /'
-        fi
-    fi
-else
-    record NEEDS-ATTENTION "soul-runtime-symlinks" "installer missing: ${installer}"
-fi
+# ── 1. SOUL/AGENTS runtime symlinks: retired 19 Dec 2026 (#4645) ────────────
+# The SOUL runtimes are reference only. fleet-ops harness/deploy_harness.sh
+# installs the 10 rules into the provider instruction files.
+record SKIP "soul-runtime-symlinks" "retired: SOUL runtimes are reference only (fleet-ops harness installs the 10 rules)"
 
 # ── 2. ~/.codex/skills — verify native .system intact, NEVER mutate ───────────
 # Codex uses workspace skills via the repo (.claude/skills/<family>/) through the
