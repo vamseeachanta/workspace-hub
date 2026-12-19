@@ -52,6 +52,30 @@ def test_one_failing_shard_fails_the_family_and_order_is_stable(runner, tmp_path
     assert out.index("::group::fam [1/2]") < out.index("::group::fam [2/2]") < out.index("::group::other")
 
 
+def test_bytecode_is_cached_in_scratch_not_the_tree(runner, tmp_path, monkeypatch):
+    """Every pytest process and Python subprocess reuses compiled bytecode (#4631).
+
+    The tree stays free of __pycache__; the cache lives under the scratch folder.
+    """
+    monkeypatch.setenv("PYTHONDONTWRITEBYTECODE", "1")  # an inherited opt-out is overridden
+    root = tmp_path / "repo"
+    root.mkdir()
+    (root / "pyproject.toml").write_text("[tool.pytest.ini_options]\n", encoding="utf-8")
+    (root / "helper.py").write_text("VALUE = 1\n", encoding="utf-8")
+    (root / "test_uses_helper.py").write_text(
+        "import os, sys\nsys.path.insert(0, os.path.dirname(__file__))\nimport helper\n\n"
+        "def test_it():\n    assert helper.VALUE == 1\n"
+        "    assert os.environ['PYTHONPYCACHEPREFIX']\n"
+        "    assert 'PYTHONDONTWRITEBYTECODE' not in os.environ\n", encoding="utf-8")
+    scratch = tmp_path / "scratch"
+    rows = runner.run(root, {"fam": ["test_uses_helper.py"]}, scratch, None, [])
+    assert [row["ok"] for row in rows] == [True]
+    assert not list(root.rglob("__pycache__"))
+    cached = list((scratch / "pycache").rglob("*.pyc"))
+    assert {"helper", "test_uses_helper"} <= {path.name.split(".")[0] for path in cached}
+    assert any(path.parent.name == "_pytest" for path in cached)  # libraries too
+
+
 def _git(root, *args):
     subprocess.run(["git", "-c", "user.name=T", "-c", "user.email=t@example.invalid", *args],
                    cwd=root, check=True, capture_output=True)
