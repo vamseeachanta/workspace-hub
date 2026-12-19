@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import os
-import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -63,7 +62,6 @@ def _fake_uv(tmp_path: Path, *, fail: bool = False) -> Path:
         script,
         f"""#!{sys.executable}
 import os
-import shutil
 import subprocess
 import sys
 
@@ -101,7 +99,6 @@ def _fake_gh(tmp_path: Path) -> tuple[Path, Path, Path]:
         script,
         f"""#!{sys.executable}
 import os
-import shutil
 import sys
 
 args = sys.argv[1:]
