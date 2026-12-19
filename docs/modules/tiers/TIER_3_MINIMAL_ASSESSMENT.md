@@ -53,7 +53,7 @@
   - ✓ conftest.py present
   - ✓ UV integration ready
   - ✓ 10 tool sections in pyproject.toml
-- **Next Steps:** Add tests for arts-music, autism, config modules
+- **Next Steps:** Add tests for arts-music, config modules
 
 #### 4. **investments**
 - **Status:** ✅ FULL DEPLOY

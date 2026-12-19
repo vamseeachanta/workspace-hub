@@ -192,7 +192,7 @@ repos:
     profile: knowledge
     sensitivity: personal-sensitive
     mcp_required: false
-    mission: "Family reference knowledge base (gardening, sports, cultural, autism, personal development)."
+    mission: "Family reference knowledge base (gardening, sports, cultural, personal development)."
     objectives: [reference only — no code/CI]
     explicit: true
     status: reference
