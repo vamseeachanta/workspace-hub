@@ -206,7 +206,7 @@ CODEX_OPUS_MODEL="${CODEX_OPUS_MODEL:-$(registry_model claude_strong claude-opus
 
 classify_review_result() {
   local result_file="$1"
-  "${SCRIPT_DIR}/validate-review-output.sh" "$result_file" 2>/dev/null || echo "ERROR"
+  bash "${SCRIPT_DIR}/validate-review-output.sh" "$result_file" 2>/dev/null || echo "ERROR"
 }
 
 # Count existing Codex review files for a given WRK (looks at RESULTS_DIR)
@@ -220,7 +220,7 @@ count_wrk_codex_reviews() {
 }
 
 # Run Claude Opus as a substitute for Codex; writes verdict to result_file
-# Invoke shell submitters through Bash so dispatch does not require execute bits.
+# Submitters and result helpers run through Bash: never depend on execute bits.
 run_opus_as_codex_sub() {
   local result_file="$1"
   local opus_exit=0
@@ -515,8 +515,8 @@ case "$REVIEWER" in
         agy_file="${RESULT_PREFIX}-agy.md"
         claude_status="$(classify_review_result "$claude_file")"
         agy_status="$(classify_review_result "$agy_file")"
-        claude_verdict="$("${SCRIPT_DIR}/normalize-verdicts.sh" "$claude_file" 2>/dev/null || echo "ERROR")"
-        agy_verdict="$("${SCRIPT_DIR}/normalize-verdicts.sh" "$agy_file" 2>/dev/null || echo "ERROR")"
+        claude_verdict="$(bash "${SCRIPT_DIR}/normalize-verdicts.sh" "$claude_file" 2>/dev/null || echo "ERROR")"
+        agy_verdict="$(bash "${SCRIPT_DIR}/normalize-verdicts.sh" "$agy_file" 2>/dev/null || echo "ERROR")"
         echo "    Claude artifact status: $claude_status" >&2
         echo "    Agy artifact status: $agy_status" >&2
         echo "    Claude verdict: $claude_verdict" >&2
