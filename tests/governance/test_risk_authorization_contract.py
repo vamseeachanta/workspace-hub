@@ -68,7 +68,8 @@ def test_every_generated_runtime_contains_exact_shared_source(path):
 
 def test_agent_entry_fits_cap_without_losing_control_references():
     text = read("AGENTS.md")
-    assert len(text.splitlines()) <= 20
+    # Cap: .claude/rules/coding-style.md "Agent Harness Files" (owner, 19 Dec 2026).
+    assert len(text.splitlines()) <= 60
     for reference in ["SHARED_SOUL.md", "HARD-STOP-POLICY.md", "AI_REVIEW_ROUTING_POLICY.md",
                       "PARALLEL_FIRST_EXECUTION.md", "agent-data-handling-contract.md",
                       "MODEL_RELEASE_READINESS_CONTRACT.md", "MODEL_RELEASE_UPGRADE_PLAYBOOK.md"]:
