@@ -490,119 +490,6 @@
       }
     },
     {
-      "repo": "llm-wiki",
-      "number": 44,
-      "rationale": "Plan-review batch: BSEE source-family clearance checklist.",
-      "board_lane": "Plan Review / Needs Approval",
-      "board_priority": "priority:unspecified",
-      "board_has_plan": true,
-      "board_has_approval_marker": false,
-      "board_url": "https://github.com/vamseeachanta/llm-wiki/issues/44",
-      "live": {
-        "live_ok": true,
-        "title": "governance(llm-wiki): prepare BSEE source-family clearance checklist",
-        "url": "https://github.com/vamseeachanta/llm-wiki/issues/44",
-        "state": "OPEN",
-        "labels": [
-          "status:plan-review",
-          "cat:data-pipeline",
-          "domain:knowledge-management",
-          "domain:document-intelligence"
-        ],
-        "updatedAt": "2026-05-07T00:37:47Z"
-      }
-    },
-    {
-      "repo": "llm-wiki",
-      "number": 45,
-      "rationale": "Plan-review batch: HSE dataset source-family clearance checklist.",
-      "board_lane": "Plan Review / Needs Approval",
-      "board_priority": "priority:unspecified",
-      "board_has_plan": true,
-      "board_has_approval_marker": false,
-      "board_url": "https://github.com/vamseeachanta/llm-wiki/issues/45",
-      "live": {
-        "live_ok": true,
-        "title": "governance(llm-wiki): prepare HSE dataset source-family clearance checklist",
-        "url": "https://github.com/vamseeachanta/llm-wiki/issues/45",
-        "state": "OPEN",
-        "labels": [
-          "status:plan-review",
-          "cat:data-pipeline",
-          "domain:knowledge-management",
-          "domain:document-intelligence"
-        ],
-        "updatedAt": "2026-05-07T00:37:47Z"
-      }
-    },
-    {
-      "repo": "llm-wiki",
-      "number": 46,
-      "rationale": "Plan-review batch: client-a clearance checklist.",
-      "board_lane": "Plan Review / Needs Approval",
-      "board_priority": "priority:unspecified",
-      "board_has_plan": true,
-      "board_has_approval_marker": false,
-      "board_url": "https://github.com/vamseeachanta/llm-wiki/issues/46",
-      "live": {
-        "live_ok": true,
-        "title": "governance(llm-wiki): prepare client-a source-family clearance checklist",
-        "url": "https://github.com/vamseeachanta/llm-wiki/issues/46",
-        "state": "OPEN",
-        "labels": [
-          "status:plan-review",
-          "cat:data-pipeline",
-          "domain:knowledge-management",
-          "domain:document-intelligence"
-        ],
-        "updatedAt": "2026-05-07T00:37:48Z"
-      }
-    },
-    {
-      "repo": "llm-wiki",
-      "number": 47,
-      "rationale": "Plan-review batch: restore Batch Pack 1 execution inputs.",
-      "board_lane": "Plan Review / Needs Approval",
-      "board_priority": "priority:unspecified",
-      "board_has_plan": true,
-      "board_has_approval_marker": false,
-      "board_url": "https://github.com/vamseeachanta/llm-wiki/issues/47",
-      "live": {
-        "live_ok": true,
-        "title": "governance(llm-wiki): restore Batch Pack 1 approved execution inputs",
-        "url": "https://github.com/vamseeachanta/llm-wiki/issues/47",
-        "state": "OPEN",
-        "labels": [
-          "status:plan-review",
-          "cat:documentation",
-          "domain:knowledge-management"
-        ],
-        "updatedAt": "2026-05-07T01:55:38Z"
-      }
-    },
-    {
-      "repo": "llm-wiki",
-      "number": 48,
-      "rationale": "Plan-review batch: restore Batch Pack 4 execution inputs.",
-      "board_lane": "Plan Review / Needs Approval",
-      "board_priority": "priority:unspecified",
-      "board_has_plan": true,
-      "board_has_approval_marker": false,
-      "board_url": "https://github.com/vamseeachanta/llm-wiki/issues/48",
-      "live": {
-        "live_ok": true,
-        "title": "governance(llm-wiki): restore Batch Pack 4 approved execution inputs",
-        "url": "https://github.com/vamseeachanta/llm-wiki/issues/48",
-        "state": "OPEN",
-        "labels": [
-          "status:plan-review",
-          "cat:data-pipeline",
-          "domain:knowledge-management"
-        ],
-        "updatedAt": "2026-05-07T01:56:48Z"
-      }
-    },
-    {
       "repo": "workspace-hub",
       "number": 2402,
       "rationale": "Working-state audit: active doc-intel embeddings issue; avoid duplicate launch.",
@@ -975,28 +862,8 @@
     {
       "name": "W6 \u2014 llm-wiki clearance plan-review batch",
       "objective": "No implementation. Batch because issues share domain and governance shape; produce one concise approval packet with per-issue links and exact approval commands.",
-      "issues": [
-        {
-          "repo": "llm-wiki",
-          "number": 44
-        },
-        {
-          "repo": "llm-wiki",
-          "number": 45
-        },
-        {
-          "repo": "llm-wiki",
-          "number": 46
-        },
-        {
-          "repo": "llm-wiki",
-          "number": 47
-        },
-        {
-          "repo": "llm-wiki",
-          "number": 48
-        }
-      ]
+      "issues": [],
+      "withheld": "Issues in a non-public repository are withheld from this public report (workspace-hub#3770)."
     },
     {
       "name": "W7 \u2014 ace-linux-2 / multi-machine planning factory",

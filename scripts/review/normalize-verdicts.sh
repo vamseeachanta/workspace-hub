@@ -71,7 +71,7 @@ elif grep -q "conditional.pass\|conditional_pass" <<< "$text"; then
 elif grep -Eq '^# (claude|gemini|agy).*(review failed|timed out|cli not found|payload exceeds)' <<< "$text"; then
     echo "NO_OUTPUT"
 else
-    validation="$("$(cd "$(dirname "$0")" && pwd)/validate-review-output.sh" "$infile" 2>/dev/null || echo "ERROR")"
+    validation="$(bash "$(cd "$(dirname "$0")" && pwd)/validate-review-output.sh" "$infile" 2>/dev/null || echo "ERROR")"
     if [[ "$validation" == "INVALID_OUTPUT" ]]; then
         echo "INVALID_OUTPUT"
     elif [[ "$validation" == "SKIPPED_NETWORK" ]]; then
