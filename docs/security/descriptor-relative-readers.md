@@ -120,7 +120,9 @@ device creation; flags, `fstat()` and reads remain real. Read spies reject any
 attempt to consume special-file bytes, config probes reject parser invocation,
 and rejection probes verify descriptor closure. The directory case for the tree
 scanner is excluded because directory traversal is intentional. Existing module
-tests cover valid files and lifecycle behavior.
+tests cover valid files and lifecycle behavior. The probe bodies live in
+`tests/security/descriptor_probes.py`, which runs each probe in its own process
+and does not import pytest.
 
 ### Clone normalization preflight
 
