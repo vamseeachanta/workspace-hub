@@ -74,28 +74,12 @@ command -v hermes >/dev/null 2>&1 && ok "hermes CLI on PATH ($(command -v hermes
 
 # ── 2. Harness / identity (SOUL runtime) ──────────────────────────────────────
 hdr "Harness / identity"
-SOUL_LINK="$HERMES_HOME/SOUL.md"
-SOUL_CANON="$REPO_ROOT/config/agents/hermes/SOUL.runtime.md"
-if [ -e "$SOUL_LINK" ]; then
-  if [ -L "$SOUL_LINK" ]; then
-    tgt=$(readlink "$SOUL_LINK")
-    ok "~/.hermes/SOUL.md is a symlink → $tgt"
-  else
-    wn "~/.hermes/SOUL.md exists but is a COPY, not a symlink (drift risk — prefer install-soul-runtime.sh)"
-  fi
-  if [ -f "$SOUL_CANON" ]; then
-    # Compare CRLF-insensitively: on Windows a core.autocrlf checkout can give one
-    # side CRLF and the other LF, which would otherwise report a false DIFFERS.
-    if diff -q <(tr -d '\r' < "$SOUL_LINK") <(tr -d '\r' < "$SOUL_CANON") >/dev/null 2>&1; then
-      ok "SOUL runtime matches repo canonical (config/agents/hermes/SOUL.runtime.md)"
-    else
-      no "SOUL runtime DIFFERS from repo canonical — re-run scripts/agents/build-soul-runtime.sh + install-soul-runtime.sh"
-    fi
-  else
-    wn "canonical SOUL not found at $SOUL_CANON — cannot compare (check sparse-checkout / branch)"
-  fi
+# The SOUL runtimes are reference only since 19 Dec 2026 (#4645): nothing deploys
+# ~/.hermes/SOUL.md, so its presence or content is not a readiness requirement.
+if [ -e "$HERMES_HOME/SOUL.md" ]; then
+  ok "~/.hermes/SOUL.md present (informational; SOUL runtimes are reference only, #4645)"
 else
-  no "~/.hermes/SOUL.md missing — identity/gates not delivered to Hermes"
+  ok "~/.hermes/SOUL.md absent (expected; SOUL runtimes are reference only, #4645)"
 fi
 
 # ── 3. Memory ─────────────────────────────────────────────────────────────────
