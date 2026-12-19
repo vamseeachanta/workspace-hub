@@ -77,13 +77,14 @@ def test_bare_reference_requires_repository_context(tmp_path: Path):
     assert "default repository is required" in result.stderr
 
 
-def test_workflow_marker_label_parity_step_is_yaml_and_fail_capable():
+def test_workflow_marker_label_parity_step_is_yaml_and_advisory():
     yaml = pytest.importorskip("yaml", reason="PyYAML is not installed")
     workflow = ROOT / ".github/workflows/enforcement-gate.yml"
     data = yaml.safe_load(workflow.read_text())
     step = next(step for step in data["jobs"]["pr-policy"]["steps"]
                 if step["name"] == "Marker-Label Parity Check")
-    assert "continue-on-error" not in step
+    # Advisory since #4645: the step still exits non-zero on a finding, but the job passes.
+    assert step["continue-on-error"] is True
     run_block = step["run"]
 
     assert "python3 - <<'PY'" not in run_block

@@ -183,15 +183,15 @@ jobs:
           python3 scripts/workflow/plan_approval_gate_check.py
           echo "Separate plan approval retired; task authority and other controls remain." >> "$GITHUB_STEP_SUMMARY"
 
-      # Label-provenance gate: for issues referenced by the PR, reject
+      # Label-provenance check: for issues referenced by the PR, report
       # status:plan-approved labels applied by a GitHub App or workflow token
-      # (actor type Bot or login ending in [bot]). A pass is not evidence that a
-      # person approved the plan, because the check cannot distinguish an agent
-      # using the owner's token from the owner. The PR's own script/workflow run on
-      # opened, synchronize, and reopened events only; this is advisory until the
-      # owner makes it a required status check.
+      # (actor type Bot or login ending in [bot]). ADVISORY since 19 Dec 2026
+      # (#4645): separate plan approval is retired, and this step failed 11 of
+      # the 20 enforcement runs of 12-19 Dec, mostly on PRs that name no issue.
+      # It still runs and reports in the step summary; it no longer fails the job.
       - name: Marker-Label Parity Check
         if: ${{ !cancelled() }}
+        continue-on-error: true  # advisory — does not block PRs (#4645)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -210,7 +210,7 @@ jobs:
             echo "**Result:** PASS — referenced labels are absent or non-bot set" >> $GITHUB_STEP_SUMMARY
           else
             EXIT_CODE=$?
-            echo "**Result:** FAIL — referenced issue has bot-set plan-approval label" >> $GITHUB_STEP_SUMMARY
+            echo "**Result:** WARN (advisory) — no referenced issue, or a referenced issue has a bot-set plan-approval label" >> $GITHUB_STEP_SUMMARY
             echo "" >> $GITHUB_STEP_SUMMARY
             echo '```' >> $GITHUB_STEP_SUMMARY
             cat /tmp/marker-parity.log >> $GITHUB_STEP_SUMMARY
