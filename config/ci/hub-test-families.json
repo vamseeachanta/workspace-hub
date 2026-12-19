@@ -11,6 +11,7 @@
       "coordination/tests/unit/test_work_queue_schema.py"
     ],
     "scripts/ai/tests": [
+      "scripts/ai/tests/test_codex_windows_hooks.py",
       "scripts/ai/tests/test_observed_exposure_report.py",
       "scripts/ai/tests/test_onet_tagging.py",
       "scripts/ai/tests/test_review_routing_gate.py",
@@ -1216,7 +1217,7 @@
       "tests/worktree_guard/test_worktree_guard_cli.py"
     ]
   },
-  "file_count": 1009,
+  "file_count": 1010,
   "pattern": "test_*.py",
   "schema_version": 1
 }
