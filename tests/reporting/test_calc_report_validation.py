@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "../../digitalmodel/s
 
 
 def load_calc_report(name):
-    path = os.path.join(os.path.dirname(__file__), f"../../examples/reporting/{name}")
+    path = os.path.join(os.path.dirname(__file__), f"fixtures/{name}")
     with open(path) as f:
         return yaml.safe_load(f)
 
